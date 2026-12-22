@@ -4,20 +4,28 @@
 
 #include "lumen/ash_shell_init.h"
 
+#include <stdint.h>
+
+#include <cmath>
 #include <csignal>
 #include <memory>
+#include <optional>
 #include <stdlib.h>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "ash/shell.h"
 #include "ash/shell_init_params.h"
 #include "ash/wm/desks/desks_util.h"
 #include "base/check.h"
 #include "base/command_line.h"
+#include "base/files/file_path.h"
 #include "base/functional/bind.h"
 #include "base/logging.h"
+#include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
+#include "base/observer_list.h"
 #include "base/run_loop.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/audio/audio_devices_pref_handler_impl.h"
@@ -48,7 +56,17 @@
 #include "ui/aura/window.h"
 #include "ui/base/ime/init/input_method_initializer.h"
 #include "ui/display/display.h"
+#include "ui/display/manager/display_manager.h"
+#include "ui/display/manager/managed_display_info.h"
 #include "ui/display/screen.h"
+#include "ui/display/types/display_configuration_params.h"
+#include "ui/display/types/display_constants.h"
+#include "ui/display/types/display_mode.h"
+#include "ui/display/types/display_snapshot.h"
+#include "ui/display/types/native_display_delegate.h"
+#include "ui/display/types/native_display_observer.h"
+#include "ui/gfx/geometry/point.h"
+#include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gl/gpu_preference.h"
 #include "ui/gl/init/gl_factory.h"
@@ -124,6 +142,256 @@ bool HasService(dbus::Bus* bus, const char* service_name) {
   return !bus->GetServiceOwnerAndBlock(service_name,
                                        dbus::Bus::SUPPRESS_ERRORS)
               .empty();
+}
+
+// The scale, pixel size, native origin and refresh rate of a display as
+// Ozone's display::Screen reports it. They feed both the display delegate and
+// the Ash DisplayManager sync below.
+float DisplayScale(const display::Display& display) {
+  const float scale = display.device_scale_factor();
+  return scale > 0.0f ? scale : 1.0f;
+}
+
+gfx::Size DisplayPixelSize(const display::Display& display) {
+  const gfx::Size size = display.GetSizeInPixel();
+  if (!size.IsEmpty()) {
+    return size;
+  }
+  const float scale = DisplayScale(display);
+  return gfx::Size(
+      static_cast<int>(std::lround(display.bounds().width() * scale)),
+      static_cast<int>(std::lround(display.bounds().height() * scale)));
+}
+
+gfx::Point DisplayNativeOrigin(const display::Display& display) {
+  const float scale = DisplayScale(display);
+  return gfx::Point(
+      static_cast<int>(std::lround(display.bounds().x() * scale)),
+      static_cast<int>(std::lround(display.bounds().y() * scale)));
+}
+
+float DisplayRefreshRate(const display::Display& display) {
+  const float refresh = display.display_frequency();
+  return refresh > 0.0f ? refresh : 60.0f;
+}
+
+// A display::NativeDisplayDelegate for Ozone platforms that have no display
+// control of their own. Ozone Wayland (and X11) return null from
+// ui::OzonePlatform::CreateNativeDisplayDelegate(), but Ash's
+// DisplayConfigurator dereferences its delegate when it initializes, so a
+// self-hosted Wayland session needs one. It reports the displays that Ozone's
+// display::Screen already exposes (one per wl_output) and accepts their
+// configuration unchanged: the Wayland compositor owns the outputs.
+class LumenNativeDisplayDelegate : public display::NativeDisplayDelegate {
+ public:
+  LumenNativeDisplayDelegate() = default;
+  ~LumenNativeDisplayDelegate() override = default;
+
+  LumenNativeDisplayDelegate(const LumenNativeDisplayDelegate&) = delete;
+  LumenNativeDisplayDelegate& operator=(const LumenNativeDisplayDelegate&) =
+      delete;
+
+  // display::NativeDisplayDelegate:
+  void Initialize() override {}
+  void TakeDisplayControl(display::DisplayControlCallback callback) override {
+    std::move(callback).Run(true);
+  }
+  void RelinquishDisplayControl(
+      display::DisplayControlCallback callback) override {
+    std::move(callback).Run(true);
+  }
+  void GetDisplays(display::GetDisplaysCallback callback) override {
+    EnsureSnapshots();
+    std::vector<raw_ptr<display::DisplaySnapshot, DanglingUntriaged>> displays;
+    displays.reserve(snapshots_.size());
+    for (auto& snapshot : snapshots_) {
+      displays.push_back(snapshot.get());
+    }
+    std::move(callback).Run(displays);
+  }
+  void Configure(
+      const std::vector<display::DisplayConfigurationParams>& requests,
+      display::ConfigureCallback callback,
+      display::ModesetFlags) override {
+    // Ozone has already applied the mode and layout it reported. Echo the
+    // requests back and report success so the configurator can finish its
+    // commit pass and update its snapshots.
+    std::move(callback).Run(requests, true);
+  }
+  void SetHdcpKeyProp(int64_t,
+                      const std::string&,
+                      display::SetHdcpKeyPropCallback callback) override {
+    std::move(callback).Run(false);
+  }
+  void GetHDCPState(const display::DisplaySnapshot&,
+                    display::GetHDCPStateCallback callback) override {
+    std::move(callback).Run(false, display::HDCP_STATE_UNDESIRED,
+                           display::CONTENT_PROTECTION_METHOD_NONE);
+  }
+  void SetHDCPState(const display::DisplaySnapshot&,
+                    display::HDCPState,
+                    display::ContentProtectionMethod,
+                    display::SetHDCPStateCallback callback) override {
+    std::move(callback).Run(false);
+  }
+  void SetColorTemperatureAdjustment(
+      int64_t,
+      const display::ColorTemperatureAdjustment&) override {}
+  void SetColorCalibration(int64_t,
+                           const display::ColorCalibration&) override {}
+  void SetGammaAdjustment(int64_t,
+                          const display::GammaAdjustment&) override {}
+  void SetPrivacyScreen(int64_t,
+                        bool,
+                        display::SetPrivacyScreenCallback callback) override {
+    std::move(callback).Run(false);
+  }
+  void GetSeamlessRefreshRates(
+      int64_t,
+      display::GetSeamlessRefreshRatesCallback callback) const override {
+    std::move(callback).Run(std::nullopt);
+  }
+  void AddObserver(display::NativeDisplayObserver* observer) override {
+    observers_.AddObserver(observer);
+  }
+  void RemoveObserver(display::NativeDisplayObserver* observer) override {
+    observers_.RemoveObserver(observer);
+  }
+  display::FakeDisplayController* GetFakeDisplayController() override {
+    return nullptr;
+  }
+
+ private:
+  void EnsureSnapshots() {
+    if (snapshots_built_) {
+      return;
+    }
+    snapshots_built_ = true;
+    display::Screen* screen = display::Screen::Get();
+    if (!screen) {
+      return;
+    }
+    for (const display::Display& display : screen->GetAllDisplays()) {
+      if (!display.is_valid() || display.bounds().IsEmpty()) {
+        continue;
+      }
+      const gfx::Size pixel_size = DisplayPixelSize(display);
+      if (pixel_size.IsEmpty()) {
+        continue;
+      }
+      const float refresh = DisplayRefreshRate(display);
+      display::DisplaySnapshot::DisplayModeList modes;
+      modes.push_back(std::make_unique<display::DisplayMode>(
+          pixel_size, /*interlaced=*/false, refresh));
+      const display::DisplayMode* mode = modes.back().get();
+      const std::string name =
+          display.label().empty() ? std::string("LDE display")
+                                  : display.label();
+      auto snapshot = std::make_unique<display::DisplaySnapshot>(
+          display.id(), display.id(), display::kInvalidDisplayId,
+          /*connector_index=*/0, DisplayNativeOrigin(display),
+          /*physical_size=*/gfx::Size(),
+          display::DISPLAY_CONNECTION_TYPE_UNKNOWN, /*base_connector_id=*/0,
+          std::vector<uint64_t>(), /*is_aspect_preserving_scaling=*/false,
+          /*has_overscan=*/false, display::kNotSupported,
+          /*has_content_protection_key=*/false,
+          display::DisplaySnapshot::ColorInfo(), name, base::FilePath(),
+          std::move(modes), display::PanelOrientation::kNormal,
+          std::vector<uint8_t>(), mode, mode,
+          display::DisplaySnapshot::kInvalidProductCode,
+          display::kInvalidYearOfManufacture, gfx::Size(64, 64),
+          display::VariableRefreshRateState::kVrrNotCapable,
+          display::DrmFormatsAndModifiers());
+      snapshots_.push_back(std::move(snapshot));
+    }
+  }
+
+  std::vector<std::unique_ptr<display::DisplaySnapshot>> snapshots_;
+  bool snapshots_built_ = false;
+  base::ObserverList<display::NativeDisplayObserver>::Unchecked observers_;
+};
+
+// Ash's DisplayManager learns about displays from its native display delegate
+// or --ash-host-window-bounds. On Ozone Wayland the authoritative list is the
+// Wayland screen that Ozone installed as display::Screen. When the two differ
+// (for example when the build does not identify itself as ChromeOS and Ash
+// falls back to its default display), tell the DisplayManager about the real
+// outputs so its root windows match what the compositor shows.
+void SyncAshDisplaysFromOzone() {
+  display::DisplayManager* display_manager = nullptr;
+  if (ash::Shell::HasInstance()) {
+    display_manager = ash::Shell::Get()->display_manager();
+  }
+  display::Screen* screen = display::Screen::Get();
+  if (!display_manager || !screen) {
+    return;
+  }
+  const std::vector<display::Display>& screen_displays =
+      screen->GetAllDisplays();
+  if (screen_displays.empty()) {
+    return;
+  }
+
+  bool in_sync =
+      display_manager->active_display_list().size() == screen_displays.size();
+  if (in_sync) {
+    for (const display::Display& display : screen_displays) {
+      const display::Display* active = nullptr;
+      for (const display::Display& candidate :
+           display_manager->active_display_list()) {
+        if (candidate.id() == display.id()) {
+          active = &candidate;
+          break;
+        }
+      }
+      if (!active || active->bounds() != display.bounds() ||
+          std::abs(active->device_scale_factor() -
+                   display.device_scale_factor()) >= 0.01f) {
+        in_sync = false;
+        break;
+      }
+    }
+  }
+  if (in_sync) {
+    return;
+  }
+
+  std::vector<display::ManagedDisplayInfo> infos;
+  infos.reserve(screen_displays.size());
+  for (const display::Display& display : screen_displays) {
+    if (!display.is_valid() || display.bounds().IsEmpty()) {
+      continue;
+    }
+    const gfx::Size pixel_size = DisplayPixelSize(display);
+    if (pixel_size.IsEmpty()) {
+      continue;
+    }
+    const float scale = DisplayScale(display);
+    const float refresh = DisplayRefreshRate(display);
+    display::ManagedDisplayInfo info(
+        display.id(),
+        display.label().empty() ? std::string("LDE display") : display.label(),
+        /*has_overscan=*/false);
+    info.set_port_display_id(display.id());
+    info.set_edid_display_id(display::kInvalidDisplayId);
+    info.set_native(true);
+    info.set_from_native_platform(true);
+    info.set_detected(true);
+    info.set_device_scale_factor(scale);
+    info.set_refresh_rate(refresh);
+    info.SetBounds(gfx::Rect(DisplayNativeOrigin(display), pixel_size));
+    display::ManagedDisplayInfo::ManagedDisplayModeList modes;
+    modes.emplace_back(pixel_size, refresh, /*is_interlaced=*/false,
+                       /*native=*/true, scale);
+    info.SetManagedDisplayModes(modes);
+    infos.push_back(std::move(info));
+  }
+  if (infos.empty()) {
+    return;
+  }
+  LOG(INFO) << "Syncing Ash's display list with Ozone's " << infos.size()
+            << " display(s).";
+  display_manager->OnNativeDisplaysChanged(infos);
 }
 
 }  // namespace
@@ -288,6 +556,7 @@ bool AshShellInit::InitPlatform() {
   }
   dbus_clients_initialised_ = true;
 
+  LOG(INFO) << "Platform clients ready.";
   return true;
 }
 
@@ -316,13 +585,30 @@ bool AshShellInit::Init(ShellGlue* glue) {
   // there as well, and a null bus is their fake path.
   shell_init_params.dbus_bus =
       platform_clients_available_ ? dbus_bus_ : nullptr;
-  // Leave native_display_delegate empty: ash::Shell falls back to
-  // ui::OzonePlatform::CreateNativeDisplayDelegate(), which is the real
-  // (X11/Wayland/DRM) display delegate for the configured platform. Passing a
-  // fake delegate here would hide the actual displays from the desktop.
+  // Ash's DisplayConfigurator needs a NativeDisplayDelegate. Ozone DRM
+  // supplies the real hardware delegate, but Ozone Wayland (and X11) return
+  // null, and DisplayConfigurator dereferences the delegate when Ash starts
+  // on a platform that identifies itself as ChromeOS. Pass the platform's own
+  // delegate when it has one, otherwise report Ozone's displays through our
+  // delegate so the desktop starts and its windows match the Wayland outputs.
+  std::unique_ptr<display::NativeDisplayDelegate> native_display_delegate =
+      ui::OzonePlatform::GetInstance()->CreateNativeDisplayDelegate();
+  if (!native_display_delegate) {
+    native_display_delegate = std::make_unique<LumenNativeDisplayDelegate>();
+  }
+  shell_init_params.native_display_delegate =
+      std::move(native_display_delegate);
 
   LOG(INFO) << "Creating Ash shell...";
   ash::Shell::CreateInstance(std::move(shell_init_params));
+  LOG(INFO) << "Ash shell instance created.";
+
+  // On Ozone Wayland, Ozone's Wayland screen owns the display list. Make sure
+  // Ash's DisplayManager has the same displays before the desktop furniture is
+  // placed on the root window.
+  if (ui::OzonePlatform::GetPlatformNameForTest() == "wayland") {
+    SyncAshDisplaysFromOzone();
+  }
 
   // The desktop widgets are shell furniture like the card: they live in the
   // wallpaper container, so app windows cover them and a desk switch cannot
@@ -459,14 +745,34 @@ void AshShellInit::StartWaylandServer() {
       base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
           kLdeWaylandSocketSwitch);
 
-  // The wl_output global reports the primary display, so a client sizes its
-  // surface the same way a window on this desktop is sized.
-  gfx::Size output_size;
+  // One wl_output global per display, so a client sees the same screen layout
+  // as this desktop.
+  std::vector<LdeWaylandServer::OutputInfo> outputs;
   if (display::Screen* screen = display::Screen::Get()) {
-    output_size = screen->GetPrimaryDisplay().bounds().size();
+    for (const display::Display& display : screen->GetAllDisplays()) {
+      if (!display.is_valid() || display.bounds().IsEmpty()) {
+        continue;
+      }
+      LdeWaylandServer::OutputInfo info;
+      info.origin = display.bounds().origin();
+      info.size = display.bounds().size();
+      const float refresh = display.display_frequency();
+      info.refresh_milli_hz =
+          refresh > 0.0f ? static_cast<int32_t>(std::lround(refresh * 1000.0f))
+                         : 60000;
+      info.name = display.label().empty() ? std::string("LDE display")
+                                          : display.label();
+      outputs.push_back(std::move(info));
+    }
+  }
+  if (outputs.empty()) {
+    outputs.push_back(LdeWaylandServer::OutputInfo());
+    outputs.back().size = gfx::Size(1280, 800);
+    outputs.back().name = "LDE-1";
   }
 
-  if (!wayland_server_->Start(socket_name, output_size)) {
+  if (!wayland_server_->Start(socket_name, outputs,
+                              LdeWaylandServer::OutputOptions())) {
     LOG(ERROR) << "LDE could not start its Wayland server; the session has no "
                   "Wayland socket.";
     wayland_server_.reset();

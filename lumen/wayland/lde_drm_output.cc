@@ -14,6 +14,7 @@
 #include <cerrno>
 #include <cstring>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "base/logging.h"
@@ -24,6 +25,10 @@ namespace {
 
 // Names of the card nodes tried when no device is given on the command line.
 constexpr int kMaxDrmCards = 10;
+
+// HandleEvents() reports completed flips in a uint32_t mask, so at most this
+// many outputs can be driven.
+constexpr size_t kMaxOutputs = 32;
 
 bool IsUsableMode(const drmModeModeInfo& mode) {
   return mode.hdisplay > 0 && mode.vdisplay > 0;
@@ -44,7 +49,7 @@ bool FindCrtcIndex(const drmModeRes* resources,
 }
 
 // CRTCs that other connected connectors already drive, so a fresh modeset does
-// not take the CRTC of a second display away from it.
+// not take the CRTC of another display away from it.
 std::vector<uint32_t> CrtcsUsedByOtherConnectors(
     int fd,
     const drmModeRes* resources,
@@ -59,8 +64,7 @@ std::vector<uint32_t> CrtcsUsedByOtherConnectors(
     if (!other) {
       continue;
     }
-    if (other->connection == DRM_MODE_CONNECTED &&
-        other->encoder_id != 0) {
+    if (other->connection == DRM_MODE_CONNECTED && other->encoder_id != 0) {
       drmModeEncoder* encoder = drmModeGetEncoder(fd, other->encoder_id);
       if (encoder) {
         if (encoder->crtc_id != 0) {
@@ -76,8 +80,9 @@ std::vector<uint32_t> CrtcsUsedByOtherConnectors(
 
 // Picks a CRTC the connector can actually be driven by: the connector's
 // current CRTC when it is usable and free, else the first CRTC the connector's
-// encoder allows that no other connected connector uses (on a fresh boot, the
-// union of all encoders' masks). Returns 0 when there is none.
+// encoder allows that no other connected connector or earlier output uses (on
+// a fresh boot, the union of all encoders' masks). Returns 0 when there is
+// none.
 uint32_t ChooseCrtc(int fd,
                     const drmModeRes* resources,
                     const drmModeConnector* connector,
@@ -143,8 +148,7 @@ int32_t RefreshMilliHzForMode(const drmModeModeInfo& mode) {
   int32_t hz = mode.vrefresh;
   if (hz <= 0 && mode.clock > 0 && mode.htotal > 0 && mode.vtotal > 0) {
     // clock is in kHz; one frame is htotal * vtotal pixel clocks.
-    const int64_t lines =
-        static_cast<int64_t>(mode.htotal) * mode.vtotal;
+    const int64_t lines = static_cast<int64_t>(mode.htotal) * mode.vtotal;
     hz = static_cast<int32_t>((static_cast<int64_t>(mode.clock) * 1000 +
                                lines / 2) /
                               lines);
@@ -209,8 +213,17 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
     return false;
   }
 
-  bool started = false;
-  for (int c = 0; c < resources->count_connectors && !started; ++c) {
+  // First plan every connector that can be driven, so the CRTC chosen for one
+  // output is never given to the next one.
+  struct Plan {
+    uint32_t connector_id = 0;
+    uint32_t crtc_id = 0;
+    drmModeModeInfo mode = {};
+  };
+  std::vector<Plan> plans;
+  for (int c = 0; c < resources->count_connectors &&
+                  plans.size() < kMaxOutputs;
+       ++c) {
     drmModeConnector* connector =
         drmModeGetConnector(fd, resources->connectors[c]);
     if (!connector) {
@@ -222,10 +235,12 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
       continue;
     }
 
-    const std::vector<uint32_t> used =
+    std::vector<uint32_t> used =
         CrtcsUsedByOtherConnectors(fd, resources, connector->connector_id);
-    const uint32_t crtc_id =
-        ChooseCrtc(fd, resources, connector, used);
+    for (const Plan& plan : plans) {
+      used.push_back(plan.crtc_id);
+    }
+    const uint32_t crtc_id = ChooseCrtc(fd, resources, connector, used);
     if (crtc_id == 0) {
       LOG(WARNING) << "No free CRTC for connector "
                    << connector->connector_id << " on " << path << ".";
@@ -233,7 +248,7 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
       continue;
     }
 
-    drmModeModeInfo* chosen = nullptr;
+    const drmModeModeInfo* chosen = nullptr;
     for (int m = 0; m < connector->count_modes; ++m) {
       if (!IsUsableMode(connector->modes[m])) {
         continue;
@@ -246,56 +261,84 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
         chosen = &connector->modes[m];
       }
     }
-    if (!chosen) {
-      drmModeFreeConnector(connector);
-      continue;
-    }
-
-    if (drmSetMaster(fd) != 0) {
-      PLOG(ERROR) << "Could not become DRM master on " << path
-                  << " (another compositor may own the display)";
-      drmModeFreeConnector(connector);
-      continue;
-    }
-
-    const gfx::Size size(chosen->hdisplay, chosen->vdisplay);
-    bool ok = CreateBuffer(fd, static_cast<uint32_t>(size.width()),
-                           static_cast<uint32_t>(size.height()), &buffers_[0]);
-    if (ok) {
-      ok = CreateBuffer(fd, static_cast<uint32_t>(size.width()),
-                        static_cast<uint32_t>(size.height()), &buffers_[1]);
-    }
-    if (ok && drmModeSetCrtc(fd, crtc_id, buffers_[0].fb_id, 0, 0,
-                             &connector->connector_id, 1, chosen) != 0) {
-      PLOG(ERROR) << "drmModeSetCrtc failed on " << path;
-      ok = false;
-    }
-    if (ok) {
-      fd_ = fd;
-      device_path_ = path;
-      crtc_id_ = crtc_id;
-      connector_id_ = connector->connector_id;
-      size_ = size;
-      refresh_milli_hz_ = RefreshMilliHzForMode(*chosen);
-      front_index_ = 0;
-      draw_index_ = 1;
-      pending_index_ = 1;
-      flip_pending_ = false;
-      flip_failure_logged_ = false;
-      LOG(INFO) << "DRM/KMS output " << path << " CRTC " << crtc_id_
-                << " connector " << connector_id_ << ": " << size_.width()
-                << "x" << size_.height() << " at " << refresh_milli_hz_
-                << " mHz.";
-      started = true;
-    } else {
-      DestroyBuffer(fd, &buffers_[0]);
-      DestroyBuffer(fd, &buffers_[1]);
-      drmDropMaster(fd);
+    if (chosen) {
+      Plan plan;
+      plan.connector_id = connector->connector_id;
+      plan.crtc_id = crtc_id;
+      plan.mode = *chosen;
+      plans.push_back(plan);
     }
     drmModeFreeConnector(connector);
   }
   drmModeFreeResources(resources);
-  return started;
+
+  if (plans.empty()) {
+    VLOG(1) << path << " has no connected output that can be modeset.";
+    return false;
+  }
+
+  if (drmSetMaster(fd) != 0) {
+    PLOG(ERROR) << "Could not become DRM master on " << path
+                << " (another compositor may own the display)";
+    return false;
+  }
+
+  std::vector<State> started;
+  int x_offset = 0;
+  for (const Plan& plan : plans) {
+    State state;
+    state.info.connector_id = plan.connector_id;
+    state.info.crtc_id = plan.crtc_id;
+    state.info.size = gfx::Size(plan.mode.hdisplay, plan.mode.vdisplay);
+    state.info.refresh_milli_hz = RefreshMilliHzForMode(plan.mode);
+    state.info.origin = gfx::Point(x_offset, 0);
+    state.info.name = "LDE-" + std::to_string(started.size() + 1);
+
+    const uint32_t width = static_cast<uint32_t>(state.info.size.width());
+    const uint32_t height = static_cast<uint32_t>(state.info.size.height());
+    bool ok = CreateBuffer(fd, width, height, &state.buffers[0]);
+    if (ok) {
+      ok = CreateBuffer(fd, width, height, &state.buffers[1]);
+    }
+    uint32_t connector_id = plan.connector_id;
+    drmModeModeInfo mode = plan.mode;
+    if (ok && drmModeSetCrtc(fd, plan.crtc_id, state.buffers[0].fb_id, 0, 0,
+                             &connector_id, 1, &mode) != 0) {
+      PLOG(ERROR) << "drmModeSetCrtc failed on " << path << " connector "
+                  << plan.connector_id;
+      ok = false;
+    }
+    if (!ok) {
+      DestroyBuffer(fd, &state.buffers[0]);
+      DestroyBuffer(fd, &state.buffers[1]);
+      continue;
+    }
+
+    state.front_index = 0;
+    state.draw_index = 1;
+    state.pending_index = 1;
+    state.flip_pending = false;
+    state.flip_completed = false;
+    state.flip_failure_logged = false;
+    LOG(INFO) << "DRM/KMS output " << path << " CRTC " << state.info.crtc_id
+              << " connector " << state.info.connector_id << ": "
+              << state.info.size.width() << "x" << state.info.size.height()
+              << " at " << state.info.refresh_milli_hz << " mHz, at "
+              << state.info.origin.x() << "," << state.info.origin.y() << ".";
+    x_offset += state.info.size.width();
+    started.push_back(std::move(state));
+  }
+
+  if (started.empty()) {
+    drmDropMaster(fd);
+    return false;
+  }
+
+  fd_ = fd;
+  device_path_ = path;
+  master_ = true;
+  states_ = std::move(started);
+  return true;
 }
 
 bool LdeDrmOutput::CreateBuffer(int fd,
@@ -378,54 +421,56 @@ void LdeDrmOutput::Stop() {
   if (fd_ < 0) {
     return;
   }
-  // Turn the output off and release DRM master before closing, so the console
-  // gets the display back.
-  if (drmModeSetCrtc(fd_, crtc_id_, 0, 0, 0, nullptr, 0, nullptr) != 0) {
-    VLOG(1) << "Could not turn off CRTC " << crtc_id_ << " on " << device_path_
-            << ".";
+  for (State& state : states_) {
+    // Turn each output off so the console gets the display back.
+    if (drmModeSetCrtc(fd_, state.info.crtc_id, 0, 0, 0, nullptr, 0,
+                       nullptr) != 0) {
+      VLOG(1) << "Could not turn off CRTC " << state.info.crtc_id << " on "
+              << device_path_ << ".";
+    }
+    DestroyBuffer(fd_, &state.buffers[0]);
+    DestroyBuffer(fd_, &state.buffers[1]);
   }
-  DestroyBuffer(fd_, &buffers_[0]);
-  DestroyBuffer(fd_, &buffers_[1]);
-  drmDropMaster(fd_);
+  if (master_) {
+    drmDropMaster(fd_);
+  }
   close(fd_);
   fd_ = -1;
   device_path_.clear();
-  crtc_id_ = 0;
-  connector_id_ = 0;
-  size_ = gfx::Size();
-  refresh_milli_hz_ = 60000;
-  flip_pending_ = false;
-  flip_failure_logged_ = false;
-  front_index_ = 0;
-  draw_index_ = 1;
-  pending_index_ = 1;
+  master_ = false;
+  states_.clear();
 }
 
-bool LdeDrmOutput::Present() {
-  if (fd_ < 0 || flip_pending_) {
+bool LdeDrmOutput::Present(size_t index) {
+  if (fd_ < 0 || index >= states_.size() || states_[index].flip_pending) {
     return false;
   }
-  const uint32_t fb_id = buffers_[draw_index_].fb_id;
+  State& state = states_[index];
+  const uint32_t fb_id = state.buffers[state.draw_index].fb_id;
   if (fb_id == 0) {
     return false;
   }
-  if (drmModePageFlip(fd_, crtc_id_, fb_id, DRM_MODE_PAGE_FLIP_EVENT, this) !=
-      0) {
-    if (!flip_failure_logged_) {
-      PLOG(ERROR) << "drmModePageFlip failed";
-      flip_failure_logged_ = true;
+  if (drmModePageFlip(fd_, state.info.crtc_id, fb_id, DRM_MODE_PAGE_FLIP_EVENT,
+                      &state) != 0) {
+    if (!state.flip_failure_logged) {
+      PLOG(ERROR) << "drmModePageFlip failed on output " << index << " (CRTC "
+                  << state.info.crtc_id << ")";
+      state.flip_failure_logged = true;
     }
     return false;
   }
-  flip_failure_logged_ = false;
-  pending_index_ = draw_index_;
-  flip_pending_ = true;
+  state.flip_failure_logged = false;
+  state.pending_index = state.draw_index;
+  state.flip_pending = true;
   return true;
 }
 
-void LdeDrmOutput::HandleEvents() {
+uint32_t LdeDrmOutput::HandleEvents() {
   if (fd_ < 0) {
-    return;
+    return 0;
+  }
+  for (State& state : states_) {
+    state.flip_completed = false;
   }
   drmEventContext context = {};
   context.version = DRM_EVENT_CONTEXT_VERSION;
@@ -435,21 +480,33 @@ void LdeDrmOutput::HandleEvents() {
     VLOG(1) << "drmHandleEvent failed on " << device_path_ << ": "
             << std::strerror(errno);
   }
+  uint32_t completed = 0;
+  for (size_t i = 0; i < states_.size(); ++i) {
+    if (!states_[i].flip_completed) {
+      continue;
+    }
+    states_[i].flip_completed = false;
+    if (i < 32) {
+      completed |= (1u << i);
+    }
+  }
+  return completed;
 }
 
 // static
-void LdeDrmOutput::OnPageFlipEvent(int fd,
-                                   unsigned int sequence,
-                                   unsigned int tv_sec,
-                                   unsigned int tv_usec,
+void LdeDrmOutput::OnPageFlipEvent(int,
+                                   unsigned int,
+                                   unsigned int,
+                                   unsigned int,
                                    void* user_data) {
-  auto* output = static_cast<LdeDrmOutput*>(user_data);
-  if (!output) {
+  auto* state = static_cast<State*>(user_data);
+  if (!state) {
     return;
   }
-  output->flip_pending_ = false;
-  output->front_index_ = output->pending_index_;
-  output->draw_index_ = 1 - output->front_index_;
+  state->flip_pending = false;
+  state->flip_completed = true;
+  state->front_index = state->pending_index;
+  state->draw_index = 1 - state->front_index;
 }
 
 }  // namespace kibaos

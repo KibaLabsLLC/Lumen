@@ -210,12 +210,16 @@ source_set("lde_in_process_compositor") {
 # UI thread. Start it with --lde-wayland-server.
 source_set("lde_wayland_server") {
   sources = [
+    "wayland/lde_clipboard.cc",
+    "wayland/lde_clipboard.h",
     "wayland/lde_dmabuf.cc",
     "wayland/lde_dmabuf.h",
     "wayland/lde_drm_output.cc",
     "wayland/lde_drm_output.h",
     "wayland/lde_input.cc",
     "wayland/lde_input.h",
+    "wayland/lde_titlebar.cc",
+    "wayland/lde_titlebar.h",
     "wayland/lde_wayland_server.cc",
     "wayland/lde_wayland_server.h",
     "wayland/lde_wayland_windows.cc",
@@ -229,6 +233,7 @@ source_set("lde_wayland_server") {
     "//skia",
     "//third_party/wayland:wayland_server",
     "//third_party/wayland-protocols:linux_dmabuf_protocol",
+    "//third_party/wayland-protocols:xdg_decoration_protocol",
     "//third_party/wayland-protocols:xdg_shell_protocol",
     "//ui/aura",
     "//ui/base",
@@ -281,6 +286,7 @@ source_set("ash_shell_init") {
     "//ui/base/ime/init",
     "//ui/compositor",
     "//ui/display",
+    "//ui/display/manager",
     "//ui/gfx/geometry",
     "//ui/gl",
     "//ui/gl/init",

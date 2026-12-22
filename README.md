@@ -78,7 +78,7 @@ Two modes:
 
 ### DRM/KMS output
 
-`lumen/wayland/lde_drm_output.{h,cc}` opens `/dev/dri/card*`, picks a connected connector and CRTC with the preferred mode, creates two dumb buffers, sets DRM master, sets the CRTC once and then flips pages with page-flip events. `drmHandleEvent` handles the flip completion.
+`lumen/wayland/lde_drm_output.{h,cc}` opens `/dev/dri/card*`, drives every connected connector that has a usable mode and a free CRTC, creates two dumb buffers per output, sets DRM master, sets each CRTC once and then flips pages per output with page-flip events. Outputs are laid out left to right on one desktop; `drmHandleEvent` handles the flip completions and the server publishes one `wl_output` global per output.
 
 ### Seat input
 
@@ -88,10 +88,12 @@ Two modes:
 
 In DRM mode the compositor keeps the desktop state itself:
 
-- Toplevels store title, `app_id`, minimum and maximum size. One full-output toplevel can be the background (LDE's own Ash UI); other windows stack above it. A new window gets keyboard focus; a click focuses and raises its window.
-- `xdg_toplevel` supports maximize/unmaximize, fullscreen/unfullscreen, tile left/right (half output), `move` and `resize` by pointer grab, and saves/restores the pre-maximized geometry. Configures carry activated, maximized, fullscreen and tiled states (version-gated).
+- Each output is a `wl_output` global at its desktop origin; surfaces span the desktop and receive `wl_surface.enter`/`leave` for the outputs they cover. A full-output toplevel of the desktop client can be the background of each output (LDE's own Ash UI); other windows stack above it and open on the output under the pointer, clamped inside the desktop. A new window gets keyboard focus; a click focuses and raises its window.
+- `xdg_toplevel` supports maximize/unmaximize, fullscreen/unfullscreen (including a requested `wl_output`), tile left/right (half output), `move` and `resize` by pointer grab, and saves/restores the pre-maximized geometry. Configures carry activated, maximized, fullscreen and tiled states (version-gated). The initial configure is sent after the first `xdg_surface` commit, as xdg-shell requires.
+- In DRM mode the server draws a 28 px title bar with a title and close/maximize buttons above each decorated toplevel (`lumen/wayland/lde_titlebar.{h,cc}`): dragging the bar moves the window, the buttons close or maximize/restore it. `zxdg_decoration_manager_v1` is published: DRM mode defaults to server-side decorations unless the client asks for client-side, and socket-only mode answers client-side.
+- The clipboard is implemented in `lumen/wayland/lde_clipboard.{h,cc}`: `wl_data_device_manager` v3 plus `wl_data_source`, `wl_data_device` and `wl_data_offer`. A client's `set_selection` becomes the selection owner; the focused client receives an offer for the selection, and `receive` forwards a pipe fd through `wl_data_source.send`. Drag-and-drop is not implemented (`start_drag` cancels the source).
 - `wl_subsurface` implements position, stacking relative to siblings, sync/desync and destroy; subsurfaces compose after their parent, with a parent that is itself a subsurface rejected. Subsurface and popup windows have a depth limit.
-- `xdg_popup` reads its positioner (size, anchor rect, offset), maps relative to its parent, takes a grab and sends `popup_done` on an outside click or Esc; destroying the parent dismisses its popups.
+- `xdg_popup` reads its positioner (size, anchor rect, offset), maps relative to its parent, takes a grab and sends `popup_done` on an outside click or Esc; `reposition` updates the position and answers with `repositioned` and new configures, and destroying the parent dismisses its popups.
 - `wl_surface.set_buffer_scale` scales a buffer by an integer factor when composed, with clipped nearest-neighbour blitting. Surfaces unmap on an attach with no buffer, or when the client destroys its xdg role.
 - Frame callbacks wait for the page-flip completion in DRM mode, so a client is not answered before its frame is shown.
 
@@ -99,7 +101,7 @@ Keyboard shortcuts in DRM mode: **Alt+Tab** / **Alt+Shift+Tab** cycle and raise 
 
 ### Composition and dmabuf
 
-In DRM mode the server composes committed client surfaces into the scanned-out frame on the CPU: toplevels of output size at 0,0, others cascaded by 32 px, the rest in map order with popups and subsurfaces above their parents, and a software cursor.
+In DRM mode the server composes committed client surfaces into each output's scanned-out frame on the CPU: windows are placed on the desktop, each output draws only what intersects it, server-drawn title bars are painted above their clients, the rest is in map order with popups and subsurfaces above their parents, and a software cursor is drawn on the output under the pointer.
 
 `lumen/wayland/lde_dmabuf.{h,cc}` imports linear dmabufs so GL clients show content: it duplicates the plane fd, accepts single-plane linear (or invalid-modifier) ARGB8888/XRGB8888 images up to 16384 per side and 256 MiB, maps plane 0 for CPU reads, brackets the copy with `DMA_BUF_IOCTL_SYNC`, copies rows into the BGRA32 frame and unmaps and closes the fds. The buffer is released at attach time, the same as `wl_shm`.
 
@@ -109,9 +111,9 @@ In DRM mode the server composes committed client surfaces into the scanned-out f
 - Single-plane, linear ARGB8888/XRGB8888 dmabufs only. Tiled, multi-plane, YUV or non-mappable buffers are rejected with a log reason and a `failed` event; the client gets a released empty buffer.
 - No dmabuf v4 feedback, no explicit sync fences.
 - Relative mice, touchpads and keyboards only; no absolute pointer, touchscreen or touch protocol (`wl_touch`), no tap-to-click, gestures or pointer acceleration.
-- No `wl_data_device` clipboard or drag-and-drop, so copy and paste between apps does not work yet.
-- No server-drawn title bars or buttons and no `xdg-decoration`; windows use client-side decorations where the toolkit draws them, plus the keyboard and Alt+drag controls above.
-- Single output; no VT switch or session restore.
+- No `wl_data_device` drag-and-drop; clipboard and primary-selection copy-and-paste between clients works through `wl_data_device`. No pointer cursor role (`wl_pointer.set_cursor` surfaces are ignored; the server draws its own cursor).
+- Server-side title bars draw with a built-in 5x7 ASCII font; non-ASCII titles show `?`. There is no window menu and no edge resize grip outside the client or title bar buttons (Alt+drag and client `xdg_toplevel.resize` still resize).
+- Outputs are laid out left to right in discovery order; no output configuration or VT switch or session restore.
 - In `--lde-drm` mode, wl_shm and dmabuf client frames are composed on the CPU; the server needs read/write access to `/dev/dri/card*`, DRM master, read access to `/dev/input/event*` and xkb-data.
 
 ## Build

@@ -14,6 +14,7 @@
 #include <unistd.h>
 
 #include <algorithm>
+#include <cmath>
 #include <map>
 #include <memory>
 #include <set>
@@ -30,12 +31,15 @@
 #include "base/memory/scoped_refptr.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
+#include "lumen/wayland/lde_clipboard.h"
 #include "lumen/wayland/lde_dmabuf.h"
 #include "lumen/wayland/lde_drm_output.h"
 #include "lumen/wayland/lde_input.h"
+#include "lumen/wayland/lde_titlebar.h"
 #include "ui/base/buildflags.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/rect.h"
+#include "xdg-decoration-unstable-v1-server-protocol.h"
 #include "xdg-shell-server-protocol.h"
 
 #if BUILDFLAG(USE_XKBCOMMON)
@@ -51,6 +55,9 @@ struct XdgSurface;
 struct XdgToplevel;
 struct Subsurface;
 struct XdgPopup;
+struct XdgDecoration;
+struct LdeOutput;
+struct OutputBinding;
 
 namespace {
 
@@ -66,6 +73,8 @@ constexpr uint32_t kXdgShellVersion = 3;
 // Version 3 ships the format/modifier events and create_immed, and stops
 // before the v4 feedback objects this server does not implement.
 constexpr uint32_t kLinuxDmabufVersion = 3;
+// xdg-decoration v1 has one request and one configure event.
+constexpr uint32_t kXdgDecorationVersion = 1;
 
 // DRM_FORMAT_ARGB8888 and DRM_FORMAT_XRGB8888 (fourcc 'AR24' and 'XR24').
 constexpr uint32_t kDrmFormatArgb8888 = 0x34325241u;
@@ -123,15 +132,16 @@ class LdeWaylandServer::Server {
   Server& operator=(const Server&) = delete;
 
   bool Start(const std::string& socket_name,
-             const gfx::Size& output_size,
+             const std::vector<LdeWaylandServer::OutputInfo>& output_list,
              const LdeWaylandServer::OutputOptions& options);
   void Run(const std::atomic<bool>* running);
   void Shutdown();
 
   const std::string& socket_name() const { return socket_name_; }
   wl_display* display() { return display_; }
-  const gfx::Size& output_size() const { return output_size_; }
-  int32_t refresh_milli_hz() const { return refresh_milli_hz_; }
+  // True when the server owns a DRM/KMS output and draws server-side title
+  // bars. Socket-only mode cannot draw decorations, so clients draw their own.
+  bool has_owned_output() const { return drm_ != nullptr; }
 
   void CreateSurface(wl_client* client, uint32_t version, uint32_t id);
   void DestroySurface(Surface* surface);
@@ -141,6 +151,7 @@ class LdeWaylandServer::Server {
   void ForgetXdgSurface(uint32_t id);
   void ForgetXdgToplevel(uint32_t id);
   void ForgetXdgPopup(uint32_t id);
+  void ForgetXdgDecoration(uint32_t surface_id, XdgDecoration* decoration);
 
   // wl_subsurface.
   void AttachSubsurface(Subsurface* subsurface,
@@ -158,6 +169,12 @@ class LdeWaylandServer::Server {
                    uint32_t parent_surface_id);
   void DestroyPopup(XdgPopup* popup);
   void SetPopupGrab(XdgPopup* popup);
+  void RepositionPopup(XdgPopup* popup,
+                       int32_t x,
+                       int32_t y,
+                       int32_t width,
+                       int32_t height,
+                       uint32_t token);
 
   // xdg_toplevel requests.
   void SetToplevelTitle(Surface* surface, const char* title);
@@ -165,7 +182,9 @@ class LdeWaylandServer::Server {
   void SetToplevelMinSize(Surface* surface, int32_t width, int32_t height);
   void SetToplevelMaxSize(Surface* surface, int32_t width, int32_t height);
   void SetToplevelMaximized(Surface* surface, bool maximized);
-  void SetToplevelFullscreen(Surface* surface, bool fullscreen);
+  void SetToplevelFullscreen(Surface* surface,
+                             bool fullscreen,
+                             int32_t output_index);
   void StartInteractiveMove(Surface* surface,
                             uint32_t serial,
                             bool client_initiated);
@@ -173,6 +192,23 @@ class LdeWaylandServer::Server {
                               uint32_t edges,
                               uint32_t serial,
                               bool client_initiated);
+
+  // zxdg_toplevel_decoration_v1.
+  void CreateToplevelDecoration(wl_client* client,
+                                wl_resource* manager_resource,
+                                uint32_t id,
+                                wl_resource* toplevel_resource);
+  void DecorationSetMode(XdgDecoration* decoration,
+                         wl_resource* resource,
+                         uint32_t mode);
+  void DecorationDestroyed(XdgDecoration* decoration);
+
+  // wl_output resources.
+  void BindOutputResource(wl_client* client,
+                          LdeOutput* output,
+                          uint32_t version,
+                          uint32_t id);
+  void ForgetOutputBinding(OutputBinding* binding);
 
   // Seat resources. Pointer and keyboard events go to the resources of the
   // focused surface's client.
@@ -203,8 +239,27 @@ class LdeWaylandServer::Server {
   void UpdatePointerFocus();
   void SetKeyboardFocus(Surface* surface);
   void RefocusAfterDestroy();
+  void SendPointerEnter(wl_resource* pointer, Surface* surface);
+  void SendKeyboardEnter(wl_resource* keyboard, Surface* surface);
   void UpdateModifiers(uint32_t key, bool pressed);
+  int DecorHeight(const Surface& surface) const;
+  gfx::Rect ContentRectOf(const Surface& surface) const;
+  gfx::Rect WindowRectOf(const Surface& surface) const;
   gfx::Rect OutputRectOf(const Surface& surface) const;
+  size_t FindOutputAt(double x, double y) const;
+  size_t OutputForSurface(const Surface& surface) const;
+  bool AssignBackground(Surface* surface, const gfx::Size& logical);
+  void ReleaseBackground(Surface* surface);
+  Surface* FallbackBackground() const;
+  void UpdateSurfaceOutputs(Surface* surface);
+  void RefreshSurfaceOutputs();
+  void LeaveAllOutputs(Surface* surface, bool send_events);
+  uint32_t EffectiveDecorationMode(const Surface& surface) const;
+  void ApplyDecorationMode(Surface* surface,
+                           bool server_side,
+                           bool send_configure);
+  void RecomputeManagedGeometry(Surface* surface);
+  Surface* WindowAt(double x, double y) const;
   Surface* SurfaceAt(double x, double y) const;
   bool HandleCompositorKey(uint32_t key, bool pressed);
   Surface* FocusedWindow() const;
@@ -227,19 +282,25 @@ class LdeWaylandServer::Server {
   bool PointerInPopup(const Surface& popup) const;
   void MarkOutputDirty();
   void PresentOutputIfReady();
-  void ComposeOutput();
+  void ComposeOutput(size_t output_index);
   void DrawSurfaceRecursive(uint8_t* dst,
-                            int width,
-                            int height,
+                            const LdeOutput& output,
                             int stride,
                             Surface* surface,
                             int depth);
-  void DrawCursor(uint8_t* dst, int width, int height, int stride);
+  void DrawCursor(uint8_t* dst,
+                  int width,
+                  int height,
+                  int stride,
+                  double px,
+                  double py);
 
   wl_display* display_ = nullptr;
   std::string socket_name_;
-  gfx::Size output_size_;
-  int32_t refresh_milli_hz_ = 60000;
+  // Every output this server publishes and composes. The desktop is the
+  // bounding box of their rectangles; outputs never overlap.
+  std::vector<std::unique_ptr<LdeOutput>> outputs_;
+  gfx::Size desktop_size_;
   uint32_t next_surface_id_ = 1;
 
   std::map<uint32_t, std::unique_ptr<Surface>> surfaces_;
@@ -248,21 +309,28 @@ class LdeWaylandServer::Server {
   LdeWaylandServer::ClosedCallback on_closed_;
   scoped_refptr<base::SequencedTaskRunner> ui_runner_;
 
-  // Server-owned output and seat input (OutputOptions::use_drm). Null in the
-  // socket-only role, where another compositor owns the display and the seat.
+  // Server-owned outputs, seat input and clipboard (OutputOptions::use_drm or
+  // socket mode). drm_ is null in the socket-only role, where another
+  // compositor owns the display and the seat.
   std::unique_ptr<LdeDrmOutput> drm_;
   std::unique_ptr<LdeInput> input_;
+  std::unique_ptr<LdeClipboard> clipboard_;
   wl_event_source* drm_event_source_ = nullptr;
   std::vector<wl_event_source*> input_event_sources_;
-  bool output_dirty_ = false;
   bool shutting_down_ = false;
   uint64_t next_map_order_ = 0;
   int next_cascade_step_ = 0;
 
-  // The full-output background surface (LDE's own desktop when the session is
-  // self-hosted), and the popup that holds the pointer grab.
-  Surface* background_surface_ = nullptr;
+  // The full-output background surface of each output (LDE's own desktop when
+  // the session is self-hosted), the client that owns them, and the popup that
+  // holds the pointer grab.
+  std::vector<Surface*> background_surfaces_;
+  wl_client* desktop_client_ = nullptr;
   uint32_t popup_grab_id_ = 0;
+
+  // The wl_output resources every client bound, so enter/leave events can be
+  // sent on the resource of the right client.
+  std::vector<std::unique_ptr<OutputBinding>> output_bindings_;
 
   // Interactive move or resize in progress. The pointer is captured by the
   // server while |grab_surface_id_| is not zero.
@@ -296,6 +364,28 @@ class LdeWaylandServer::Server {
 };
 
 using Server = LdeWaylandServer::Server;
+
+// One output of the server: its desktop rectangle, mode details and the
+// wl_output global published for it. Owned by Server::outputs_.
+struct LdeOutput {
+  Server* server = nullptr;
+  size_t index = 0;
+  gfx::Rect rect;
+  int32_t refresh_milli_hz = 60000;
+  std::string name;
+  wl_global* global = nullptr;
+  // True when this output needs a new frame composed and presented.
+  bool dirty = true;
+};
+
+// One client's binding of a wl_output global. Owned by
+// Server::output_bindings_ until the client destroys the resource.
+struct OutputBinding {
+  Server* server = nullptr;
+  LdeOutput* output = nullptr;
+  wl_resource* resource = nullptr;
+  wl_client* client = nullptr;
+};
 
 // A client surface. Owned by Server::surfaces_ and destroyed when the client
 // destroys its wl_surface.
@@ -364,6 +454,26 @@ struct Surface {
   // queued, so callbacks from a later commit are not answered early.
   bool frame_callbacks_pending = false;
   bool frame_callbacks_presented = false;
+
+  // Server-side title bar state. |server_side_decorated| is true when the
+  // compositor draws decorations for this toplevel (in DRM mode, unless the
+  // client asked for client-side decorations); |xdg_decoration| is the
+  // client's zxdg_toplevel_decoration_v1 object, when it made one.
+  XdgDecoration* xdg_decoration = nullptr;
+  bool server_side_decorated = false;
+  // The initial xdg_toplevel configure is sent after the client's first
+  // xdg_surface commit, as xdg-shell requires.
+  bool initial_configure_sent = false;
+  // Output this toplevel is fullscreen on, or -1 to pick by position.
+  // |background_output| is the output a background desktop surface covers.
+  int32_t fullscreen_output = -1;
+  int32_t background_output = -1;
+  // Output resources this surface was told it entered, for leave events.
+  struct EnteredOutput {
+    uint32_t output_index = 0;
+    wl_resource* resource = nullptr;
+  };
+  std::vector<EnteredOutput> entered_outputs;
   uint64_t map_order = 0;
 };
 
@@ -379,6 +489,14 @@ struct XdgToplevel {
   Server* server = nullptr;
   uint32_t surface_id = 0;
   wl_resource* resource = nullptr;
+};
+
+// A zxdg_toplevel_decoration_v1 object for a toplevel surface.
+struct XdgDecoration {
+  Server* server = nullptr;
+  uint32_t surface_id = 0;
+  wl_resource* resource = nullptr;
+  uint32_t preferred_mode = ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE;
 };
 
 // A wl_subsurface. Its surface is composed into its parent's window at |x|,
@@ -1160,8 +1278,9 @@ const struct wl_subcompositor_interface kSubcompositorImpl = {
     .get_subsurface = SubcompositorGetSubsurface,
 };
 
-// wl_output. The client waits for a mode and a done, or it never finishes
-// connecting, so both are sent as soon as the client binds the global.
+// wl_output. One global is published per output; the client waits for a mode
+// and a done, or it never finishes connecting, so both are sent as soon as the
+// client binds the global.
 void OutputRelease(wl_client*, wl_resource* resource) {
   wl_resource_destroy(resource);
 }
@@ -1171,26 +1290,9 @@ const struct wl_output_interface kOutputImpl = {
 };
 
 void BindOutput(wl_client* client, void* data, uint32_t version, uint32_t id) {
-  auto* server = static_cast<Server*>(data);
-  wl_resource* resource = wl_resource_create(
-      client, &wl_output_interface, std::min(version, kOutputVersion), id);
-  if (!resource) {
-    wl_client_post_no_memory(client);
-    return;
-  }
-  wl_resource_set_implementation(resource, &kOutputImpl, nullptr, nullptr);
-
-  const gfx::Size size = server->output_size();
-  wl_output_send_geometry(resource, 0, 0, 0, 0, WL_OUTPUT_SUBPIXEL_UNKNOWN,
-                          "LDE", "LDE output", WL_OUTPUT_TRANSFORM_NORMAL);
-  wl_output_send_mode(resource,
-                      WL_OUTPUT_MODE_CURRENT | WL_OUTPUT_MODE_PREFERRED,
-                      size.width(), size.height(), server->refresh_milli_hz());
-  if (wl_resource_get_version(resource) >= WL_OUTPUT_SCALE_SINCE_VERSION) {
-    wl_output_send_scale(resource, 1);
-  }
-  if (wl_resource_get_version(resource) >= WL_OUTPUT_DONE_SINCE_VERSION) {
-    wl_output_send_done(resource);
+  auto* output = static_cast<LdeOutput*>(data);
+  if (output && output->server) {
+    output->server->BindOutputResource(client, output, version, id);
   }
 }
 
@@ -1252,9 +1354,10 @@ void SeatGetKeyboard(wl_client* client, wl_resource* resource, uint32_t id) {
   }
   wl_resource_set_implementation(keyboard, &kKeyboardImpl, server,
                                  DeviceResourceDestroyed);
-  server->AddKeyboardResource(keyboard);
-  // A client waits for the keymap before it turns key events into keys.
+  // A client waits for the keymap before it turns key events into keys, and
+  // the enter event comes after the keymap.
   server->SendKeymap(keyboard);
+  server->AddKeyboardResource(keyboard);
 }
 
 void SeatGetTouch(wl_client* client, wl_resource* resource, uint32_t id) {
@@ -1467,6 +1570,39 @@ void WmBaseGetXdgSurface(wl_client* client,
 }
 
 // xdg_popup: menus, tooltips and other transient surfaces of a window.
+void XdgPopupReposition(wl_client*,
+                        wl_resource* resource,
+                        wl_resource* positioner_resource,
+                        uint32_t token) {
+  auto* popup = static_cast<XdgPopup*>(wl_resource_get_user_data(resource));
+  if (!popup || !popup->server) {
+    return;
+  }
+  if (!wl_resource_instance_of(positioner_resource, &xdg_positioner_interface,
+                               &kPositionerImpl)) {
+    wl_resource_post_error(resource, XDG_WM_BASE_ERROR_INVALID_POSITIONER,
+                           "xdg_popup.reposition needs an xdg_positioner");
+    return;
+  }
+  Positioner* positioner = PositionerOf(positioner_resource);
+  if (!positioner || !positioner->has_size || positioner->width <= 0 ||
+      positioner->height <= 0 || positioner->width > kMaxSurfaceDimension ||
+      positioner->height > kMaxSurfaceDimension) {
+    wl_resource_post_error(resource, XDG_WM_BASE_ERROR_INVALID_POSITIONER,
+                           "xdg_popup.reposition needs a sized positioner");
+    return;
+  }
+  auto clamp_coord = [](int64_t value) {
+    return static_cast<int32_t>(std::clamp<int64_t>(value, -32768, 32768));
+  };
+  const int32_t x = clamp_coord(static_cast<int64_t>(positioner->anchor_x) +
+                                positioner->offset_x);
+  const int32_t y = clamp_coord(static_cast<int64_t>(positioner->anchor_y) +
+                                positioner->offset_y);
+  popup->server->RepositionPopup(popup, x, y, positioner->width,
+                                 positioner->height, token);
+}
+
 void XdgPopupGrab(wl_client*,
                   wl_resource* resource,
                   wl_resource*,
@@ -1482,6 +1618,7 @@ const struct xdg_popup_interface kPopupImpl = {
       wl_resource_destroy(popup_resource);
     },
     .grab = XdgPopupGrab,
+    .reposition = XdgPopupReposition,
 };
 
 void XdgPopupResourceDestroyed(wl_resource* resource) {
@@ -1659,15 +1796,27 @@ void ToplevelUnsetMaximized(wl_client*, wl_resource* resource) {
   }
 }
 
-void ToplevelSetFullscreen(wl_client*, wl_resource* resource, wl_resource*) {
+void ToplevelSetFullscreen(wl_client*,
+                           wl_resource* resource,
+                           wl_resource* output) {
   if (Surface* surface = ToplevelSurface(resource)) {
-    surface->server->SetToplevelFullscreen(surface, /*fullscreen=*/true);
+    int32_t output_index = -1;
+    if (output && wl_resource_instance_of(output, &wl_output_interface,
+                                           &kOutputImpl)) {
+      auto* binding =
+          static_cast<OutputBinding*>(wl_resource_get_user_data(output));
+      if (binding && binding->output) {
+        output_index = static_cast<int32_t>(binding->output->index);
+      }
+    }
+    surface->server->SetToplevelFullscreen(surface, /*fullscreen=*/true,
+                                           output_index);
   }
 }
 
 void ToplevelUnsetFullscreen(wl_client*, wl_resource* resource) {
   if (Surface* surface = ToplevelSurface(resource)) {
-    surface->server->SetToplevelFullscreen(surface, /*fullscreen=*/false);
+    surface->server->SetToplevelFullscreen(surface, /*fullscreen=*/false, -1);
   }
 }
 
@@ -1731,15 +1880,93 @@ void XdgSurfaceGetToplevel(wl_client* client,
   wl_resource_set_implementation(toplevel, &kToplevelImpl, object,
                                  XdgToplevelResourceDestroyed);
   surface->xdg_toplevel = object;
+  // DRM sessions draw server-side title bars by default; socket-only sessions
+  // cannot draw decorations, so there the client draws its own.
+  surface->server_side_decorated = xdg_surface->server->has_owned_output();
+  surface->initial_configure_sent = false;
+  // The initial configure is sent after the client's first xdg_surface commit
+  // (CommitSurface), as xdg-shell requires. Size 0x0 lets the client choose its
+  // own size; LDE resizes the window to the buffer the client sends.
+}
 
-  // The client draws nothing until it has a configure. Size 0x0 lets it choose
-  // its own size; LDE resizes the window to the buffer the client sends.
-  wl_array states;
-  wl_array_init(&states);
-  xdg_toplevel_send_configure(toplevel, 0, 0, &states);
-  wl_array_release(&states);
-  xdg_surface_send_configure(
-      resource, wl_display_next_serial(xdg_surface->server->display()));
+// zxdg_decoration_manager_v1: the compositor draws title bars in DRM mode.
+void DecorationManagerDestroy(wl_client*, wl_resource* resource) {
+  wl_resource_destroy(resource);
+}
+
+void DecorationSetMode(wl_client*, wl_resource* resource, uint32_t mode) {
+  auto* decoration =
+      static_cast<XdgDecoration*>(wl_resource_get_user_data(resource));
+  if (decoration && decoration->server) {
+    decoration->server->DecorationSetMode(decoration, resource, mode);
+  }
+}
+
+void DecorationUnsetMode(wl_client*, wl_resource* resource) {
+  auto* decoration =
+      static_cast<XdgDecoration*>(wl_resource_get_user_data(resource));
+  if (!decoration || !decoration->server) {
+    return;
+  }
+  // Reset to the compositor's default: server-side when it owns an output,
+  // client-side otherwise.
+  const uint32_t mode =
+      decoration->server->has_owned_output()
+          ? ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE
+          : ZXDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE;
+  decoration->server->DecorationSetMode(decoration, resource, mode);
+}
+
+const struct zxdg_toplevel_decoration_v1_interface kDecorationImpl = {
+    .destroy = [](wl_client*, wl_resource* resource) {
+      wl_resource_destroy(resource);
+    },
+    .set_mode = DecorationSetMode,
+    .unset_mode = DecorationUnsetMode,
+};
+
+void DecorationResourceDestroyed(wl_resource* resource) {
+  auto* decoration =
+      static_cast<XdgDecoration*>(wl_resource_get_user_data(resource));
+  if (!decoration) {
+    return;
+  }
+  if (decoration->server) {
+    decoration->server->DecorationDestroyed(decoration);
+  } else {
+    delete decoration;
+  }
+}
+
+void DecorationManagerGetToplevelDecoration(wl_client* client,
+                                            wl_resource* resource,
+                                            uint32_t id,
+                                            wl_resource* toplevel) {
+  Server* server = ServerOf(resource);
+  if (server) {
+    server->CreateToplevelDecoration(client, resource, id, toplevel);
+  }
+}
+
+const struct zxdg_decoration_manager_v1_interface kDecorationManagerImpl = {
+    .destroy = DecorationManagerDestroy,
+    .get_toplevel_decoration = DecorationManagerGetToplevelDecoration,
+};
+
+void BindXdgDecorationManager(wl_client* client,
+                              void* data,
+                              uint32_t version,
+                              uint32_t id) {
+  auto* server = static_cast<Server*>(data);
+  wl_resource* resource = wl_resource_create(
+      client, &zxdg_decoration_manager_v1_interface,
+      std::min(version, kXdgDecorationVersion), id);
+  if (!resource) {
+    wl_client_post_no_memory(client);
+    return;
+  }
+  wl_resource_set_implementation(resource, &kDecorationManagerImpl, server,
+                                 nullptr);
 }
 
 const struct xdg_wm_base_interface kWmBaseImpl = {
@@ -1803,11 +2030,11 @@ LdeWaylandServer::Server::~Server() {
 
 bool LdeWaylandServer::Server::Start(
     const std::string& socket_name,
-    const gfx::Size& output_size,
+    const std::vector<LdeWaylandServer::OutputInfo>& output_list,
     const LdeWaylandServer::OutputOptions& options) {
   shutting_down_ = false;
-  // Own the display first: with use_drm the mode of the output decides the size
-  // the wl_output global reports.
+  // Own the display first: with use_drm the modes of the outputs decide both
+  // their size and the desktop layout.
   if (options.use_drm) {
     drm_ = std::make_unique<LdeDrmOutput>();
     if (!drm_->Start(options.drm_device)) {
@@ -1819,12 +2046,46 @@ bool LdeWaylandServer::Server::Start(
       drm_.reset();
       return false;
     }
-    output_size_ = drm_->size();
-    refresh_milli_hz_ = drm_->refresh_milli_hz();
-  } else {
-    output_size_ = output_size;
-    refresh_milli_hz_ = kOutputRefreshMilliHz;
   }
+
+  // Build the output table: one wl_output per display and one desktop that is
+  // the bounding box of all of them.
+  desktop_size_ = gfx::Size();
+  auto add_output = [this](const gfx::Point& origin, const gfx::Size& size,
+                           int32_t refresh_milli_hz, const std::string& name) {
+    auto output = std::make_unique<LdeOutput>();
+    output->server = this;
+    output->index = outputs_.size();
+    output->rect = gfx::Rect(origin, size);
+    output->refresh_milli_hz =
+        refresh_milli_hz > 0 ? refresh_milli_hz : kOutputRefreshMilliHz;
+    output->name =
+        name.empty() ? "LDE-" + std::to_string(output->index + 1) : name;
+    output->dirty = true;
+    desktop_size_ = gfx::Size(
+        std::max(desktop_size_.width(), output->rect.right()),
+        std::max(desktop_size_.height(), output->rect.bottom()));
+    outputs_.push_back(std::move(output));
+  };
+  if (drm_) {
+    for (size_t i = 0; i < drm_->output_count(); ++i) {
+      const LdeDrmOutput::Output& output = drm_->output(i);
+      add_output(output.origin, output.size, output.refresh_milli_hz,
+                 output.name);
+    }
+  } else {
+    for (const LdeWaylandServer::OutputInfo& info : output_list) {
+      if (info.size.IsEmpty()) {
+        continue;
+      }
+      add_output(info.origin, info.size, info.refresh_milli_hz, info.name);
+    }
+  }
+  if (outputs_.empty()) {
+    add_output(gfx::Point(), gfx::Size(1280, 800), kOutputRefreshMilliHz,
+               "LDE-1");
+  }
+  background_surfaces_.assign(outputs_.size(), nullptr);
 
   const char* runtime_dir = getenv("XDG_RUNTIME_DIR");
   if (!runtime_dir || !runtime_dir[0]) {
@@ -1870,13 +2131,31 @@ bool LdeWaylandServer::Server::Start(
                    BindCompositor);
   wl_global_create(display_, &wl_subcompositor_interface,
                    kSubcompositorVersion, this, BindSubcompositor);
-  wl_global_create(display_, &wl_output_interface, kOutputVersion, this,
-                   BindOutput);
+  for (auto& output : outputs_) {
+    output->global = wl_global_create(display_, &wl_output_interface,
+                                      kOutputVersion, output.get(), BindOutput);
+    if (!output->global) {
+      LOG(ERROR) << "Could not publish wl_output for " << output->name << ".";
+      Shutdown();
+      return false;
+    }
+  }
   wl_global_create(display_, &wl_seat_interface, kSeatVersion, this, BindSeat);
   wl_global_create(display_, &xdg_wm_base_interface, kXdgShellVersion, this,
                    BindWmBase);
+  wl_global_create(display_, &zxdg_decoration_manager_v1_interface,
+                   kXdgDecorationVersion, this, BindXdgDecorationManager);
   wl_global_create(display_, &zwp_linux_dmabuf_v1_interface,
                    kLinuxDmabufVersion, this, BindLinuxDmabuf);
+
+  // The clipboard is optional: a failure to publish wl_data_device_manager
+  // leaves copy-and-paste off but does not stop the desktop.
+  clipboard_ = std::make_unique<LdeClipboard>();
+  if (!clipboard_->Init(display_)) {
+    LOG(WARNING) << "Could not publish wl_data_device_manager; the clipboard "
+                    "stays off.";
+    clipboard_.reset();
+  }
 
   wl_event_loop* event_loop = wl_display_get_event_loop(display_);
 
@@ -1909,8 +2188,8 @@ bool LdeWaylandServer::Server::Start(
           input_event_sources_.push_back(source);
         }
       }
-      pointer_x_ = output_size_.width() / 2.0;
-      pointer_y_ = output_size_.height() / 2.0;
+      pointer_x_ = desktop_size_.width() / 2.0;
+      pointer_y_ = desktop_size_.height() / 2.0;
       InitKeymap();
       LOG(INFO) << "Seat reads " << input_->fds().size()
                 << " input device(s): keyboard "
@@ -1921,6 +2200,8 @@ bool LdeWaylandServer::Server::Start(
     }
   }
 
+  LOG(INFO) << "Publishing " << outputs_.size() << " output(s): desktop "
+            << desktop_size_.width() << "x" << desktop_size_.height() << ".";
   // Paint the background at once, so the screen is not left with the previous
   // mode's pixels until the first client commits.
   if (drm_) {
@@ -1960,16 +2241,27 @@ void LdeWaylandServer::Server::Shutdown() {
     // quiet while shutting_down_ is set, so no task reaches the UI thread
     // after its windows are gone.
     wl_display_destroy_clients(display_);
+    // The clipboard holds no protocol objects after its clients are gone; the
+    // display's global tables are destroyed next.
+    if (clipboard_) {
+      clipboard_->Shutdown();
+      clipboard_.reset();
+    }
     wl_display_destroy(display_);
     display_ = nullptr;
   }
+  clipboard_.reset();
   surfaces_.clear();
+  output_bindings_.clear();
+  outputs_.clear();
+  background_surfaces_.clear();
+  desktop_client_ = nullptr;
+  desktop_size_ = gfx::Size();
   pointers_.clear();
   keyboards_.clear();
   touches_.clear();
   pointer_surface_ = nullptr;
   keyboard_surface_ = nullptr;
-  background_surface_ = nullptr;
   popup_grab_id_ = 0;
   grab_surface_id_ = 0;
   grab_resize_ = false;
@@ -1990,13 +2282,11 @@ void LdeWaylandServer::Server::Shutdown() {
   modifiers_locked_ = 0;
   next_map_order_ = 0;
   next_cascade_step_ = 0;
-  output_dirty_ = false;
 
   if (drm_) {
     drm_->Stop();
     drm_.reset();
   }
-  refresh_milli_hz_ = kOutputRefreshMilliHz;
   shutting_down_ = false;
 }
 
@@ -2084,14 +2374,16 @@ void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
 
   const bool was_pointer_focus = pointer_surface_ == surface;
   const bool was_keyboard_focus = keyboard_surface_ == surface;
-  const bool was_background = background_surface_ == surface;
   if (grab_surface_id_ == id) {
     EndGrab(/*send_configure=*/false);
   }
-  surfaces_.erase(id);
-  if (was_background) {
-    background_surface_ = nullptr;
+  ReleaseBackground(surface);
+  LeaveAllOutputs(surface, /*send_events=*/false);
+  if (surface->xdg_decoration) {
+    surface->xdg_decoration->surface_id = 0;
+    surface->xdg_decoration = nullptr;
   }
+  surfaces_.erase(id);
   if (was_pointer_focus) {
     pointer_surface_ = nullptr;
   }
@@ -2111,6 +2403,35 @@ void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
 void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
   // wl_surface.set_buffer_scale takes effect on commit.
   surface->buffer_scale = surface->requested_scale;
+
+  // xdg-shell: the initial toplevel configure is sent after the first
+  // xdg_surface commit. Size 0x0 lets the client choose its own size.
+  if (surface->xdg_surface && !surface->initial_configure_sent) {
+    surface->initial_configure_sent = true;
+    if (surface->xdg_toplevel && surface->xdg_toplevel->resource &&
+        surface->xdg_surface->resource && display_) {
+      const bool server_side =
+          EffectiveDecorationMode(*surface) ==
+          ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE;
+      const bool managed = surface->maximized || surface->fullscreen ||
+                           surface->tiled_left || surface->tiled_right;
+      if (managed) {
+        // The client asked to be maximized, tiled or fullscreen before its
+        // first commit: the initial configure carries that state and size.
+        RecomputeManagedGeometry(surface);
+        SendConfigure(surface);
+      } else {
+        ApplyDecorationMode(surface, server_side, /*send_configure=*/false);
+        wl_array states;
+        wl_array_init(&states);
+        xdg_toplevel_send_configure(surface->xdg_toplevel->resource, 0, 0,
+                                    &states);
+        wl_array_release(&states);
+        xdg_surface_send_configure(surface->xdg_surface->resource,
+                                   wl_display_next_serial(display_));
+      }
+    }
+  }
 
   if (surface->pending_null_attach) {
     // The client detached its buffer and committed: the surface has no
@@ -2138,35 +2459,54 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
       if (!surface->mapped) {
         if (surface->xdg_toplevel != nullptr) {
           surface->mapped = true;
-          if (background_surface_ == nullptr && logical == output_size_) {
-            // The first full-output toplevel is LDE's own Ash desktop (the
-            // self-hosted session): it stays on the background layer, so a
-            // click on the desktop never covers an app window.
-            surface->is_background = true;
-            background_surface_ = surface;
-            surface->map_order = 0;
-            surface->origin = gfx::Point(0, 0);
-            surface->view_size = output_size_;
-          } else {
-            surface->map_order = ++next_map_order_;
-            if (logical != output_size_) {
-              const int step = next_cascade_step_++ % kMaxCascadeSteps;
-              surface->origin =
-                  gfx::Point(step * kCascadeOffsetPx, step * kCascadeOffsetPx);
-            } else {
-              surface->origin = gfx::Point(0, 0);
-            }
-            surface->view_size = logical;
-          }
-          if (surface->is_background) {
+          surface->server_side_decorated =
+              EffectiveDecorationMode(*surface) ==
+              ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE;
+          if (AssignBackground(surface, logical)) {
+            // LDE's own desktop stays on the background layer, so a click on
+            // the desktop never covers an app window.
             if (keyboard_surface_ == nullptr) {
               SetKeyboardFocus(surface);
             }
           } else {
+            surface->map_order = ++next_map_order_;
+            surface->background_output = -1;
+            // Put the window on the output under the pointer, cascaded and
+            // kept inside the desktop (or on the output it asked to be
+            // fullscreen on).
+            size_t target = FindOutputAt(pointer_x_, pointer_y_);
+            if (surface->fullscreen && surface->fullscreen_output >= 0 &&
+                static_cast<size_t>(surface->fullscreen_output) <
+                    outputs_.size()) {
+              target = static_cast<size_t>(surface->fullscreen_output);
+            }
+            const gfx::Rect bounds =
+                outputs_.empty()
+                    ? gfx::Rect(gfx::Point(), desktop_size_)
+                    : outputs_[target]->rect;
+            const int decor = DecorHeight(*surface);
+            const int max_x = std::max(
+                desktop_size_.width() - logical.width(), 0);
+            const int max_y = std::max(
+                desktop_size_.height() - (logical.height() + decor), 0);
+            const int step = next_cascade_step_++ % kMaxCascadeSteps;
+            int origin_x = bounds.x() + step * kCascadeOffsetPx;
+            int origin_y = bounds.y() + step * kCascadeOffsetPx;
+            origin_x = std::clamp(origin_x, std::min(bounds.x(), max_x),
+                                  std::max(bounds.x(), max_x));
+            origin_y = std::clamp(origin_y, std::min(bounds.y(), max_y),
+                                  std::max(bounds.y(), max_y));
+            surface->origin = gfx::Point(origin_x, origin_y);
+            surface->view_size = logical;
+            if (surface->maximized || surface->fullscreen ||
+                surface->tiled_left || surface->tiled_right) {
+              RecomputeManagedGeometry(surface);
+            }
             // A new app window takes the keyboard focus, like a desktop that
             // opens windows in front of the session.
             SetKeyboardFocus(surface);
           }
+          UpdateSurfaceOutputs(surface);
           UpdatePointerFocus();
         } else if (surface->xdg_popup != nullptr) {
           surface->mapped = true;
@@ -2176,16 +2516,33 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
                   ? gfx::Size(surface->xdg_popup->width,
                               surface->xdg_popup->height)
                   : logical;
+          UpdateSurfaceOutputs(surface);
+          UpdatePointerFocus();
         } else if (surface->subsurface != nullptr) {
           surface->mapped = true;
           surface->view_size = logical;
+          UpdateSurfaceOutputs(surface);
+          UpdatePointerFocus();
         }
       } else {
         // A mapped toplevel takes the size of its buffer unless the server
         // owns its rectangle (maximized, tiled, fullscreen or being resized).
         if (surface->xdg_toplevel != nullptr && !surface->is_background &&
             !surface->view_configured) {
-          surface->view_size = logical;
+          if (!(surface->maximized || surface->fullscreen ||
+                surface->tiled_left || surface->tiled_right)) {
+            surface->view_size = logical;
+            // A window that grows stays inside the desktop bounds.
+            const int decor = DecorHeight(*surface);
+            const int outer_w = surface->view_size.width();
+            const int outer_h = surface->view_size.height() + decor;
+            surface->origin.set_x(std::clamp(
+                surface->origin.x(), 0,
+                std::max(desktop_size_.width() - outer_w, 0)));
+            surface->origin.set_y(std::clamp(
+                surface->origin.y(), 0,
+                std::max(desktop_size_.height() - outer_h, 0)));
+          }
         } else if (surface->xdg_popup != nullptr) {
           if (surface->xdg_popup->width <= 0 ||
               surface->xdg_popup->height <= 0) {
@@ -2194,6 +2551,10 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
         } else if (surface->subsurface != nullptr) {
           surface->view_size = logical;
         }
+        if (surface->xdg_toplevel != nullptr) {
+          UpdateSurfaceOutputs(surface);
+        }
+        UpdatePointerFocus();
       }
       if (!surface->callbacks.empty()) {
         surface->frame_callbacks_pending = true;
@@ -2283,6 +2644,18 @@ void LdeWaylandServer::Server::ForgetXdgToplevel(uint32_t id) {
   surface->xdg_toplevel = nullptr;
   surface->title.clear();
   surface->app_id.clear();
+  surface->server_side_decorated = false;
+  surface->initial_configure_sent = false;
+  surface->fullscreen_output = -1;
+  if (surface->xdg_decoration) {
+    if (surface->xdg_decoration->resource && !shutting_down_) {
+      wl_resource_post_error(surface->xdg_decoration->resource,
+                             ZXDG_TOPLEVEL_DECORATION_V1_ERROR_ORPHANED,
+                             "xdg_toplevel destroyed before its decoration");
+    }
+    surface->xdg_decoration->surface_id = 0;
+    surface->xdg_decoration = nullptr;
+  }
   UnmapSurface(surface);
 }
 
@@ -2307,12 +2680,11 @@ void LdeWaylandServer::Server::UnmapSurface(Surface* surface) {
   surface->tiled_left = false;
   surface->tiled_right = false;
   surface->has_saved_geometry = false;
+  surface->fullscreen_output = -1;
   if (surface->is_background) {
-    surface->is_background = false;
-    if (background_surface_ == surface) {
-      background_surface_ = nullptr;
-    }
+    ReleaseBackground(surface);
   }
+  LeaveAllOutputs(surface, /*send_events=*/true);
   const uint32_t id = surface->id;
   if (grab_surface_id_ == id) {
     EndGrab(/*send_configure=*/false);
@@ -2458,6 +2830,39 @@ void LdeWaylandServer::Server::SetPopupGrab(XdgPopup* popup) {
   popup_grab_id_ = popup->surface_id;
 }
 
+void LdeWaylandServer::Server::RepositionPopup(XdgPopup* popup,
+                                               int32_t x,
+                                               int32_t y,
+                                               int32_t width,
+                                               int32_t height,
+                                               uint32_t token) {
+  if (!popup) {
+    return;
+  }
+  popup->x = x;
+  popup->y = y;
+  popup->width = width;
+  popup->height = height;
+  if (popup->resource) {
+    xdg_popup_send_repositioned(popup->resource, token);
+  }
+  Surface* surface = FindSurface(popup->surface_id);
+  if (!surface) {
+    return;
+  }
+  surface->view_size = gfx::Size(width, height);
+  if (popup->resource) {
+    xdg_popup_send_configure(popup->resource, x, y, width, height);
+  }
+  if (surface->xdg_surface && surface->xdg_surface->resource && display_) {
+    xdg_surface_send_configure(surface->xdg_surface->resource,
+                               wl_display_next_serial(display_));
+  }
+  UpdateSurfaceOutputs(surface);
+  UpdatePointerFocus();
+  MarkOutputDirty();
+}
+
 void LdeWaylandServer::Server::DismissPopupGrab() {
   const uint32_t id = popup_grab_id_;
   popup_grab_id_ = 0;
@@ -2483,6 +2888,9 @@ void LdeWaylandServer::Server::SetToplevelTitle(Surface* surface,
                                                 const char* title) {
   if (surface && title) {
     surface->title = title;
+    if (drm_) {
+      MarkOutputDirty();
+    }
   }
 }
 
@@ -2524,14 +2932,16 @@ void LdeWaylandServer::Server::SetToplevelMaximized(Surface* surface,
     return;
   }
   if (maximized) {
+    if (surface->maximized) {
+      return;
+    }
     SaveGeometry(surface);
     surface->maximized = true;
     surface->fullscreen = false;
     surface->tiled_left = false;
     surface->tiled_right = false;
-    surface->origin = gfx::Point(0, 0);
-    surface->view_size = output_size_;
     surface->view_configured = true;
+    RecomputeManagedGeometry(surface);
   } else {
     if (!surface->maximized) {
       return;
@@ -2546,33 +2956,39 @@ void LdeWaylandServer::Server::SetToplevelMaximized(Surface* surface,
   }
   SendConfigure(surface);
   if (drm_) {
+    UpdateSurfaceOutputs(surface);
     UpdatePointerFocus();
     MarkOutputDirty();
   }
 }
 
 void LdeWaylandServer::Server::SetToplevelFullscreen(Surface* surface,
-                                                     bool fullscreen) {
+                                                     bool fullscreen,
+                                                     int32_t output_index) {
   if (!surface || !surface->xdg_toplevel || surface->is_background) {
     return;
   }
   if (fullscreen) {
-    if (surface->fullscreen) {
+    if (surface->fullscreen &&
+        (output_index < 0 || output_index == surface->fullscreen_output)) {
       return;
     }
-    SaveGeometry(surface);
+    if (!surface->fullscreen) {
+      SaveGeometry(surface);
+    }
     surface->fullscreen = true;
+    surface->fullscreen_output = output_index;
     surface->maximized = false;
     surface->tiled_left = false;
     surface->tiled_right = false;
-    surface->origin = gfx::Point(0, 0);
-    surface->view_size = output_size_;
     surface->view_configured = true;
+    RecomputeManagedGeometry(surface);
   } else {
     if (!surface->fullscreen) {
       return;
     }
     surface->fullscreen = false;
+    surface->fullscreen_output = -1;
     if (surface->has_saved_geometry) {
       surface->origin = surface->restore_origin;
       surface->view_size = surface->restore_size;
@@ -2582,6 +2998,7 @@ void LdeWaylandServer::Server::SetToplevelFullscreen(Surface* surface,
   }
   SendConfigure(surface);
   if (drm_) {
+    UpdateSurfaceOutputs(surface);
     UpdatePointerFocus();
     MarkOutputDirty();
   }
@@ -2596,6 +3013,7 @@ void LdeWaylandServer::Server::RestoreSurface(Surface* surface) {
                            surface->view_configured;
   surface->maximized = false;
   surface->fullscreen = false;
+  surface->fullscreen_output = -1;
   surface->tiled_left = false;
   surface->tiled_right = false;
   if (surface->has_saved_geometry) {
@@ -2607,6 +3025,7 @@ void LdeWaylandServer::Server::RestoreSurface(Surface* surface) {
   if (was_managed) {
     SendConfigure(surface);
     if (drm_) {
+      UpdateSurfaceOutputs(surface);
       UpdatePointerFocus();
       MarkOutputDirty();
     }
@@ -2624,7 +3043,7 @@ void LdeWaylandServer::Server::ToggleFullscreen(Surface* surface) {
   if (!surface || !surface->xdg_toplevel || surface->is_background) {
     return;
   }
-  SetToplevelFullscreen(surface, !surface->fullscreen);
+  SetToplevelFullscreen(surface, !surface->fullscreen, -1);
 }
 
 void LdeWaylandServer::Server::TileSurface(Surface* surface, bool left) {
@@ -2634,14 +3053,14 @@ void LdeWaylandServer::Server::TileSurface(Surface* surface, bool left) {
   SaveGeometry(surface);
   surface->maximized = false;
   surface->fullscreen = false;
+  surface->fullscreen_output = -1;
   surface->tiled_left = left;
   surface->tiled_right = !left;
-  const int half = output_size_.width() / 2;
-  surface->origin = gfx::Point(left ? 0 : output_size_.width() - half, 0);
-  surface->view_size = gfx::Size(half, output_size_.height());
   surface->view_configured = true;
+  RecomputeManagedGeometry(surface);
   SendConfigure(surface);
   if (drm_) {
+    UpdateSurfaceOutputs(surface);
     UpdatePointerFocus();
     MarkOutputDirty();
   }
@@ -2649,7 +3068,8 @@ void LdeWaylandServer::Server::TileSurface(Surface* surface, bool left) {
 
 void LdeWaylandServer::Server::SendConfigure(Surface* surface) {
   if (!surface || !surface->xdg_toplevel || !surface->xdg_toplevel->resource ||
-      !surface->xdg_surface || !surface->xdg_surface->resource || !display_) {
+      !surface->xdg_surface || !surface->xdg_surface->resource || !display_ ||
+      !surface->initial_configure_sent) {
     return;
   }
   int32_t width = 0;
@@ -2813,11 +3233,10 @@ int LdeWaylandServer::Server::OnDrmEvent(int fd, uint32_t mask, void* data) {
   if (!server || !server->drm_) {
     return 0;
   }
-  const bool was_pending = server->drm_->flip_pending();
-  server->drm_->HandleEvents();
-  // The flip that was pending is now on screen: answer its frame callbacks
-  // before the next frame is composed.
-  if (was_pending && !server->drm_->flip_pending()) {
+  const uint32_t completed = server->drm_->HandleEvents();
+  // The flips that were pending are now on screen: answer their frame
+  // callbacks before the next frames are composed.
+  if (completed != 0) {
     server->CompleteFrameCallbacks();
   }
   server->PresentOutputIfReady();
@@ -2849,10 +3268,50 @@ uint32_t LdeWaylandServer::Server::seat_capabilities() const {
 
 void LdeWaylandServer::Server::AddPointerResource(wl_resource* resource) {
   pointers_.push_back(resource);
+  if (pointer_surface_ && display_ &&
+      wl_resource_get_client(resource) == pointer_surface_->client) {
+    SendPointerEnter(resource, pointer_surface_);
+  }
 }
 
 void LdeWaylandServer::Server::AddKeyboardResource(wl_resource* resource) {
   keyboards_.push_back(resource);
+  if (keyboard_surface_ && display_ &&
+      wl_resource_get_client(resource) == keyboard_surface_->client) {
+    SendKeyboardEnter(resource, keyboard_surface_);
+  }
+}
+
+void LdeWaylandServer::Server::SendPointerEnter(wl_resource* pointer,
+                                                Surface* surface) {
+  if (!pointer || !surface || !display_ || !surface->resource) {
+    return;
+  }
+  const uint32_t serial = wl_display_next_serial(display_);
+  const gfx::Rect rect = OutputRectOf(*surface);
+  const wl_fixed_t sx = wl_fixed_from_double(pointer_x_ - rect.x());
+  const wl_fixed_t sy = wl_fixed_from_double(pointer_y_ - rect.y());
+  wl_pointer_send_enter(pointer, serial, surface->resource, sx, sy);
+}
+
+void LdeWaylandServer::Server::SendKeyboardEnter(wl_resource* keyboard,
+                                                 Surface* surface) {
+  if (!keyboard || !surface || !display_ || !surface->resource) {
+    return;
+  }
+  const uint32_t serial = wl_display_next_serial(display_);
+  wl_array keys;
+  wl_array_init(&keys);
+  for (uint32_t key : pressed_keys_) {
+    auto* slot = static_cast<uint32_t*>(wl_array_add(&keys, sizeof(uint32_t)));
+    if (slot) {
+      *slot = key;
+    }
+  }
+  wl_keyboard_send_enter(keyboard, serial, surface->resource, &keys);
+  wl_keyboard_send_modifiers(keyboard, serial, modifiers_depressed_, 0,
+                             modifiers_locked_, 0);
+  wl_array_release(&keys);
 }
 
 void LdeWaylandServer::Server::AddTouchResource(wl_resource* resource) {
@@ -2946,9 +3405,19 @@ void LdeWaylandServer::Server::SendKeymap(wl_resource* keyboard) {
   close(fd);
 }
 
-// The rectangle a surface covers on the output. Toplevels use their stored
-// origin and size; popups and subsurfaces sit relative to their parent, which
-// is looked up by id so a destroyed parent never leaves a dangling pointer.
+// Server-side decorations and multi-output geometry helpers.
+int LdeWaylandServer::Server::DecorHeight(const Surface& surface) const {
+  if (!surface.server_side_decorated || surface.is_background ||
+      surface.fullscreen || surface.xdg_toplevel == nullptr) {
+    return 0;
+  }
+  return kibaos::titlebar::kTitleBarHeight;
+}
+
+// The rectangle a surface covers with pixels the client draws: a toplevel's
+// content sits below its server-side title bar. Popups and subsurfaces sit
+// relative to their parent, which is looked up by id so a destroyed parent
+// never leaves a dangling pointer.
 gfx::Rect LdeWaylandServer::Server::OutputRectOf(
     const Surface& surface) const {
   if (surface.xdg_popup != nullptr) {
@@ -2971,7 +3440,494 @@ gfx::Rect LdeWaylandServer::Server::OutputRectOf(
     }
     return gfx::Rect(origin, surface.view_size);
   }
+  if (surface.xdg_toplevel != nullptr) {
+    return gfx::Rect(
+        gfx::Point(surface.origin.x(),
+                   surface.origin.y() + DecorHeight(surface)),
+        surface.view_size);
+  }
   return gfx::Rect(surface.origin, surface.view_size);
+}
+
+gfx::Rect LdeWaylandServer::Server::ContentRectOf(
+    const Surface& surface) const {
+  return OutputRectOf(surface);
+}
+
+// The outer window rectangle, including the title bar when the server draws
+// one (|origin| is the outer top-left).
+gfx::Rect LdeWaylandServer::Server::WindowRectOf(
+    const Surface& surface) const {
+  if (surface.xdg_toplevel != nullptr) {
+    return gfx::Rect(
+        surface.origin,
+        gfx::Size(surface.view_size.width(),
+                  surface.view_size.height() + DecorHeight(surface)));
+  }
+  return OutputRectOf(surface);
+}
+
+size_t LdeWaylandServer::Server::FindOutputAt(double x, double y) const {
+  if (outputs_.empty()) {
+    return 0;
+  }
+  for (const auto& output : outputs_) {
+    if (x >= output->rect.x() && x < output->rect.right() &&
+        y >= output->rect.y() && y < output->rect.bottom()) {
+      return output->index;
+    }
+  }
+  // Outside the desktop: pick the nearest output.
+  size_t best = 0;
+  double best_dist = -1;
+  for (const auto& output : outputs_) {
+    const double cx = std::clamp(x, static_cast<double>(output->rect.x()),
+                                 static_cast<double>(output->rect.right() - 1));
+    const double cy = std::clamp(y, static_cast<double>(output->rect.y()),
+                                 static_cast<double>(output->rect.bottom() - 1));
+    const double dist = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+    if (best_dist < 0 || dist < best_dist) {
+      best_dist = dist;
+      best = output->index;
+    }
+  }
+  return best;
+}
+
+size_t LdeWaylandServer::Server::OutputForSurface(
+    const Surface& surface) const {
+  if (outputs_.empty()) {
+    return 0;
+  }
+  const gfx::Rect window = WindowRectOf(surface);
+  if (!window.IsEmpty()) {
+    const gfx::Point center = window.CenterPoint();
+    for (const auto& output : outputs_) {
+      if (output->rect.Contains(center)) {
+        return output->index;
+      }
+    }
+    size_t best = 0;
+    int64_t best_area = -1;
+    for (const auto& output : outputs_) {
+      const gfx::Rect overlap = gfx::IntersectRects(window, output->rect);
+      const int64_t area =
+          static_cast<int64_t>(overlap.width()) * overlap.height();
+      if (area > best_area) {
+        best_area = area;
+        best = output->index;
+      }
+    }
+    return best;
+  }
+  return FindOutputAt(pointer_x_, pointer_y_);
+}
+
+bool LdeWaylandServer::Server::AssignBackground(Surface* surface,
+                                                const gfx::Size& logical) {
+  if (!surface || !surface->xdg_toplevel || outputs_.empty()) {
+    return false;
+  }
+  if (background_surfaces_.size() != outputs_.size()) {
+    background_surfaces_.assign(outputs_.size(), nullptr);
+  }
+  // Only one client -- the desktop shell -- owns background slots, and only
+  // while at least one of its backgrounds is mapped.
+  if (desktop_client_ != nullptr && surface->client != desktop_client_) {
+    return false;
+  }
+  auto try_claim = [&](size_t index) {
+    if (index >= outputs_.size() || background_surfaces_[index] != nullptr ||
+        logical != outputs_[index]->rect.size()) {
+      return false;
+    }
+    desktop_client_ = surface->client;
+    background_surfaces_[index] = surface;
+    surface->is_background = true;
+    surface->background_output = static_cast<int32_t>(index);
+    surface->map_order = 0;
+    surface->origin = outputs_[index]->rect.origin();
+    surface->view_size = logical;
+    return true;
+  };
+  if (surface->fullscreen_output >= 0 &&
+      try_claim(static_cast<size_t>(surface->fullscreen_output))) {
+    return true;
+  }
+  for (size_t i = 0; i < outputs_.size(); ++i) {
+    if (try_claim(i)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+void LdeWaylandServer::Server::ReleaseBackground(Surface* surface) {
+  if (!surface) {
+    return;
+  }
+  if (surface->is_background) {
+    surface->is_background = false;
+    if (surface->background_output >= 0 &&
+        static_cast<size_t>(surface->background_output) <
+            background_surfaces_.size() &&
+        background_surfaces_[surface->background_output] == surface) {
+      background_surfaces_[surface->background_output] = nullptr;
+    }
+  }
+  surface->background_output = -1;
+  bool any = false;
+  for (Surface* bg : background_surfaces_) {
+    if (bg) {
+      any = true;
+      break;
+    }
+  }
+  if (!any) {
+    desktop_client_ = nullptr;
+  }
+}
+
+Surface* LdeWaylandServer::Server::FallbackBackground() const {
+  for (Surface* bg : background_surfaces_) {
+    if (bg && bg->mapped) {
+      return bg;
+    }
+  }
+  return nullptr;
+}
+
+void LdeWaylandServer::Server::UpdateSurfaceOutputs(Surface* surface) {
+  if (!surface || shutting_down_ || !display_ || !surface->resource) {
+    return;
+  }
+  std::vector<uint32_t> wanted;
+  const gfx::Rect rect = WindowRectOf(*surface);
+  for (const auto& output : outputs_) {
+    if (rect.Intersects(output->rect)) {
+      wanted.push_back(static_cast<uint32_t>(output->index));
+    }
+  }
+  if (wanted.empty() && !outputs_.empty()) {
+    wanted.push_back(
+        static_cast<uint32_t>(OutputForSurface(*surface)));
+  }
+  for (auto it = surface->entered_outputs.begin();
+       it != surface->entered_outputs.end();) {
+    const bool keep =
+        std::find(wanted.begin(), wanted.end(), it->output_index) !=
+        wanted.end();
+    if (keep) {
+      ++it;
+      continue;
+    }
+    if (it->resource &&
+        wl_resource_get_client(it->resource) == surface->client) {
+      wl_surface_send_leave(surface->resource, it->resource);
+    }
+    it = surface->entered_outputs.erase(it);
+  }
+  for (uint32_t output_index : wanted) {
+    for (const auto& binding : output_bindings_) {
+      if (!binding || !binding->resource ||
+          binding->client != surface->client || !binding->output ||
+          binding->output->index != output_index) {
+        continue;
+      }
+      const bool already = std::any_of(
+          surface->entered_outputs.begin(), surface->entered_outputs.end(),
+          [&](const Surface::EnteredOutput& entered) {
+            return entered.resource == binding->resource;
+          });
+      if (already) {
+        continue;
+      }
+      wl_surface_send_enter(surface->resource, binding->resource);
+      surface->entered_outputs.push_back(
+          Surface::EnteredOutput{output_index, binding->resource});
+    }
+  }
+}
+
+void LdeWaylandServer::Server::RefreshSurfaceOutputs() {
+  for (auto& entry : surfaces_) {
+    Surface* surface = entry.second.get();
+    if (surface && surface->mapped) {
+      UpdateSurfaceOutputs(surface);
+    }
+  }
+}
+
+void LdeWaylandServer::Server::LeaveAllOutputs(Surface* surface,
+                                               bool send_events) {
+  if (!surface) {
+    return;
+  }
+  if (send_events && display_ && surface->resource) {
+    for (const auto& entered : surface->entered_outputs) {
+      if (entered.resource &&
+          wl_resource_get_client(entered.resource) == surface->client) {
+        wl_surface_send_leave(surface->resource, entered.resource);
+      }
+    }
+  }
+  surface->entered_outputs.clear();
+}
+
+uint32_t LdeWaylandServer::Server::EffectiveDecorationMode(
+    const Surface& surface) const {
+  if (!has_owned_output()) {
+    return ZXDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE;
+  }
+  if (surface.xdg_decoration) {
+    return surface.xdg_decoration->preferred_mode;
+  }
+  return surface.server_side_decorated
+             ? ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE
+             : ZXDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE;
+}
+
+void LdeWaylandServer::Server::ApplyDecorationMode(Surface* surface,
+                                                   bool server_side,
+                                                   bool send_configure) {
+  if (!surface) {
+    return;
+  }
+  const bool changed = surface->server_side_decorated != server_side;
+  surface->server_side_decorated = server_side;
+  const uint32_t mode =
+      server_side ? ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE
+                  : ZXDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE;
+  if (send_configure && surface->xdg_decoration &&
+      surface->xdg_decoration->resource) {
+    zxdg_toplevel_decoration_v1_send_configure(
+        surface->xdg_decoration->resource, mode);
+  }
+  if (!changed || !surface->mapped) {
+    return;
+  }
+  if (surface->xdg_toplevel && !surface->is_background &&
+      (surface->maximized || surface->fullscreen || surface->tiled_left ||
+       surface->tiled_right)) {
+    RecomputeManagedGeometry(surface);
+    SendConfigure(surface);
+  }
+  UpdateSurfaceOutputs(surface);
+  UpdatePointerFocus();
+  MarkOutputDirty();
+}
+
+void LdeWaylandServer::Server::RecomputeManagedGeometry(Surface* surface) {
+  if (!surface || !surface->xdg_toplevel || outputs_.empty()) {
+    return;
+  }
+  size_t target = OutputForSurface(*surface);
+  if (surface->fullscreen && surface->fullscreen_output >= 0 &&
+      static_cast<size_t>(surface->fullscreen_output) < outputs_.size()) {
+    target = static_cast<size_t>(surface->fullscreen_output);
+  }
+  const gfx::Rect bounds = outputs_[target]->rect;
+  const int decor = DecorHeight(*surface);
+  if (surface->fullscreen) {
+    surface->origin = bounds.origin();
+    surface->view_size = bounds.size();
+  } else if (surface->maximized) {
+    surface->origin = bounds.origin();
+    surface->view_size = gfx::Size(std::max(1, bounds.width()),
+                                   std::max(1, bounds.height() - decor));
+  } else if (surface->tiled_left || surface->tiled_right) {
+    if (surface->tiled_left && surface->tiled_right) {
+      surface->origin = bounds.origin();
+      surface->view_size = gfx::Size(std::max(1, bounds.width()),
+                                     std::max(1, bounds.height() - decor));
+    } else {
+      const int half = bounds.width() / 2;
+      const int width = surface->tiled_left ? half : bounds.width() - half;
+      surface->origin = gfx::Point(
+          surface->tiled_left ? bounds.x() : bounds.x() + half, bounds.y());
+      surface->view_size = gfx::Size(std::max(1, width),
+                                     std::max(1, bounds.height() - decor));
+    }
+  }
+}
+
+void LdeWaylandServer::Server::CreateToplevelDecoration(
+    wl_client* client,
+    wl_resource* manager_resource,
+    uint32_t id,
+    wl_resource* toplevel_resource) {
+  if (!toplevel_resource ||
+      !wl_resource_instance_of(toplevel_resource, &xdg_toplevel_interface,
+                               &kToplevelImpl)) {
+    wl_resource_post_error(manager_resource, WL_DISPLAY_ERROR_INVALID_OBJECT,
+                           "zxdg_decoration_manager_v1: not an xdg_toplevel");
+    return;
+  }
+  auto* toplevel =
+      static_cast<XdgToplevel*>(wl_resource_get_user_data(toplevel_resource));
+  if (!toplevel || !toplevel->server) {
+    return;
+  }
+  Surface* surface = FindSurface(toplevel->surface_id);
+  if (!surface) {
+    return;
+  }
+  if (surface->xdg_decoration) {
+    wl_resource_post_error(
+        manager_resource,
+        ZXDG_TOPLEVEL_DECORATION_V1_ERROR_ALREADY_CONSTRUCTED,
+        "the toplevel already has a decoration object");
+    return;
+  }
+  wl_resource* resource = wl_resource_create(
+      client, &zxdg_toplevel_decoration_v1_interface,
+      ClampVersion(manager_resource, kXdgDecorationVersion), id);
+  if (!resource) {
+    wl_client_post_no_memory(client);
+    return;
+  }
+  auto* decoration = new XdgDecoration{
+      this, surface->id, resource,
+      ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE};
+  wl_resource_set_implementation(resource, &kDecorationImpl, decoration,
+                                 DecorationResourceDestroyed);
+  surface->xdg_decoration = decoration;
+  // The initial decoration configure always announces the mode the server
+  // picked; a DRM server draws the title bar itself unless the client asks
+  // for client-side decorations, and socket-only sessions always answer
+  // client-side.
+  const uint32_t mode = EffectiveDecorationMode(*surface);
+  zxdg_toplevel_decoration_v1_send_configure(resource, mode);
+  ApplyDecorationMode(surface,
+                      mode == ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE,
+                      /*send_configure=*/false);
+  // A decoration created after the initial configure is followed by a new
+  // xdg_surface configure, so the client can update its frame insets.
+  SendConfigure(surface);
+}
+
+void LdeWaylandServer::Server::DecorationSetMode(XdgDecoration* decoration,
+                                                 wl_resource* resource,
+                                                 uint32_t mode) {
+  if (!decoration || !decoration->server) {
+    return;
+  }
+  if (mode != ZXDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE &&
+      mode != ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE) {
+    wl_resource_post_error(resource,
+                           ZXDG_TOPLEVEL_DECORATION_V1_ERROR_INVALID_MODE,
+                           "unknown decoration mode");
+    return;
+  }
+  decoration->preferred_mode = mode;
+  if (Surface* surface = FindSurface(decoration->surface_id)) {
+    ApplyDecorationMode(
+        surface, mode == ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE,
+        /*send_configure=*/true);
+    // Answer every set_mode request with an xdg_surface configure, even when
+    // the effective mode did not change, as Ozone and other clients expect.
+    SendConfigure(surface);
+  }
+}
+
+void LdeWaylandServer::Server::DecorationDestroyed(
+    XdgDecoration* decoration) {
+  if (!decoration) {
+    return;
+  }
+  if (decoration->surface_id != 0) {
+    if (Surface* surface = FindSurface(decoration->surface_id)) {
+      if (surface->xdg_decoration == decoration) {
+        surface->xdg_decoration = nullptr;
+      }
+    }
+  }
+  delete decoration;
+}
+
+void LdeWaylandServer::Server::BindOutputResource(wl_client* client,
+                                                  LdeOutput* output,
+                                                  uint32_t version,
+                                                  uint32_t id) {
+  if (!client || !output) {
+    return;
+  }
+  wl_resource* resource = wl_resource_create(
+      client, &wl_output_interface, std::min(version, kOutputVersion), id);
+  if (!resource) {
+    wl_client_post_no_memory(client);
+    return;
+  }
+  auto binding = std::make_unique<OutputBinding>();
+  binding->server = this;
+  binding->output = output;
+  binding->resource = resource;
+  binding->client = client;
+  OutputBinding* raw = binding.get();
+  output_bindings_.push_back(std::move(binding));
+  wl_resource_set_implementation(
+      resource, &kOutputImpl, raw, [](wl_resource* destroyed) {
+        auto* bound =
+            static_cast<OutputBinding*>(wl_resource_get_user_data(destroyed));
+        if (bound && bound->server) {
+          bound->server->ForgetOutputBinding(bound);
+        }
+      });
+
+  const gfx::Size size = output->rect.size();
+  // Physical size in millimetres at an assumed 96 DPI, so clients compute a
+  // sane scale and font size.
+  const int32_t physical_width = std::max(
+      1, static_cast<int32_t>((static_cast<int64_t>(size.width()) * 254 + 480) /
+                              960));
+  const int32_t physical_height = std::max(
+      1, static_cast<int32_t>((static_cast<int64_t>(size.height()) * 254 + 480) /
+                              960));
+  wl_output_send_geometry(resource, output->rect.x(), output->rect.y(),
+                          physical_width, physical_height,
+                          WL_OUTPUT_SUBPIXEL_UNKNOWN, "LDE",
+                          output->name.c_str(), WL_OUTPUT_TRANSFORM_NORMAL);
+  wl_output_send_mode(resource,
+                      WL_OUTPUT_MODE_CURRENT | WL_OUTPUT_MODE_PREFERRED,
+                      size.width(), size.height(), output->refresh_milli_hz);
+  if (wl_resource_get_version(resource) >= WL_OUTPUT_SCALE_SINCE_VERSION) {
+    wl_output_send_scale(resource, 1);
+  }
+  if (wl_resource_get_version(resource) >= WL_OUTPUT_DONE_SINCE_VERSION) {
+    wl_output_send_done(resource);
+  }
+  // Surfaces this client already mapped enter the output now.
+  for (auto& entry : surfaces_) {
+    Surface* surface = entry.second.get();
+    if (surface && surface->mapped && surface->client == client) {
+      UpdateSurfaceOutputs(surface);
+    }
+  }
+}
+
+void LdeWaylandServer::Server::ForgetOutputBinding(OutputBinding* binding) {
+  if (!binding) {
+    return;
+  }
+  for (auto& entry : surfaces_) {
+    Surface* surface = entry.second.get();
+    if (!surface) {
+      continue;
+    }
+    auto& entered = surface->entered_outputs;
+    entered.erase(
+        std::remove_if(entered.begin(), entered.end(),
+                       [binding](const Surface::EnteredOutput& item) {
+                         return item.resource == binding->resource;
+                       }),
+        entered.end());
+  }
+  output_bindings_.erase(
+      std::remove_if(output_bindings_.begin(), output_bindings_.end(),
+                     [binding](const std::unique_ptr<OutputBinding>& item) {
+                       return item.get() == binding;
+                     }),
+      output_bindings_.end());
 }
 
 Surface* LdeWaylandServer::Server::SurfaceAt(double x, double y) const {
@@ -2984,7 +3940,38 @@ Surface* LdeWaylandServer::Server::SurfaceAt(double x, double y) const {
     if (surface->xdg_toplevel == nullptr && surface->xdg_popup == nullptr) {
       continue;
     }
+    // A server-side title bar is not client surface: the pointer over it does
+    // not enter the client.
     const gfx::Rect rect = OutputRectOf(*surface);
+    if (x < rect.x() || x >= rect.right() || y < rect.y() ||
+        y >= rect.bottom()) {
+      continue;
+    }
+    if (!topmost || surface->map_order > topmost->map_order) {
+      topmost = surface;
+    }
+  }
+  if (!topmost) {
+    const size_t index = FindOutputAt(x, y);
+    if (index < background_surfaces_.size()) {
+      Surface* bg = background_surfaces_[index];
+      if (bg && bg->mapped) {
+        return bg;
+      }
+    }
+  }
+  return topmost;
+}
+
+Surface* LdeWaylandServer::Server::WindowAt(double x, double y) const {
+  Surface* topmost = nullptr;
+  for (const auto& entry : surfaces_) {
+    Surface* surface = entry.second.get();
+    if (!surface->mapped || surface->subsurface != nullptr ||
+        surface->xdg_toplevel == nullptr) {
+      continue;
+    }
+    const gfx::Rect rect = WindowRectOf(*surface);
     if (x < rect.x() || x >= rect.right() || y < rect.y() ||
         y >= rect.bottom()) {
       continue;
@@ -3045,6 +4032,11 @@ void LdeWaylandServer::Server::SetKeyboardFocus(Surface* surface) {
     }
   }
   keyboard_surface_ = surface;
+  // The clipboard offers the current selection to the client that has keyboard
+  // focus, and tells the previous one its selection is gone.
+  if (clipboard_) {
+    clipboard_->SetFocusClient(surface ? surface->client : nullptr);
+  }
   if (surface) {
     const uint32_t serial = wl_display_next_serial(display_);
     wl_array keys;
@@ -3108,10 +4100,12 @@ void LdeWaylandServer::Server::RefocusAfterDestroy() {
     }
   }
   if (!next) {
-    next = background_surface_;
+    next = FallbackBackground();
   }
   if (next) {
     SetKeyboardFocus(next);
+  } else if (keyboard_surface_ == nullptr && clipboard_) {
+    clipboard_->SetFocusClient(nullptr);
   }
 }
 
@@ -3157,9 +4151,9 @@ void LdeWaylandServer::Server::UpdateModifiers(uint32_t key, bool pressed) {
 
 void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
   pointer_x_ = std::clamp(pointer_x_ + dx, 0.0,
-                          std::max(0.0, output_size_.width() - 1.0));
+                          std::max(0.0, desktop_size_.width() - 1.0));
   pointer_y_ = std::clamp(pointer_y_ + dy, 0.0,
-                          std::max(0.0, output_size_.height() - 1.0));
+                          std::max(0.0, desktop_size_.height() - 1.0));
 
   if (grab_surface_id_ != 0) {
     Surface* surface = FindSurface(grab_surface_id_);
@@ -3168,15 +4162,16 @@ void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
     } else {
       const int px_delta = static_cast<int>(pointer_x_ - grab_start_x_);
       const int py_delta = static_cast<int>(pointer_y_ - grab_start_y_);
+      const int decor = DecorHeight(*surface);
       if (!grab_resize_) {
-        const int keep_x =
-            std::min(kMinWindowSize, std::max(1, grab_start_size_.width()));
-        const int keep_y =
-            std::min(kMinWindowSize, std::max(1, grab_start_size_.height()));
-        const int min_x = keep_x - grab_start_size_.width();
-        const int max_x = std::max(0, output_size_.width() - keep_x);
-        const int min_y = keep_y - grab_start_size_.height();
-        const int max_y = std::max(0, output_size_.height() - keep_y);
+        const int outer_w = grab_start_size_.width();
+        const int outer_h = grab_start_size_.height() + decor;
+        const int keep_x = std::min(kMinWindowSize, std::max(1, outer_w));
+        const int keep_y = std::min(kMinWindowSize, std::max(1, outer_h));
+        const int min_x = keep_x - outer_w;
+        const int max_x = std::max(0, desktop_size_.width() - keep_x);
+        const int min_y = keep_y - outer_h;
+        const int max_y = std::max(0, desktop_size_.height() - keep_y);
         surface->origin =
             gfx::Point(std::clamp(grab_start_origin_.x() + px_delta, min_x, max_x),
                        std::clamp(grab_start_origin_.y() + py_delta, min_y, max_y));
@@ -3184,7 +4179,7 @@ void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
         int left = grab_start_origin_.x();
         int top = grab_start_origin_.y();
         int right = left + grab_start_size_.width();
-        int bottom = top + grab_start_size_.height();
+        int bottom = top + grab_start_size_.height() + decor;
         if ((grab_edges_ & XDG_TOPLEVEL_RESIZE_EDGE_LEFT) != 0) {
           left += px_delta;
         }
@@ -3200,7 +4195,7 @@ void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
         const int min_width =
             std::max(kMinWindowSize, surface->min_size.width());
         const int min_height =
-            std::max(kMinWindowSize, surface->min_size.height());
+            std::max(kMinWindowSize + decor, surface->min_size.height() + decor);
         if (right - left < min_width) {
           if ((grab_edges_ & XDG_TOPLEVEL_RESIZE_EDGE_LEFT) != 0) {
             left = right - min_width;
@@ -3224,22 +4219,23 @@ void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
           }
         }
         if (surface->max_size.height() > 0 &&
-            bottom - top > surface->max_size.height()) {
+            bottom - top > surface->max_size.height() + decor) {
           if ((grab_edges_ & XDG_TOPLEVEL_RESIZE_EDGE_TOP) != 0) {
-            top = bottom - surface->max_size.height();
+            top = bottom - (surface->max_size.height() + decor);
           } else {
-            bottom = top + surface->max_size.height();
+            bottom = top + (surface->max_size.height() + decor);
           }
         }
         left = std::max(0, left);
         top = std::max(0, top);
-        right = std::min(right, output_size_.width());
-        bottom = std::min(bottom, output_size_.height());
+        right = std::min(right, desktop_size_.width());
+        bottom = std::min(bottom, desktop_size_.height());
         surface->origin = gfx::Point(left, top);
-        surface->view_size =
-            gfx::Size(std::max(1, right - left), std::max(1, bottom - top));
+        surface->view_size = gfx::Size(
+            std::max(1, right - left), std::max(1, bottom - top - decor));
         surface->view_configured = true;
       }
+      UpdateSurfaceOutputs(surface);
       UpdatePointerFocus();
       MarkOutputDirty();
       return;
@@ -3289,6 +4285,20 @@ void LdeWaylandServer::Server::OnPointerButton(uint32_t button, bool pressed) {
     return;
   }
 
+  // A click on a server-drawn title bar manages the window: a drag on the bar
+  // moves it, and the buttons close or maximize it.
+  Surface* bar_window = nullptr;
+  titlebar::Button bar_hit = titlebar::Button::kNone;
+  if (pressed && drm_) {
+    bar_window = WindowAt(pointer_x_, pointer_y_);
+    if (bar_window && DecorHeight(*bar_window) > 0) {
+      const gfx::Rect frame = WindowRectOf(*bar_window);
+      bar_hit = titlebar::HitTest(
+          static_cast<int>(pointer_x_), static_cast<int>(pointer_y_), frame.x(),
+          frame.y(), frame.width(), frame.height());
+    }
+  }
+
   if (pressed && popup_grab_id_ != 0) {
     Surface* grab_popup = FindSurface(popup_grab_id_);
     if (!grab_popup || !PointerInPopup(*grab_popup)) {
@@ -3296,6 +4306,25 @@ void LdeWaylandServer::Server::OnPointerButton(uint32_t button, bool pressed) {
     }
   }
   UpdatePointerFocus();
+
+  if (pressed && bar_window && bar_hit != titlebar::Button::kNone) {
+    SetKeyboardFocus(bar_window);
+    RaiseWindow(bar_window);
+    if (button == BTN_LEFT) {
+      if (bar_hit == titlebar::Button::kClose) {
+        if (bar_window->xdg_toplevel && bar_window->xdg_toplevel->resource) {
+          xdg_toplevel_send_close(bar_window->xdg_toplevel->resource);
+        }
+      } else if (bar_hit == titlebar::Button::kMaximize) {
+        ToggleMaximized(bar_window);
+      } else {
+        BeginGrab(bar_window, /*resize=*/false, 0, BTN_LEFT,
+                  /*client_initiated=*/false);
+      }
+      MarkOutputDirty();
+      return;
+    }
+  }
 
   if (pressed) {
     // Alt + left drag moves a window, Alt + right drag resizes it from the
@@ -3335,7 +4364,9 @@ void LdeWaylandServer::Server::OnPointerButton(uint32_t button, bool pressed) {
     // Click-to-focus: the clicked window gets the keyboard and rises to the
     // top of the app windows. The desktop background stays underneath.
     if (pressed) {
-      SetKeyboardFocus(pointer_surface_);
+      if (!(bar_window && bar_hit != titlebar::Button::kNone)) {
+        SetKeyboardFocus(pointer_surface_);
+      }
       RaiseWindow(pointer_surface_);
     }
   }
@@ -3497,15 +4528,8 @@ void LdeWaylandServer::Server::OnKey(uint32_t key, bool pressed) {
     return;
   }
   wl_client* client = keyboard_surface_->client;
-  const uint32_t serial = wl_display_next_serial(display_);
-  const uint32_t time = NowInMilliseconds();
-  for (wl_resource* keyboard : keyboards_) {
-    if (wl_resource_get_client(keyboard) == client) {
-      wl_keyboard_send_key(keyboard, serial, time, key,
-                           pressed ? WL_KEYBOARD_KEY_STATE_PRESSED
-                                   : WL_KEYBOARD_KEY_STATE_RELEASED);
-    }
-  }
+  // Modifiers are sent before the key event, so the client knows the state
+  // that applies to this key.
   if (modifiers_depressed_ != previous_depressed ||
       modifiers_locked_ != previous_locked) {
     const uint32_t modifiers_serial = wl_display_next_serial(display_);
@@ -3517,36 +4541,68 @@ void LdeWaylandServer::Server::OnKey(uint32_t key, bool pressed) {
       }
     }
   }
+  const uint32_t serial = wl_display_next_serial(display_);
+  const uint32_t time = NowInMilliseconds();
+  for (wl_resource* keyboard : keyboards_) {
+    if (wl_resource_get_client(keyboard) == client) {
+      wl_keyboard_send_key(keyboard, serial, time, key,
+                           pressed ? WL_KEYBOARD_KEY_STATE_PRESSED
+                                   : WL_KEYBOARD_KEY_STATE_RELEASED);
+    }
+  }
 }
 
 void LdeWaylandServer::Server::MarkOutputDirty() {
-  output_dirty_ = true;
+  for (auto& output : outputs_) {
+    if (output) {
+      output->dirty = true;
+    }
+  }
   PresentOutputIfReady();
 }
 
 void LdeWaylandServer::Server::PresentOutputIfReady() {
-  if (!drm_ || shutting_down_ || !output_dirty_ || drm_->flip_pending()) {
+  if (!drm_ || shutting_down_) {
     return;
   }
-  output_dirty_ = false;
-  ComposeOutput();
-  if (!drm_->Present()) {
-    output_dirty_ = true;
+  bool any_presented = false;
+  for (size_t i = 0; i < outputs_.size(); ++i) {
+    LdeOutput* output = outputs_[i].get();
+    if (!output || !output->dirty) {
+      continue;
+    }
+    if (i >= drm_->output_count() || drm_->flip_pending(i)) {
+      // Another DRM output has no server slot (should not happen): drop the
+      // dirty flag rather than retry forever. A pending flip clears its flag
+      // when the kernel reports completion.
+      if (i >= drm_->output_count()) {
+        output->dirty = false;
+      }
+      continue;
+    }
+    output->dirty = false;
+    ComposeOutput(i);
+    if (!drm_->Present(i)) {
+      output->dirty = true;
+      continue;
+    }
+    any_presented = true;
+  }
+  if (!any_presented) {
     return;
   }
   // This flip carries every frame callback that is pending now. A commit that
   // arrives while the flip is pending waits for the next flip.
   for (auto& entry : surfaces_) {
     Surface* surface = entry.second.get();
-    if (surface->frame_callbacks_pending) {
+    if (surface && surface->frame_callbacks_pending) {
       surface->frame_callbacks_presented = true;
     }
   }
 }
 
 void LdeWaylandServer::Server::DrawSurfaceRecursive(uint8_t* dst,
-                                                    int width,
-                                                    int height,
+                                                    const LdeOutput& output,
                                                     int stride,
                                                     Surface* surface,
                                                     int depth) {
@@ -3554,23 +4610,33 @@ void LdeWaylandServer::Server::DrawSurfaceRecursive(uint8_t* dst,
     return;
   }
   if (surface->has_committed_frame && !surface->committed_size.IsEmpty()) {
-    BlitSurface(dst, width, height, stride, *surface,
-                OutputRectOf(*surface));
+    const gfx::Rect rect = OutputRectOf(*surface);
+    const gfx::Rect local(rect.x() - output.rect.x(),
+                          rect.y() - output.rect.y(), rect.width(),
+                          rect.height());
+    BlitSurface(dst, output.rect.width(), output.rect.height(), stride,
+                *surface, local);
   }
   for (uint32_t child_id : surface->child_ids) {
-    DrawSurfaceRecursive(dst, width, height, stride, FindSurface(child_id),
-                         depth + 1);
+    DrawSurfaceRecursive(dst, output, stride, FindSurface(child_id), depth + 1);
   }
 }
 
-void LdeWaylandServer::Server::ComposeOutput() {
-  const int width = output_size_.width();
-  const int height = output_size_.height();
+void LdeWaylandServer::Server::ComposeOutput(size_t output_index) {
+  if (!drm_ || output_index >= outputs_.size()) {
+    return;
+  }
+  const LdeOutput& output = *outputs_[output_index];
+  const int width = output.rect.width();
+  const int height = output.rect.height();
   if (width <= 0 || height <= 0) {
     return;
   }
-  const int stride = drm_->stride();
-  uint8_t* draw = drm_->draw_buffer();
+  const int stride = drm_->stride(output_index);
+  uint8_t* draw = drm_->draw_buffer(output_index);
+  if (!draw || stride <= 0) {
+    return;
+  }
   for (int y = 0; y < height; ++y) {
     auto* row =
         reinterpret_cast<uint32_t*>(draw + static_cast<size_t>(y) * stride);
@@ -3591,6 +4657,9 @@ void LdeWaylandServer::Server::ComposeOutput() {
     if (!surface->has_committed_frame || surface->committed_size.IsEmpty()) {
       continue;
     }
+    if (!WindowRectOf(*surface).Intersects(output.rect)) {
+      continue;
+    }
     ordered.push_back(surface);
   }
   std::sort(ordered.begin(), ordered.end(),
@@ -3598,24 +4667,41 @@ void LdeWaylandServer::Server::ComposeOutput() {
               return a->map_order < b->map_order;
             });
   for (Surface* surface : ordered) {
-    DrawSurfaceRecursive(draw, width, height, stride, surface, 0);
+    DrawSurfaceRecursive(draw, output, stride, surface, 0);
+    // Server-side title bar above the client content.
+    if (surface->xdg_toplevel && DecorHeight(*surface) > 0) {
+      const gfx::Rect frame = WindowRectOf(*surface);
+      const std::string& title =
+          surface->title.empty() ? surface->app_id : surface->title;
+      titlebar::DrawTitleBar(draw, width, height, stride,
+                             frame.x() - output.rect.x(),
+                             frame.y() - output.rect.y(), frame.width(),
+                             titlebar::kTitleBarHeight, title,
+                             surface->maximized, keyboard_surface_ == surface);
+    }
   }
 
   if (input_) {
-    DrawCursor(draw, width, height, stride);
+    DrawCursor(draw, width, height, stride, pointer_x_ - output.rect.x(),
+               pointer_y_ - output.rect.y());
   }
 }
 
 void LdeWaylandServer::Server::DrawCursor(uint8_t* dst,
                                           int width,
                                           int height,
-                                          int stride) {
+                                          int stride,
+                                          double px,
+                                          double py) {
   // A small square pointer: a black border around a white centre. It is drawn
   // in software because the server has no hardware cursor plane yet.
   constexpr uint32_t kWhite = 0xFFFFFFFFu;  // X=FF, R=FF, G=FF, B=FF
   constexpr uint32_t kBlack = 0xFF000000u;
-  const int cx = std::clamp(static_cast<int>(pointer_x_), 0, width - 1);
-  const int cy = std::clamp(static_cast<int>(pointer_y_), 0, height - 1);
+  if (px < 0 || px >= width || py < 0 || py >= height) {
+    return;
+  }
+  const int cx = std::clamp(static_cast<int>(px), 0, width - 1);
+  const int cy = std::clamp(static_cast<int>(py), 0, height - 1);
   for (int y = -1; y <= 8; ++y) {
     const int py = cy + y;
     if (py < 0 || py >= height) {
@@ -3651,12 +4737,24 @@ bool LdeWaylandServer::Start(const std::string& socket_name,
 bool LdeWaylandServer::Start(const std::string& socket_name,
                              const gfx::Size& output_size,
                              const OutputOptions& options) {
+  std::vector<OutputInfo> outputs;
+  OutputInfo info;
+  info.origin = gfx::Point();
+  info.size = output_size;
+  info.name = "LDE-1";
+  outputs.push_back(info);
+  return Start(socket_name, outputs, options);
+}
+
+bool LdeWaylandServer::Start(const std::string& socket_name,
+                             const std::vector<OutputInfo>& outputs,
+                             const OutputOptions& options) {
   // Stop() destroys the protocol side, so a stopped server is not started
   // again; make a new object instead of dereferencing a null server_.
   if (!server_ || thread_.joinable()) {
     return false;
   }
-  if (!server_->Start(socket_name, output_size, options)) {
+  if (!server_->Start(socket_name, outputs, options)) {
     return false;
   }
   socket_name_ = server_->socket_name();

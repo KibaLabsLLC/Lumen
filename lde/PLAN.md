@@ -2906,3 +2906,64 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no real rebuild was run in this workspace; the next build
   must confirm `tryAllocPixels` and `SkImageInfo::MakeN32` compile and that
   no later changed file fails.
+
+- Full desktop pass: multi-output, clipboard, server-side title bars and
+  the Ash startup crash:
+  - `ash_shell_init.cc`: Ozone Wayland returns no `NativeDisplayDelegate`
+    from `CreateNativeDisplayDelegate()`, and Ash's `DisplayConfigurator`
+    dereferenced it and crashed right after "No power manager". A
+    `LumenNativeDisplayDelegate` now reports Ozone's `display::Screen`
+    displays as `DisplaySnapshot`s, accepts configuration, and is passed in
+    `ShellInitParams.native_display_delegate`; on Wayland
+    `SyncAshDisplaysFromOzone()` aligns Ash's `DisplayManager` with the
+    Wayland outputs after shell creation. Extra startup checkpoint logs were
+    added. `StartWaylandServer()` publishes one `OutputInfo` per display
+    with origin, size, refresh and label from the screen.
+  - `lde_drm_output.{h,cc}` now drives every connected connector with a
+    usable mode and free CRTC: outputs are laid out left to right, each has
+    its own CRTC, mode, two dumb buffers and page flip, all share one DRM
+    fd, and `HandleEvents()` returns a bitmask of completed flips.
+  - `lde_wayland_server.{h,cc}` publishes one `wl_output` global per output
+    with desktop geometry, mode, refresh, scale and name; handles client
+    output bindings and sends `wl_surface.enter/leave`; composes each output
+    separately with output-local blits and draws title bars and cursor on
+    the right output. Background toplevels are tracked per output, windows
+    open on the pointer's output and stay clamped inside the desktop, and
+    maximize/tile/fullscreen are computed per output (fullscreen honours
+    the requested `wl_output`). `zxdg_decoration_manager_v1` is published:
+    DRM mode defaults to server-side decoration, a client request for
+    client-side is honored, socket-only mode answers client-side.
+    `lde_titlebar.{h,cc}` draws a 28 px title bar with title and
+    close/maximize buttons and hit-tests them; the server sends close,
+    toggles maximize, or starts a move grab, and excludes title-bar pixels
+    from pointer focus. `wl_data_device_manager` v3 comes from
+    `lde_clipboard.{h,cc}` (selection offers, fd forwarding through
+    `wl_data_source.send`, focus changes on keyboard focus, `start_drag`
+    cancels; no drag-and-drop). The initial `xdg_toplevel` configure is
+    deferred to the first `xdg_surface` commit, `xdg_popup.reposition` is
+    implemented, modifiers are sent before key events, pointer/keyboard
+    resources created while a client is focused receive enter/modifiers,
+    and the new handler error paths were reviewed.
+  - `lumen/BUILD.gn` adds the two new modules and the xdg-decoration
+    protocol dependency; `README.md` and `lde_wayland_server.h` document
+    multi-output, clipboard and decorations.
+
+  **Checked:** `g++ -std=c++23 -fsyntax-only` on
+  `lde_wayland_server.cc` (local Wayland/base/gfx/protocol stubs),
+  `lde_clipboard.cc` (`/tmp/clip_stub`), `lde_drm_output.cc`
+  (`/tmp/drm_stub`) and `lde_titlebar.cc` (no stub); `git diff --check`;
+  `tools/lumen/testonly_sweep.py //lumen:lde` (no production-to-test-only
+  edge). The `ash_shell_init.cc` changes were read against the real
+  `display_snapshot.h`, `native_display_delegate.h`, `display_mode.h`,
+  `managed_display_info.h`, `display_manager.h` and `shell_init_params.h`
+  declarations.
+
+  **Not checked:** no real `gn`/`ninja`/clang compile, link or runtime run
+  exists in this workspace; `ash_shell_init.cc` was not compiled here.
+  Not observed: startup after the null delegate fix, multi-output DRM
+  composition/page flips, window placement across outputs, title-bar
+  clicks/drags, clipboard copy and paste between two real clients,
+  xdg-decoration negotiation with Ozone, and `xdg_popup.reposition`. The
+  screenshot's `/usr/bin/chromiumos-ash-session-child` log directory error
+  comes from the out-of-tree KibaOS session script, which must create
+  `"$HOME/.local/state/kibaos"` before redirecting `ash.log`.

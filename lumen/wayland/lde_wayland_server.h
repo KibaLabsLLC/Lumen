@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "base/functional/callback.h"
+#include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace kibaos {
@@ -32,34 +33,41 @@ namespace kibaos {
 // LdeWaylandWindows shows them in an Aura window. Nothing on the server thread
 // touches Aura or Views.
 //
-// It publishes wl_compositor (v4), wl_subcompositor, wl_shm, wl_output (v2),
-// wl_seat (v3), xdg_shell (v3) and zwp_linux_dmabuf_v1 (v3). It reads wl_shm
-// buffers and single-plane linear ARGB8888/XRGB8888 dmabufs (the kind a GL
-// client sends), copying the pixels on the CPU into the surface's frame. A
-// dmabuf with another format, a tiled modifier or more than one plane is
-// released unused, so that client still gets a window with no content.
+// It publishes wl_compositor (v4), wl_subcompositor, wl_shm, wl_output (v2,
+// one global per output), wl_seat (v3), wl_data_device_manager (v3) for the
+// clipboard and selection, xdg_shell (v3), zxdg_decoration_manager_v1 and
+// zwp_linux_dmabuf_v1 (v3). It reads wl_shm buffers and single-plane linear
+// ARGB8888/XRGB8888 dmabufs (the kind a GL client sends), copying the pixels
+// on the CPU into the surface's frame. A dmabuf with another format, a tiled
+// modifier or more than one plane is released unused, so that client still
+// gets a window with no content.
 //
-// Desktop side: toplevels are tracked with title, app_id and size limits, and
-// are configured with maximized, fullscreen and tiled states. Click focuses
-// and raises, one full-output toplevel can be the background (LDE's own UI in
-// DRM mode), and xdg_toplevel.move/resize and Alt+drag move or resize by
-// pointer grab. Keyboard shortcuts (Alt+Tab, Alt+F4, Super+Q, Super+arrows,
-// Super+F) switch, close, tile, maximize and fullscreen windows. Subsurfaces
-// compose into their parent, xdg_popups place relative to their parent and
-// dismiss on an outside click or Esc, buffer scale is applied when drawing,
-// and frame callbacks wait for the page flip in DRM mode. Surfaces unmap on a
-// null-buffer commit or when their xdg role is destroyed.
+// Desktop side: every connected output is its own wl_output, outputs are laid
+// out left to right on one desktop, and surfaces span the desktop and receive
+// wl_surface.enter/leave for the outputs they cover. Toplevels are tracked with
+// title, app_id and size limits, and are configured with maximized, fullscreen
+// and tiled states. Click focuses and raises, the first full-output toplevel
+// of the desktop client is the background (LDE's own UI in DRM mode), and
+// xdg_toplevel.move/resize and Alt+drag move or resize by pointer grab. In DRM
+// mode a server-side title bar with close and maximize buttons is drawn above
+// each decorated toplevel (clients can choose with zxdg_toplevel_decoration_v1);
+// keyboard shortcuts (Alt+Tab, Alt+F4, Super+Q, Super+arrows, Super+F) switch,
+// close, tile, maximize and fullscreen windows. Subsurfaces compose into their
+// parent, xdg_popups place relative to their parent and dismiss on an outside
+// click or Esc, buffer scale is applied when drawing, and frame callbacks wait
+// for the page flip in DRM mode. Surfaces unmap on a null-buffer commit or when
+// their xdg role is destroyed.
 //
-// Limits: no wl_data_device clipboard or drag-and-drop, no touch or absolute
-// pointer events, no server-drawn title bars, single output, no VT switch.
+// Limits: no wl_data_device drag-and-drop (the selection/clipboard works), no
+// touch or absolute pointer events, no VT switch.
 //
 // With OutputOptions::use_drm the server also owns the machine's display and
-// input: it sets a DRM/KMS mode, composes the client surfaces it receives into
-// a dumb buffer and scans that out, and reads /dev/input for wl_seat pointer and
-// keyboard events. LDE's own UI then connects to this server through the Ozone
-// Wayland platform, so no Weston or other compositor is needed. Without
-// use_drm the server only publishes the socket and hands frames to the UI
-// thread as before.
+// input: it sets a DRM/KMS mode on every connected output, composes the client
+// surfaces it receives into one dumb buffer per output and scans them out, and
+// reads /dev/input for wl_seat pointer and keyboard events. LDE's own UI then
+// connects to this server through the Ozone Wayland platform, so no Weston or
+// other compositor is needed. Without use_drm the server only publishes the
+// socket and hands frames to the UI thread as before.
 class LdeWaylandServer {
  public:
   // One committed frame of a client surface (wl_shm or imported dmabuf).
@@ -75,6 +83,17 @@ class LdeWaylandServer {
 
   using FrameCallback = base::RepeatingCallback<void(const Frame&)>;
   using ClosedCallback = base::RepeatingCallback<void(uint32_t surface_id)>;
+
+  // One display the server publishes and composes. |origin| and |size| are in
+  // desktop pixels; outputs do not overlap in the left-to-right layout.
+  struct OutputInfo {
+    gfx::Point origin;
+    gfx::Size size;
+    // Refresh rate in millihertz. 60000 when unknown.
+    int32_t refresh_milli_hz = 60000;
+    // Name reported in wl_output geometry, e.g. "LDE-1".
+    std::string name;
+  };
 
   // How the server starts. The default is the socket-only role: the session is
   // a client of another compositor and hands client frames to the UI thread.
@@ -106,13 +125,17 @@ class LdeWaylandServer {
 
   // Creates the display, the globals and the socket, then starts serving.
   // |socket_name| empty asks libwayland for the first free name (wayland-0,
-  // wayland-1, ...). |output_size| is what the wl_output global reports and is
-  // also the size a window is capped to; with options.use_drm the DRM mode size
-  // replaces it. Returns false when the socket cannot be created or, with
-  // use_drm, when no DRM/KMS output can be opened and set.
+  // wayland-1, ...). |output_size| publishes one output at (0, 0); the
+  // multi-output overload publishes one wl_output per entry and composes a
+  // desktop that spans them. With options.use_drm the DRM modes replace both.
+  // Returns false when the socket cannot be created or, with use_drm, when no
+  // DRM/KMS output can be opened and set.
   bool Start(const std::string& socket_name, const gfx::Size& output_size);
   bool Start(const std::string& socket_name,
              const gfx::Size& output_size,
+             const OutputOptions& options);
+  bool Start(const std::string& socket_name,
+             const std::vector<OutputInfo>& outputs,
              const OutputOptions& options);
 
   // Stops the thread and destroys the display. Safe to call more than once.
