@@ -2445,7 +2445,7 @@ void LdeWaylandServer::Server::Shutdown() {
   {
     std::lock_guard<std::mutex> lock(window_mutex_);
     pending_window_commands_.clear();
-    window_list_callback_ = {};
+    window_list_callback_ = base::NullCallback();
     if (window_command_fd_ >= 0) {
       close(window_command_fd_);
       window_command_fd_ = -1;
@@ -5972,18 +5972,19 @@ void LdeWaylandServer::Server::DrawCursor(uint8_t* dst,
   const int cx = std::clamp(static_cast<int>(px), 0, width - 1);
   const int cy = std::clamp(static_cast<int>(py), 0, height - 1);
   for (int y = -1; y <= 8; ++y) {
-    const int py = cy + y;
-    if (py < 0 || py >= height) {
+    const int pixel_y = cy + y;
+    if (pixel_y < 0 || pixel_y >= height) {
       continue;
     }
     for (int x = -1; x <= 8; ++x) {
-      const int px = cx + x;
-      if (px < 0 || px >= width) {
+      const int pixel_x = cx + x;
+      if (pixel_x < 0 || pixel_x >= width) {
         continue;
       }
       const bool border = x == -1 || x == 8 || y == -1 || y == 8;
       auto* pixel = reinterpret_cast<uint32_t*>(
-          dst + static_cast<size_t>(py) * stride + static_cast<size_t>(px) * 4);
+          dst + static_cast<size_t>(pixel_y) * stride +
+          static_cast<size_t>(pixel_x) * 4);
       *pixel = border ? kBlack : kWhite;
     }
   }

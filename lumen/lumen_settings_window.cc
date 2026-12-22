@@ -663,9 +663,9 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     }
 
     const auto& displays = display_manager->active_display_list();
-    const display::Display* primary_display =
-        display::Screen::Get() ? &display::Screen::Get()->GetPrimaryDisplay()
-                               : nullptr;
+    const display::Display primary_display =
+        display::Screen::Get() ? display::Screen::Get()->GetPrimaryDisplay()
+                               : display::Display();
     std::u16string status;
     for (size_t i = 0; i < displays.size(); ++i) {
       const display::Display& display = displays[i];
@@ -687,7 +687,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
                 base::NumberToString16(
                     static_cast<int>(std::lround(scale * 100.0f))) +
                 u"% scale";
-      if (primary_display && primary_display->id() == display.id()) {
+      if (primary_display.is_valid() && primary_display.id() == display.id()) {
         status += u", primary";
       }
     }

@@ -92,7 +92,7 @@ class LdeClipboard::Impl {
   struct ClientWatch {
     // Must be the first member: the destroy listener callback receives a
     // pointer to this member and recovers the ClientWatch with a cast.
-    wl_client_destroy_listener listener;
+    wl_listener listener;
     Impl* impl = nullptr;
     wl_client* client = nullptr;
   };
@@ -164,8 +164,7 @@ class LdeClipboard::Impl {
   static void DeviceResourceDestroyed(wl_resource* resource);
   static void SourceResourceDestroyed(wl_resource* resource);
   static void OfferResourceDestroyed(wl_resource* resource);
-  static void ClientDestroyNotify(wl_client_destroy_listener* listener,
-                                  wl_client* client);
+  static void ClientDestroyNotify(wl_listener* listener, void* data);
 
   // Internal helpers.
   ClientWatch* WatchClient(wl_client* client);
@@ -1353,15 +1352,15 @@ void LdeClipboard::Impl::OfferResourceDestroyed(wl_resource* resource) {
 }
 
 // static
-void LdeClipboard::Impl::ClientDestroyNotify(wl_client_destroy_listener* listener,
-                                             wl_client* client) {
+void LdeClipboard::Impl::ClientDestroyNotify(wl_listener* listener,
+                                             void* data) {
   auto* watch = reinterpret_cast<ClientWatch*>(listener);
   Impl* impl = watch->impl;
   if (impl) {
     impl->watches_.erase(
         std::remove(impl->watches_.begin(), impl->watches_.end(), watch),
         impl->watches_.end());
-    impl->OnClientDestroyed(client);
+    impl->OnClientDestroyed(static_cast<wl_client*>(data));
   }
   delete watch;
 }

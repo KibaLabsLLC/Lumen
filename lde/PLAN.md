@@ -3381,3 +3381,27 @@ LDE its own product and give a Wayland path to test on.
   workspace, so the files were not recompiled here. Not observed: the next
   KibaOS build result for these files and for any later file in the same
   build.
+
+- KibaOS LDE build fix, second pass: the next KibaOS build failed in
+  `lumen/wayland/lde_clipboard.cc`, `lumen/wayland/lde_wayland_server.cc` and
+  `lumen/lumen_settings_window.cc`:
+  - `lde_clipboard.cc` used the removed `wl_client_destroy_listener` type.
+    `ClientWatch::listener` is now a `wl_listener`, as
+    `wl_client_add_destroy_listener` expects, and `ClientDestroyNotify` takes
+    `wl_listener*` and gets the client from the `void*` data argument.
+  - `lde_wayland_server.cc` cleared `window_list_callback_` with `{}`. Clang
+    reported this as ambiguous between the callback assignment overloads. It
+    now uses `base::NullCallback()`. The two shadowed loop variables in
+    `DrawCursor` are renamed to `pixel_x` and `pixel_y`.
+  - `lumen_settings_window.cc` took the address of the temporary returned by
+    `display::Screen::GetPrimaryDisplay()`. It now keeps the returned
+    `display::Display` by value and checks `is_valid()` before comparing IDs.
+
+  **Checked:** read the edited sources against the failing clang diagnostics,
+  `ui/display/screen.h`, `ui/display/display.h` and the `wl_listener` use in
+  `ui/ozone/platform/wayland/test/test_wayland_server_thread.cc`;
+  `git diff --check`.
+
+  **Not checked:** no `gn`, `ninja` or clang exist in this workspace, so the
+  files were not recompiled here. Not observed: the next KibaOS build result
+  for these files and for any later file in the same build.
