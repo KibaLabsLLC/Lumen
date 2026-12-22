@@ -3278,3 +3278,33 @@ LDE its own product and give a Wayland path to test on.
   touchscreen input on a real DRM output, udev `WL_OUTPUT` rules matching
   connector or `LDE-N` output names, multi-touchscreen contact isolation, and
   touch-to-click on a non-first output.
+
+- Pointer cursor support:
+  - `lumen/wayland/lde_wayland_server.{h,cc}` carries `wl_pointer.set_cursor`
+    from the compositor input pass: the request is accepted only from the
+    pointer-focused client, rejects a surface with another role, copies the
+    cursor surface's committed wl_shm or supported linear dmabuf picture,
+    draws it at the hotspot in surface-local coordinates with buffer scale, and
+    resets on surface destroy, focus change and shutdown. This pass closes the
+    remaining gaps: a cursor surface that becomes a subsurface now drops the
+    cursor role; destroying or unmapping the pointer-focused surface of the
+    cursor client resets the cursor even when no new surface is under the
+    pointer; set_cursor(NULL) and a detached cursor buffer hide the pointer;
+    and a cursor surface with no usable image falls back to the built-in arrow
+    instead of hiding the pointer. Cursor-surface frame callbacks, updates on
+    later commits and the built-in square pointer fallback are unchanged.
+  - `README.md` and the server header comment describe the hide and fallback
+    behavior.
+
+  **Checked:** `git diff --check`; `tools/lumen/testonly_sweep.py //lumen:lde`
+  (no production-to-test-only edge in the closure); `g++ -std=c++20
+  -fsyntax-only` with `/tmp` stub headers for `lde_wayland_server.cc`; read
+  the edited code against the Wayland `wl_pointer.set_cursor` request handler,
+  `Surface` role assignment, surface destroy/unmap and composition paths.
+
+  **Not checked:** no real `gn`/`ninja`/clang compile, link or runtime run in
+  this workspace. Not observed: a real Wayland client setting a cursor image
+  on DRM hardware, cursor hotspot and buffer-scale placement, null-cursor hide
+  and detached-buffer hide, fallback to the built-in arrow for an unusable
+  cursor buffer, and cursor reset when a cursor surface takes a subsurface
+  role or its client's focused surface is destroyed or unmapped.

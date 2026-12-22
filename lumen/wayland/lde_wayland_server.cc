@@ -420,9 +420,12 @@ class LdeWaylandServer::Server {
   std::vector<wl_resource*> touches_;
 
   // Client-set pointer cursor. With |cursor_set_| false the server draws its
-  // built-in arrow; with true it draws |cursor_pixels_| or hides the pointer
-  // when the client set a null surface or the image was unmapped.
+  // built-in arrow. With true and |cursor_hidden_| true (set_cursor(NULL) or a
+  // detached cursor buffer) the pointer is hidden; otherwise the server draws
+  // |cursor_pixels_| when |cursor_has_image_| is true, and falls back to the
+  // built-in arrow until the cursor surface commits a usable image.
   bool cursor_set_ = false;
+  bool cursor_hidden_ = false;
   Surface* cursor_surface_ = nullptr;
   wl_client* cursor_client_ = nullptr;
   int32_t cursor_hotspot_x_ = 0;
@@ -1380,6 +1383,7 @@ void SubcompositorGetSubsurface(wl_client* client,
   subsurface->resource = subsurface_resource;
   wl_resource_set_implementation(subsurface_resource, &kSubsurfaceImpl,
                                  subsurface, SubsurfaceResourceDestroyed);
+  server->NoteSurfaceTookWindowRole(surface);
   server->AttachSubsurface(subsurface, surface, parent);
 }
 
@@ -2427,6 +2431,7 @@ void LdeWaylandServer::Server::Shutdown() {
   pointer_surface_ = nullptr;
   keyboard_surface_ = nullptr;
   cursor_set_ = false;
+  cursor_hidden_ = false;
   cursor_surface_ = nullptr;
   cursor_client_ = nullptr;
   cursor_hotspot_x_ = 0;
@@ -2585,6 +2590,9 @@ void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
   surfaces_.erase(id);
   if (was_pointer_focus) {
     pointer_surface_ = nullptr;
+    if (cursor_client_ && cursor_client_ == surface->client) {
+      ResetPointerCursor();
+    }
   }
   if (was_keyboard_focus) {
     keyboard_surface_ = nullptr;
@@ -2927,6 +2935,9 @@ void LdeWaylandServer::Server::UnmapSurface(Surface* surface) {
   const bool was_keyboard_focus = keyboard_surface_ == surface;
   if (was_pointer_focus) {
     pointer_surface_ = nullptr;
+    if (cursor_client_ && cursor_client_ == surface->client) {
+      ResetPointerCursor();
+    }
   }
   if (was_keyboard_focus) {
     keyboard_surface_ = nullptr;
@@ -4600,6 +4611,7 @@ void LdeWaylandServer::Server::UpdateCursorFromSurface(Surface* surface) {
       static_cast<uint64_t>(width) * static_cast<uint64_t>(height) * 4 <=
           surface->committed_pixels.size();
   cursor_has_image_ = valid;
+  cursor_hidden_ = false;
   cursor_opaque_ = valid && surface->committed_opaque;
   cursor_scale_ = std::max(1, surface->buffer_scale);
   cursor_size_ = valid ? surface->committed_size : gfx::Size();
@@ -4615,6 +4627,7 @@ void LdeWaylandServer::Server::ClearPointerCursorImage(Surface* surface) {
     return;
   }
   cursor_has_image_ = false;
+  cursor_hidden_ = true;
   cursor_opaque_ = false;
   cursor_size_ = gfx::Size();
   cursor_pixels_.clear();
@@ -4623,11 +4636,13 @@ void LdeWaylandServer::Server::ClearPointerCursorImage(Surface* surface) {
 
 void LdeWaylandServer::Server::ResetPointerCursor() {
   const bool had_cursor =
-      cursor_set_ || cursor_has_image_ || cursor_surface_ != nullptr;
+      cursor_set_ || cursor_hidden_ || cursor_has_image_ ||
+      cursor_surface_ != nullptr;
   if (cursor_surface_) {
     cursor_surface_->is_cursor = false;
   }
   cursor_set_ = false;
+  cursor_hidden_ = false;
   cursor_surface_ = nullptr;
   cursor_client_ = nullptr;
   cursor_hotspot_x_ = 0;
@@ -4683,6 +4698,7 @@ void LdeWaylandServer::Server::SetPointerCursor(
       cursor_surface_->is_cursor = false;
     }
     cursor_set_ = true;
+    cursor_hidden_ = true;
     cursor_client_ = client;
     cursor_surface_ = nullptr;
     cursor_hotspot_x_ = hotspot_x;
@@ -4718,6 +4734,7 @@ void LdeWaylandServer::Server::SetPointerCursor(
   }
   surface->is_cursor = true;
   cursor_set_ = true;
+  cursor_hidden_ = false;
   cursor_client_ = client;
   cursor_surface_ = surface;
   cursor_hotspot_x_ = hotspot_x;
@@ -5654,13 +5671,14 @@ void LdeWaylandServer::Server::DrawCursor(uint8_t* dst,
   if (px < 0 || px >= width || py < 0 || py >= height) {
     return;
   }
-  if (cursor_set_) {
+  if (cursor_set_ && cursor_hidden_) {
+    // The client asked to hide the pointer with set_cursor(NULL) or by
+    // detaching its cursor surface's buffer.
+    return;
+  }
+  if (cursor_set_ && cursor_has_image_) {
     // The client owns the cursor: draw its image at the surface-local hot
-    // spot, or draw nothing when the client hid it (null cursor surface or a
-    // committed null buffer).
-    if (!cursor_has_image_) {
-      return;
-    }
+    // spot.
     const int buf_w = cursor_size_.width();
     const int buf_h = cursor_size_.height();
     if (buf_w <= 0 || buf_h <= 0 ||
@@ -5697,8 +5715,9 @@ void LdeWaylandServer::Server::DrawCursor(uint8_t* dst,
     }
     return;
   }
-  // No client cursor: a small square pointer, a black border around a white
-  // centre, drawn in software because there is no hardware cursor plane yet.
+  // No client cursor, or the cursor surface has no usable image yet: a small
+  // square pointer, a black border around a white centre, drawn in software
+  // because there is no hardware cursor plane yet.
   constexpr uint32_t kWhite = 0xFFFFFFFFu;  // X=FF, R=FF, G=FF, B=FF
   constexpr uint32_t kBlack = 0xFF000000u;
   const int cx = std::clamp(static_cast<int>(px), 0, width - 1);

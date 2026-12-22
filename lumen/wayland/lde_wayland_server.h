@@ -66,8 +66,9 @@ namespace kibaos {
 // device, with the first output as the fallback. A client's
 // wl_pointer.set_cursor surface is copied like any other
 // wl_shm or linear dmabuf surface, drawn in software at its hot spot, and
-// falls back to the server's built-in cursor when no cursor is set or the
-// cursor surface is destroyed. Limits: no wl_data_device drag-and-drop (the
+// falls back to the server's built-in cursor when no cursor is set, the cursor
+// surface has no usable image, or the cursor surface is destroyed; a null
+// cursor surface hides the pointer. Limits: no wl_data_device drag-and-drop (the
 // selection/clipboard works), no tablet/stylus or touchpad gestures, no VT
 // switch.
 //
