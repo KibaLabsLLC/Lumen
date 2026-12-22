@@ -3405,3 +3405,18 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no `gn`, `ninja` or clang exist in this workspace, so the
   files were not recompiled here. Not observed: the next KibaOS build result
   for these files and for any later file in the same build.
+
+- KibaOS LDE build fix, third pass: `lde_wayland_server.cc` used
+  `base::NullCallback()` but did not include the header that declares it.
+  `base/functional/callback.h` only defines the assignment overloads; the
+  function is in `base/functional/callback_helpers.h`. The file now includes
+  `base/functional/callback_helpers.h`.
+
+  **Checked:** read `base/functional/callback.h` (overloads take
+  `internal::NullCallbackTag`), `base/functional/callback_helpers.h`
+  (`NullCallback()` at line 176) and the include list of
+  `lde_wayland_server.cc`; `git diff --check`.
+
+  **Not checked:** no `gn`, `ninja` or clang exist in this workspace, so the
+  file was not recompiled here. Not observed: the next KibaOS build result
+  for this file and for any later file in the same build.
