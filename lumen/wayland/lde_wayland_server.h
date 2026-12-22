@@ -68,9 +68,14 @@ namespace kibaos {
 // wl_shm or linear dmabuf surface, drawn in software at its hot spot, and
 // falls back to the server's built-in cursor when no cursor is set, the cursor
 // surface has no usable image, or the cursor surface is destroyed; a null
-// cursor surface hides the pointer. Limits: no wl_data_device drag-and-drop (the
-// selection/clipboard works), no tablet/stylus or touchpad gestures, no VT
-// switch.
+// cursor surface hides the pointer. In DRM mode the clipboard module also
+// runs wl_data_device drag-and-drop: start_drag claims a drag-icon surface,
+// the surface under the pointer gets data offers, enter/motion/leave/drop and
+// data transfer, and the icon is drawn at the pointer plus its content offset.
+// A drag is cancelled by Escape, a release outside an accepting target, or the
+// loss of the source, origin, icon or target. Limits: drag-and-drop needs the
+// server's DRM seat pointer (socket mode cancels start_drag), touch-initiated
+// drags are not handled, no tablet/stylus or touchpad gestures, no VT switch.
 //
 // With OutputOptions::use_drm the server also owns the machine's display and
 // input: it sets a DRM/KMS mode on every connected output, composes the client

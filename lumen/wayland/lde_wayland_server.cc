@@ -344,12 +344,27 @@ class LdeWaylandServer::Server {
   bool PointerInPopup(const Surface& popup) const;
   void MarkOutputDirty();
   void PresentOutputIfReady();
+  bool HandleStartDrag(wl_client* client,
+                       wl_resource* origin,
+                       wl_resource* icon);
+  void HandleEndDrag();
+  bool DragPointerPosition(double* x, double* y) const;
+  bool DragSurfaceAt(double x,
+                     double y,
+                     wl_resource** surface,
+                     double* local_x,
+                     double* local_y) const;
   void ComposeOutput(size_t output_index);
   void DrawSurfaceRecursive(uint8_t* dst,
                             const LdeOutput& output,
                             int stride,
                             Surface* surface,
                             int depth);
+  void DrawDragIcon(uint8_t* dst,
+                    int width,
+                    int height,
+                    int stride,
+                    const LdeOutput& output);
   void DrawCursor(uint8_t* dst,
                   int width,
                   int height,
@@ -385,6 +400,10 @@ class LdeWaylandServer::Server {
   std::unique_ptr<LdeDrmOutput> drm_;
   std::unique_ptr<LdeInput> input_;
   std::unique_ptr<LdeClipboard> clipboard_;
+  // The wl_surface a client handed to start_drag as its drag icon. It has the
+  // drag-icon role and its committed picture is drawn at the pointer; it is
+  // never mapped or composed as a window.
+  Surface* drag_icon_surface_ = nullptr;
   wl_event_source* drm_event_source_ = nullptr;
   std::vector<wl_event_source*> input_event_sources_;
   bool shutting_down_ = false;
@@ -549,6 +568,16 @@ struct Surface {
   // surface is never mapped or composed as a window; its committed picture is
   // copied into the server's cursor state instead.
   bool is_cursor = false;
+  // True while the surface is the icon of an active drag-and-drop session.
+  // Like a cursor surface it is never mapped or composed as a window; its
+  // committed picture is drawn at the pointer plus its content offset.
+  bool is_drag_icon = false;
+  // Pending wl_surface.attach offsets and wl_surface.offset deltas for the next
+  // commit, and the accumulated content offset of the committed content.
+  int32_t pending_offset_x = 0;
+  int32_t pending_offset_y = 0;
+  int32_t offset_x = 0;
+  int32_t offset_y = 0;
   gfx::Point origin;
   gfx::Size view_size;
   // True while the server owns the window size (maximized, tiled, fullscreen
@@ -1060,6 +1089,11 @@ void SurfaceAttach(wl_client*,
     return;
   }
 
+  // The attach x/y offsets are relative to the previous content update. They
+  // move a drag icon; other roles ignore them in this server.
+  surface->pending_offset_x += x;
+  surface->pending_offset_y += y;
+
   wl_shm_buffer* shm_buffer = wl_shm_buffer_get(buffer);
   if (!shm_buffer) {
     if (wl_resource_instance_of(buffer, &wl_buffer_interface,
@@ -1222,7 +1256,20 @@ void SurfaceDamageBuffer(wl_client*,
                          int32_t,
                          int32_t) {}
 
-void SurfaceOffset(wl_client*, wl_resource*, int32_t, int32_t) {}
+void SurfaceOffset(wl_client*,
+                   wl_resource* resource,
+                   int32_t x,
+                   int32_t y) {
+  Surface* surface = SurfaceOf(resource);
+  if (!surface) {
+    return;
+  }
+  // wl_surface.offset moves the content relative to the previous update. The
+  // compositor publishes wl_compositor v4, below this request's version 5, but
+  // keep the state ready for drag icons if the version rises.
+  surface->pending_offset_x += x;
+  surface->pending_offset_y += y;
+}
 
 const struct wl_surface_interface kSurfaceImpl = {
     .destroy = SurfaceDestroyRequested,
@@ -2282,6 +2329,17 @@ bool LdeWaylandServer::Server::Start(
     LOG(WARNING) << "Could not publish wl_data_device_manager; the clipboard "
                     "stays off.";
     clipboard_.reset();
+  } else {
+    LdeClipboard::DragHooks hooks;
+    hooks.start = base::BindRepeating(&Server::HandleStartDrag,
+                                      base::Unretained(this));
+    hooks.end = base::BindRepeating(&Server::HandleEndDrag,
+                                    base::Unretained(this));
+    hooks.pointer_position = base::BindRepeating(
+        &Server::DragPointerPosition, base::Unretained(this));
+    hooks.surface_at = base::BindRepeating(&Server::DragSurfaceAt,
+                                           base::Unretained(this));
+    clipboard_->SetDragHooks(std::move(hooks));
   }
 
   wl_event_loop* event_loop = wl_display_get_event_loop(display_);
@@ -2430,6 +2488,7 @@ void LdeWaylandServer::Server::Shutdown() {
   touches_.clear();
   pointer_surface_ = nullptr;
   keyboard_surface_ = nullptr;
+  drag_icon_surface_ = nullptr;
   cursor_set_ = false;
   cursor_hidden_ = false;
   cursor_surface_ = nullptr;
@@ -2504,6 +2563,10 @@ void LdeWaylandServer::Server::CreateSurface(wl_client* client,
 }
 
 void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
+  surface->mapped = false;
+  if (clipboard_) {
+    clipboard_->OnSurfaceRemoved(surface->resource);
+  }
   // Callbacks that were asked for but never answered belong to this surface.
   for (wl_resource* callback : surface->callbacks) {
     wl_resource_set_user_data(callback, nullptr);
@@ -2611,6 +2674,12 @@ void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
 void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
   // wl_surface.set_buffer_scale takes effect on commit.
   surface->buffer_scale = surface->requested_scale;
+  // Attach offsets and wl_surface.offset deltas accumulate into the content
+  // offset of the committed content (used to place a drag icon).
+  surface->offset_x += surface->pending_offset_x;
+  surface->offset_y += surface->pending_offset_y;
+  surface->pending_offset_x = 0;
+  surface->pending_offset_y = 0;
 
   // xdg-shell: the initial toplevel configure is sent after the first
   // xdg_surface commit. Size 0x0 lets the client choose its own size.
@@ -2650,6 +2719,9 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
     surface->has_committed_frame = false;
     surface->committed_pixels.clear();
     ClearPointerCursorImage(surface);
+    if (surface->is_drag_icon && drm_) {
+      MarkOutputDirty();
+    }
     UnmapSurface(surface);
   }
 
@@ -2775,17 +2847,17 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
       }
       MarkOutputDirty();
     } else {
-      if (surface->is_cursor) {
-        // A cursor surface never becomes an Aura window in socket mode; keep
-        // its latest picture for software composition on a DRM output and
-        // answer its frame callbacks like any other surface.
+      if (surface->is_cursor || surface->is_drag_icon) {
+        // A cursor or drag-icon surface never becomes an Aura window in
+        // socket mode; keep its latest picture for software composition on a
+        // DRM output and answer its frame callbacks like any other surface.
         surface->committed_size = surface->frame_size;
         surface->committed_opaque = surface->frame_opaque;
         surface->committed_pixels = std::move(surface->frame_pixels);
         surface->has_committed_frame = true;
         surface->has_frame = false;
         surface->frame_pixels.clear();
-        if (cursor_surface_ == surface) {
+        if (surface->is_cursor && cursor_surface_ == surface) {
           UpdateCursorFromSurface(surface);
         }
       } else {
@@ -2915,6 +2987,9 @@ void LdeWaylandServer::Server::UnmapSurface(Surface* surface) {
     return;
   }
   surface->mapped = false;
+  if (clipboard_) {
+    clipboard_->OnSurfaceRemoved(surface->resource);
+  }
   surface->view_configured = false;
   surface->maximized = false;
   surface->fullscreen = false;
@@ -4657,6 +4732,94 @@ void LdeWaylandServer::Server::ResetPointerCursor() {
   }
 }
 
+bool LdeWaylandServer::Server::HandleStartDrag(wl_client* client,
+                                               wl_resource* origin,
+                                               wl_resource* icon) {
+  if (shutting_down_ || !display_ || !input_ || !client || !origin ||
+      grab_surface_id_ != 0) {
+    return false;
+  }
+  if (wl_resource_get_client(origin) != client ||
+      !wl_resource_instance_of(origin, &wl_surface_interface,
+                               &kSurfaceImpl)) {
+    return false;
+  }
+  Surface* origin_surface = SurfaceOf(origin);
+  if (!origin_surface || origin_surface->client != client) {
+    return false;
+  }
+  Surface* icon_surface = nullptr;
+  if (icon) {
+    if (wl_resource_get_client(icon) != client ||
+        !wl_resource_instance_of(icon, &wl_surface_interface,
+                                 &kSurfaceImpl)) {
+      return false;
+    }
+    icon_surface = SurfaceOf(icon);
+    if (!icon_surface || icon_surface->client != client) {
+      return false;
+    }
+    if (icon_surface->xdg_surface || icon_surface->xdg_toplevel ||
+        icon_surface->xdg_popup || icon_surface->subsurface ||
+        icon_surface->is_background || icon_surface->is_cursor ||
+        icon_surface->is_drag_icon || icon_surface->mapped) {
+      VLOG(1) << "wl_data_device.start_drag: ignoring an icon surface that "
+                 "has another role.";
+      return false;
+    }
+  }
+  if (drag_icon_surface_ && drag_icon_surface_ != icon_surface) {
+    drag_icon_surface_->is_drag_icon = false;
+  }
+  drag_icon_surface_ = icon_surface;
+  if (icon_surface) {
+    icon_surface->is_drag_icon = true;
+    icon_surface->pending_offset_x = 0;
+    icon_surface->pending_offset_y = 0;
+    icon_surface->offset_x = 0;
+    icon_surface->offset_y = 0;
+  }
+  MarkOutputDirty();
+  return true;
+}
+
+void LdeWaylandServer::Server::HandleEndDrag() {
+  if (drag_icon_surface_) {
+    drag_icon_surface_->is_drag_icon = false;
+    drag_icon_surface_ = nullptr;
+  }
+  MarkOutputDirty();
+}
+
+bool LdeWaylandServer::Server::DragPointerPosition(double* x,
+                                                   double* y) const {
+  if (!input_ || !x || !y) {
+    return false;
+  }
+  *x = pointer_x_;
+  *y = pointer_y_;
+  return true;
+}
+
+bool LdeWaylandServer::Server::DragSurfaceAt(double x,
+                                             double y,
+                                             wl_resource** surface,
+                                             double* local_x,
+                                             double* local_y) const {
+  if (!surface || !local_x || !local_y) {
+    return false;
+  }
+  Surface* target = SurfaceAt(x, y);
+  if (!target || !target->resource) {
+    return false;
+  }
+  const gfx::Rect rect = OutputRectOf(*target);
+  *surface = target->resource;
+  *local_x = x - rect.x();
+  *local_y = y - rect.y();
+  return true;
+}
+
 void LdeWaylandServer::Server::SyncPointerCursorForFocus(
     wl_client* focus_client) {
   if (!cursor_set_) {
@@ -4671,6 +4834,12 @@ void LdeWaylandServer::Server::SyncPointerCursorForFocus(
 void LdeWaylandServer::Server::NoteSurfaceTookWindowRole(Surface* surface) {
   if (!surface) {
     return;
+  }
+  if (surface->is_drag_icon) {
+    if (clipboard_) {
+      clipboard_->OnSurfaceRemoved(surface->resource);
+    }
+    surface->is_drag_icon = false;
   }
   surface->is_cursor = false;
   if (cursor_surface_ == surface) {
@@ -4724,7 +4893,8 @@ void LdeWaylandServer::Server::SetPointerCursor(
     return;
   }
   if (surface->xdg_surface || surface->xdg_toplevel || surface->xdg_popup ||
-      surface->subsurface || surface->is_background || surface->mapped) {
+      surface->subsurface || surface->is_background ||
+      surface->is_drag_icon || surface->mapped) {
     VLOG(1) << "wl_pointer.set_cursor: ignoring a surface that has another "
                "role.";
     return;
@@ -5101,6 +5271,10 @@ void LdeWaylandServer::Server::OnTouchCancel(int device) {
     Surface* surface = touch_surface_;
     const std::set<int32_t> active_ids = touch_ids_;
     if (was_emulated) {
+      if (clipboard_ && clipboard_->IsDragActive()) {
+        clipboard_->CancelDrag();
+        MarkOutputDirty();
+      }
       if (pointer_id >= 0 &&
           (touch_pointer_button_sent_ || grab_surface_id_ != 0)) {
         OnPointerButton(BTN_LEFT, false);
@@ -5213,6 +5387,9 @@ void LdeWaylandServer::Server::ApplyPointerPosition() {
       }
     }
   }
+  if (clipboard_) {
+    clipboard_->UpdateDragPosition(pointer_x_, pointer_y_);
+  }
   MarkOutputDirty();
 }
 
@@ -5247,6 +5424,19 @@ void LdeWaylandServer::Server::OnPointerButton(uint32_t button, bool pressed) {
           }
         }
       }
+    }
+    return;
+  }
+
+  // A drag-and-drop session owns the pointer buttons until it ends. The left
+  // release drops on an accepting target or cancels the drag; the release is
+  // swallowed so the origin client does not also treat it as a cancel.
+  if (clipboard_ && clipboard_->IsDragActive()) {
+    if (!pressed && button == BTN_LEFT) {
+      clipboard_->EndDrag();
+      UpdatePointerFocus();
+      MarkOutputDirty();
+      return;
     }
     return;
   }
@@ -5356,6 +5546,10 @@ bool LdeWaylandServer::Server::HandleCompositorKey(uint32_t key,
                                                    bool pressed) {
   if (!input_) {
     return false;
+  }
+  if (clipboard_ && key == KEY_ESC && pressed && clipboard_->CancelDrag()) {
+    MarkOutputDirty();
+    return true;
   }
   if (popup_grab_id_ != 0 && key == KEY_ESC && pressed) {
     DismissPopupGrab();
@@ -5656,9 +5850,64 @@ void LdeWaylandServer::Server::ComposeOutput(size_t output_index) {
     }
   }
 
+  DrawDragIcon(draw, width, height, stride, output);
   if (input_) {
     DrawCursor(draw, width, height, stride, pointer_x_ - output.rect.x(),
                pointer_y_ - output.rect.y());
+  }
+}
+
+void LdeWaylandServer::Server::DrawDragIcon(uint8_t* dst,
+                                            int width,
+                                            int height,
+                                            int stride,
+                                            const LdeOutput& output) {
+  Surface* icon = drag_icon_surface_;
+  if (!icon || !icon->is_drag_icon || !icon->has_committed_frame ||
+      icon->committed_size.IsEmpty()) {
+    return;
+  }
+  const int buf_w = icon->committed_size.width();
+  const int buf_h = icon->committed_size.height();
+  if (buf_w <= 0 || buf_h <= 0 ||
+      icon->committed_pixels.size() <
+          static_cast<size_t>(buf_w) * static_cast<size_t>(buf_h) * 4) {
+    return;
+  }
+  const int scale = std::max(1, icon->buffer_scale);
+  const int image_w = std::max(1, (buf_w + scale - 1) / scale);
+  const int image_h = std::max(1, (buf_h + scale - 1) / scale);
+  // The icon's top-left is the pointer plus the surface's content offset, in
+  // desktop coordinates. Each output draws the part that lands on it.
+  const double local_x =
+      pointer_x_ + static_cast<double>(icon->offset_x) - output.rect.x();
+  const double local_y =
+      pointer_y_ + static_cast<double>(icon->offset_y) - output.rect.y();
+  const int64_t origin_x = static_cast<int64_t>(std::floor(local_x));
+  const int64_t origin_y = static_cast<int64_t>(std::floor(local_y));
+  if (origin_x >= width || origin_y >= height ||
+      origin_x + image_w <= 0 || origin_y + image_h <= 0) {
+    return;
+  }
+  for (int iy = 0; iy < image_h; ++iy) {
+    const int64_t dst_y = origin_y + iy;
+    if (dst_y < 0 || dst_y >= height) {
+      continue;
+    }
+    const int sy = std::min(buf_h - 1, iy * scale);
+    const uint8_t* src_row =
+        icon->committed_pixels.data() + static_cast<size_t>(sy) * buf_w * 4;
+    for (int ix = 0; ix < image_w; ++ix) {
+      const int64_t dst_x = origin_x + ix;
+      if (dst_x < 0 || dst_x >= width) {
+        continue;
+      }
+      const int sx = std::min(buf_w - 1, ix * scale);
+      uint8_t* dst_pixel = dst + static_cast<size_t>(dst_y) * stride +
+                           static_cast<size_t>(dst_x) * 4;
+      BlendPixel(dst_pixel, src_row + static_cast<size_t>(sx) * 4,
+                 icon->committed_opaque);
+    }
   }
 }
 

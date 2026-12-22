@@ -3308,3 +3308,48 @@ LDE its own product and give a Wayland path to test on.
   and detached-buffer hide, fallback to the built-in arrow for an unusable
   cursor buffer, and cursor reset when a cursor surface takes a subsurface
   role or its client's focused surface is destroyed or unmapped.
+
+- `wl_data_device` drag-and-drop:
+  - `lumen/wayland/lde_clipboard.{h,cc}` implements the version 3 drag-and-drop
+    protocol. `start_drag` asks compositor hooks to validate the origin and
+    icon surfaces, claim the icon surface, read the pointer position and find
+    the client surface under it. A drag session sends `data_offer`, offered
+    MIME types, `source_actions` and `enter` to the target surface under the
+    pointer, `motion` while it stays there, and `leave` on a new target or
+    surface loss. `wl_data_offer.accept` and `set_actions` negotiate the MIME
+    type and action (copy, move, ask), with `action` events to the source and
+    offer; `receive` reuses the selection data path; `finish` sends
+    `dnd_finished`. A left release over a target that accepted a MIME type and
+    an action sends `drop`, `dnd_drop_performed` and `leave`, and waits for
+    `finish`; otherwise it sends `cancelled`. Escape, a release outside a
+    target, destroying the source, origin, icon, target client or drag offer,
+    and a disconnecting source or target cancel the drag as appropriate. A
+    null-source drag reaches only the initiator's own surfaces with a null
+    offer. Target/source events are version-gated for older resources.
+  - `lumen/wayland/lde_wayland_server.{h,cc}` installs the drag hooks: it
+    rejects invalid origin/icon surfaces or a missing seat pointer, gives the
+    icon surface a drag-icon role that is never mapped or composed as a
+    window, and draws its committed picture at the pointer plus accumulated
+    `wl_surface.attach` offsets / `wl_surface.offset` deltas (top-left, with
+    buffer scale and alpha blending, before the cursor). Pointer motion feeds
+    the drag target, the left release is swallowed to drop/cancel the drag,
+    Escape cancels, touch cancel cancels, and unmapping or destroying a surface
+    notifies the clipboard. Icon commits and frame callbacks work in DRM and
+    socket modes without creating an Aura window for the icon. Socket-only
+    mode has no server pointer, so `start_drag` still cancels the source there.
+  - `README.md` and the server header comment describe drag-and-drop, icons
+    and its limits (DRM seat pointer only; touch-initiated drags not handled).
+
+  **Checked:** `git diff --check`; `tools/lumen/testonly_sweep.py //lumen:lde`
+  (no production-to-test-only edge in the closure); `g++ -std=c++20
+  -fsyntax-only` with `/tmp` stub headers for `lde_clipboard.cc` and
+  `lde_wayland_server.cc`; read the edited code against the Wayland
+  `wl_data_device` v3 request/event tables and the Chromium Wayland drag
+  controller's expected event order.
+
+  **Not checked:** no real `gn`/`ninja`/clang compile, link or runtime run in
+  this workspace. Not observed: dragging between two real Wayland clients on
+  DRM hardware, pixel output of a drag icon (offsets, scale, alpha, clipping),
+  source/target action negotiation and ASK resolution, data transfer over the
+  drag offer pipe, Escape and release-outside cancellation, and teardown when a
+  source, icon, target or client disappears mid-drag.
