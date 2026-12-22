@@ -7,17 +7,28 @@
 #include <algorithm>
 #include <cmath>
 #include <memory>
+#include <utility>
 
+#include "ash/public/cpp/bluetooth_config_service.h"
 #include "ash/shell.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
+#include "ash/system/bluetooth/bluetooth_state_cache.h"
 #include "ash/system/brightness_control_delegate.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
 #include "base/i18n/time_formatting.h"
 #include "base/location.h"
+#include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
 #include "cc/paint/paint_flags.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
+#include "chromeos/ash/components/network/network_handler.h"
+#include "chromeos/ash/components/network/network_handler_callbacks.h"
+#include "chromeos/ash/components/network/network_state.h"
+#include "chromeos/ash/components/network/network_state_handler.h"
+#include "chromeos/ash/components/network/network_type_pattern.h"
+#include "chromeos/ash/components/network/technology_state_controller.h"
+#include "chromeos/ash/services/bluetooth_config/public/cpp/cros_bluetooth_config_util.h"
 #include "third_party/skia/include/core/SkPath.h"
 #include "third_party/skia/include/core/SkRRect.h"
 #include "third_party/skia/include/core/SkRect.h"
@@ -27,6 +38,7 @@
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_f.h"
+#include "ui/message_center/message_center.h"
 
 namespace ash {
 
@@ -355,11 +367,53 @@ ControlCenterView::ControlCenterView() {
   SetPreferredSize(gfx::Size(kPanelWidth, kPanelHeight));
   SetAccessibleName(u"KibaOS control center");
   UpdateFooterClock();
+
+  if (PowerStatus::IsInitialized()) {
+    PowerStatus::Get()->AddObserver(this);
+  }
+  if (message_center::MessageCenter* message_center =
+          message_center::MessageCenter::Get()) {
+    message_center->AddObserver(this);
+  }
+  if (NetworkHandler::IsInitialized()) {
+    if (NetworkStateHandler* handler =
+            NetworkHandler::Get()->network_state_handler()) {
+      handler->AddObserver(this);
+      observing_network_ = true;
+    }
+  }
+
+  if (Shell::HasInstance() && Shell::Get()->bluetooth_state_cache()) {
+    bluetooth_state_ =
+        Shell::Get()->bluetooth_state_cache()->system_state();
+    bluetooth_on_ =
+        bluetooth_config::IsBluetoothEnabledOrEnabling(bluetooth_state_);
+  }
+  GetBluetoothConfigService(
+      bluetooth_config_remote_.BindNewPipeAndPassReceiver());
+  bluetooth_config_remote_->ObserveSystemProperties(
+      bluetooth_properties_observer_.BindNewPipeAndPassRemote());
+
+  RefreshPlatformState();
   minute_timer_.Start(FROM_HERE, base::Seconds(1), this,
                       &ControlCenterView::OnMinuteTimer);
 }
 
-ControlCenterView::~ControlCenterView() = default;
+ControlCenterView::~ControlCenterView() {
+  if (PowerStatus::IsInitialized()) {
+    PowerStatus::Get()->RemoveObserver(this);
+  }
+  if (message_center::MessageCenter* message_center =
+          message_center::MessageCenter::Get()) {
+    message_center->RemoveObserver(this);
+  }
+  if (observing_network_ && NetworkHandler::IsInitialized()) {
+    if (NetworkStateHandler* handler =
+            NetworkHandler::Get()->network_state_handler()) {
+      handler->RemoveObserver(this);
+    }
+  }
+}
 
 gfx::Size ControlCenterView::CalculatePreferredSize(
     const views::SizeBounds& available_size) const {
@@ -372,12 +426,144 @@ void ControlCenterView::OnMinuteTimer() {
   if (footer_clock_ != old_clock) {
     SchedulePaint();
   }
+  RefreshPlatformState();
 }
 
 void ControlCenterView::UpdateFooterClock() {
   const base::Time now = base::Time::Now();
   footer_clock_ = base::TimeFormatShortDate(now) + u" \u2022 " +
                   base::TimeFormatTimeOfDay(now);
+}
+
+void ControlCenterView::UpdateFooterBattery() {
+  if (!PowerStatus::IsInitialized() ||
+      !PowerStatus::Get()->IsBatteryPresent()) {
+    footer_battery_ = u"--%";
+    return;
+  }
+  footer_battery_ = base::NumberToString16(
+                        PowerStatus::Get()->GetRoundedBatteryPercent()) +
+                    u"%";
+}
+
+void ControlCenterView::UpdateFooterNetwork() {
+  footer_network_ = u"Offline";
+  if (!NetworkHandler::IsInitialized()) {
+    return;
+  }
+  NetworkStateHandler* handler =
+      NetworkHandler::Get()->network_state_handler();
+  if (!handler) {
+    return;
+  }
+  const NetworkState* network = handler->DefaultNetwork();
+  if (!network) {
+    return;
+  }
+  if (network->IsConnectedState()) {
+    footer_network_ = u"Connected";
+  } else if (network->IsConnectingState()) {
+    footer_network_ = u"Connecting";
+  }
+}
+
+void ControlCenterView::UpdateWiFiState() {
+  wifi_on_ = false;
+  if (!NetworkHandler::IsInitialized()) {
+    return;
+  }
+  NetworkStateHandler* handler =
+      NetworkHandler::Get()->network_state_handler();
+  if (!handler) {
+    return;
+  }
+  const NetworkStateHandler::TechnologyState state =
+      handler->GetTechnologyState(NetworkTypePattern::WiFi());
+  wifi_on_ = state == NetworkStateHandler::TECHNOLOGY_ENABLED ||
+             state == NetworkStateHandler::TECHNOLOGY_ENABLING;
+}
+
+void ControlCenterView::UpdateDndState() {
+  dnd_on_ = false;
+  if (message_center::MessageCenter* message_center =
+          message_center::MessageCenter::Get()) {
+    dnd_on_ = message_center->IsQuietMode();
+  }
+}
+
+void ControlCenterView::UpdateDarkModeState() {
+  dark_mode_on_ = false;
+  if (DarkLightModeControllerImpl* controller =
+          DarkLightModeControllerImpl::Get()) {
+    dark_mode_on_ = controller->IsDarkModeEnabled();
+  }
+}
+
+void ControlCenterView::RefreshPlatformState() {
+  const std::u16string old_battery = footer_battery_;
+  const std::u16string old_network = footer_network_;
+  const bool old_wifi = wifi_on_;
+  const bool old_dnd = dnd_on_;
+  const bool old_dark = dark_mode_on_;
+
+  UpdateFooterBattery();
+  UpdateFooterNetwork();
+  UpdateWiFiState();
+  UpdateDndState();
+  UpdateDarkModeState();
+
+  if (old_battery != footer_battery_ || old_network != footer_network_ ||
+      old_wifi != wifi_on_ || old_dnd != dnd_on_ ||
+      old_dark != dark_mode_on_) {
+    SchedulePaint();
+  }
+}
+
+void ControlCenterView::OnPowerStatusChanged() {
+  RefreshPlatformState();
+}
+
+void ControlCenterView::OnQuietModeChanged(bool in_quiet_mode) {
+  if (dnd_on_ == in_quiet_mode) {
+    return;
+  }
+  dnd_on_ = in_quiet_mode;
+  SchedulePaint();
+}
+
+void ControlCenterView::NetworkListChanged() {
+  RefreshPlatformState();
+}
+
+void ControlCenterView::DeviceListChanged() {
+  RefreshPlatformState();
+}
+
+void ControlCenterView::DefaultNetworkChanged(const NetworkState* /*network*/) {
+  RefreshPlatformState();
+}
+
+void ControlCenterView::NetworkConnectionStateChanged(
+    const NetworkState* /*network*/) {
+  RefreshPlatformState();
+}
+
+void ControlCenterView::OnShuttingDown() {
+  observing_network_ = false;
+}
+
+void ControlCenterView::OnPropertiesUpdated(
+    bluetooth_config::mojom::BluetoothSystemPropertiesPtr properties) {
+  const bool old_on = bluetooth_on_;
+  bluetooth_state_ = properties->system_state;
+  bluetooth_modifiable_ =
+      properties->modification_state ==
+      bluetooth_config::mojom::BluetoothModificationState::kCanModifyBluetooth;
+  bluetooth_on_ =
+      bluetooth_config::IsBluetoothEnabledOrEnabling(bluetooth_state_);
+  if (old_on != bluetooth_on_) {
+    SchedulePaint();
+  }
 }
 
 void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
@@ -508,7 +694,7 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   const float fy = static_cast<float>(kFooterCenterY);
   DrawBatteryGlyph(canvas, gfx::PointF(38.0f, fy), kibaos::kMockupText);
   canvas->DrawStringRectWithFlags(
-      u"78%", footer_font, kibaos::kMockupText,
+      footer_battery_, footer_font, kibaos::kMockupText,
       gfx::Rect(52, kFooterCenterY - 9, 38, 18),
       gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
@@ -518,7 +704,7 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   DrawWifiGlyph(canvas, gfx::PointF(124.0f, fy - 1.0f), 1.05f, 1.8f,
                 kibaos::kMockupText);
   canvas->DrawStringRectWithFlags(
-      u"Connected", footer_font, kibaos::kMockupText,
+      footer_network_, footer_font, kibaos::kMockupText,
       gfx::Rect(137, kFooterCenterY - 9, 80, 18),
       gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
@@ -571,24 +757,60 @@ void ControlCenterView::ApplyVolume() {
   }
 }
 
+void ControlCenterView::SetWiFiEnabled(bool enabled) {
+  if (!NetworkHandler::IsInitialized()) {
+    return;
+  }
+  NetworkStateHandler* handler =
+      NetworkHandler::Get()->network_state_handler();
+  TechnologyStateController* controller =
+      NetworkHandler::Get()->technology_state_controller();
+  if (!handler || !controller) {
+    return;
+  }
+  const NetworkStateHandler::TechnologyState state =
+      handler->GetTechnologyState(NetworkTypePattern::WiFi());
+  if (state == NetworkStateHandler::TECHNOLOGY_UNAVAILABLE ||
+      state == NetworkStateHandler::TECHNOLOGY_PROHIBITED ||
+      state == NetworkStateHandler::TECHNOLOGY_UNINITIALIZED) {
+    return;
+  }
+  controller->SetTechnologiesEnabled(NetworkTypePattern::WiFi(), enabled,
+                                     network_handler::ErrorCallback());
+  RefreshPlatformState();
+}
+
+void ControlCenterView::SetBluetoothEnabled(bool enabled) {
+  if (!bluetooth_modifiable_ ||
+      bluetooth_state_ ==
+          bluetooth_config::mojom::BluetoothSystemState::kUnavailable ||
+      !bluetooth_config_remote_.is_bound()) {
+    return;
+  }
+  bluetooth_config_remote_->SetBluetoothEnabledState(enabled);
+}
+
 void ControlCenterView::ToggleTile(int index) {
   switch (index) {
     case 0:
-      wifi_on_ = !wifi_on_;
+      SetWiFiEnabled(!wifi_on_);
       break;
     case 1:
-      bluetooth_on_ = !bluetooth_on_;
+      SetBluetoothEnabled(!bluetooth_on_);
       break;
     case 2:
-      dnd_on_ = !dnd_on_;
+      if (message_center::MessageCenter* message_center =
+              message_center::MessageCenter::Get()) {
+        message_center->SetQuietMode(!dnd_on_);
+      }
+      RefreshPlatformState();
       break;
     case 3:
-      dark_mode_on_ = !dark_mode_on_;
       if (DarkLightModeControllerImpl* controller =
               DarkLightModeControllerImpl::Get()) {
         controller->ToggleColorMode();
-        dark_mode_on_ = controller->IsDarkModeEnabled();
       }
+      RefreshPlatformState();
       break;
     case 4:
       // Settings is an action tile, not a toggle.

@@ -4,6 +4,7 @@
 
 #include "ash/system/top_bar/top_bar_widget.h"
 
+#include <algorithm>
 #include <memory>
 #include <string>
 #include <utility>
@@ -12,6 +13,7 @@
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/kibaos_theme.h"
+#include "ash/system/power/power_status.h"
 #include "ash/system/top_bar/control_center_bubble.h"
 #include "ash/wm/work_area_insets.h"
 #include "base/check.h"
@@ -143,20 +145,29 @@ void DrawBatteryIcon(gfx::Canvas* canvas,
 // The island contents. One custom-painted view keeps the pill, the blue dot,
 // the clock and the status icons aligned on the pixel grid.
 class TopBarView : public views::AccessiblePaneView,
-                   public views::WidgetDelegate {
+                   public views::WidgetDelegate,
+                   public PowerStatus::Observer {
  public:
   explicit TopBarView(base::RepeatingClosure on_click)
       : on_click_(std::move(on_click)) {
     SetOwnedByWidget(OwnedByWidgetPassKey());
     SetPreferredSize(gfx::Size(kIslandWidth, kIslandHeight));
     SetAccessibleName(u"KibaOS dynamic island");
+    battery_percent_ = GetBatteryPercent();
+    if (PowerStatus::IsInitialized()) {
+      PowerStatus::Get()->AddObserver(this);
+    }
     UpdateClock();
     ScheduleClockUpdate();
   }
 
   TopBarView(const TopBarView&) = delete;
   TopBarView& operator=(const TopBarView&) = delete;
-  ~TopBarView() override = default;
+  ~TopBarView() override {
+    if (PowerStatus::IsInitialized()) {
+      PowerStatus::Get()->RemoveObserver(this);
+    }
+  }
 
   // views::WidgetDelegate. The view is its own contents view.
   views::View* GetContentsView() override { return this; }
@@ -222,8 +233,27 @@ class TopBarView : public views::AccessiblePaneView,
     // Wi-Fi and battery.
     DrawWifiIcon(canvas, gfx::PointF(158.0f, height() / 2.0f - 1.0f), 1.0f,
                  kibaos::kMockupText);
-    DrawBatteryIcon(canvas, gfx::PointF(188.0f, height() / 2.0f), 0.78f,
-                    kibaos::kMockupText);
+    DrawBatteryIcon(canvas, gfx::PointF(188.0f, height() / 2.0f),
+                    battery_percent_, kibaos::kMockupText);
+  }
+
+  static float GetBatteryPercent() {
+    if (!PowerStatus::IsInitialized() ||
+        !PowerStatus::Get()->IsBatteryPresent()) {
+      return 0.0f;
+    }
+    return std::clamp(
+        static_cast<float>(PowerStatus::Get()->GetBatteryPercent() / 100.0),
+        0.0f, 1.0f);
+  }
+
+  void OnPowerStatusChanged() override {
+    const float next_percent = GetBatteryPercent();
+    if (next_percent == battery_percent_) {
+      return;
+    }
+    battery_percent_ = next_percent;
+    SchedulePaint();
   }
 
   void UpdateClock() {
@@ -244,6 +274,7 @@ class TopBarView : public views::AccessiblePaneView,
 
   base::RepeatingClosure on_click_;
   std::u16string clock_;
+  float battery_percent_ = 0.0f;
   bool pressed_ = false;
   base::OneShotTimer clock_timer_;
 };

@@ -8,8 +8,14 @@
 #include <string>
 
 #include "ash/ash_export.h"
+#include "ash/system/power/power_status.h"
 #include "base/timer/timer.h"
+#include "chromeos/ash/components/network/network_state_handler_observer.h"
+#include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom.h"
+#include "mojo/public/cpp/bindings/receiver.h"
+#include "mojo/public/cpp/bindings/remote.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/message_center/message_center_observer.h"
 #include "ui/views/view.h"
 
 namespace gfx {
@@ -30,7 +36,12 @@ namespace ash {
 //   - a footer with battery, network and date/time.
 // The panel is drawn in one custom-painted view so the geometry, blue glass
 // and white line icons stay exactly on the mockup grid.
-class ASH_EXPORT ControlCenterView : public views::View {
+class ASH_EXPORT ControlCenterView
+    : public views::View,
+      public PowerStatus::Observer,
+      public message_center::MessageCenterObserver,
+      public NetworkStateHandlerObserver,
+      public bluetooth_config::mojom::SystemPropertiesObserver {
  public:
   ControlCenterView();
   ControlCenterView(const ControlCenterView&) = delete;
@@ -50,24 +61,59 @@ class ASH_EXPORT ControlCenterView : public views::View {
 
   void OnMinuteTimer();
   void UpdateFooterClock();
+  void UpdateFooterBattery();
+  void UpdateFooterNetwork();
+  void UpdateWiFiState();
+  void UpdateDndState();
+  void UpdateDarkModeState();
+  void RefreshPlatformState();
 
   // Sets one slider from a local x coordinate and notifies the platform.
   void SetSliderFromX(DragTarget target, int x, bool notify_platform);
   void ApplyBrightness();
   void ApplyVolume();
+  void SetWiFiEnabled(bool enabled);
+  void SetBluetoothEnabled(bool enabled);
   void ToggleTile(int index);
 
-  bool wifi_on_ = true;
+  // PowerStatus::Observer:
+  void OnPowerStatusChanged() override;
+
+  // message_center::MessageCenterObserver:
+  void OnQuietModeChanged(bool in_quiet_mode) override;
+
+  // NetworkStateHandlerObserver:
+  void NetworkListChanged() override;
+  void DeviceListChanged() override;
+  void DefaultNetworkChanged(const NetworkState* network) override;
+  void NetworkConnectionStateChanged(const NetworkState* network) override;
+  void OnShuttingDown() override;
+
+  // bluetooth_config::mojom::SystemPropertiesObserver:
+  void OnPropertiesUpdated(
+      bluetooth_config::mojom::BluetoothSystemPropertiesPtr properties) override;
+
+  bool wifi_on_ = false;
   bool bluetooth_on_ = false;
+  bool bluetooth_modifiable_ = false;
   bool dnd_on_ = false;
   bool dark_mode_on_ = false;
   bool playing_ = false;
+  bool observing_network_ = false;
 
   double brightness_ = 0.70;
   double volume_ = 0.80;
 
   DragTarget dragging_ = DragTarget::kNone;
   std::u16string footer_clock_;
+  std::u16string footer_battery_;
+  std::u16string footer_network_;
+  bluetooth_config::mojom::BluetoothSystemState bluetooth_state_ =
+      bluetooth_config::mojom::BluetoothSystemState::kUnavailable;
+  mojo::Remote<bluetooth_config::mojom::CrosBluetoothConfig>
+      bluetooth_config_remote_;
+  mojo::Receiver<bluetooth_config::mojom::SystemPropertiesObserver>
+      bluetooth_properties_observer_{this};
   base::RepeatingTimer minute_timer_;
 };
 

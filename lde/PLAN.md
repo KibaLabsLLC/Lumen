@@ -3065,3 +3065,38 @@ LDE its own product and give a Wayland path to test on.
   session, which candidate command exists on the KibaOS image, whether each
   launched app opens a Wayland window, app startup errors after launch, and
   the Files D-Bus FileManager1 service.
+
+- Real Quick Settings state and actions:
+  - `ash/system/top_bar/control_center_view.{h,cc}` observes `PowerStatus`,
+    `NetworkStateHandler`, `message_center::MessageCenter` and
+    `CrosBluetoothConfig`. The footer battery text and network label use the
+    real battery percentage and default-network connection state; the Wi-Fi,
+    Bluetooth, Do Not Disturb and Dark Mode tiles use real state. Wi-Fi calls
+    `TechnologyStateController::SetTechnologiesEnabled`, Bluetooth calls
+    `SetBluetoothEnabledState`, Do Not Disturb calls `SetQuietMode`, and Dark
+    Mode keeps `ToggleColorMode`. All tile, slider, media and footer geometry,
+    colours, fonts and icons stay on the mockup grid.
+  - `ash/system/top_bar/top_bar_widget.cc` draws the island battery fill from
+    `PowerStatus` and updates when the power status changes.
+  - `lumen/ash_shell_init.cc` starts the Floss or BlueZ D-Bus manager that
+    `device::BluetoothAdapterFactory` selects, passes local state to
+    `bluetooth_config::SetPrefs`, and stops the config service, adapter and
+    manager in shutdown order. `lumen/kibaos_prefs.cc` registers the Bluetooth
+    power and device-nickname local-state prefs. `lumen/BUILD.gn` adds the
+    matching dependencies; `README.md` notes the live tiles and footer.
+
+  **Checked:** `git diff --check`; `tools/lumen/testonly_sweep.py //lumen:lde`
+  (no production-to-test-only edge in the closure); read the edited sources
+  against the tree declarations (`PowerStatus::Observer`,
+  `NetworkStateHandlerObserver`, `MessageCenterObserver`,
+  `SystemPropertiesObserver`, `TechnologyStateController`,
+  `CrosBluetoothConfig`, `FlossDBusManager`, `BluezDBusManager`,
+  `BluetoothAdapterFactory` and the Bluetooth pref registration helpers).
+  Confirmed the fixed `78%` footer string and `0.78f` island fill are gone;
+  no paint geometry or colour constants changed.
+
+  **Not checked:** no real `gn`/`ninja`/clang compile, link or runtime run.
+  Not observed: footer battery and network text changes in a real Ash session,
+  Wi-Fi/Bluetooth/DND tile click results, Bluetooth backend startup and
+  shutdown on the KibaOS machine, and the live footer text fitting the existing
+  text rectangles.

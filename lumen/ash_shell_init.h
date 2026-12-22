@@ -102,6 +102,10 @@ class AshShellInit {
   // True when powerd answered on the system bus. A bus without it is not a
   // ChromeOS platform bus, so Ash's own clients stay fake there too.
   bool platform_clients_available_ = false;
+  // Which D-Bus backend backs device::BluetoothAdapterFactory, so Shutdown
+  // stops the same one after the adapter is shut down.
+  enum class BluetoothBackend { kNone, kBluez, kFloss };
+  BluetoothBackend bluetooth_backend_ = BluetoothBackend::kNone;
 
   // The desktop widgets on the wallpaper container, live for as long as the
   // shell is.

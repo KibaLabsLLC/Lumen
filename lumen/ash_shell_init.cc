@@ -38,10 +38,15 @@
 #include "chromeos/ash/components/dbus/session_manager/session_manager_client.h"
 #include "chromeos/ash/components/dbus/shill/shill_clients.h"
 #include "chromeos/ash/components/network/network_handler.h"
+#include "chromeos/ash/services/bluetooth_config/in_process_instance.h"
 #include "chromeos/dbus/power/power_manager_client.h"
 #include "chromeos/dbus/power/power_policy_controller.h"
 #include "components/prefs/pref_service.h"
 #include "dbus/bus.h"
+#include "device/bluetooth/bluetooth_adapter_factory.h"
+#include "device/bluetooth/dbus/bluez_dbus_manager.h"
+#include "device/bluetooth/floss/floss_dbus_manager.h"
+#include "device/bluetooth/floss/floss_features.h"
 #include "lumen/kibaos_assistant.h"
 #include "lumen/kibaos_prefs.h"
 #include "lumen/kibaos_shell_glue.h"
@@ -589,6 +594,29 @@ bool AshShellInit::InitPlatform() {
   }
   dbus_clients_initialised_ = true;
 
+  // Bluetooth: device::BluetoothAdapter::CreateAdapter chooses Floss or BlueZ
+  // from the same feature, and either backend must have its D-Bus manager up
+  // before Shell creates BluetoothStateCache and the Bluetooth config service
+  // asks for the adapter. Without a system bus the backend uses its fakes, as
+  // the other platform clients do.
+  if (floss::features::IsFlossEnabled()) {
+    if (dbus_bus_) {
+      floss::FlossDBusManager::Initialize(dbus_bus_.get());
+    } else {
+      floss::FlossDBusManager::InitializeFake();
+    }
+    bluetooth_backend_ = BluetoothBackend::kFloss;
+  } else {
+    if (dbus_bus_) {
+      bluez::BluezDBusManager::Initialize(dbus_bus_.get());
+    } else {
+      bluez::BluezDBusManager::InitializeFake();
+    }
+    bluetooth_backend_ = BluetoothBackend::kBluez;
+  }
+  ash::bluetooth_config::SetPrefs(/*logged_in_profile_prefs=*/nullptr,
+                                  local_state_.get());
+
   LOG(INFO) << "Platform clients ready.";
   return true;
 }
@@ -861,7 +889,8 @@ void AshShellInit::Shutdown() {
       wayland_windows_ || widgets_ || assistant_ ||
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
       run_loop_ || signal_handling_installed_ || glue_ != nullptr ||
-      owns_display_ || platform_clients_available_;
+      owns_display_ || platform_clients_available_ ||
+      bluetooth_backend_ != BluetoothBackend::kNone;
   if (!has_state) {
     return;
   }
@@ -925,6 +954,18 @@ void AshShellInit::Shutdown() {
     }
     chromeos::PowerManagerClient::Shutdown();
     dbus_clients_initialised_ = false;
+  }
+  if (bluetooth_backend_ != BluetoothBackend::kNone) {
+    // Stop the Bluetooth config service and the adapter while its D-Bus
+    // manager is still alive; then stop the manager itself.
+    ash::bluetooth_config::Shutdown();
+    device::BluetoothAdapterFactory::Shutdown();
+    if (bluetooth_backend_ == BluetoothBackend::kFloss) {
+      floss::FlossDBusManager::Shutdown();
+    } else {
+      bluez::BluezDBusManager::Shutdown();
+    }
+    bluetooth_backend_ = BluetoothBackend::kNone;
   }
   if (dbus_bus_) {
     // Last, because the client destructors above unregister their objects and

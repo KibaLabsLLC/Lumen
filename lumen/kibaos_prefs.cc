@@ -10,6 +10,8 @@
 #include "ash/public/cpp/ash_prefs.h"
 #include "base/memory/scoped_refptr.h"
 #include "chromeos/ash/components/audio/audio_devices_pref_handler_impl.h"
+#include "chromeos/ash/services/bluetooth_config/bluetooth_power_controller_impl.h"
+#include "chromeos/ash/services/bluetooth_config/device_name_manager_impl.h"
 #include "components/prefs/in_memory_pref_store.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
@@ -24,6 +26,13 @@ std::unique_ptr<PrefService> CreateLocalState() {
   // Chrome registers them from its browser prefs, and the shell now owns the
   // handler that reads them.
   ash::AudioDevicesPrefHandlerImpl::RegisterPrefs(registry.get());
+  // The Bluetooth config service stores the adapter power state and device
+  // nicknames in local state. Chrome registered these in its browser process;
+  // Lumen owns local state now and Bluetooth toggles need them registered.
+  ash::bluetooth_config::BluetoothPowerControllerImpl::RegisterLocalStatePrefs(
+      registry.get());
+  ash::bluetooth_config::DeviceNameManagerImpl::RegisterLocalStatePrefs(
+      registry.get());
 
   PrefServiceFactory factory;
   factory.set_user_prefs(base::MakeRefCounted<InMemoryPrefStore>());
