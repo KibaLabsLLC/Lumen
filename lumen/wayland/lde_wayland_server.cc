@@ -232,11 +232,14 @@ class LdeWaylandServer::Server {
   void OnPointerButton(uint32_t button, bool pressed);
   void OnPointerAxis(uint32_t axis, double value);
   void OnKey(uint32_t key, bool pressed);
-  void OnTouchDown(int32_t id, double x, double y);
-  void OnTouchMotion(int32_t id, double x, double y);
-  void OnTouchUp(int32_t id);
+  void OnTouchDown(int device, int32_t id, double x, double y);
+  void OnTouchMotion(int device, int32_t id, double x, double y);
+  void OnTouchUp(int device, int32_t id);
   void OnTouchFrame();
-  void OnTouchCancel();
+  void OnTouchCancel(int device);
+  void MapTouchscreensToOutputs();
+  int FindOutputForOutputName(const std::string& name) const;
+  gfx::Rect TouchAreaForDevice(int device) const;
 
   // wl_pointer.set_cursor. |hotspot_x| and |hotspot_y| are surface-local
   // coordinates on |surface_resource|; a null surface hides the cursor until
@@ -441,6 +444,10 @@ class LdeWaylandServer::Server {
   bool touch_pointer_emulation_ = false;
   int32_t touch_pointer_contact_ = -1;
   bool touch_pointer_button_sent_ = false;
+  // Output index for each input device index; -1 means the first output.
+  std::vector<int> touchscreen_outputs_;
+  // Input device index that owns each active contact id.
+  std::map<int32_t, int> touch_contact_devices_;
 
   std::string keymap_text_;
   xkb_state* xkb_state_ = nullptr;
@@ -466,6 +473,8 @@ struct LdeOutput {
   gfx::Rect rect;
   int32_t refresh_milli_hz = 60000;
   std::string name;
+  // DRM connector name (e.g. "HDMI-A-1") for matching udev WL_OUTPUT values.
+  std::string connector_name;
   wl_global* global = nullptr;
   // True when this output needs a new frame composed and presented.
   bool dirty = true;
@@ -2163,7 +2172,8 @@ bool LdeWaylandServer::Server::Start(
   // the bounding box of all of them.
   desktop_size_ = gfx::Size();
   auto add_output = [this](const gfx::Point& origin, const gfx::Size& size,
-                           int32_t refresh_milli_hz, const std::string& name) {
+                           int32_t refresh_milli_hz, const std::string& name,
+                           const std::string& connector_name) {
     auto output = std::make_unique<LdeOutput>();
     output->server = this;
     output->index = outputs_.size();
@@ -2172,6 +2182,7 @@ bool LdeWaylandServer::Server::Start(
         refresh_milli_hz > 0 ? refresh_milli_hz : kOutputRefreshMilliHz;
     output->name =
         name.empty() ? "LDE-" + std::to_string(output->index + 1) : name;
+    output->connector_name = connector_name;
     output->dirty = true;
     desktop_size_ = gfx::Size(
         std::max(desktop_size_.width(), output->rect.right()),
@@ -2182,19 +2193,20 @@ bool LdeWaylandServer::Server::Start(
     for (size_t i = 0; i < drm_->output_count(); ++i) {
       const LdeDrmOutput::Output& output = drm_->output(i);
       add_output(output.origin, output.size, output.refresh_milli_hz,
-                 output.name);
+                 output.name, output.connector_name);
     }
   } else {
     for (const LdeWaylandServer::OutputInfo& info : output_list) {
       if (info.size.IsEmpty()) {
         continue;
       }
-      add_output(info.origin, info.size, info.refresh_milli_hz, info.name);
+      add_output(info.origin, info.size, info.refresh_milli_hz, info.name,
+                 std::string());
     }
   }
   if (outputs_.empty()) {
     add_output(gfx::Point(), gfx::Size(1280, 800), kOutputRefreshMilliHz,
-               "LDE-1");
+               "LDE-1", std::string());
   }
   background_surfaces_.assign(outputs_.size(), nullptr);
 
@@ -2318,6 +2330,7 @@ bool LdeWaylandServer::Server::Start(
     callbacks.on_touch_cancel =
         base::BindRepeating(&Server::OnTouchCancel, base::Unretained(this));
     if (input_->Start(std::move(callbacks))) {
+      MapTouchscreensToOutputs();
       for (int fd : input_->fds()) {
         wl_event_source* source = wl_event_loop_add_fd(
             event_loop, fd, WL_EVENT_READABLE, &Server::OnInputEvent, this);
@@ -2429,6 +2442,8 @@ void LdeWaylandServer::Server::Shutdown() {
   touch_pointer_emulation_ = false;
   touch_pointer_contact_ = -1;
   touch_pointer_button_sent_ = false;
+  touch_contact_devices_.clear();
+  touchscreen_outputs_.clear();
   popup_grab_id_ = 0;
   grab_surface_id_ = 0;
   grab_resize_ = false;
@@ -4823,20 +4838,81 @@ void LdeWaylandServer::Server::ClearTouchSequence() {
   touch_surface_ = nullptr;
   touch_frame_clients_.clear();
   touch_ids_.clear();
+  touch_contact_devices_.clear();
   touch_pointer_emulation_ = false;
   touch_pointer_contact_ = -1;
   touch_pointer_button_sent_ = false;
 }
 
-void LdeWaylandServer::Server::OnTouchDown(int32_t id, double nx, double ny) {
+int LdeWaylandServer::Server::FindOutputForOutputName(
+    const std::string& output_name) const {
+  if (output_name.empty()) {
+    return -1;
+  }
+  for (size_t i = 0; i < outputs_.size(); ++i) {
+    if (outputs_[i]->connector_name == output_name ||
+        outputs_[i]->name == output_name) {
+      return static_cast<int>(i);
+    }
+  }
+  return -1;
+}
+
+void LdeWaylandServer::Server::MapTouchscreensToOutputs() {
+  touchscreen_outputs_.clear();
+  if (!input_) {
+    return;
+  }
+  touchscreen_outputs_.assign(input_->device_count(), -1);
+  for (const LdeInput::TouchscreenInfo& touchscreen :
+       input_->touchscreens()) {
+    if (touchscreen.device < 0 ||
+        static_cast<size_t>(touchscreen.device) >= touchscreen_outputs_.size()) {
+      continue;
+    }
+    const int output_index = FindOutputForOutputName(touchscreen.output_name);
+    if (output_index >= 0) {
+      touchscreen_outputs_[touchscreen.device] = output_index;
+      const std::string connector = outputs_[output_index]->connector_name;
+      LOG(INFO) << "Touchscreen " << touchscreen.name << " maps to output "
+                << outputs_[output_index]->name
+                << (connector.empty() ? std::string() : " (" + connector + ")")
+                << ".";
+    } else if (!touchscreen.output_name.empty()) {
+      LOG(WARNING) << "Touchscreen " << touchscreen.name
+                   << " names unknown output \"" << touchscreen.output_name
+                   << "\"; touch maps to output " << outputs_[0]->name << ".";
+    } else if (outputs_.size() > 1) {
+      LOG(WARNING) << "Touchscreen " << touchscreen.name
+                   << " has no udev WL_OUTPUT property; touch maps to output "
+                   << outputs_[0]->name << ".";
+    }
+  }
+}
+
+gfx::Rect LdeWaylandServer::Server::TouchAreaForDevice(int device) const {
+  if (outputs_.empty()) {
+    return gfx::Rect(gfx::Point(), desktop_size_);
+  }
+  if (device >= 0 &&
+      static_cast<size_t>(device) < touchscreen_outputs_.size()) {
+    const int output_index = touchscreen_outputs_[device];
+    if (output_index >= 0 &&
+        static_cast<size_t>(output_index) < outputs_.size()) {
+      return outputs_[output_index]->rect;
+    }
+  }
+  return outputs_[0]->rect;
+}
+
+void LdeWaylandServer::Server::OnTouchDown(int device,
+                                           int32_t id,
+                                           double nx,
+                                           double ny) {
   if (shutting_down_ || !display_ || !input_) {
     return;
   }
-  // No udev touch-device mapping exists yet, so a touchscreen maps to the
-  // first output instead of stretching over the whole multi-output desktop.
-  const gfx::Rect touch_area = outputs_.empty()
-                                   ? gfx::Rect(gfx::Point(), desktop_size_)
-                                   : outputs_[0]->rect;
+  const gfx::Rect touch_area = TouchAreaForDevice(device);
   const double x =
       touch_area.x() +
       std::clamp(nx, 0.0, 1.0) * std::max(0, touch_area.width() - 1);
@@ -4845,6 +4921,7 @@ void LdeWaylandServer::Server::OnTouchDown(int32_t id, double nx, double ny) {
       std::clamp(ny, 0.0, 1.0) * std::max(0, touch_area.height() - 1);
   if (!touch_surface_ && !touch_pointer_emulation_) {
     touch_ids_.clear();
+    touch_contact_devices_.clear();
     touch_pointer_contact_ = -1;
     touch_pointer_button_sent_ = false;
     // A server-drawn title bar is compositor UI, not client surface: a touch
@@ -4868,6 +4945,7 @@ void LdeWaylandServer::Server::OnTouchDown(int32_t id, double nx, double ny) {
       touch_pointer_emulation_ = true;
       touch_pointer_contact_ = id;
       touch_ids_.insert(id);
+      touch_contact_devices_[id] = device;
       pointer_x_ = x;
       pointer_y_ = y;
       ApplyPointerPosition();
@@ -4885,6 +4963,7 @@ void LdeWaylandServer::Server::OnTouchDown(int32_t id, double nx, double ny) {
     touch_surface_ = target;
     touch_pointer_emulation_ = !ClientHasTouchResource(target->client);
     touch_ids_.insert(id);
+    touch_contact_devices_[id] = device;
     if (touch_pointer_emulation_) {
       // The app has no touch object: move the pointer there and send a left
       // press so existing UI still reacts to the touchscreen.
@@ -4908,19 +4987,23 @@ void LdeWaylandServer::Server::OnTouchDown(int32_t id, double nx, double ny) {
     return;
   }
   touch_ids_.insert(id);
+  touch_contact_devices_[id] = device;
   SendTouchDown(touch_surface_, id, x, y);
 }
 
-void LdeWaylandServer::Server::OnTouchMotion(int32_t id,
+void LdeWaylandServer::Server::OnTouchMotion(int device,
+                                             int32_t id,
                                              double nx,
                                              double ny) {
   if (shutting_down_ || !display_ || !input_ ||
       touch_ids_.find(id) == touch_ids_.end()) {
     return;
   }
-  const gfx::Rect touch_area = outputs_.empty()
-                                   ? gfx::Rect(gfx::Point(), desktop_size_)
-                                   : outputs_[0]->rect;
+  const auto contact = touch_contact_devices_.find(id);
+  if (contact == touch_contact_devices_.end() || contact->second != device) {
+    return;
+  }
+  const gfx::Rect touch_area = TouchAreaForDevice(device);
   const double x =
       touch_area.x() +
       std::clamp(nx, 0.0, 1.0) * std::max(0, touch_area.width() - 1);
@@ -4941,11 +5024,16 @@ void LdeWaylandServer::Server::OnTouchMotion(int32_t id,
   }
 }
 
-void LdeWaylandServer::Server::OnTouchUp(int32_t id) {
+void LdeWaylandServer::Server::OnTouchUp(int device, int32_t id) {
   if (shutting_down_ || !display_ ||
       touch_ids_.find(id) == touch_ids_.end()) {
     return;
   }
+  const auto contact = touch_contact_devices_.find(id);
+  if (contact == touch_contact_devices_.end() || contact->second != device) {
+    return;
+  }
+  touch_contact_devices_.erase(contact);
   touch_ids_.erase(id);
   if (touch_pointer_emulation_) {
     if (id == touch_pointer_contact_) {
@@ -4978,7 +5066,18 @@ void LdeWaylandServer::Server::OnTouchFrame() {
   }
 }
 
-void LdeWaylandServer::Server::OnTouchCancel() {
+void LdeWaylandServer::Server::OnTouchCancel(int device) {
+  bool device_has_contact = false;
+  for (int32_t id : touch_ids_) {
+    const auto contact = touch_contact_devices_.find(id);
+    if (contact != touch_contact_devices_.end() && contact->second == device) {
+      device_has_contact = true;
+      break;
+    }
+  }
+  if (!device_has_contact) {
+    return;
+  }
   if (!shutting_down_ && display_) {
     const bool was_emulated = touch_pointer_emulation_;
     const int32_t pointer_id = touch_pointer_contact_;

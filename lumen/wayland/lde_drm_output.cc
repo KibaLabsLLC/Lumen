@@ -34,6 +34,49 @@ bool IsUsableMode(const drmModeModeInfo& mode) {
   return mode.hdisplay > 0 && mode.vdisplay > 0;
 }
 
+// DRM connector type prefix used by the kernel connector names (e.g. HDMI-A-1,
+// eDP-1, DP-2). Matches the names udev rules put in WL_OUTPUT.
+const char* ConnectorTypeName(uint32_t connector_type) {
+  switch (connector_type) {
+    case DRM_MODE_CONNECTOR_VGA:
+      return "VGA";
+    case DRM_MODE_CONNECTOR_DVII:
+      return "DVI-I";
+    case DRM_MODE_CONNECTOR_DVID:
+      return "DVI-D";
+    case DRM_MODE_CONNECTOR_DVIA:
+      return "DVI-A";
+    case DRM_MODE_CONNECTOR_Composite:
+      return "Composite";
+    case DRM_MODE_CONNECTOR_SVIDEO:
+      return "SVIDEO";
+    case DRM_MODE_CONNECTOR_LVDS:
+      return "LVDS";
+    case DRM_MODE_CONNECTOR_Component:
+      return "Component";
+    case DRM_MODE_CONNECTOR_9PinDIN:
+      return "9PinDIN";
+    case DRM_MODE_CONNECTOR_DisplayPort:
+      return "DP";
+    case DRM_MODE_CONNECTOR_HDMIA:
+      return "HDMI-A";
+    case DRM_MODE_CONNECTOR_HDMIB:
+      return "HDMI-B";
+    case DRM_MODE_CONNECTOR_TV:
+      return "TV";
+    case DRM_MODE_CONNECTOR_eDP:
+      return "eDP";
+    case DRM_MODE_CONNECTOR_VIRTUAL:
+      return "Virtual";
+    case DRM_MODE_CONNECTOR_DSI:
+      return "DSI";
+    case DRM_MODE_CONNECTOR_DPI:
+      return "DPI";
+    default:
+      return "Unknown";
+  }
+}
+
 // Finds the index of |crtc_id| in resources->crtcs, or false when it is not a
 // CRTC of this device.
 bool FindCrtcIndex(const drmModeRes* resources,
@@ -218,6 +261,8 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
   struct Plan {
     uint32_t connector_id = 0;
     uint32_t crtc_id = 0;
+    uint32_t connector_type = 0;
+    uint32_t connector_type_id = 0;
     drmModeModeInfo mode = {};
   };
   std::vector<Plan> plans;
@@ -265,6 +310,8 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
       Plan plan;
       plan.connector_id = connector->connector_id;
       plan.crtc_id = crtc_id;
+      plan.connector_type = connector->connector_type;
+      plan.connector_type_id = connector->connector_type_id;
       plan.mode = *chosen;
       plans.push_back(plan);
     }
@@ -293,6 +340,9 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
     state.info.refresh_milli_hz = RefreshMilliHzForMode(plan.mode);
     state.info.origin = gfx::Point(x_offset, 0);
     state.info.name = "LDE-" + std::to_string(started.size() + 1);
+    state.info.connector_name =
+        std::string(ConnectorTypeName(plan.connector_type)) + "-" +
+        std::to_string(plan.connector_type_id);
 
     const uint32_t width = static_cast<uint32_t>(state.info.size.width());
     const uint32_t height = static_cast<uint32_t>(state.info.size.height());
@@ -321,7 +371,8 @@ bool LdeDrmOutput::TryDevice(int fd, const std::string& path) {
     state.flip_completed = false;
     state.flip_failure_logged = false;
     LOG(INFO) << "DRM/KMS output " << path << " CRTC " << state.info.crtc_id
-              << " connector " << state.info.connector_id << ": "
+              << " connector " << state.info.connector_id << " ("
+              << state.info.connector_name << "): "
               << state.info.size.width() << "x" << state.info.size.height()
               << " at " << state.info.refresh_milli_hz << " mHz, at "
               << state.info.origin.x() << "," << state.info.origin.y() << ".";

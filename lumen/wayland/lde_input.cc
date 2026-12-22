@@ -8,6 +8,8 @@
 #include <fcntl.h>
 #include <linux/input.h>
 #include <sys/ioctl.h>
+#include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -52,6 +54,64 @@ bool IsPointerButton(uint32_t code) {
 // pointers and other devices.
 bool IsKeyCode(uint32_t code) {
   return code > KEY_RESERVED && code < BTN_MISC;
+}
+
+// Reads the udev WL_OUTPUT property for the evdev node behind |fd|. udev
+// stores the properties of char device 13:<minor> as E:KEY=value lines in
+// /run/udev/data/c13:<minor>; WL_OUTPUT names the output the touchscreen is
+// attached to (e.g. HDMI-A-1), the same property libinput exposes through
+// libinput_device_get_output_name(). Returns an empty string when udev did
+// not set the property or its database is not readable.
+std::string ReadUdevOutputName(int fd) {
+  struct stat st = {};
+  if (fstat(fd, &st) != 0 || !S_ISCHR(st.st_mode)) {
+    return std::string();
+  }
+  const std::string db_path = "/run/udev/data/c" +
+                              std::to_string(major(st.st_rdev)) + ":" +
+                              std::to_string(minor(st.st_rdev));
+  const int db_fd = open(db_path.c_str(), O_RDONLY | O_CLOEXEC);
+  if (db_fd < 0) {
+    return std::string();
+  }
+  std::string data;
+  char buffer[4096];
+  for (;;) {
+    const ssize_t bytes = read(db_fd, buffer, sizeof(buffer));
+    if (bytes > 0) {
+      data.append(buffer, static_cast<size_t>(bytes));
+      if (data.size() >= (1u << 20)) {
+        break;
+      }
+      continue;
+    }
+    if (bytes < 0 && errno == EINTR) {
+      continue;
+    }
+    break;
+  }
+  close(db_fd);
+
+  constexpr char kPrefix[] = "E:WL_OUTPUT=";
+  constexpr size_t kPrefixLength = sizeof(kPrefix) - 1;
+  size_t line_start = 0;
+  while (line_start < data.size()) {
+    size_t line_end = data.find('\n', line_start);
+    if (line_end == std::string::npos) {
+      line_end = data.size();
+    }
+    if (line_end - line_start >= kPrefixLength &&
+        data.compare(line_start, kPrefixLength, kPrefix) == 0) {
+      std::string output = data.substr(line_start + kPrefixLength,
+                                       line_end - line_start - kPrefixLength);
+      if (!output.empty() && output.back() == '\r') {
+        output.pop_back();
+      }
+      return output;
+    }
+    line_start = line_end + 1;
+  }
+  return std::string();
 }
 
 }  // namespace
@@ -165,6 +225,7 @@ bool LdeInput::Start(Callbacks callbacks) {
 
     Device device;
     device.fd = fd;
+    device.index = static_cast<int>(devices_.size());
     device.name = device_name;
     device.keyboard = keyboard;
     device.pointer = pointer;
@@ -174,6 +235,7 @@ bool LdeInput::Start(Callbacks callbacks) {
     // touchpad or touchscreen without them falls back to BTN_TOUCH and slot 0.
     device.has_mt = has_mt_xy && TestBit(abs_bits, ABS_MT_TRACKING_ID);
     if (touchscreen) {
+      device.output_name = ReadUdevOutputName(fd);
       const int x_code = has_mt_xy ? ABS_MT_POSITION_X : ABS_X;
       const int y_code = has_mt_xy ? ABS_MT_POSITION_Y : ABS_Y;
       auto read_range = [&](int code, int32_t* minimum, int32_t* maximum) {
@@ -205,6 +267,13 @@ bool LdeInput::Start(Callbacks callbacks) {
     device.hi_res_horizontal =
         has_rel && TestBit(rel_bits, REL_HWHEEL_HI_RES);
 #endif
+    if (touchscreen) {
+      TouchscreenInfo info;
+      info.device = device.index;
+      info.name = device_name;
+      info.output_name = device.output_name;
+      touchscreens_.push_back(std::move(info));
+    }
     devices_.push_back(std::move(device));
     fds_.push_back(fd);
     UpdateCapabilities();
@@ -212,7 +281,10 @@ bool LdeInput::Start(Callbacks callbacks) {
               << (keyboard ? " (keyboard)" : "")
               << (pointer && !touchpad ? " (pointer)" : "")
               << (touchpad ? " (touchpad)" : "")
-              << (touchscreen ? " (touchscreen)" : "");
+              << (touchscreen ? " (touchscreen)" : "")
+              << (touchscreen && !touchscreens_.back().output_name.empty()
+                      ? " on output " + touchscreens_.back().output_name
+                      : "");
   }
   closedir(dir);
 
@@ -232,6 +304,7 @@ void LdeInput::Stop() {
     }
   }
   devices_.clear();
+  touchscreens_.clear();
   fds_.clear();
   callbacks_ = Callbacks();
   has_keyboard_ = false;
@@ -298,7 +371,7 @@ void LdeInput::CancelTouch(Device* device) {
     }
   }
   if (had_contacts && !callbacks_.on_touch_cancel.is_null()) {
-    callbacks_.on_touch_cancel.Run();
+    callbacks_.on_touch_cancel.Run(device->index);
   }
   ResetTouchState(device);
 }
@@ -393,7 +466,7 @@ void LdeInput::ProcessTouchscreenFrame(Device* device) {
     }
     if (!slot.active || slot.tracking_id != slot.reported_id) {
       if (!callbacks_.on_touch_up.is_null()) {
-        callbacks_.on_touch_up.Run(slot.reported_id);
+        callbacks_.on_touch_up.Run(device->index, slot.reported_id);
       }
       slot.reported = false;
       slot.reported_id = -1;
@@ -415,14 +488,14 @@ void LdeInput::ProcessTouchscreenFrame(Device* device) {
       slot.reported_x = slot.x;
       slot.reported_y = slot.y;
       if (!callbacks_.on_touch_down.is_null()) {
-        callbacks_.on_touch_down.Run(slot.tracking_id, x, y);
+        callbacks_.on_touch_down.Run(device->index, slot.tracking_id, x, y);
       }
       changed = true;
     } else if (slot.x != slot.reported_x || slot.y != slot.reported_y) {
       slot.reported_x = slot.x;
       slot.reported_y = slot.y;
       if (!callbacks_.on_touch_motion.is_null()) {
-        callbacks_.on_touch_motion.Run(slot.tracking_id, x, y);
+        callbacks_.on_touch_motion.Run(device->index, slot.tracking_id, x, y);
       }
       changed = true;
     }

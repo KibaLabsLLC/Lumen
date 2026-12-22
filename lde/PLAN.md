@@ -3242,3 +3242,39 @@ LDE its own product and give a Wayland path to test on.
   off a minimized window and its configure state, a minimized window's frame
   callbacks on DRM hardware, multiple windows of one app cycling in real
   stacking order, and teardown with external windows open.
+
+- Touchscreen output mapping:
+  - `lumen/wayland/lde_input.{h,cc}` adds a `TouchscreenInfo` list (`device`,
+    evdev name and udev `WL_OUTPUT` output name) and a stable device index on
+    every input device. Touch down/motion/up/cancel callbacks carry the
+    touchscreen device index; the input reader reads the touchscreen's udev
+    property from `/run/udev/data/c13:<minor>` (the same `WL_OUTPUT` property
+    libinput uses). Touch classification, MT slots, pointer emulation, cancel
+    on disconnect and SYN_DROPPED handling are unchanged.
+  - `lumen/wayland/lde_drm_output.{h,cc}` records the DRM connector name
+    (`HDMI-A-1`, `eDP-1`, `DP-1`, `DSI-1`, ...) for each output.
+    `lumen/wayland/lde_wayland_server.{h,cc}` carries the connector name on each
+    `LdeOutput`, maps each touchscreen to the output whose connector name or
+    server output name matches its `WL_OUTPUT` value, and falls back to the
+    first output when the property is missing or names no output. Touch
+    down/motion coordinates now use the mapped output rectangle, so titlebar
+    touch-to-click, popup dismissal, pointer emulation and `wl_touch`
+    coordinates all land on the touchscreen's own output. Active contacts
+    record their input device so motion/up/cancel from another device cannot
+    drive them. `README.md` documents the property and fallback.
+
+  **Checked:** `git diff --check`; `tools/lumen/testonly_sweep.py //lumen:lde`
+  (no production-to-test-only edge in the closure); `g++ -std=c++20
+  -fsyntax-only` with `/tmp` stub headers for `lde_input.cc`,
+  `lde_drm_output.cc` and `lde_wayland_server.cc`; read the edited sources
+  against the tree declarations (`LdeInput::Callbacks`, `LdeDrmOutput::Output`,
+  `LdeWaylandServer::OutputInfo`, `Server::OnTouch*`, `Server::Shutdown`,
+  `Server::ClearTouchSequence`, `Server::DestroySurface`,
+  `base::BindRepeating`, `wl_touch` send helpers). Touch geometry and titlebar
+  constants are unchanged.
+
+  **Not checked:** no real `gn`/`ninja`/clang compile, link or runtime run in
+  this workspace. Not observed: reading real `/run/udev/data` entries,
+  touchscreen input on a real DRM output, udev `WL_OUTPUT` rules matching
+  connector or `LDE-N` output names, multi-touchscreen contact isolation, and
+  touch-to-click on a non-first output.

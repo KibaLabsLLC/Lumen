@@ -25,13 +25,25 @@ namespace kibaos {
 // BTN_RIGHT, ...) are pointer buttons. A device with absolute or multitouch
 // axes and no touchpad markers (INPUT_PROP_DIRECT, or no INPUT_PROP_POINTER /
 // INPUT_PROP_BUTTONPAD and no touchpad tool keys) is a touchscreen: its active
-// contacts are forwarded as touch events in normalized desktop coordinates.
-// Other absolute devices (tablets, joysticks) keep the old fallback until a
+// contacts are forwarded as touch events in normalized device coordinates.
+// Each touchscreen carries the output name from its udev WL_OUTPUT property
+// (empty when unset), so the server can map it to an output. Other absolute
+// devices (tablets, joysticks) keep the old fallback until a
 // pointer-acceleration and gesture layer lands. It runs on the server thread;
 // the server polls the device fds on its Wayland event loop and calls
 // ReadEvents() for the readable one.
 class LdeInput {
  public:
+  // One touchscreen device, for the server's device-to-output mapping.
+  struct TouchscreenInfo {
+    // Stable device index passed to the touch callbacks.
+    int device = -1;
+    // evdev device name (EVIOCGNAME), or the event node when unnamed.
+    std::string name;
+    // Output name from the udev WL_OUTPUT property, e.g. "HDMI-A-1". Empty
+    // when the property is not set or the udev database is not readable.
+    std::string output_name;
+  };
   // Wayland's wl_pointer.axis values. The server casts these to wl_pointer axis
   // numbers when it sends the event.
   static constexpr uint32_t kAxisVertical = 0;
@@ -53,18 +65,20 @@ class LdeInput {
     // as another press, because the seat is version 3 and clients wait for the
     // compositor's repeat events.
     base::RepeatingCallback<void(uint32_t key, bool pressed)> on_key;
-    // Touchscreen contacts. |id| is the kernel tracking id (0 for a
-    // single-touch device); |x| and |y| are normalized to [0, 1] on the
-    // device's active area, with (0, 0) at its top-left. Contacts are reported
-    // between down and up, and frame runs once after each SYN_REPORT that
-    // changed a contact. cancel abandons every active contact and is followed
-    // by no more motion or up events for them.
-    base::RepeatingCallback<void(int32_t id, double x, double y)> on_touch_down;
-    base::RepeatingCallback<void(int32_t id, double x, double y)>
+    // Touchscreen contacts. |device| is the TouchscreenInfo::device index of
+    // the touchscreen; |id| is the kernel tracking id (0 for a single-touch
+    // device); |x| and |y| are normalized to [0, 1] on the device's active
+    // area, with (0, 0) at its top-left. Contacts are reported between down
+    // and up, and frame runs once after each SYN_REPORT that changed a
+    // contact. cancel abandons every active contact of |device| and is
+    // followed by no more motion or up events for them.
+    base::RepeatingCallback<void(int device, int32_t id, double x, double y)>
+        on_touch_down;
+    base::RepeatingCallback<void(int device, int32_t id, double x, double y)>
         on_touch_motion;
-    base::RepeatingCallback<void(int32_t id)> on_touch_up;
+    base::RepeatingCallback<void(int device, int32_t id)> on_touch_up;
     base::RepeatingCallback<void()> on_touch_frame;
-    base::RepeatingCallback<void()> on_touch_cancel;
+    base::RepeatingCallback<void(int device)> on_touch_cancel;
   };
 
   LdeInput();
@@ -83,6 +97,10 @@ class LdeInput {
   bool has_pointer() const { return has_pointer_; }
   bool has_touch() const { return has_touch_; }
   const std::vector<int>& fds() const { return fds_; }
+  size_t device_count() const { return devices_.size(); }
+  const std::vector<TouchscreenInfo>& touchscreens() const {
+    return touchscreens_;
+  }
 
   // Drains the readable device |fd| and runs the callbacks for its events.
   void ReadEvents(int fd);
@@ -108,7 +126,11 @@ class LdeInput {
 
   struct Device {
     int fd = -1;
+    // Index in devices_, stable for the lifetime of the started input.
+    int index = -1;
     std::string name;
+    // Output name from the udev WL_OUTPUT property for touchscreens.
+    std::string output_name;
     // What this node is; one device can be both.
     bool keyboard = false;
     bool pointer = false;
@@ -166,6 +188,7 @@ class LdeInput {
 
   Callbacks callbacks_;
   std::vector<Device> devices_;
+  std::vector<TouchscreenInfo> touchscreens_;
   std::vector<int> fds_;
   bool has_keyboard_ = false;
   bool has_pointer_ = false;

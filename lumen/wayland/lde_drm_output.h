@@ -47,6 +47,9 @@ class LdeDrmOutput {
     gfx::Point origin;
     // Name the server reports to clients, e.g. "LDE-1".
     std::string name;
+    // DRM connector name, e.g. "HDMI-A-1", "eDP-1" or "DSI-1". This is the
+    // name udev rules use in WL_OUTPUT to map a touchscreen to this output.
+    std::string connector_name;
   };
 
   LdeDrmOutput();

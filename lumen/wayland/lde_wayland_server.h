@@ -61,7 +61,10 @@ namespace kibaos {
 // Touchscreens and touchpads are read from /dev/input; touch contacts reach
 // the focused client through wl_touch, and a single touch on a client that
 // does not bind touch is mapped to a left pointer click so existing UI still
-// works. A client's wl_pointer.set_cursor surface is copied like any other
+// works. Each touchscreen maps to the output whose DRM connector name (or
+// server output name) matches the udev WL_OUTPUT property of its input
+// device, with the first output as the fallback. A client's
+// wl_pointer.set_cursor surface is copied like any other
 // wl_shm or linear dmabuf surface, drawn in software at its hot spot, and
 // falls back to the server's built-in cursor when no cursor is set or the
 // cursor surface is destroyed. Limits: no wl_data_device drag-and-drop (the
