@@ -292,6 +292,12 @@ FrameViewAsh::FrameViewAsh(views::Widget* widget)
       frame_window->GetProperty(aura::client::kRemoveStandardFrame);
   SetFrameEnabled(!remove_standard_frame);
 
+  // FrameHeader starts inactive. Sync it with the widget here so a window that
+  // is already painted as active gets active title colors and fully opaque
+  // caption buttons; activation changes keep it in sync through the callback
+  // subscription below.
+  header_view_->GetFrameHeader()->SetPaintAsActive(ShouldPaintAsActive());
+
   header_view_->set_context_menu_controller(
       frame_context_menu_controller_.get());
 }
@@ -383,6 +389,9 @@ void FrameViewAsh::SetFrameEnabled(bool enabled) {
   frame_enabled_ = enabled;
   overlay_view_->SetVisible(frame_enabled_);
   header_view_->SetShouldPaintHeader(frame_enabled_);
+  if (kibaos_frame_border_) {
+    kibaos_frame_border_->SetFrameEnabled(frame_enabled_);
+  }
   UpdateWindowRoundedCorners();
   InvalidateLayout();
 }
@@ -479,10 +488,9 @@ views::View::Views FrameViewAsh::GetChildrenInZOrder() {
 
 void FrameViewAsh::Layout(PassKey) {
   LayoutSuperclass<views::FrameView>(this);
-  if (!GetFrameEnabled()) {
-    return;
-  }
   aura::Window* frame_window = widget_->GetNativeWindow();
+  // NonClientTopBorderHeight() is zero while the frame is disabled, so a
+  // disabled frame clears any top inset left from an earlier layout.
   frame_window->SetProperty(aura::client::kTopViewInset,
                             NonClientTopBorderHeight());
 }
@@ -538,6 +546,12 @@ void FrameViewAsh::OnWindowPropertyChanged(aura::Window* window,
     if (header_view_->layer()) {
       header_view_->layer()->SetFillsBoundsOpaquely(fills_bounds_opaquely);
     }
+  } else if (key == chromeos::kFrameRestoreLookKey) {
+    // Dragging a maximized window keeps the maximized state but paints the
+    // restored frame. Refresh the maximize/restore caption button so its icon
+    // and tooltip follow that look change.
+    header_view_->GetFrameHeader()->LayoutHeader();
+    InvalidateLayout();
   }
 }
 
@@ -593,6 +607,7 @@ void FrameViewAsh::AddedToWidget() {
       !kibaos_frame_border_ && widget_->GetNativeWindow() &&
       widget_->GetLayer()) {
     kibaos_frame_border_ = std::make_unique<KibaosFrameBorder>(widget_);
+    kibaos_frame_border_->SetFrameEnabled(frame_enabled_);
   }
 
   if (highlight_border_overlay_ ||

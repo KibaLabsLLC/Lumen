@@ -48,6 +48,14 @@ KibaosFrameBorder::KibaosFrameBorder(views::Widget* widget)
 
 KibaosFrameBorder::~KibaosFrameBorder() = default;
 
+void KibaosFrameBorder::SetFrameEnabled(bool enabled) {
+  if (frame_enabled_ == enabled) {
+    return;
+  }
+  frame_enabled_ = enabled;
+  UpdateShape();
+}
+
 void KibaosFrameBorder::OnPaintLayer(const ui::PaintContext& context) {
   if (stroke_bounds_.IsEmpty()) {
     return;
@@ -98,15 +106,19 @@ void KibaosFrameBorder::OnWindowDestroying(aura::Window* window) {
 }
 
 void KibaosFrameBorder::UpdateShape() {
-  if (!window_) {
+  if (!window_ || !layer_) {
+    return;
+  }
+
+  if (!frame_enabled_) {
+    stroke_bounds_ = gfx::RectF();
+    layer_->SetVisible(false);
     return;
   }
 
   WindowState* window_state = WindowState::Get(window_);
-  if (!window_state || !layer_) {
-    if (layer_) {
-      layer_->SetVisible(false);
-    }
+  if (!window_state) {
+    layer_->SetVisible(false);
     return;
   }
 

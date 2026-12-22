@@ -10,6 +10,7 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <cerrno>
 #include <cstring>
 #include <string>
@@ -104,25 +105,53 @@ bool LdeInput::Start(Callbacks callbacks) {
     const bool has_mt_xy =
         has_abs && TestBit(abs_bits, ABS_MT_POSITION_X) &&
         TestBit(abs_bits, ABS_MT_POSITION_Y);
+    const bool has_rel_xy = has_rel && TestBit(rel_bits, REL_X) &&
+                            TestBit(rel_bits, REL_Y);
+
+    uint8_t prop_bits[(INPUT_PROP_MAX + 7) / 8] = {};
+    const bool has_props =
+        ioctl(fd, EVIOCGPROP(sizeof(prop_bits)), prop_bits) >= 0;
+    const bool prop_direct =
+        has_props && TestBit(prop_bits, INPUT_PROP_DIRECT);
+    const bool prop_pointer =
+        has_props && TestBit(prop_bits, INPUT_PROP_POINTER);
+    const bool prop_buttonpad =
+        has_props && TestBit(prop_bits, INPUT_PROP_BUTTONPAD);
+    const bool has_btn_touch = has_keys && TestBit(key_bits, BTN_TOUCH);
+    const bool has_touchpad_tools =
+        has_keys && (TestBit(key_bits, BTN_TOOL_FINGER) ||
+                     TestBit(key_bits, BTN_TOOL_DOUBLETAP) ||
+                     TestBit(key_bits, BTN_TOOL_TRIPLETAP) ||
+                     TestBit(key_bits, BTN_TOOL_QUADTAP));
 
     // A keyboard has letter keys; buttons such as BTN_LEFT are above BTN_MISC
-    // and are not counted. A pointer has relative X and Y axes. A touchpad has
-    // absolute X/Y or multitouch position axes; it counts as a pointer, so its
-    // clickpad buttons and one-finger motion reach the seat as pointer events.
+    // and are not counted. A relative mouse has relative X and Y axes. A
+    // device with absolute or multitouch axes is a touchscreen when it is not
+    // a touchpad: INPUT_PROP_DIRECT marks it, or it has touch markers (BTN_TOUCH
+    // or MT axes) and none of the touchpad markers (INPUT_PROP_POINTER,
+    // INPUT_PROP_BUTTONPAD or touchpad tool keys). Otherwise the absolute axes
+    // are a touchpad. A touchpad counts as a pointer, so its clickpad buttons
+    // and one-finger motion reach the seat as pointer events.
     const bool keyboard = has_keys && TestBit(key_bits, KEY_A) &&
                           TestBit(key_bits, KEY_Z) && TestBit(key_bits, KEY_SPACE);
-    const bool touchpad = has_abs_xy || has_mt_xy;
-    const bool pointer = (has_rel && TestBit(rel_bits, REL_X) &&
-                          TestBit(rel_bits, REL_Y)) ||
-                         touchpad;
+    const bool has_touch_axes = has_abs_xy || has_mt_xy;
+    const bool marked_touchpad =
+        prop_pointer || prop_buttonpad || has_touchpad_tools;
+    const bool touch_axes_for_pointer = has_touch_axes && !has_rel_xy;
+    const bool touchscreen =
+        touch_axes_for_pointer &&
+        (prop_direct || ((has_btn_touch || has_mt_xy) && !marked_touchpad));
+    const bool touchpad = touch_axes_for_pointer && !touchscreen;
+    const bool pointer = has_rel_xy || touchpad;
 
     char name[256] = {};
     ioctl(fd, EVIOCGNAME(sizeof(name) - 1), name);
     const std::string device_name = name[0] ? name : path;
 
-    if (!keyboard && !pointer) {
+    if (!keyboard && !pointer && !touchscreen) {
       VLOG(1) << "Skipping input device " << device_name
-              << " (neither a pointer, a touchpad nor a keyboard).";
+              << " (neither a pointer, a touchpad, a touchscreen nor a "
+                 "keyboard).";
       close(fd);
       continue;
     }
@@ -140,9 +169,34 @@ bool LdeInput::Start(Callbacks callbacks) {
     device.keyboard = keyboard;
     device.pointer = pointer;
     device.touchpad = touchpad;
+    device.touchscreen = touchscreen;
     // Multitouch slot tracking needs the position axes and tracking ids. A
-    // touchpad without them falls back to BTN_TOUCH and channel 0.
+    // touchpad or touchscreen without them falls back to BTN_TOUCH and slot 0.
     device.has_mt = has_mt_xy && TestBit(abs_bits, ABS_MT_TRACKING_ID);
+    if (touchscreen) {
+      const int x_code = has_mt_xy ? ABS_MT_POSITION_X : ABS_X;
+      const int y_code = has_mt_xy ? ABS_MT_POSITION_Y : ABS_Y;
+      auto read_range = [&](int code, int32_t* minimum, int32_t* maximum) {
+        struct input_absinfo info {};
+        if (ioctl(fd, EVIOCGABS(code), &info) != 0 ||
+            info.maximum <= info.minimum) {
+          return false;
+        }
+        *minimum = info.minimum;
+        *maximum = info.maximum;
+        return true;
+      };
+      if (!read_range(x_code, &device.abs_min_x, &device.abs_max_x) ||
+          !read_range(y_code, &device.abs_min_y, &device.abs_max_y)) {
+        device.abs_min_x = 0;
+        device.abs_max_x = 1;
+        device.abs_min_y = 0;
+        device.abs_max_y = 1;
+        LOG(WARNING) << "Touchscreen " << device_name
+                     << " has no usable axis range; touch coordinates are "
+                        "clamped to the reported values.";
+      }
+    }
 #ifdef REL_WHEEL_HI_RES
     device.hi_res_vertical =
         has_rel && TestBit(rel_bits, REL_WHEEL_HI_RES);
@@ -157,7 +211,8 @@ bool LdeInput::Start(Callbacks callbacks) {
     LOG(INFO) << "Input device: " << device_name
               << (keyboard ? " (keyboard)" : "")
               << (pointer && !touchpad ? " (pointer)" : "")
-              << (touchpad ? " (touchpad)" : "");
+              << (touchpad ? " (touchpad)" : "")
+              << (touchscreen ? " (touchscreen)" : "");
   }
   closedir(dir);
 
@@ -181,6 +236,7 @@ void LdeInput::Stop() {
   callbacks_ = Callbacks();
   has_keyboard_ = false;
   has_pointer_ = false;
+  has_touch_ = false;
   pending_dx_ = 0;
   pending_dy_ = 0;
 }
@@ -197,12 +253,14 @@ LdeInput::Device* LdeInput::FindDevice(int fd) {
 void LdeInput::UpdateCapabilities() {
   has_keyboard_ = false;
   has_pointer_ = false;
+  has_touch_ = false;
   for (const Device& device : devices_) {
     if (device.disconnected) {
       continue;
     }
     has_keyboard_ = has_keyboard_ || device.keyboard;
     has_pointer_ = has_pointer_ || device.pointer;
+    has_touch_ = has_touch_ || device.touchscreen;
   }
 }
 
@@ -212,6 +270,11 @@ void LdeInput::ResetTouchState(Device* device) {
   }
   for (TouchSlot& slot : device->slots) {
     slot.active = false;
+    slot.tracking_id = -1;
+    slot.reported = false;
+    slot.reported_id = -1;
+    slot.reported_x = 0;
+    slot.reported_y = 0;
   }
   device->current_slot = 0;
   device->btn_touch = false;
@@ -221,6 +284,23 @@ void LdeInput::ResetTouchState(Device* device) {
   device->last_center_y = 0;
   device->scroll_acc_x = 0;
   device->scroll_acc_y = 0;
+}
+
+void LdeInput::CancelTouch(Device* device) {
+  if (!device || !device->touchscreen) {
+    return;
+  }
+  bool had_contacts = false;
+  for (const TouchSlot& slot : device->slots) {
+    if (slot.reported) {
+      had_contacts = true;
+      break;
+    }
+  }
+  if (had_contacts && !callbacks_.on_touch_cancel.is_null()) {
+    callbacks_.on_touch_cancel.Run();
+  }
+  ResetTouchState(device);
 }
 
 void LdeInput::HandleTouchAbs(Device* device, uint32_t code, int32_t value) {
@@ -235,6 +315,7 @@ void LdeInput::HandleTouchAbs(Device* device, uint32_t code, int32_t value) {
         TouchSlot& slot = device->slots[device->current_slot];
         // -1 means the finger left this slot; any other id means it is down.
         slot.active = value >= 0;
+        slot.tracking_id = value;
       }
       break;
     case ABS_MT_POSITION_X:
@@ -248,6 +329,9 @@ void LdeInput::HandleTouchAbs(Device* device, uint32_t code, int32_t value) {
       }
       if (!device->has_mt && device->btn_touch) {
         slot.active = true;
+        if (slot.tracking_id < 0) {
+          slot.tracking_id = 0;
+        }
       }
       break;
     }
@@ -266,6 +350,9 @@ void LdeInput::HandleTouchAbs(Device* device, uint32_t code, int32_t value) {
       }
       if (device->btn_touch) {
         slot.active = true;
+        if (slot.tracking_id < 0) {
+          slot.tracking_id = 0;
+        }
       }
       break;
     }
@@ -274,8 +361,86 @@ void LdeInput::HandleTouchAbs(Device* device, uint32_t code, int32_t value) {
   }
 }
 
+double LdeInput::NormalizeTouchX(const Device& device, int32_t value) const {
+  if (device.abs_max_x <= device.abs_min_x) {
+    return 0.0;
+  }
+  const double normalized =
+      static_cast<double>(value - device.abs_min_x) /
+      static_cast<double>(device.abs_max_x - device.abs_min_x);
+  return std::clamp(normalized, 0.0, 1.0);
+}
+
+double LdeInput::NormalizeTouchY(const Device& device, int32_t value) const {
+  if (device.abs_max_y <= device.abs_min_y) {
+    return 0.0;
+  }
+  const double normalized =
+      static_cast<double>(value - device.abs_min_y) /
+      static_cast<double>(device.abs_max_y - device.abs_min_y);
+  return std::clamp(normalized, 0.0, 1.0);
+}
+
+void LdeInput::ProcessTouchscreenFrame(Device* device) {
+  if (!device || !device->touchscreen) {
+    return;
+  }
+  bool changed = false;
+  // Lift or replace contacts first, so a reused slot sends up before down.
+  for (TouchSlot& slot : device->slots) {
+    if (!slot.reported) {
+      continue;
+    }
+    if (!slot.active || slot.tracking_id != slot.reported_id) {
+      if (!callbacks_.on_touch_up.is_null()) {
+        callbacks_.on_touch_up.Run(slot.reported_id);
+      }
+      slot.reported = false;
+      slot.reported_id = -1;
+      slot.reported_x = 0;
+      slot.reported_y = 0;
+      changed = true;
+    }
+  }
+  // Then report new contacts and moves of the ones still down.
+  for (TouchSlot& slot : device->slots) {
+    if (!slot.active || slot.tracking_id < 0) {
+      continue;
+    }
+    const double x = NormalizeTouchX(*device, slot.x);
+    const double y = NormalizeTouchY(*device, slot.y);
+    if (!slot.reported) {
+      slot.reported = true;
+      slot.reported_id = slot.tracking_id;
+      slot.reported_x = slot.x;
+      slot.reported_y = slot.y;
+      if (!callbacks_.on_touch_down.is_null()) {
+        callbacks_.on_touch_down.Run(slot.tracking_id, x, y);
+      }
+      changed = true;
+    } else if (slot.x != slot.reported_x || slot.y != slot.reported_y) {
+      slot.reported_x = slot.x;
+      slot.reported_y = slot.y;
+      if (!callbacks_.on_touch_motion.is_null()) {
+        callbacks_.on_touch_motion.Run(slot.tracking_id, x, y);
+      }
+      changed = true;
+    }
+  }
+  if (changed && !callbacks_.on_touch_frame.is_null()) {
+    callbacks_.on_touch_frame.Run();
+  }
+}
+
 void LdeInput::ProcessTouchFrame(Device* device) {
-  if (!device || !device->touchpad) {
+  if (!device) {
+    return;
+  }
+  if (device->touchscreen) {
+    ProcessTouchscreenFrame(device);
+    return;
+  }
+  if (!device->touchpad) {
     return;
   }
   int count = 0;
@@ -374,6 +539,7 @@ void LdeInput::ReadEvents(int fd) {
         // The device was unplugged. Close it so the event loop stops waking
         // on a dead descriptor; the server keeps its event source until Stop.
         LOG(WARNING) << "Input device " << device->name << " went away.";
+        CancelTouch(device);
         close(device->fd);
         device->fd = -1;
         device->disconnected = true;
@@ -406,10 +572,12 @@ void LdeInput::ReadEvents(int fd) {
             pending_dy_ = 0;
             if (device->touchpad) {
               ResetTouchState(device);
+            } else if (device->touchscreen) {
+              CancelTouch(device);
             }
           } else if (event.code == SYN_REPORT) {
             if (!dropped) {
-              if (device->touchpad) {
+              if (device->touchpad || device->touchscreen) {
                 ProcessTouchFrame(device);
               }
               FlushPointerMotion();
@@ -461,7 +629,7 @@ void LdeInput::ReadEvents(int fd) {
           break;
         }
         case EV_ABS:
-          if (dropped || !device->touchpad) {
+          if (dropped || (!device->touchpad && !device->touchscreen)) {
             break;
           }
           HandleTouchAbs(device, static_cast<uint32_t>(event.code),
@@ -469,6 +637,25 @@ void LdeInput::ReadEvents(int fd) {
           break;
         case EV_KEY:
           if (dropped) {
+            break;
+          }
+          if (device->touchscreen && event.code == BTN_TOUCH) {
+            // BTN_TOUCH marks the touch surface itself, not a button. For a
+            // touchscreen, a lift ends every active contact; MT tracking ids
+            // normally arrive in the same frame and leave the slot inactive
+            // before this runs or keep it inactive after.
+            if (event.value != 0) {
+              device->btn_touch = true;
+              if (!device->has_mt) {
+                device->slots[0].active = true;
+                device->slots[0].tracking_id = 0;
+              }
+            } else {
+              device->btn_touch = false;
+              for (TouchSlot& slot : device->slots) {
+                slot.active = false;
+              }
+            }
             break;
           }
           if (device->touchpad && event.code == BTN_TOUCH) {
@@ -485,7 +672,7 @@ void LdeInput::ReadEvents(int fd) {
             }
             break;
           }
-          if (device->touchpad &&
+          if ((device->touchpad || device->touchscreen) &&
               event.code >= BTN_TOOL_PEN && event.code <= BTN_TOUCH) {
             // BTN_TOOL_* finger-count reports are not pointer buttons.
             break;

@@ -3100,3 +3100,91 @@ LDE its own product and give a Wayland path to test on.
   Wi-Fi/Bluetooth/DND tile click results, Bluetooth backend startup and
   shutdown on the KibaOS machine, and the live footer text fitting the existing
   text rectangles.
+
+- Full desktop pass: real controls, window state and desktop actions.
+  - Wayland compositor: `lde_input.{h,cc}` classifies touchscreens separately
+    from touchpads and reports tracked multi-contact events. The server sends
+    `wl_touch` down/motion/up/frame/cancel to the focused client, maps a touch
+    to a left pointer click for clients without touch or for server title
+    bars, and copies `wl_pointer.set_cursor` surfaces (wl_shm or supported
+    dmabuf) for software composition at the hot spot, with cleanup on surface
+    destroy, focus change and shutdown, cursor reset on a null cursor or when
+    the surface takes a window role, and the built-in cursor as fallback. Touch
+    coordinates map to the first output because per-device output mapping is
+    not wired yet.
+  - `lde_wayland_windows.cc` gives each socket-mode Wayland toplevel's Aura
+    window its real title, `kAppIDKey` and serialized `kShelfIDKey`, including
+    metadata-only title/app-id updates after a buffer-less commit, so the dock
+    can match open client windows to app slots. In `--lde-drm` mode external
+    clients are compositor surfaces composed by `LdeWaylandServer`, not Aura
+    windows in Ash's window list, so the dock does not track or control them.
+  - Quick Settings: `control_center_view.{h,cc}` reads brightness from
+    `BrightnessControlDelegate::GetBrightnessPercent`, observes
+    `PowerManagerClient::ScreenBrightnessChanged`, reads output volume from
+    `CrasAudioHandler`, observes volume/mute/node changes, and writes both
+    through the existing delegates. Observer updates skip the dragged slider,
+    ignore sub-epsilon changes, and use a weak pointer for the async brightness
+    callback. The media row is unchanged because no real metadata/transport
+    API is reachable from this file.
+  - Dock and launcher: `kiba_dock_widget.{h,cc}` observes desktop Aura windows
+    and activation, paints the running (3 px) and active (4 px) mockup dots,
+    and on click activates, cycles or minimizes a matching Aura window before
+    launching an app. This covers LDE's own windows and socket-mode Wayland
+    windows; it does not cover external client surfaces in `--lde-drm` mode.
+    `kiba_app_launcher.{h,cc}` resolves installed XDG desktop entries
+    (including Flatpak exports), opens Trash through `trash:///`, drops the
+    bogus Steam Flatpak id, and accepts an embedder Settings handler that Lumen
+    installs for its native Settings window.
+  - Window frames: `frame_view_ash.cc` and `kibaos_frame_border.{h,cc}` sync
+    initial active frame painting, refresh the maximize/restore caption on
+    `kFrameRestoreLookKey`, hide the KibaOS border when the standard frame is
+    disabled, and clear the top inset when the frame is off. Existing close,
+    minimize, maximize/restore, double-click, hover and drag handling stays.
+  - Native Settings and desktop menu: `lumen/lumen_settings_window.{h,cc}`
+    adds a Views Settings window with live Dark Mode, Do Not Disturb, Wi-Fi and
+    default-network state, output volume/mute, display info, Night Light,
+    mirroring when several displays exist, and real product version; Lumen
+    registers it as the Settings handler and closes it before shell teardown.
+    `lumen/kibaos_desktop_menu.{h,cc}` adds a right-click wallpaper menu on the
+    wallpaper container only: Open Terminal, System Settings, Lock Screen (when
+    allowed), and wallpaper selection from local image folders or the KibaOS
+    default, using `WallpaperControllerImpl` with a one-shot fallback. The K
+    logo stays click-through and unchanged.
+  - `lumen/BUILD.gn` adds the two desktop-menu sources to `kibaos_widgets`
+    (with `//ash`, `//ash/public/cpp`, `//components/account_id`, `//ui/base`,
+    `//ui/events`, `//ui/menus`) and the settings window to `ash_shell_init`
+    (with `//ash/public/cpp`, `//components/version_info`, `//skia`, `//ui/gfx`,
+    `//ui/message_center`). `README.md` documents the new desktop behavior and
+    Wayland support.
+
+  **Checked:** `git diff --check`; `tools/lumen/testonly_sweep.py //lumen:lde`
+  (no production-to-test-only edge in the closure); read all edited sources
+  against the real tree declarations (`PowerManagerClient::Observer`,
+  `CrasAudioHandler::AudioObserver`, `BrightnessControlDelegate`,
+  `DisplayManagerObserver`, `DisplayManager::SetMirrorMode`, `ColorModeObserver`,
+  `NightLightController::Observer`, `WidgetDelegate`, `MenuRunner`,
+  `WallpaperControllerImpl`, `SessionControllerImpl`, `window_properties`,
+  `ShelfID`, `Shell`, `MruWindowTracker`, `WindowState`). The agents ran
+  `g++ -std=c++23 -fsyntax-only` with `/tmp` stubs for `lde_input.cc`
+  (`STUB_USE_XKBCOMMON=0/1`), `lde_wayland_server.cc` (`0/1`),
+  `kiba_dock_widget.cc`, `kiba_app_launcher.cc`, `kibaos_desktop_menu.cc`,
+  `kibaos_widgets.cc` and `lumen_settings_window.cc`; frame edits were checked
+  by header reads and brace balance. After review fixes, the final tree also
+  passed `g++ -std=c++20 -fsyntax-only` with `/tmp` stubs for
+  `lde_wayland_server.cc`, `lde_wayland_windows.cc`, `kiba_dock_widget.cc`,
+  `kiba_app_launcher.cc` and `lumen_settings_window.cc`, and the last
+  `git diff --check` and `testonly_sweep.py //lumen:lde` passed. Fixed geometry
+  and colours in `control_center_view.cc`, `top_bar_widget.cc` and
+  `kiba_dock_widget.cc` are unchanged; the old fixed slider values are gone.
+
+  **Not checked:** no real `gn`/`ninja`/clang compile, link or runtime run in
+  this workspace, so none of the new behavior was observed in an Ash session.
+  Not observed: real touchscreen/wl_touch input and client cursor rendering on
+  DRM hardware, touch mapped to click in real clients, dock focus/cycle/minimize
+  and indicators with real app windows, live brightness/volume events and drag
+  feel, desktop menu placement and wallpaper persistence, native Settings
+  window layout and all its controls, Night Light and mirroring on real
+  hardware, shutdown with the Settings window open, touch on a touchscreen
+  attached to a non-first output (mapped to the first output), and dock
+  tracking or control of external client surfaces in `--lde-drm` mode (not
+  wired).

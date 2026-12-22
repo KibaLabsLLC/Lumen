@@ -79,6 +79,8 @@ class LdeWaylandWindows : public aura::WindowObserver {
   };
 
   SurfaceWindow* GetOrCreate(uint32_t surface_id, const gfx::Size& size);
+  // Copies the toplevel title and app id onto the window when they changed.
+  void ApplyMetadata(SurfaceWindow* window, const LdeWaylandServer::Frame& frame);
   // Closes the widget (if it is still open) and frees it. |window| stays in the
   // map as a closed entry; callers erase it when the client is gone.
   void CloseWindow(SurfaceWindow* window);

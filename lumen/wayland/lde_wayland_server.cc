@@ -224,6 +224,20 @@ class LdeWaylandServer::Server {
   void OnPointerButton(uint32_t button, bool pressed);
   void OnPointerAxis(uint32_t axis, double value);
   void OnKey(uint32_t key, bool pressed);
+  void OnTouchDown(int32_t id, double x, double y);
+  void OnTouchMotion(int32_t id, double x, double y);
+  void OnTouchUp(int32_t id);
+  void OnTouchFrame();
+  void OnTouchCancel();
+
+  // wl_pointer.set_cursor. |hotspot_x| and |hotspot_y| are surface-local
+  // coordinates on |surface_resource|; a null surface hides the cursor until
+  // the client sets a new one.
+  void SetPointerCursor(wl_client* client,
+                        wl_resource* surface_resource,
+                        int32_t hotspot_x,
+                        int32_t hotspot_y);
+  void NoteSurfaceTookWindowRole(Surface* surface);
 
   void PostFrame(LdeWaylandServer::Frame frame);
   void PostClosed(uint32_t surface_id);
@@ -237,11 +251,30 @@ class LdeWaylandServer::Server {
   void CompleteFrameCallbacks();
   void UnmapSurface(Surface* surface);
   void UpdatePointerFocus();
+  void ApplyPointerPosition();
   void SetKeyboardFocus(Surface* surface);
   void RefocusAfterDestroy();
   void SendPointerEnter(wl_resource* pointer, Surface* surface);
   void SendKeyboardEnter(wl_resource* keyboard, Surface* surface);
   void UpdateModifiers(uint32_t key, bool pressed);
+  void UpdateCursorFromSurface(Surface* surface);
+  void ClearPointerCursorImage(Surface* surface);
+  void ResetPointerCursor();
+  void SyncPointerCursorForFocus(wl_client* focus_client);
+  bool ClientHasTouchResource(wl_client* client) const;
+  void SendTouchDown(Surface* surface,
+                     int32_t id,
+                     double x,
+                     double y);
+  void SendTouchMotion(Surface* surface,
+                       int32_t id,
+                       double x,
+                       double y);
+  void SendTouchUp(wl_client* client, int32_t id);
+  void SendTouchFrameToClient(wl_client* client);
+  void SendTouchCancel(wl_client* client,
+                       const std::set<int32_t>& active_ids);
+  void ClearTouchSequence();
   int DecorHeight(const Surface& surface) const;
   gfx::Rect ContentRectOf(const Surface& surface) const;
   gfx::Rect WindowRectOf(const Surface& surface) const;
@@ -349,6 +382,32 @@ class LdeWaylandServer::Server {
   std::vector<wl_resource*> keyboards_;
   std::vector<wl_resource*> touches_;
 
+  // Client-set pointer cursor. With |cursor_set_| false the server draws its
+  // built-in arrow; with true it draws |cursor_pixels_| or hides the pointer
+  // when the client set a null surface or the image was unmapped.
+  bool cursor_set_ = false;
+  Surface* cursor_surface_ = nullptr;
+  wl_client* cursor_client_ = nullptr;
+  int32_t cursor_hotspot_x_ = 0;
+  int32_t cursor_hotspot_y_ = 0;
+  int32_t cursor_scale_ = 1;
+  bool cursor_has_image_ = false;
+  bool cursor_opaque_ = false;
+  gfx::Size cursor_size_;
+  std::vector<uint8_t> cursor_pixels_;
+
+  // Touch contact sequence. All contacts in one sequence go to the client of
+  // |touch_surface_|; |touch_frame_clients_| remembers every client that needs
+  // the frame event even after the last up cleared the focus (or when a report
+  // lifts all contacts on one client and starts on another). A client without
+  // a bound wl_touch resource gets a left pointer click instead.
+  Surface* touch_surface_ = nullptr;
+  std::set<wl_client*> touch_frame_clients_;
+  std::set<int32_t> touch_ids_;
+  bool touch_pointer_emulation_ = false;
+  int32_t touch_pointer_contact_ = -1;
+  bool touch_pointer_button_sent_ = false;
+
   std::string keymap_text_;
   xkb_state* xkb_state_ = nullptr;
   double pointer_x_ = 0;
@@ -427,6 +486,9 @@ struct Surface {
   // xdg_toplevel properties and size hints.
   std::string title;
   std::string app_id;
+  // Set when title or app_id changed; a socket-mode commit without a new
+  // buffer sends a metadata-only Frame to update the Aura window.
+  bool metadata_dirty = false;
   gfx::Size min_size;
   gfx::Size max_size;
 
@@ -437,6 +499,10 @@ struct Surface {
   // The first full-output toplevel (LDE's own Ash desktop in the self-hosted
   // session) stays on the background layer and never rises above app windows.
   bool is_background = false;
+  // True once a client named this surface in wl_pointer.set_cursor. A cursor
+  // surface is never mapped or composed as a window; its committed picture is
+  // copied into the server's cursor state instead.
+  bool is_cursor = false;
   gfx::Point origin;
   gfx::Size view_size;
   // True while the server owns the window size (maximized, tiled, fullscreen
@@ -1311,11 +1377,17 @@ void DeviceResourceDestroyed(wl_resource* resource) {
 }
 
 void PointerSetCursor(wl_client*,
-                      wl_resource*,
+                      wl_resource* resource,
                       uint32_t,
-                      wl_resource*,
-                      int32_t,
-                      int32_t) {}
+                      wl_resource* surface_resource,
+                      int32_t hotspot_x,
+                      int32_t hotspot_y) {
+  Server* server = ServerOf(resource);
+  if (server) {
+    server->SetPointerCursor(wl_resource_get_client(resource),
+                             surface_resource, hotspot_x, hotspot_y);
+  }
+}
 
 const struct wl_pointer_interface kPointerImpl = {
     .set_cursor = PointerSetCursor,
@@ -1678,6 +1750,7 @@ void XdgSurfaceGetPopup(wl_client* client,
                            "xdg_surface already has a role");
     return;
   }
+  xdg_surface->server->NoteSurfaceTookWindowRole(surface);
   wl_resource* popup_resource = wl_resource_create(
       client, &xdg_popup_interface, ClampVersion(resource, kXdgShellVersion),
       id);
@@ -1879,6 +1952,7 @@ void XdgSurfaceGetToplevel(wl_client* client,
       new XdgToplevel{xdg_surface->server, xdg_surface->surface_id, toplevel};
   wl_resource_set_implementation(toplevel, &kToplevelImpl, object,
                                  XdgToplevelResourceDestroyed);
+  xdg_surface->server->NoteSurfaceTookWindowRole(surface);
   surface->xdg_toplevel = object;
   // DRM sessions draw server-side title bars by default; socket-only sessions
   // cannot draw decorations, so there the client draws its own.
@@ -2180,6 +2254,16 @@ bool LdeWaylandServer::Server::Start(
         base::BindRepeating(&Server::OnPointerAxis, base::Unretained(this));
     callbacks.on_key =
         base::BindRepeating(&Server::OnKey, base::Unretained(this));
+    callbacks.on_touch_down =
+        base::BindRepeating(&Server::OnTouchDown, base::Unretained(this));
+    callbacks.on_touch_motion =
+        base::BindRepeating(&Server::OnTouchMotion, base::Unretained(this));
+    callbacks.on_touch_up =
+        base::BindRepeating(&Server::OnTouchUp, base::Unretained(this));
+    callbacks.on_touch_frame =
+        base::BindRepeating(&Server::OnTouchFrame, base::Unretained(this));
+    callbacks.on_touch_cancel =
+        base::BindRepeating(&Server::OnTouchCancel, base::Unretained(this));
     if (input_->Start(std::move(callbacks))) {
       for (int fd : input_->fds()) {
         wl_event_source* source = wl_event_loop_add_fd(
@@ -2194,7 +2278,8 @@ bool LdeWaylandServer::Server::Start(
       LOG(INFO) << "Seat reads " << input_->fds().size()
                 << " input device(s): keyboard "
                 << (input_->has_keyboard() ? "yes" : "no") << ", pointer "
-                << (input_->has_pointer() ? "yes" : "no") << ".";
+                << (input_->has_pointer() ? "yes" : "no") << ", touch "
+                << (input_->has_touch() ? "yes" : "no") << ".";
     } else {
       input_.reset();
     }
@@ -2262,6 +2347,22 @@ void LdeWaylandServer::Server::Shutdown() {
   touches_.clear();
   pointer_surface_ = nullptr;
   keyboard_surface_ = nullptr;
+  cursor_set_ = false;
+  cursor_surface_ = nullptr;
+  cursor_client_ = nullptr;
+  cursor_hotspot_x_ = 0;
+  cursor_hotspot_y_ = 0;
+  cursor_scale_ = 1;
+  cursor_has_image_ = false;
+  cursor_opaque_ = false;
+  cursor_size_ = gfx::Size();
+  cursor_pixels_.clear();
+  touch_surface_ = nullptr;
+  touch_frame_clients_.clear();
+  touch_ids_.clear();
+  touch_pointer_emulation_ = false;
+  touch_pointer_contact_ = -1;
+  touch_pointer_button_sent_ = false;
   popup_grab_id_ = 0;
   grab_surface_id_ = 0;
   grab_resize_ = false;
@@ -2374,6 +2475,23 @@ void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
 
   const bool was_pointer_focus = pointer_surface_ == surface;
   const bool was_keyboard_focus = keyboard_surface_ == surface;
+  if (touch_surface_ == surface) {
+    if (!shutting_down_) {
+      if (touch_pointer_emulation_) {
+        // Release a synthetic left button before the client loses its surface
+        // so it never keeps an implicit pointer grab from a dead touch.
+        if (touch_pointer_button_sent_ || grab_surface_id_ == id) {
+          OnPointerButton(BTN_LEFT, false);
+        }
+      } else {
+        SendTouchCancel(surface->client, touch_ids_);
+      }
+    }
+    ClearTouchSequence();
+  }
+  if (cursor_surface_ == surface) {
+    ResetPointerCursor();
+  }
   if (grab_surface_id_ == id) {
     EndGrab(/*send_configure=*/false);
   }
@@ -2441,6 +2559,7 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
     surface->frame_pixels.clear();
     surface->has_committed_frame = false;
     surface->committed_pixels.clear();
+    ClearPointerCursorImage(surface);
     UnmapSurface(surface);
   }
 
@@ -2454,6 +2573,9 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
       surface->has_committed_frame = true;
       surface->has_frame = false;
       surface->frame_pixels.clear();
+      if (surface->is_cursor && cursor_surface_ == surface) {
+        UpdateCursorFromSurface(surface);
+      }
 
       const gfx::Size logical = LogicalSize(*surface);
       if (!surface->mapped) {
@@ -2562,15 +2684,43 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
       }
       MarkOutputDirty();
     } else {
-      LdeWaylandServer::Frame frame;
-      frame.surface_id = surface->id;
-      frame.size = surface->frame_size;
-      frame.opaque = surface->frame_opaque;
-      frame.pixels = std::move(surface->frame_pixels);
-      surface->has_frame = false;
-      surface->frame_pixels.clear();
-      PostFrame(std::move(frame));
+      if (surface->is_cursor) {
+        // A cursor surface never becomes an Aura window in socket mode; keep
+        // its latest picture for software composition on a DRM output and
+        // answer its frame callbacks like any other surface.
+        surface->committed_size = surface->frame_size;
+        surface->committed_opaque = surface->frame_opaque;
+        surface->committed_pixels = std::move(surface->frame_pixels);
+        surface->has_committed_frame = true;
+        surface->has_frame = false;
+        surface->frame_pixels.clear();
+        if (cursor_surface_ == surface) {
+          UpdateCursorFromSurface(surface);
+        }
+      } else {
+        LdeWaylandServer::Frame frame;
+        frame.surface_id = surface->id;
+        frame.size = surface->frame_size;
+        frame.opaque = surface->frame_opaque;
+        frame.pixels = std::move(surface->frame_pixels);
+        frame.title = surface->title;
+        frame.app_id = surface->app_id;
+        surface->has_frame = false;
+        surface->frame_pixels.clear();
+        surface->metadata_dirty = false;
+        PostFrame(std::move(frame));
+      }
     }
+  } else if (!drm_ && surface->xdg_toplevel != nullptr &&
+             surface->metadata_dirty) {
+    // A state-only commit can change title or app id without a new buffer.
+    // Send the metadata to the Aura window without creating a 0x0 frame.
+    LdeWaylandServer::Frame frame;
+    frame.surface_id = surface->id;
+    frame.title = surface->title;
+    frame.app_id = surface->app_id;
+    surface->metadata_dirty = false;
+    PostFrame(std::move(frame));
   } else if (drm_ && !surface->callbacks.empty()) {
     // A commit without a new picture still asks for a frame callback; present
     // once so the callback is answered after that frame.
@@ -2886,8 +3036,9 @@ bool LdeWaylandServer::Server::PointerInPopup(const Surface& popup) const {
 // xdg_toplevel requests and the compositor's window management.
 void LdeWaylandServer::Server::SetToplevelTitle(Surface* surface,
                                                 const char* title) {
-  if (surface && title) {
+  if (surface && title && surface->title != title) {
     surface->title = title;
+    surface->metadata_dirty = true;
     if (drm_) {
       MarkOutputDirty();
     }
@@ -2896,8 +3047,12 @@ void LdeWaylandServer::Server::SetToplevelTitle(Surface* surface,
 
 void LdeWaylandServer::Server::SetToplevelAppId(Surface* surface,
                                                 const char* app_id) {
-  if (surface && app_id) {
+  if (surface && app_id && surface->app_id != app_id) {
     surface->app_id = app_id;
+    surface->metadata_dirty = true;
+    if (drm_) {
+      MarkOutputDirty();
+    }
   }
 }
 
@@ -3257,11 +3412,16 @@ uint32_t LdeWaylandServer::Server::seat_capabilities() const {
     return 0;
   }
   uint32_t capabilities = 0;
-  if (input_->has_pointer()) {
+  // A touchscreen also advertises the pointer capability: existing UI binds
+  // wl_pointer, and a touch client without wl_touch gets left pointer clicks.
+  if (input_->has_pointer() || input_->has_touch()) {
     capabilities |= WL_SEAT_CAPABILITY_POINTER;
   }
   if (input_->has_keyboard()) {
     capabilities |= WL_SEAT_CAPABILITY_KEYBOARD;
+  }
+  if (input_->has_touch()) {
+    capabilities |= WL_SEAT_CAPABILITY_TOUCH;
   }
   return capabilities;
 }
@@ -3991,6 +4151,9 @@ void LdeWaylandServer::Server::UpdatePointerFocus() {
   if (target == pointer_surface_) {
     return;
   }
+  const bool cursor_client_changed =
+      !pointer_surface_ || !target ||
+      pointer_surface_->client != target->client;
   const uint32_t serial = wl_display_next_serial(display_);
   if (pointer_surface_) {
     wl_client* old_client = pointer_surface_->client;
@@ -4001,6 +4164,13 @@ void LdeWaylandServer::Server::UpdatePointerFocus() {
     }
   }
   pointer_surface_ = target;
+  if (cursor_client_changed) {
+    // A cursor image belongs to the client that set it; do not carry it onto
+    // another client's surface. The server's built-in cursor takes over until
+    // the new client calls set_cursor.
+    SyncPointerCursorForFocus(pointer_surface_ ? pointer_surface_->client
+                                              : nullptr);
+  }
   if (!pointer_surface_) {
     return;
   }
@@ -4149,12 +4319,429 @@ void LdeWaylandServer::Server::UpdateModifiers(uint32_t key, bool pressed) {
   }
 }
 
-void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
-  pointer_x_ = std::clamp(pointer_x_ + dx, 0.0,
-                          std::max(0.0, desktop_size_.width() - 1.0));
-  pointer_y_ = std::clamp(pointer_y_ + dy, 0.0,
-                          std::max(0.0, desktop_size_.height() - 1.0));
+void LdeWaylandServer::Server::UpdateCursorFromSurface(Surface* surface) {
+  if (!surface || surface != cursor_surface_) {
+    return;
+  }
+  const int width = surface->committed_size.width();
+  const int height = surface->committed_size.height();
+  const bool valid =
+      surface->has_committed_frame && width > 0 && height > 0 &&
+      static_cast<uint64_t>(width) * static_cast<uint64_t>(height) * 4 <=
+          surface->committed_pixels.size();
+  cursor_has_image_ = valid;
+  cursor_opaque_ = valid && surface->committed_opaque;
+  cursor_scale_ = std::max(1, surface->buffer_scale);
+  cursor_size_ = valid ? surface->committed_size : gfx::Size();
+  if (valid) {
+    cursor_pixels_ = surface->committed_pixels;
+  } else {
+    cursor_pixels_.clear();
+  }
+}
 
+void LdeWaylandServer::Server::ClearPointerCursorImage(Surface* surface) {
+  if (!surface || surface != cursor_surface_) {
+    return;
+  }
+  cursor_has_image_ = false;
+  cursor_opaque_ = false;
+  cursor_size_ = gfx::Size();
+  cursor_pixels_.clear();
+  MarkOutputDirty();
+}
+
+void LdeWaylandServer::Server::ResetPointerCursor() {
+  const bool had_cursor =
+      cursor_set_ || cursor_has_image_ || cursor_surface_ != nullptr;
+  if (cursor_surface_) {
+    cursor_surface_->is_cursor = false;
+  }
+  cursor_set_ = false;
+  cursor_surface_ = nullptr;
+  cursor_client_ = nullptr;
+  cursor_hotspot_x_ = 0;
+  cursor_hotspot_y_ = 0;
+  cursor_scale_ = 1;
+  cursor_has_image_ = false;
+  cursor_opaque_ = false;
+  cursor_size_ = gfx::Size();
+  cursor_pixels_.clear();
+  if (had_cursor) {
+    MarkOutputDirty();
+  }
+}
+
+void LdeWaylandServer::Server::SyncPointerCursorForFocus(
+    wl_client* focus_client) {
+  if (!cursor_set_) {
+    return;
+  }
+  if (cursor_client_ && cursor_client_ == focus_client) {
+    return;
+  }
+  ResetPointerCursor();
+}
+
+void LdeWaylandServer::Server::NoteSurfaceTookWindowRole(Surface* surface) {
+  if (!surface) {
+    return;
+  }
+  surface->is_cursor = false;
+  if (cursor_surface_ == surface) {
+    ResetPointerCursor();
+  }
+}
+
+void LdeWaylandServer::Server::SetPointerCursor(
+    wl_client* client,
+    wl_resource* surface_resource,
+    int32_t hotspot_x,
+    int32_t hotspot_y) {
+  if (shutting_down_ || !display_ || !client) {
+    return;
+  }
+  // A client can only set the cursor while it owns pointer focus. Its request
+  // arrives after the enter event whose serial the protocol asks it to quote.
+  if (!pointer_surface_ || pointer_surface_->client != client) {
+    VLOG(1) << "wl_pointer.set_cursor: ignoring a request from a client "
+               "without pointer focus.";
+    return;
+  }
+  if (!surface_resource) {
+    if (cursor_surface_) {
+      cursor_surface_->is_cursor = false;
+    }
+    cursor_set_ = true;
+    cursor_client_ = client;
+    cursor_surface_ = nullptr;
+    cursor_hotspot_x_ = hotspot_x;
+    cursor_hotspot_y_ = hotspot_y;
+    cursor_scale_ = 1;
+    cursor_has_image_ = false;
+    cursor_opaque_ = false;
+    cursor_size_ = gfx::Size();
+    cursor_pixels_.clear();
+    MarkOutputDirty();
+    return;
+  }
+  if (wl_resource_get_client(surface_resource) != client) {
+    VLOG(1) << "wl_pointer.set_cursor: ignoring a surface from another client.";
+    return;
+  }
+  if (!wl_resource_instance_of(surface_resource, &wl_surface_interface,
+                               &kSurfaceImpl)) {
+    return;
+  }
+  Surface* surface = SurfaceOf(surface_resource);
+  if (!surface) {
+    return;
+  }
+  if (surface->xdg_surface || surface->xdg_toplevel || surface->xdg_popup ||
+      surface->subsurface || surface->is_background || surface->mapped) {
+    VLOG(1) << "wl_pointer.set_cursor: ignoring a surface that has another "
+               "role.";
+    return;
+  }
+  if (cursor_surface_ && cursor_surface_ != surface) {
+    cursor_surface_->is_cursor = false;
+  }
+  surface->is_cursor = true;
+  cursor_set_ = true;
+  cursor_client_ = client;
+  cursor_surface_ = surface;
+  cursor_hotspot_x_ = hotspot_x;
+  cursor_hotspot_y_ = hotspot_y;
+  cursor_scale_ = std::max(1, surface->buffer_scale);
+  cursor_has_image_ = false;
+  cursor_opaque_ = false;
+  cursor_size_ = gfx::Size();
+  cursor_pixels_.clear();
+  // The client can point at a cursor surface that already has a committed
+  // picture; otherwise the image arrives with the surface's next commit.
+  if (surface->has_committed_frame) {
+    UpdateCursorFromSurface(surface);
+  }
+  MarkOutputDirty();
+}
+
+bool LdeWaylandServer::Server::ClientHasTouchResource(wl_client* client) const {
+  for (wl_resource* touch : touches_) {
+    if (wl_resource_get_client(touch) == client) {
+      return true;
+    }
+  }
+  return false;
+}
+
+void LdeWaylandServer::Server::SendTouchDown(Surface* surface,
+                                             int32_t id,
+                                             double x,
+                                             double y) {
+  if (!surface || !surface->resource || !display_) {
+    return;
+  }
+  wl_client* client = surface->client;
+  const gfx::Rect rect = OutputRectOf(*surface);
+  const wl_fixed_t sx = wl_fixed_from_double(x - rect.x());
+  const wl_fixed_t sy = wl_fixed_from_double(y - rect.y());
+  const uint32_t serial = wl_display_next_serial(display_);
+  const uint32_t time = NowInMilliseconds();
+  for (wl_resource* touch : touches_) {
+    if (wl_resource_get_client(touch) == client) {
+      wl_touch_send_down(touch, serial, time, surface->resource, id, sx, sy);
+    }
+  }
+  touch_frame_clients_.insert(client);
+}
+
+void LdeWaylandServer::Server::SendTouchMotion(Surface* surface,
+                                               int32_t id,
+                                               double x,
+                                               double y) {
+  if (!surface || !display_) {
+    return;
+  }
+  wl_client* client = surface->client;
+  const gfx::Rect rect = OutputRectOf(*surface);
+  const wl_fixed_t sx = wl_fixed_from_double(x - rect.x());
+  const wl_fixed_t sy = wl_fixed_from_double(y - rect.y());
+  const uint32_t time = NowInMilliseconds();
+  for (wl_resource* touch : touches_) {
+    if (wl_resource_get_client(touch) == client) {
+      wl_touch_send_motion(touch, time, id, sx, sy);
+    }
+  }
+  touch_frame_clients_.insert(client);
+}
+
+void LdeWaylandServer::Server::SendTouchUp(wl_client* client, int32_t id) {
+  if (!client || !display_) {
+    return;
+  }
+  const uint32_t serial = wl_display_next_serial(display_);
+  const uint32_t time = NowInMilliseconds();
+  for (wl_resource* touch : touches_) {
+    if (wl_resource_get_client(touch) == client) {
+      wl_touch_send_up(touch, serial, time, id);
+    }
+  }
+  touch_frame_clients_.insert(client);
+}
+
+void LdeWaylandServer::Server::SendTouchFrameToClient(wl_client* client) {
+  if (!client || !display_) {
+    return;
+  }
+  for (wl_resource* touch : touches_) {
+    if (wl_resource_get_client(touch) == client &&
+        wl_resource_get_version(touch) >= WL_TOUCH_FRAME_SINCE_VERSION) {
+      wl_touch_send_frame(touch);
+    }
+  }
+}
+
+void LdeWaylandServer::Server::SendTouchCancel(
+    wl_client* client,
+    const std::set<int32_t>& active_ids) {
+  if (!client || !display_) {
+    return;
+  }
+  const uint32_t time = NowInMilliseconds();
+  for (wl_resource* touch : touches_) {
+    if (wl_resource_get_client(touch) != client) {
+      continue;
+    }
+    if (wl_resource_get_version(touch) >= WL_TOUCH_CANCEL_SINCE_VERSION) {
+      wl_touch_send_cancel(touch);
+    } else {
+      // Older wl_touch versions have no cancel event; lifting each contact is
+      // the closest equivalent.
+      for (int32_t id : active_ids) {
+        wl_touch_send_up(touch, wl_display_next_serial(display_), time, id);
+      }
+    }
+  }
+}
+
+void LdeWaylandServer::Server::ClearTouchSequence() {
+  touch_surface_ = nullptr;
+  touch_frame_clients_.clear();
+  touch_ids_.clear();
+  touch_pointer_emulation_ = false;
+  touch_pointer_contact_ = -1;
+  touch_pointer_button_sent_ = false;
+}
+
+void LdeWaylandServer::Server::OnTouchDown(int32_t id, double nx, double ny) {
+  if (shutting_down_ || !display_ || !input_) {
+    return;
+  }
+  // No udev touch-device mapping exists yet, so a touchscreen maps to the
+  // first output instead of stretching over the whole multi-output desktop.
+  const gfx::Rect touch_area = outputs_.empty()
+                                   ? gfx::Rect(gfx::Point(), desktop_size_)
+                                   : outputs_[0]->rect;
+  const double x =
+      touch_area.x() +
+      std::clamp(nx, 0.0, 1.0) * std::max(0, touch_area.width() - 1);
+  const double y =
+      touch_area.y() +
+      std::clamp(ny, 0.0, 1.0) * std::max(0, touch_area.height() - 1);
+  if (!touch_surface_ && !touch_pointer_emulation_) {
+    touch_ids_.clear();
+    touch_pointer_contact_ = -1;
+    touch_pointer_button_sent_ = false;
+    // A server-drawn title bar is compositor UI, not client surface: a touch
+    // there behaves like a left click even if the app below bound wl_touch.
+    bool titlebar_touch = false;
+    if (drm_) {
+      Surface* window = WindowAt(x, y);
+      if (window && DecorHeight(*window) > 0) {
+        const gfx::Rect frame = WindowRectOf(*window);
+        titlebar_touch =
+            titlebar::HitTest(static_cast<int>(x), static_cast<int>(y),
+                              frame.x(), frame.y(), frame.width(),
+                              frame.height()) != titlebar::Button::kNone;
+      }
+    }
+    Surface* target = SurfaceAt(x, y);
+    if (!titlebar_touch && !target) {
+      return;
+    }
+    if (titlebar_touch) {
+      touch_pointer_emulation_ = true;
+      touch_pointer_contact_ = id;
+      touch_ids_.insert(id);
+      pointer_x_ = x;
+      pointer_y_ = y;
+      ApplyPointerPosition();
+      const uint32_t before = last_pointer_press_serial_;
+      OnPointerButton(BTN_LEFT, true);
+      touch_pointer_button_sent_ = last_pointer_press_serial_ != before;
+      return;
+    }
+    if (popup_grab_id_ != 0) {
+      Surface* grab_popup = FindSurface(popup_grab_id_);
+      if (!grab_popup || !PointerInPopup(*grab_popup)) {
+        DismissPopupGrab();
+      }
+    }
+    touch_surface_ = target;
+    touch_pointer_emulation_ = !ClientHasTouchResource(target->client);
+    touch_ids_.insert(id);
+    if (touch_pointer_emulation_) {
+      // The app has no touch object: move the pointer there and send a left
+      // press so existing UI still reacts to the touchscreen.
+      touch_pointer_contact_ = id;
+      pointer_x_ = x;
+      pointer_y_ = y;
+      ApplyPointerPosition();
+      SetKeyboardFocus(target);
+      RaiseWindow(target);
+      const uint32_t before = last_pointer_press_serial_;
+      OnPointerButton(BTN_LEFT, true);
+      touch_pointer_button_sent_ = last_pointer_press_serial_ != before;
+      return;
+    }
+    SetKeyboardFocus(target);
+    RaiseWindow(target);
+  } else if (touch_ids_.find(id) != touch_ids_.end()) {
+    return;
+  }
+  if (!touch_surface_ || touch_pointer_emulation_) {
+    return;
+  }
+  touch_ids_.insert(id);
+  SendTouchDown(touch_surface_, id, x, y);
+}
+
+void LdeWaylandServer::Server::OnTouchMotion(int32_t id,
+                                             double nx,
+                                             double ny) {
+  if (shutting_down_ || !display_ || !input_ ||
+      touch_ids_.find(id) == touch_ids_.end()) {
+    return;
+  }
+  const gfx::Rect touch_area = outputs_.empty()
+                                   ? gfx::Rect(gfx::Point(), desktop_size_)
+                                   : outputs_[0]->rect;
+  const double x =
+      touch_area.x() +
+      std::clamp(nx, 0.0, 1.0) * std::max(0, touch_area.width() - 1);
+  const double y =
+      touch_area.y() +
+      std::clamp(ny, 0.0, 1.0) * std::max(0, touch_area.height() - 1);
+  if (touch_pointer_emulation_) {
+    if (id != touch_pointer_contact_) {
+      return;
+    }
+    pointer_x_ = x;
+    pointer_y_ = y;
+    ApplyPointerPosition();
+    return;
+  }
+  if (touch_surface_) {
+    SendTouchMotion(touch_surface_, id, x, y);
+  }
+}
+
+void LdeWaylandServer::Server::OnTouchUp(int32_t id) {
+  if (shutting_down_ || !display_ ||
+      touch_ids_.find(id) == touch_ids_.end()) {
+    return;
+  }
+  touch_ids_.erase(id);
+  if (touch_pointer_emulation_) {
+    if (id == touch_pointer_contact_) {
+      if (touch_pointer_button_sent_ || grab_surface_id_ != 0) {
+        OnPointerButton(BTN_LEFT, false);
+      }
+      touch_pointer_button_sent_ = false;
+      touch_pointer_contact_ = -1;
+    }
+  } else if (touch_surface_) {
+    SendTouchUp(touch_surface_->client, id);
+  }
+  if (touch_ids_.empty()) {
+    touch_surface_ = nullptr;
+    touch_pointer_emulation_ = false;
+    touch_pointer_contact_ = -1;
+    touch_pointer_button_sent_ = false;
+  }
+}
+
+void LdeWaylandServer::Server::OnTouchFrame() {
+  if (shutting_down_ || !display_) {
+    touch_frame_clients_.clear();
+    return;
+  }
+  const std::set<wl_client*> clients = std::move(touch_frame_clients_);
+  touch_frame_clients_.clear();
+  for (wl_client* client : clients) {
+    SendTouchFrameToClient(client);
+  }
+}
+
+void LdeWaylandServer::Server::OnTouchCancel() {
+  if (!shutting_down_ && display_) {
+    const bool was_emulated = touch_pointer_emulation_;
+    const int32_t pointer_id = touch_pointer_contact_;
+    Surface* surface = touch_surface_;
+    const std::set<int32_t> active_ids = touch_ids_;
+    if (was_emulated) {
+      if (pointer_id >= 0 &&
+          (touch_pointer_button_sent_ || grab_surface_id_ != 0)) {
+        OnPointerButton(BTN_LEFT, false);
+      }
+    } else if (surface) {
+      SendTouchCancel(surface->client, active_ids);
+    }
+  }
+  ClearTouchSequence();
+}
+
+void LdeWaylandServer::Server::ApplyPointerPosition() {
   if (grab_surface_id_ != 0) {
     Surface* surface = FindSurface(grab_surface_id_);
     if (!surface) {
@@ -4256,6 +4843,14 @@ void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
     }
   }
   MarkOutputDirty();
+}
+
+void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
+  pointer_x_ = std::clamp(pointer_x_ + dx, 0.0,
+                          std::max(0.0, desktop_size_.width() - 1.0));
+  pointer_y_ = std::clamp(pointer_y_ + dy, 0.0,
+                          std::max(0.0, desktop_size_.height() - 1.0));
+  ApplyPointerPosition();
 }
 
 void LdeWaylandServer::Server::OnPointerButton(uint32_t button, bool pressed) {
@@ -4693,13 +5288,56 @@ void LdeWaylandServer::Server::DrawCursor(uint8_t* dst,
                                           int stride,
                                           double px,
                                           double py) {
-  // A small square pointer: a black border around a white centre. It is drawn
-  // in software because the server has no hardware cursor plane yet.
-  constexpr uint32_t kWhite = 0xFFFFFFFFu;  // X=FF, R=FF, G=FF, B=FF
-  constexpr uint32_t kBlack = 0xFF000000u;
   if (px < 0 || px >= width || py < 0 || py >= height) {
     return;
   }
+  if (cursor_set_) {
+    // The client owns the cursor: draw its image at the surface-local hot
+    // spot, or draw nothing when the client hid it (null cursor surface or a
+    // committed null buffer).
+    if (!cursor_has_image_) {
+      return;
+    }
+    const int buf_w = cursor_size_.width();
+    const int buf_h = cursor_size_.height();
+    if (buf_w <= 0 || buf_h <= 0 ||
+        cursor_pixels_.size() <
+            static_cast<size_t>(buf_w) * static_cast<size_t>(buf_h) * 4) {
+      return;
+    }
+    const int scale = std::max(1, cursor_scale_);
+    const int image_w = std::max(1, (buf_w + scale - 1) / scale);
+    const int image_h = std::max(1, (buf_h + scale - 1) / scale);
+    const int64_t origin_x = static_cast<int64_t>(std::floor(px)) -
+                             static_cast<int64_t>(cursor_hotspot_x_);
+    const int64_t origin_y = static_cast<int64_t>(std::floor(py)) -
+                             static_cast<int64_t>(cursor_hotspot_y_);
+    for (int iy = 0; iy < image_h; ++iy) {
+      const int64_t dst_y = origin_y + iy;
+      if (dst_y < 0 || dst_y >= height) {
+        continue;
+      }
+      const int sy = std::min(buf_h - 1, iy * scale);
+      const uint8_t* src_row = cursor_pixels_.data() +
+                               static_cast<size_t>(sy) * buf_w * 4;
+      for (int ix = 0; ix < image_w; ++ix) {
+        const int64_t dst_x = origin_x + ix;
+        if (dst_x < 0 || dst_x >= width) {
+          continue;
+        }
+        const int sx = std::min(buf_w - 1, ix * scale);
+        uint8_t* dst_pixel = dst + static_cast<size_t>(dst_y) * stride +
+                             static_cast<size_t>(dst_x) * 4;
+        BlendPixel(dst_pixel, src_row + static_cast<size_t>(sx) * 4,
+                   cursor_opaque_);
+      }
+    }
+    return;
+  }
+  // No client cursor: a small square pointer, a black border around a white
+  // centre, drawn in software because there is no hardware cursor plane yet.
+  constexpr uint32_t kWhite = 0xFFFFFFFFu;  // X=FF, R=FF, G=FF, B=FF
+  constexpr uint32_t kBlack = 0xFF000000u;
   const int cx = std::clamp(static_cast<int>(px), 0, width - 1);
   const int cy = std::clamp(static_cast<int>(py), 0, height - 1);
   for (int y = -1; y <= 8; ++y) {

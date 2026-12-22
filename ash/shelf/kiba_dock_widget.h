@@ -5,27 +5,41 @@
 #ifndef ASH_SHELF_KIBA_DOCK_WIDGET_H_
 #define ASH_SHELF_KIBA_DOCK_WIDGET_H_
 
+#include <set>
+
 #include "ash/ash_export.h"
 #include "ash/public/cpp/session/session_observer.h"
+#include "ash/system/kibaos/kiba_app_launcher.h"
 #include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
 #include "base/time/time.h"
 #include "ui/aura/window_observer.h"
 #include "ui/views/widget/widget.h"
+#include "ui/wm/public/activation_change_observer.h"
 
 namespace aura {
 class Window;
 }  // namespace aura
+
+namespace views {
+class View;
+}  // namespace views
 
 namespace ash {
 
 // The KibaOS floating dock: a blue glass pill at the bottom centre of the
 // desktop. It replaces the stock shelf surface while the Liquid Shell is on:
 // launcher, Files, Firefox, Discord, Terminal, Spotify, Steam, a separator and
-// Trash, with a blue running indicator under Terminal. Clicking an app icon
-// starts that desktop app; Trash opens the trash folder in the Files app.
-class ASH_EXPORT KibaDockWidget : public views::Widget,
-                                  public SessionObserver,
-                                  public aura::WindowObserver {
+// Trash. Each app slot shows a blue dot while that app has an open window;
+// the dot is larger when that app owns the active window. Clicking a slot
+// focuses or minimizes its existing window, and starts the app only when no
+// window exists. The launcher opens the app list and Trash opens the trash
+// folder in the Files app.
+class ASH_EXPORT KibaDockWidget
+    : public views::Widget,
+      public SessionObserver,
+      public aura::WindowObserver,
+      public ::wm::ActivationChangeObserver {
  public:
   explicit KibaDockWidget(aura::Window* container);
   KibaDockWidget(const KibaDockWidget&) = delete;
@@ -36,21 +50,52 @@ class ASH_EXPORT KibaDockWidget : public views::Widget,
   void OnSessionStateChanged(session_manager::SessionState state) override;
 
   // aura::WindowObserver:
+  void OnWindowAdded(aura::Window* new_window) override;
+  void OnWindowRemoved(aura::Window* removed_window) override;
+  void OnWindowPropertyChanged(aura::Window* window,
+                               const void* key,
+                               intptr_t old) override;
+  void OnWindowVisibilityChanged(aura::Window* window, bool visible) override;
   void OnWindowBoundsChanged(aura::Window* window,
                              const gfx::Rect& old_bounds,
                              const gfx::Rect& new_bounds,
                              ui::PropertyChangeReason reason) override;
   void OnWindowDestroying(aura::Window* window) override;
+  void OnWindowTitleChanged(aura::Window* window) override;
+
+  // ::wm::ActivationChangeObserver:
+  void OnWindowActivated(ActivationReason reason,
+                         aura::Window* gained_active,
+                         aura::Window* lost_active) override;
 
  private:
   void UpdateForSessionState();
   void PlaceDock();
   void OpenAppList(base::TimeTicks event_time_stamp);
 
+  // Starts observing the desktop containers and their windows, so the running
+  // and active indicators update when windows open, close, move, or change
+  // title or app id.
+  void ObserveDesktopWindows();
+  // Recomputes the per-slot running and active state from the open windows.
+  void RefreshAppStates();
+  // Focuses, cycles, or minimizes a matching window. Returns false when no
+  // matching window exists, so the caller starts the app.
+  bool ActivateOrMinimizeExistingWindow(kibaos::KibaApp app);
+  // Handles a click on an app slot and Trash.
+  void OnAppClicked(kibaos::KibaApp app);
+
   raw_ptr<aura::Window> container_ = nullptr;
   raw_ptr<aura::Window> root_window_ = nullptr;
+  raw_ptr<views::View> dock_view_ = nullptr;
 
-  // Declared last, so the observation ends before the other members.
+  // Containers whose child windows are tracked, and those child windows.
+  std::set<raw_ptr<aura::Window>> observed_containers_;
+  std::set<raw_ptr<aura::Window>> observed_windows_;
+
+  // Last, so pending state refreshes are invalidated first on destruction.
+  base::WeakPtrFactory<KibaDockWidget> weak_ptr_factory_{this};
+  // Declared before the weak pointer factory, so observation ends first.
   ScopedSessionObserver session_observer_{this};
 };
 

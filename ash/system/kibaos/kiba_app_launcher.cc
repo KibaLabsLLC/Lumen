@@ -6,6 +6,7 @@
 
 #include <unistd.h>
 
+#include <algorithm>
 #include <memory>
 #include <optional>
 #include <string>
@@ -32,6 +33,13 @@ namespace {
 struct Candidate {
   std::vector<std::string> argv;
 };
+
+// Installed by Lumen so the Settings app slot opens the native Settings window
+// while the embedder is alive. Empty when no embedder handler is installed.
+base::RepeatingCallback<bool()>& SettingsLauncher() {
+  static base::RepeatingCallback<bool()> launcher;
+  return launcher;
+}
 
 const char* AppName(KibaApp app) {
   switch (app) {
@@ -132,6 +140,85 @@ void AddWithArg(std::vector<Candidate>* candidates,
   AddCandidate(candidates, {program, arg});
 }
 
+// Returns the application directories that XDG_DATA_HOME, XDG_DATA_DIRS and
+// the common Flatpak exports locations provide.
+std::vector<std::string> DesktopApplicationDirs() {
+  std::vector<std::string> dirs;
+  std::unique_ptr<base::Environment> environment = base::Environment::Create();
+  const std::string home = base::GetHomeDir().value();
+
+  std::vector<std::string> data_dirs;
+  const std::optional<std::string> data_home =
+      environment->GetVar("XDG_DATA_HOME");
+  if (data_home && !data_home->empty()) {
+    data_dirs.push_back(*data_home);
+  } else if (!home.empty()) {
+    data_dirs.push_back(home + "/.local/share");
+  }
+
+  const std::optional<std::string> system_data_dirs =
+      environment->GetVar("XDG_DATA_DIRS");
+  const std::string dir_list =
+      system_data_dirs && !system_data_dirs->empty()
+          ? *system_data_dirs
+          : std::string("/usr/local/share:/usr/share");
+  for (const std::string_view dir :
+       base::SplitStringPiece(dir_list, ":", base::TRIM_WHITESPACE,
+                              base::SPLIT_WANT_NONEMPTY)) {
+    data_dirs.emplace_back(dir);
+  }
+  if (!home.empty()) {
+    data_dirs.push_back(home + "/.local/share/flatpak/exports/share");
+  }
+  data_dirs.push_back("/var/lib/flatpak/exports/share");
+
+  for (const std::string& data_dir : data_dirs) {
+    if (data_dir.empty()) {
+      continue;
+    }
+    std::string applications_dir =
+        base::FilePath(data_dir).Append("applications").value();
+    if (std::ranges::find(dirs, applications_dir) == dirs.end()) {
+      dirs.push_back(std::move(applications_dir));
+    }
+  }
+  return dirs;
+}
+
+// Finds an installed XDG desktop entry by desktop-file id.
+std::optional<base::FilePath> FindDesktopFile(std::string_view desktop_id) {
+  if (desktop_id.empty()) {
+    return std::nullopt;
+  }
+  std::string filename(desktop_id);
+  constexpr std::string_view kDesktopSuffix = ".desktop";
+  if (filename.size() < kDesktopSuffix.size() ||
+      filename.compare(filename.size() - kDesktopSuffix.size(),
+                       kDesktopSuffix.size(), kDesktopSuffix) != 0) {
+    filename += kDesktopSuffix;
+  }
+  for (const std::string& dir : DesktopApplicationDirs()) {
+    base::FilePath path = base::FilePath(dir).Append(filename);
+    if (base::PathExists(path)) {
+      return path;
+    }
+  }
+  return std::nullopt;
+}
+
+// Adds a launch candidate for an installed desktop entry. Both launches take
+// the entry itself, so a missing entry cannot start an idle helper by mistake.
+void AddDesktopLaunch(std::vector<Candidate>* candidates,
+                      const char* desktop_id) {
+  const std::optional<base::FilePath> desktop_file =
+      FindDesktopFile(desktop_id);
+  if (!desktop_file) {
+    return;
+  }
+  AddCandidate(candidates, {"gio", "launch", desktop_file->value()});
+  AddCandidate(candidates, {"gtk-launch", desktop_id});
+}
+
 std::vector<Candidate> CandidatesFor(KibaApp app) {
   std::vector<Candidate> candidates;
   const std::string home = base::GetHomeDir().value();
@@ -147,8 +234,14 @@ std::vector<Candidate> CandidatesFor(KibaApp app) {
       AddSimple(&candidates, "caja");
       AddSimple(&candidates, "pcmanfm");
       AddSimple(&candidates, "io.elementary.files");
-      AddCandidate(&candidates, {"gtk-launch", "kibaos-files"});
-      AddCandidate(&candidates, {"gtk-launch", "org.gnome.Nautilus"});
+      AddDesktopLaunch(&candidates, "kibaos-files.desktop");
+      AddDesktopLaunch(&candidates, "org.gnome.Nautilus.desktop");
+      AddDesktopLaunch(&candidates, "nemo.desktop");
+      AddDesktopLaunch(&candidates, "org.kde.dolphin.desktop");
+      AddDesktopLaunch(&candidates, "thunar.desktop");
+      AddDesktopLaunch(&candidates, "caja.desktop");
+      AddDesktopLaunch(&candidates, "pcmanfm.desktop");
+      AddDesktopLaunch(&candidates, "io.elementary.files.desktop");
       if (!home.empty()) {
         AddCandidate(&candidates, {"gio", "open", home});
         AddCandidate(&candidates, {"xdg-open", home});
@@ -160,13 +253,17 @@ std::vector<Candidate> CandidatesFor(KibaApp app) {
       AddSimple(&candidates, "firefox-esr");
       AddCandidate(&candidates, {"flatpak", "run", "org.mozilla.firefox"});
       AddCandidate(&candidates, {"snap", "run", "firefox"});
-      AddCandidate(&candidates, {"gtk-launch", "firefox"});
-      AddCandidate(&candidates, {"gtk-launch", "org.mozilla.firefox"});
+      AddDesktopLaunch(&candidates, "firefox.desktop");
+      AddDesktopLaunch(&candidates, "firefox-esr.desktop");
+      AddDesktopLaunch(&candidates, "org.mozilla.firefox.desktop");
       // KibaOS ships Helium as its default browser; use it when Firefox is
       // not installed so the browser icon still opens a real browser.
       AddSimple(&candidates, "helium-browser");
       AddSimple(&candidates, "helium");
       AddSimple(&candidates, "chromium");
+      AddDesktopLaunch(&candidates, "helium.desktop");
+      AddDesktopLaunch(&candidates, "chromium.desktop");
+      AddDesktopLaunch(&candidates, "chromium-browser.desktop");
       AddCandidate(&candidates,
                    {"kibaos-open-url", "https://kibaos.com/"});
       break;
@@ -176,9 +273,8 @@ std::vector<Candidate> CandidatesFor(KibaApp app) {
       AddSimple(&candidates, "kibaos-discord");
       AddCandidate(&candidates, {"flatpak", "run", "com.discordapp.Discord"});
       AddCandidate(&candidates, {"snap", "run", "discord"});
-      AddCandidate(&candidates, {"gtk-launch", "discord"});
-      AddCandidate(&candidates,
-                   {"gtk-launch", "com.discordapp.Discord"});
+      AddDesktopLaunch(&candidates, "discord.desktop");
+      AddDesktopLaunch(&candidates, "com.discordapp.Discord.desktop");
       break;
 
     case KibaApp::kTerminal:
@@ -197,10 +293,21 @@ std::vector<Candidate> CandidatesFor(KibaApp app) {
       AddSimple(&candidates, "tilix");
       AddSimple(&candidates, "terminator");
       AddSimple(&candidates, "xterm");
-      AddCandidate(&candidates, {"gtk-launch", "kibaos-terminal"});
-      AddCandidate(&candidates, {"gtk-launch", "org.gnome.Console"});
-      AddCandidate(&candidates, {"gtk-launch", "org.gnome.Terminal"});
-      AddCandidate(&candidates, {"gtk-launch", "konsole"});
+      AddDesktopLaunch(&candidates, "kibaos-terminal.desktop");
+      AddDesktopLaunch(&candidates, "org.gnome.Console.desktop");
+      AddDesktopLaunch(&candidates, "org.gnome.Terminal.desktop");
+      AddDesktopLaunch(&candidates, "konsole.desktop");
+      AddDesktopLaunch(&candidates, "Alacritty.desktop");
+      AddDesktopLaunch(&candidates, "kitty.desktop");
+      AddDesktopLaunch(&candidates, "foot.desktop");
+      AddDesktopLaunch(&candidates, "org.wezfurlong.wezterm.desktop");
+      AddDesktopLaunch(&candidates, "xfce4-terminal.desktop");
+      AddDesktopLaunch(&candidates, "lxterminal.desktop");
+      AddDesktopLaunch(&candidates, "qterminal.desktop");
+      AddDesktopLaunch(&candidates, "mate-terminal.desktop");
+      AddDesktopLaunch(&candidates, "tilix.desktop");
+      AddDesktopLaunch(&candidates, "terminator.desktop");
+      AddDesktopLaunch(&candidates, "xterm.desktop");
       break;
 
     case KibaApp::kSpotify:
@@ -209,16 +316,16 @@ std::vector<Candidate> CandidatesFor(KibaApp app) {
       AddSimple(&candidates, "spotify-launcher");
       AddCandidate(&candidates, {"flatpak", "run", "com.spotify.Client"});
       AddCandidate(&candidates, {"snap", "run", "spotify"});
-      AddCandidate(&candidates, {"gtk-launch", "spotify"});
-      AddCandidate(&candidates, {"gtk-launch", "com.spotify.Client"});
+      AddDesktopLaunch(&candidates, "spotify.desktop");
+      AddDesktopLaunch(&candidates, "com.spotify.Client.desktop");
       break;
 
     case KibaApp::kSteam:
       AddSimple(&candidates, "steam");
       AddSimple(&candidates, "steam-runtime");
-      AddCandidate(&candidates, {"flatpak", "run", "com.vala.Steam"});
       AddCandidate(&candidates, {"flatpak", "run", "com.valve.Steam"});
-      AddCandidate(&candidates, {"gtk-launch", "steam"});
+      AddDesktopLaunch(&candidates, "steam.desktop");
+      AddDesktopLaunch(&candidates, "com.valve.Steam.desktop");
       break;
 
     case KibaApp::kSettings:
@@ -234,28 +341,28 @@ std::vector<Candidate> CandidatesFor(KibaApp app) {
       AddSimple(&candidates, "mate-control-center");
       AddSimple(&candidates, "xfce4-settings-manager");
       AddSimple(&candidates, "lxqt-config");
-      AddCandidate(&candidates, {"gtk-launch", "kibaos-settings"});
-      AddCandidate(&candidates, {"gtk-launch", "org.gnome.Settings"});
-      AddCandidate(&candidates, {"gtk-launch", "gnome-control-center"});
-      AddCandidate(&candidates, {"gtk-launch", "systemsettings"});
+      AddDesktopLaunch(&candidates, "kibaos-settings.desktop");
+      AddDesktopLaunch(&candidates, "org.gnome.Settings.desktop");
+      AddDesktopLaunch(&candidates, "org.kde.systemsettings.desktop");
+      AddDesktopLaunch(&candidates, "cosmic-settings.desktop");
+      AddDesktopLaunch(&candidates, "cinnamon-settings.desktop");
+      AddDesktopLaunch(&candidates, "mate-control-center.desktop");
+      AddDesktopLaunch(&candidates, "xfce4-settings-manager.desktop");
+      AddDesktopLaunch(&candidates, "lxqt-config.desktop");
       break;
 
     case KibaApp::kTrash: {
-      const std::string trash_path =
-          base::GetHomeDir()
-              .Append(".local")
-              .Append("share")
-              .Append("Trash")
-              .Append("files")
-              .value();
-      AddWithArg(&candidates, "kibaos-open-folder", trash_path);
-      AddWithArg(&candidates, "kibaos-files", trash_path);
-      AddWithArg(&candidates, "nemo", "trash:///");
-      AddWithArg(&candidates, "nautilus", "trash:///");
+      // Open the trash location through the file manager, not the private
+      // files directory, so the user gets restore and empty-trash actions.
+      constexpr char kTrashUri[] = "trash:///";
+      AddWithArg(&candidates, "kibaos-open-folder", kTrashUri);
+      AddWithArg(&candidates, "kibaos-files", kTrashUri);
+      AddWithArg(&candidates, "nemo", kTrashUri);
+      AddWithArg(&candidates, "nautilus", kTrashUri);
       AddWithArg(&candidates, "dolphin", "trash:/");
-      AddWithArg(&candidates, "thunar", "trash:///");
-      AddWithArg(&candidates, "caja", "trash:///");
-      AddWithArg(&candidates, "pcmanfm", "trash:///");
+      AddWithArg(&candidates, "thunar", kTrashUri);
+      AddWithArg(&candidates, "caja", kTrashUri);
+      AddWithArg(&candidates, "pcmanfm", kTrashUri);
       AddCandidate(&candidates, {"gio", "open", "trash:///"});
       AddCandidate(&candidates, {"xdg-open", "trash:///"});
       break;
@@ -266,7 +373,17 @@ std::vector<Candidate> CandidatesFor(KibaApp app) {
 
 }  // namespace
 
+void SetKibaSettingsLauncher(KibaSettingsLauncher launcher) {
+  SettingsLauncher() = std::move(launcher);
+}
+
 bool OpenKibaApp(KibaApp app) {
+  if (app == KibaApp::kSettings && SettingsLauncher()) {
+    if (SettingsLauncher().Run()) {
+      LOG(INFO) << "KibaOS app launcher: opened native Settings";
+      return true;
+    }
+  }
   for (const Candidate& candidate : CandidatesFor(app)) {
     if (candidate.argv.empty()) {
       continue;

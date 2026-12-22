@@ -5,13 +5,18 @@
 #ifndef ASH_SYSTEM_TOP_BAR_CONTROL_CENTER_VIEW_H_
 #define ASH_SYSTEM_TOP_BAR_CONTROL_CENTER_VIEW_H_
 
+#include <cstdint>
+#include <optional>
 #include <string>
 
 #include "ash/ash_export.h"
 #include "ash/system/power/power_status.h"
+#include "base/memory/weak_ptr.h"
 #include "base/timer/timer.h"
+#include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "chromeos/ash/components/network/network_state_handler_observer.h"
 #include "chromeos/ash/services/bluetooth_config/public/mojom/cros_bluetooth_config.mojom.h"
+#include "chromeos/dbus/power/power_manager_client.h"
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "ui/gfx/geometry/size.h"
@@ -39,6 +44,8 @@ namespace ash {
 class ASH_EXPORT ControlCenterView
     : public views::View,
       public PowerStatus::Observer,
+      public CrasAudioHandler::AudioObserver,
+      public chromeos::PowerManagerClient::Observer,
       public message_center::MessageCenterObserver,
       public NetworkStateHandlerObserver,
       public bluetooth_config::mojom::SystemPropertiesObserver {
@@ -68,6 +75,13 @@ class ASH_EXPORT ControlCenterView
   void UpdateDarkModeState();
   void RefreshPlatformState();
 
+  // Reads the current slider values from the platform. Returns true when the
+  // value changed and a repaint is needed.
+  bool UpdateVolumeState();
+  bool UpdateBrightnessFromPercent(double percent);
+  void RequestBrightnessState();
+  void OnBrightnessPercent(std::optional<double> percent);
+
   // Sets one slider from a local x coordinate and notifies the platform.
   void SetSliderFromX(DragTarget target, int x, bool notify_platform);
   void ApplyBrightness();
@@ -78,6 +92,16 @@ class ASH_EXPORT ControlCenterView
 
   // PowerStatus::Observer:
   void OnPowerStatusChanged() override;
+
+  // CrasAudioHandler::AudioObserver:
+  void OnOutputNodeVolumeChanged(uint64_t node_id, int volume) override;
+  void OnOutputMuteChanged(bool mute_on) override;
+  void OnAudioNodesChanged() override;
+  void OnActiveOutputNodeChanged() override;
+
+  // chromeos::PowerManagerClient::Observer:
+  void ScreenBrightnessChanged(
+      const power_manager::BacklightBrightnessChange& change) override;
 
   // message_center::MessageCenterObserver:
   void OnQuietModeChanged(bool in_quiet_mode) override;
@@ -100,9 +124,13 @@ class ASH_EXPORT ControlCenterView
   bool dark_mode_on_ = false;
   bool playing_ = false;
   bool observing_network_ = false;
+  bool observing_power_manager_ = false;
+  bool observing_audio_ = false;
+  bool brightness_known_ = false;
+  bool brightness_request_pending_ = false;
 
-  double brightness_ = 0.70;
-  double volume_ = 0.80;
+  double brightness_ = 0.0;
+  double volume_ = 0.0;
 
   DragTarget dragging_ = DragTarget::kNone;
   std::u16string footer_clock_;
@@ -115,6 +143,7 @@ class ASH_EXPORT ControlCenterView
   mojo::Receiver<bluetooth_config::mojom::SystemPropertiesObserver>
       bluetooth_properties_observer_{this};
   base::RepeatingTimer minute_timer_;
+  base::WeakPtrFactory<ControlCenterView> weak_factory_{this};
 };
 
 }  // namespace ash

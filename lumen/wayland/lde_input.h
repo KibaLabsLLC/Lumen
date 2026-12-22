@@ -18,11 +18,15 @@ namespace kibaos {
 // nodes, grabs them so the virtual console does not also read them, and turns
 // kernel events into pointer and keyboard callbacks.
 //
-// The reader is deliberately small: keyboards, relative pointers (mice) and
-// touchpads. A touchpad is read from its evdev absolute multitouch events:
-// one finger moves the pointer one-to-one in device units, two fingers scroll
-// in wheel steps, and clickpad buttons (BTN_LEFT, BTN_RIGHT, ...) are pointer
-// buttons. Other absolute devices (tablets, joysticks) are skipped until a
+// The reader is deliberately small: keyboards, relative pointers (mice),
+// touchpads and touchscreens. A touchpad is read from its evdev absolute
+// multitouch events: one finger moves the pointer one-to-one in device units,
+// two fingers scroll in wheel steps, and clickpad buttons (BTN_LEFT,
+// BTN_RIGHT, ...) are pointer buttons. A device with absolute or multitouch
+// axes and no touchpad markers (INPUT_PROP_DIRECT, or no INPUT_PROP_POINTER /
+// INPUT_PROP_BUTTONPAD and no touchpad tool keys) is a touchscreen: its active
+// contacts are forwarded as touch events in normalized desktop coordinates.
+// Other absolute devices (tablets, joysticks) keep the old fallback until a
 // pointer-acceleration and gesture layer lands. It runs on the server thread;
 // the server polls the device fds on its Wayland event loop and calls
 // ReadEvents() for the readable one.
@@ -49,6 +53,18 @@ class LdeInput {
     // as another press, because the seat is version 3 and clients wait for the
     // compositor's repeat events.
     base::RepeatingCallback<void(uint32_t key, bool pressed)> on_key;
+    // Touchscreen contacts. |id| is the kernel tracking id (0 for a
+    // single-touch device); |x| and |y| are normalized to [0, 1] on the
+    // device's active area, with (0, 0) at its top-left. Contacts are reported
+    // between down and up, and frame runs once after each SYN_REPORT that
+    // changed a contact. cancel abandons every active contact and is followed
+    // by no more motion or up events for them.
+    base::RepeatingCallback<void(int32_t id, double x, double y)> on_touch_down;
+    base::RepeatingCallback<void(int32_t id, double x, double y)>
+        on_touch_motion;
+    base::RepeatingCallback<void(int32_t id)> on_touch_up;
+    base::RepeatingCallback<void()> on_touch_frame;
+    base::RepeatingCallback<void()> on_touch_cancel;
   };
 
   LdeInput();
@@ -65,6 +81,7 @@ class LdeInput {
 
   bool has_keyboard() const { return has_keyboard_; }
   bool has_pointer() const { return has_pointer_; }
+  bool has_touch() const { return has_touch_; }
   const std::vector<int>& fds() const { return fds_; }
 
   // Drains the readable device |fd| and runs the callbacks for its events.
@@ -79,6 +96,14 @@ class LdeInput {
     bool active = false;
     int32_t x = 0;
     int32_t y = 0;
+    // Touchscreen contact state. |tracking_id| is the kernel ABS_MT_TRACKING_ID
+    // (0 for single-touch); |reported| and |reported_id| say what the last
+    // SYN_REPORT forwarded, so a lift or a reused slot sends the matching up.
+    int32_t tracking_id = -1;
+    bool reported = false;
+    int32_t reported_id = -1;
+    int32_t reported_x = 0;
+    int32_t reported_y = 0;
   };
 
   struct Device {
@@ -91,8 +116,18 @@ class LdeInput {
     // into relative pointer motion and two-finger scroll. It counts as a
     // pointer (one-finger motion and clickpad buttons) but not a keyboard.
     bool touchpad = false;
-    // True when the touchpad reports MT slots with tracking ids; otherwise
-    // BTN_TOUCH and the absolute X/Y (or MT slot 0) position are used.
+    // A touchscreen: absolute or multitouch axes without touchpad markers. Its
+    // contacts go to on_touch_* and it does not count as a relative pointer.
+    bool touchscreen = false;
+    // Active-area range of the touchscreen's primary X and Y axes. Values are
+    // normalized to [0, 1] with these bounds before they leave the reader.
+    int32_t abs_min_x = 0;
+    int32_t abs_max_x = 1;
+    int32_t abs_min_y = 0;
+    int32_t abs_max_y = 1;
+    // True when the device (touchpad or touchscreen) reports MT slots with
+    // tracking ids; otherwise BTN_TOUCH and the absolute X/Y (or MT slot 0)
+    // position are used.
     bool has_mt = false;
     // True when the kernel also reports REL_WHEEL_HI_RES / REL_HWHEEL_HI_RES.
     // The low-resolution REL_WHEEL / REL_HWHEEL events then duplicate the
@@ -102,9 +137,11 @@ class LdeInput {
     // Set when the node went away (ENODEV/ENXIO); the fd is closed then.
     bool disconnected = false;
 
-    // Touchpad state. |current_slot| is the slot the next ABS_MT_* events
-    // belong to. On each SYN_REPORT the active slots are averaged into a
-    // centroid: one finger moves the pointer, two or more fingers scroll.
+    // Touch state. |current_slot| is the slot the next ABS_MT_* events belong
+    // to. For a touchpad, each SYN_REPORT averages the active slots into a
+    // centroid: one finger moves the pointer, two or more fingers scroll. For
+    // a touchscreen, each slot is one contact and changes are forwarded on
+    // SYN_REPORT.
     int current_slot = 0;
     bool btn_touch = false;
     TouchSlot slots[kMaxTouchSlots];
@@ -119,8 +156,12 @@ class LdeInput {
   Device* FindDevice(int fd);
   void UpdateCapabilities();
   void ResetTouchState(Device* device);
+  void CancelTouch(Device* device);
   void ProcessTouchFrame(Device* device);
+  void ProcessTouchscreenFrame(Device* device);
   void HandleTouchAbs(Device* device, uint32_t code, int32_t value);
+  double NormalizeTouchX(const Device& device, int32_t value) const;
+  double NormalizeTouchY(const Device& device, int32_t value) const;
   void FlushPointerMotion();
 
   Callbacks callbacks_;
@@ -128,6 +169,7 @@ class LdeInput {
   std::vector<int> fds_;
   bool has_keyboard_ = false;
   bool has_pointer_ = false;
+  bool has_touch_ = false;
   double pending_dx_ = 0;
   double pending_dy_ = 0;
 };

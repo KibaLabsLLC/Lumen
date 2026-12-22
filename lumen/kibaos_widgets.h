@@ -24,13 +24,17 @@ class Widget;
 
 namespace kibaos {
 
+class DesktopContextMenu;
+
 // The desktop furniture painted on the wallpaper container, under the desk
 // containers, so app windows cover it the way they cover the wallpaper.
 //
-// The KibaOS desktop logo is the one widget here: a light circular emblem with
-// the royal-blue K mark, centered on the display above the wallpaper and behind
-// the Control Center. It is click-through, so it never takes a pointer event
-// from the desktop or from a window above it.
+// The KibaOS desktop logo is the visible widget here: a light circular emblem
+// with the royal-blue K mark, centered on the display above the wallpaper and
+// behind the Control Center. It is click-through, so it never takes a pointer
+// event from the desktop or from a window above it. KibaWidgets also owns the
+// desktop context menu, which listens on the wallpaper container for
+// right-clicks and draws nothing until the menu opens.
 //
 // The shell owns one of these for its whole lifetime and destroys it before
 // ash::Shell::DeleteInstance(), because the widget's window is parented into a
@@ -60,6 +64,7 @@ class KibaWidgets : public aura::WindowObserver {
   void PlaceLogo();
 
   std::unique_ptr<views::Widget> logo_widget_;
+  std::unique_ptr<DesktopContextMenu> desktop_menu_;
   raw_ptr<aura::Window> wallpaper_container_ = nullptr;
 };
 

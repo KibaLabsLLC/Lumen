@@ -34,13 +34,13 @@ namespace kibaos {
 // touches Aura or Views.
 //
 // It publishes wl_compositor (v4), wl_subcompositor, wl_shm, wl_output (v2,
-// one global per output), wl_seat (v3), wl_data_device_manager (v3) for the
-// clipboard and selection, xdg_shell (v3), zxdg_decoration_manager_v1 and
-// zwp_linux_dmabuf_v1 (v3). It reads wl_shm buffers and single-plane linear
-// ARGB8888/XRGB8888 dmabufs (the kind a GL client sends), copying the pixels
-// on the CPU into the surface's frame. A dmabuf with another format, a tiled
-// modifier or more than one plane is released unused, so that client still
-// gets a window with no content.
+// one global per output), wl_seat (v3) with pointer, keyboard and touch,
+// wl_data_device_manager (v3) for the clipboard and selection, xdg_shell (v3),
+// zxdg_decoration_manager_v1 and zwp_linux_dmabuf_v1 (v3). It reads wl_shm
+// buffers and single-plane linear ARGB8888/XRGB8888 dmabufs (the kind a GL
+// client sends), copying the pixels on the CPU into the surface's frame. A
+// dmabuf with another format, a tiled modifier or more than one plane is
+// released unused, so that client still gets a window with no content.
 //
 // Desktop side: every connected output is its own wl_output, outputs are laid
 // out left to right on one desktop, and surfaces span the desktop and receive
@@ -58,16 +58,23 @@ namespace kibaos {
 // for the page flip in DRM mode. Surfaces unmap on a null-buffer commit or when
 // their xdg role is destroyed.
 //
-// Limits: no wl_data_device drag-and-drop (the selection/clipboard works), no
-// touch or absolute pointer events, no VT switch.
+// Touchscreens and touchpads are read from /dev/input; touch contacts reach
+// the focused client through wl_touch, and a single touch on a client that
+// does not bind touch is mapped to a left pointer click so existing UI still
+// works. A client's wl_pointer.set_cursor surface is copied like any other
+// wl_shm or linear dmabuf surface, drawn in software at its hot spot, and
+// falls back to the server's built-in cursor when no cursor is set or the
+// cursor surface is destroyed. Limits: no wl_data_device drag-and-drop (the
+// selection/clipboard works), no tablet/stylus or touchpad gestures, no VT
+// switch.
 //
 // With OutputOptions::use_drm the server also owns the machine's display and
 // input: it sets a DRM/KMS mode on every connected output, composes the client
 // surfaces it receives into one dumb buffer per output and scans them out, and
-// reads /dev/input for wl_seat pointer and keyboard events. LDE's own UI then
-// connects to this server through the Ozone Wayland platform, so no Weston or
-// other compositor is needed. Without use_drm the server only publishes the
-// socket and hands frames to the UI thread as before.
+// reads /dev/input for wl_seat pointer, keyboard and touch events. LDE's own UI
+// then connects to this server through the Ozone Wayland platform, so no
+// Weston or other compositor is needed. Without use_drm the server only
+// publishes the socket and hands frames to the UI thread as before.
 class LdeWaylandServer {
  public:
   // One committed frame of a client surface (wl_shm or imported dmabuf).
@@ -79,6 +86,11 @@ class LdeWaylandServer {
     bool opaque = false;
     // BGRA32, top-down, tightly packed: |size| * 4 bytes.
     std::vector<uint8_t> pixels;
+    // Toplevel metadata last set by the client. Empty for surfaces without an
+    // xdg_toplevel role. The desktop side uses these to title the Aura window
+    // and to match it to its dock app.
+    std::string title;
+    std::string app_id;
   };
 
   using FrameCallback = base::RepeatingCallback<void(const Frame&)>;
@@ -105,7 +117,8 @@ class LdeWaylandServer {
     // DRM device node; empty tries /dev/dri/card0, card1, ... in order.
     std::string drm_device;
     // With use_drm: open /dev/input/event*, grab the devices and forward
-    // pointer and keyboard events through wl_seat. Off leaves the seat inert.
+    // pointer, keyboard and touchscreen events through wl_seat. Off leaves the
+    // seat inert.
     bool forward_input = true;
   };
 

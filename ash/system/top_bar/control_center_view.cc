@@ -16,6 +16,7 @@
 #include "ash/system/bluetooth/bluetooth_state_cache.h"
 #include "ash/system/brightness_control_delegate.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
+#include "base/functional/bind.h"
 #include "base/i18n/time_formatting.h"
 #include "base/location.h"
 #include "base/strings/string_number_conversions.h"
@@ -75,6 +76,10 @@ constexpr int kNextButtonX = 388;
 
 constexpr int kFooterLineY = 286;
 constexpr int kFooterCenterY = 314;
+
+// Smallest slider change that repaints. Platform values can differ in the last
+// bit from the local drag value; that must not schedule extra paints.
+constexpr double kSliderEpsilon = 1e-4;
 
 constexpr SkColor kTrackColor = SkColorSetARGB(0xAA, 0x17, 0x35, 0x72);
 constexpr SkColor kFooterLine = SkColorSetARGB(0x38, 0xFF, 0xFF, 0xFF);
@@ -371,6 +376,15 @@ ControlCenterView::ControlCenterView() {
   if (PowerStatus::IsInitialized()) {
     PowerStatus::Get()->AddObserver(this);
   }
+  if (chromeos::PowerManagerClient* power_manager =
+          chromeos::PowerManagerClient::Get()) {
+    power_manager->AddObserver(this);
+    observing_power_manager_ = true;
+  }
+  if (CrasAudioHandler* audio_handler = CrasAudioHandler::Get()) {
+    audio_handler->AddAudioObserver(this);
+    observing_audio_ = true;
+  }
   if (message_center::MessageCenter* message_center =
           message_center::MessageCenter::Get()) {
     message_center->AddObserver(this);
@@ -402,6 +416,19 @@ ControlCenterView::ControlCenterView() {
 ControlCenterView::~ControlCenterView() {
   if (PowerStatus::IsInitialized()) {
     PowerStatus::Get()->RemoveObserver(this);
+  }
+  if (observing_power_manager_) {
+    if (chromeos::PowerManagerClient* power_manager =
+            chromeos::PowerManagerClient::Get()) {
+      power_manager->RemoveObserver(this);
+    }
+    observing_power_manager_ = false;
+  }
+  if (observing_audio_) {
+    if (CrasAudioHandler* audio_handler = CrasAudioHandler::Get()) {
+      audio_handler->RemoveAudioObserver(this);
+    }
+    observing_audio_ = false;
   }
   if (message_center::MessageCenter* message_center =
           message_center::MessageCenter::Get()) {
@@ -511,16 +538,110 @@ void ControlCenterView::RefreshPlatformState() {
   UpdateWiFiState();
   UpdateDndState();
   UpdateDarkModeState();
+  const bool volume_changed = UpdateVolumeState();
+  if (!brightness_known_) {
+    RequestBrightnessState();
+  }
 
   if (old_battery != footer_battery_ || old_network != footer_network_ ||
       old_wifi != wifi_on_ || old_dnd != dnd_on_ ||
-      old_dark != dark_mode_on_) {
+      old_dark != dark_mode_on_ || volume_changed) {
+    SchedulePaint();
+  }
+}
+
+bool ControlCenterView::UpdateVolumeState() {
+  // Do not fight the pointer while its drag is setting the value.
+  if (dragging_ == DragTarget::kVolume) {
+    return false;
+  }
+  CrasAudioHandler* audio_handler = CrasAudioHandler::Get();
+  if (!audio_handler) {
+    return false;
+  }
+  const double value = std::clamp(
+      audio_handler->GetOutputVolumePercent() / 100.0, 0.0, 1.0);
+  if (std::abs(value - volume_) <= kSliderEpsilon) {
+    return false;
+  }
+  volume_ = value;
+  return true;
+}
+
+bool ControlCenterView::UpdateBrightnessFromPercent(double percent) {
+  // Do not fight the pointer while its drag is setting the value.
+  if (dragging_ == DragTarget::kBrightness) {
+    return false;
+  }
+  const double value = std::clamp(percent / 100.0, 0.0, 1.0);
+  if (std::abs(value - brightness_) <= kSliderEpsilon) {
+    return false;
+  }
+  brightness_ = value;
+  return true;
+}
+
+void ControlCenterView::RequestBrightnessState() {
+  if (brightness_request_pending_ || !Shell::HasInstance()) {
+    return;
+  }
+  BrightnessControlDelegate* delegate =
+      Shell::Get()->brightness_control_delegate();
+  if (!delegate) {
+    return;
+  }
+  brightness_request_pending_ = true;
+  delegate->GetBrightnessPercent(base::BindOnce(
+      &ControlCenterView::OnBrightnessPercent,
+      weak_factory_.GetWeakPtr()));
+}
+
+void ControlCenterView::OnBrightnessPercent(std::optional<double> percent) {
+  brightness_request_pending_ = false;
+  if (!percent.has_value()) {
+    return;
+  }
+  brightness_known_ = true;
+  if (UpdateBrightnessFromPercent(*percent)) {
     SchedulePaint();
   }
 }
 
 void ControlCenterView::OnPowerStatusChanged() {
   RefreshPlatformState();
+}
+
+void ControlCenterView::OnOutputNodeVolumeChanged(uint64_t /*node_id*/,
+                                                  int /*volume*/) {
+  if (UpdateVolumeState()) {
+    SchedulePaint();
+  }
+}
+
+void ControlCenterView::OnOutputMuteChanged(bool /*mute_on*/) {
+  if (UpdateVolumeState()) {
+    SchedulePaint();
+  }
+}
+
+void ControlCenterView::OnAudioNodesChanged() {
+  if (UpdateVolumeState()) {
+    SchedulePaint();
+  }
+}
+
+void ControlCenterView::OnActiveOutputNodeChanged() {
+  if (UpdateVolumeState()) {
+    SchedulePaint();
+  }
+}
+
+void ControlCenterView::ScreenBrightnessChanged(
+    const power_manager::BacklightBrightnessChange& change) {
+  brightness_known_ = true;
+  if (UpdateBrightnessFromPercent(change.percent())) {
+    SchedulePaint();
+  }
 }
 
 void ControlCenterView::OnQuietModeChanged(bool in_quiet_mode) {
@@ -751,9 +872,18 @@ void ControlCenterView::ApplyBrightness() {
 }
 
 void ControlCenterView::ApplyVolume() {
-  if (CrasAudioHandler* handler = CrasAudioHandler::Get()) {
-    handler->SetOutputVolumePercent(
-        static_cast<int>(std::lround(volume_ * 100.0)));
+  CrasAudioHandler* handler = CrasAudioHandler::Get();
+  if (!handler) {
+    return;
+  }
+  const int level = static_cast<int>(std::lround(volume_ * 100.0));
+  handler->SetOutputVolumePercent(level);
+  // Match the system tray: silence mutes, and raising the level unmutes.
+  if (level == 0) {
+    handler->SetOutputMute(/*mute_on=*/true);
+  } else if (handler->IsOutputMuted() &&
+             level > handler->GetOutputDefaultVolumeMuteThreshold()) {
+    handler->SetOutputMute(/*mute_on=*/false);
   }
 }
 

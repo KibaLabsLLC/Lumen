@@ -9,7 +9,10 @@
 #include <memory>
 #include <utility>
 
+#include "ash/public/cpp/shelf_types.h"
+#include "ash/public/cpp/window_properties.h"
 #include "base/logging.h"
+#include "base/strings/utf_string_conversions.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/aura/window.h"
 #include "ui/base/models/image_model.h"
@@ -149,8 +152,44 @@ LdeWaylandWindows::SurfaceWindow* LdeWaylandWindows::GetOrCreate(
   return result;
 }
 
+void LdeWaylandWindows::ApplyMetadata(SurfaceWindow* window,
+                                      const LdeWaylandServer::Frame& frame) {
+  if (!window || window->closed || !window->widget) {
+    return;
+  }
+  aura::Window* native_window = window->widget->GetNativeWindow();
+  if (!native_window) {
+    return;
+  }
+  // The client's toplevel metadata titles the Aura window and lets the dock
+  // match it to an app. Both are updated only when they change, so repeating
+  // frames do not send extra window notifications.
+  if (!frame.app_id.empty()) {
+    const std::string* current_app_id =
+        native_window->GetProperty(ash::kAppIDKey);
+    if (!current_app_id || *current_app_id != frame.app_id) {
+      native_window->SetProperty(ash::kAppIDKey, frame.app_id);
+      native_window->SetProperty(ash::kShelfIDKey,
+                                 ash::ShelfID(frame.app_id).Serialize());
+    }
+  }
+  const std::u16string title =
+      base::UTF8ToUTF16(frame.title.empty() ? frame.app_id : frame.title);
+  if (!title.empty() && native_window->GetTitle() != title) {
+    native_window->SetTitle(title);
+  }
+}
+
 void LdeWaylandWindows::OnSurfaceFrame(const LdeWaylandServer::Frame& frame) {
   if (frame.size.IsEmpty()) {
+    // A state-only commit carries new title/app id without new pixels. Update
+    // an existing window; never create a window for a surface with no frame.
+    if (!frame.title.empty() || !frame.app_id.empty()) {
+      auto it = windows_.find(frame.surface_id);
+      if (it != windows_.end()) {
+        ApplyMetadata(it->second.get(), frame);
+      }
+    }
     return;
   }
   if (frame.size.width() > kMaxFrameDimension ||
@@ -182,6 +221,8 @@ void LdeWaylandWindows::OnSurfaceFrame(const LdeWaylandServer::Frame& frame) {
   if (window->closed || !window->widget || !window->image) {
     return;
   }
+
+  ApplyMetadata(window, frame);
 
   // The pixels arrive as BGRA32 in the byte order Wayland defines for
   // ARGB8888/XRGB8888, which is exactly Skia's N32 on a little-endian machine.

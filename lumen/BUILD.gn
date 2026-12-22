@@ -85,18 +85,26 @@ source_set("kibaos_glue") {
 # top of the compositor's surface effects and the KibaOS theme.
 source_set("kibaos_widgets") {
   sources = [
+    "kibaos_desktop_menu.cc",
+    "kibaos_desktop_menu.h",
     "kibaos_widgets.cc",
     "kibaos_widgets.h",
   ]
   deps = [
     "//ash",
+    "//ash",
+    "//ash/public/cpp",
     "//base",
     "//base:i18n",
     "//cc/paint",
+    "//components/account_id",
     "//skia",
     "//ui/aura",
+    "//ui/base",
+    "//ui/events",
     "//ui/gfx",
     "//ui/gfx/geometry",
+    "//ui/menus",
     "//ui/views",
   ]
 }
@@ -270,6 +278,8 @@ source_set("ash_shell_init") {
     "lumen_context_factory.h",
     "lumen_keyboard_ui_factory.cc",
     "lumen_keyboard_ui_factory.h",
+    "lumen_settings_window.cc",
+    "lumen_settings_window.h",
     "lumen_views_delegate.cc",
     "lumen_views_delegate.h",
   ]
@@ -280,6 +290,7 @@ source_set("ash_shell_init") {
     ":lde_wayland_server",
     ":lumen_shell_delegate",
     "//ash",
+    "//ash/public/cpp",
     "//ash/keyboard/ui",
     "//base",
     "//chromeos/ash/components/audio",
@@ -290,19 +301,23 @@ source_set("ash_shell_init") {
     "//chromeos/ash/services/bluetooth_config:in_process_bluetooth_config",
     "//chromeos/dbus/power",
     "//components/prefs",
+    "//components/version_info",
     "//components/viz/host",
     "//components/viz/service",
     "//dbus",
     "//device/bluetooth",
     "//mojo/public/cpp/bindings",
+    "//skia",
     "//ui/aura",
     "//ui/base/ime/init",
     "//ui/compositor",
     "//ui/display",
     "//ui/display/manager",
+    "//ui/gfx",
     "//ui/gfx/geometry",
     "//ui/gl",
     "//ui/gl/init",
+    "//ui/message_center",
     "//ui/ozone",
     "//ui/views",
   ]

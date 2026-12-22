@@ -18,6 +18,7 @@
 #include "ash/constants/ash_switches.h"
 #include "ash/shell.h"
 #include "ash/shell_init_params.h"
+#include "ash/system/kibaos/kiba_app_launcher.h"
 #include "ash/wm/desks/desks_util.h"
 #include "base/base_paths.h"
 #include "base/check.h"
@@ -55,6 +56,7 @@
 #include "lumen/wayland/lde_wayland_server.h"
 #include "lumen/wayland/lde_wayland_windows.h"
 #include "lumen/lumen_keyboard_ui_factory.h"
+#include "lumen/lumen_settings_window.h"
 #include "lumen/lumen_shell_delegate.h"
 #include "lumen/lumen_views_delegate.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
@@ -664,6 +666,13 @@ bool AshShellInit::Init(ShellGlue* glue) {
   ash::Shell::CreateInstance(std::move(shell_init_params));
   LOG(INFO) << "Ash shell instance created.";
 
+  // The Settings tile, desktop menu and launcher open Lumen's native Settings
+  // window before falling back to an installed external settings app.
+  ash::kibaos::SetKibaSettingsLauncher(base::BindRepeating([]() {
+    ShowLumenSettingsWindow();
+    return true;
+  }));
+
   // On Ozone Wayland, Ozone's Wayland screen owns the display list. Make sure
   // Ash's DisplayManager has the same displays before the desktop furniture is
   // placed on the root window.
@@ -916,6 +925,10 @@ void AshShellInit::Shutdown() {
     }
     widgets_.reset();
     assistant_.reset();
+    // The Settings window observes shell-owned controllers, so close it before
+    // the shell and its controllers go away.
+    CloseLumenSettingsWindow();
+    ash::kibaos::SetKibaSettingsLauncher({});
 
     // Stop event dispatch before tearing the shell down, as Chrome's browser
     // process did; Ash asserts on this in debug builds.

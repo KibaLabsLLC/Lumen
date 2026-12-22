@@ -6,18 +6,37 @@
 
 #include <algorithm>
 #include <array>
+#include <initializer_list>
 #include <memory>
+#include <optional>
+#include <ranges>
+#include <string>
+#include <string_view>
 #include <utility>
+#include <vector>
 
 #include "ash/app_list/app_list_controller_impl.h"
 #include "ash/public/cpp/app_list/app_list_metrics.h"
+#include "ash/public/cpp/shelf_types.h"
+#include "ash/public/cpp/shell_window_ids.h"
+#include "ash/public/cpp/window_properties.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/kibaos_theme.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
+#include "ash/wm/desks/desks_util.h"
+#include "ash/wm/mru_window_tracker.h"
+#include "ash/wm/window_state.h"
+#include "ash/wm/window_util.h"
 #include "base/check.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
+#include "base/location.h"
+#include "base/strings/string_util.h"
+#include "base/strings/utf_string_conversions.h"
+#include "base/task/sequenced_task_runner.h"
+#include "base/task/task_runner.h"
+#include "ui/aura/client/aura_constants.h"
 #include "ui/aura/window.h"
 #include "ui/display/screen.h"
 #include "ui/events/event.h"
@@ -28,6 +47,8 @@
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/views/view.h"
+#include "ui/wm/core/window_util.h"
+#include "ui/wm/public/activation_client.h"
 #include "cc/paint/paint_flags.h"
 #include "third_party/skia/include/core/SkPath.h"
 #include "third_party/skia/include/core/SkRect.h"
@@ -48,6 +69,164 @@ constexpr int kSlotSpacing = 84;
 constexpr int kSlotCount = 7;
 constexpr int kSeparatorX = 600;
 constexpr int kTrashCenterX = 640;
+
+bool MatchesAlias(std::string_view id,
+                  std::initializer_list<std::string_view> aliases) {
+  return std::ranges::any_of(aliases, [id](std::string_view alias) {
+    return id == alias;
+  });
+}
+
+// Maps a Wayland app_id, a shelf app id, or a desktop-file id to a dock app.
+std::optional<ash::kibaos::KibaApp> AppFromId(std::string_view raw_id) {
+  std::string id = base::ToLowerASCII(
+      base::TrimWhitespaceASCII(raw_id, base::TRIM_ALL));
+  if (id.empty()) {
+    return std::nullopt;
+  }
+  // Some clients report the desktop file name instead of the app id.
+  constexpr std::string_view kDesktopSuffix = ".desktop";
+  if (id.size() > kDesktopSuffix.size() &&
+      id.compare(id.size() - kDesktopSuffix.size(), kDesktopSuffix.size(),
+                 kDesktopSuffix) == 0) {
+    id.resize(id.size() - kDesktopSuffix.size());
+  }
+
+  if (MatchesAlias(id, {"kibaos-files", "kibaos-files-app",
+                       "kibaos-open-folder", "org.gnome.nautilus", "nautilus",
+                       "nemo", "dolphin",
+                       "org.kde.dolphin", "thunar", "caja", "pcmanfm",
+                       "pcmanfm-qt", "io.elementary.files", "files"})) {
+    return ash::kibaos::KibaApp::kFiles;
+  }
+  if (MatchesAlias(id, {"kibaos-firefox", "firefox", "firefox-esr",
+                       "org.mozilla.firefox", "firefoxdeveloperedition",
+                       "firefox-developer-edition", "helium",
+                       "helium-browser", "chromium", "chromium-browser",
+                       "org.chromium.chromium", "google-chrome",
+                       "google-chrome-stable", "brave-browser", "brave"})) {
+    return ash::kibaos::KibaApp::kFirefox;
+  }
+  if (MatchesAlias(id, {"discord", "kibaos-discord", "discord-canary",
+                       "com.discordapp.discord"})) {
+    return ash::kibaos::KibaApp::kDiscord;
+  }
+  if (MatchesAlias(id, {"kibaos-terminal", "org.gnome.console",
+                       "org.gnome.terminal", "gnome-terminal",
+                       "gnome-terminal-server", "kgx", "konsole",
+                       "org.kde.konsole", "alacritty", "kitty", "foot",
+                       "org.codeberg.dnkl.foot", "wezterm",
+                       "org.wezfurlong.wezterm", "xfce4-terminal",
+                       "lxterminal", "qterminal", "mate-terminal", "tilix",
+                       "terminator", "xterm"})) {
+    return ash::kibaos::KibaApp::kTerminal;
+  }
+  if (MatchesAlias(id, {"kibaos-spotify", "spotify", "spotify-client",
+                       "spotify-launcher", "com.spotify.client"})) {
+    return ash::kibaos::KibaApp::kSpotify;
+  }
+  if (MatchesAlias(id, {"kibaos-steam", "steam", "steam-runtime",
+                       "com.valve.steam"})) {
+    return ash::kibaos::KibaApp::kSteam;
+  }
+  return std::nullopt;
+}
+
+bool TitleContains(std::string_view title,
+                   std::initializer_list<std::string_view> needles) {
+  return std::ranges::any_of(needles, [title](std::string_view needle) {
+    return title.find(needle) != std::string_view::npos;
+  });
+}
+
+// Fallback for windows that do not expose an app id: match the visible title.
+// Browser markers come first, so a web page title that names another dock app
+// still belongs to the browser window.
+std::optional<ash::kibaos::KibaApp> AppFromTitle(std::string_view raw_title) {
+  const std::string title =
+      base::ToLowerASCII(base::TrimWhitespaceASCII(raw_title, base::TRIM_ALL));
+  if (title.empty()) {
+    return std::nullopt;
+  }
+  if (TitleContains(title, {"firefox", "mozilla", "helium", "chromium",
+                           "google chrome", "brave"})) {
+    return ash::kibaos::KibaApp::kFirefox;
+  }
+  if (TitleContains(title, {"terminal", "konsole", "alacritty", "kitty",
+                           "wezterm", "xterm", "tilix", "terminator",
+                           "gnome console"})) {
+    return ash::kibaos::KibaApp::kTerminal;
+  }
+  if (TitleContains(title, {"discord"})) {
+    return ash::kibaos::KibaApp::kDiscord;
+  }
+  if (TitleContains(title, {"spotify"})) {
+    return ash::kibaos::KibaApp::kSpotify;
+  }
+  if (TitleContains(title, {"steam"})) {
+    return ash::kibaos::KibaApp::kSteam;
+  }
+  if (TitleContains(title, {"files", "nautilus", "nemo", "dolphin",
+                           "thunar", "caja", "pcmanfm", "trash"})) {
+    return ash::kibaos::KibaApp::kFiles;
+  }
+  return std::nullopt;
+}
+
+std::optional<ash::kibaos::KibaApp> AppForWindow(aura::Window* window) {
+  if (!window) {
+    return std::nullopt;
+  }
+  if (const std::string* app_id = window->GetProperty(kAppIDKey)) {
+    if (std::optional<ash::kibaos::KibaApp> app = AppFromId(*app_id)) {
+      return app;
+    }
+  }
+  if (const std::string* shelf_id = window->GetProperty(kShelfIDKey)) {
+    if (std::optional<ash::kibaos::KibaApp> app =
+            AppFromId(ShelfID::Deserialize(shelf_id).app_id)) {
+      return app;
+    }
+  }
+  if (!window->GetTitle().empty()) {
+    if (std::optional<ash::kibaos::KibaApp> app =
+            AppFromTitle(base::UTF16ToUTF8(window->GetTitle()))) {
+      return app;
+    }
+  }
+  // Widgets that set their internal name to an app id or app name.
+  const std::string_view name = window->GetName();
+  if (!name.empty()) {
+    if (std::optional<ash::kibaos::KibaApp> app = AppFromId(name)) {
+      return app;
+    }
+    if (std::optional<ash::kibaos::KibaApp> app = AppFromTitle(name)) {
+      return app;
+    }
+  }
+  return std::nullopt;
+}
+
+std::optional<int> SlotForApp(ash::kibaos::KibaApp app) {
+  switch (app) {
+    case ash::kibaos::KibaApp::kFiles:
+      return 1;
+    case ash::kibaos::KibaApp::kFirefox:
+      return 2;
+    case ash::kibaos::KibaApp::kDiscord:
+      return 3;
+    case ash::kibaos::KibaApp::kTerminal:
+      return 4;
+    case ash::kibaos::KibaApp::kSpotify:
+      return 5;
+    case ash::kibaos::KibaApp::kSteam:
+      return 6;
+    case ash::kibaos::KibaApp::kSettings:
+    case ash::kibaos::KibaApp::kTrash:
+      return std::nullopt;
+  }
+  return std::nullopt;
+}
 
 void PaintRoundedRect(gfx::Canvas* canvas,
                       const gfx::RectF& rect,
@@ -333,6 +512,18 @@ class KibaDockView : public views::View {
   KibaDockView& operator=(const KibaDockView&) = delete;
   ~KibaDockView() override = default;
 
+  // Updates the running and active indicators for the app slots. Slots 1..6
+  // map to Files, Firefox, Discord, Terminal, Spotify and Steam.
+  void SetAppState(const std::array<bool, kSlotCount>& running,
+                   const std::array<bool, kSlotCount>& active) {
+    if (running_ == running && active_ == active) {
+      return;
+    }
+    running_ = running;
+    active_ = active;
+    SchedulePaint();
+  }
+
   // views::View:
   void OnPaint(gfx::Canvas* canvas) override {
     const gfx::Rect bounds = GetLocalBounds();
@@ -369,11 +560,18 @@ class KibaDockView : public views::View {
 
     PaintTrash(canvas, gfx::Point(kTrashCenterX, center_y));
 
-    // The running indicator under Terminal.
-    PaintCircle(canvas,
-                gfx::PointF(kFirstSlotCenterX + 4 * kSlotSpacing,
-                            bounds.height() - 5),
-                4.0f, ash::kibaos::kMockupActive);
+    // A blue dot under each app that has an open window. The active app keeps
+    // the original 4 px mockup dot; a running background app has a smaller
+    // 3 px dot in the same colour and position.
+    for (int slot = 1; slot < kSlotCount; ++slot) {
+      if (!running_[slot] && !active_[slot]) {
+        continue;
+      }
+      PaintCircle(canvas,
+                  gfx::PointF(kFirstSlotCenterX + slot * kSlotSpacing,
+                              bounds.height() - 5),
+                  active_[slot] ? 4.0f : 3.0f, ash::kibaos::kMockupActive);
+    }
   }
 
   bool OnMousePressed(const ui::MouseEvent& event) override {
@@ -407,6 +605,8 @@ class KibaDockView : public views::View {
  private:
   LauncherCallback on_launcher_;
   AppCallback on_app_;
+  std::array<bool, kSlotCount> running_{};
+  std::array<bool, kSlotCount> active_{};
 };
 
 }  // namespace
@@ -431,17 +631,41 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
   Init(std::move(params));
   set_focus_on_creation(false);
 
-  SetContentsView(std::make_unique<KibaDockView>(
+  auto dock_view = std::make_unique<KibaDockView>(
       base::BindRepeating(&KibaDockWidget::OpenAppList,
                           base::Unretained(this)),
-      base::BindRepeating(
-          base::IgnoreResult(&ash::kibaos::OpenKibaApp))));
+      base::BindRepeating(&KibaDockWidget::OnAppClicked,
+                          base::Unretained(this)));
+  dock_view_ = dock_view.get();
+  SetContentsView(std::move(dock_view));
+
+  if (Shell::HasInstance() && Shell::Get()->activation_client()) {
+    Shell::Get()->activation_client()->AddObserver(this);
+  }
+  ObserveDesktopWindows();
+  RefreshAppStates();
+
   PlaceDock();
   UpdateForSessionState();
   StackAtTop();
 }
 
 KibaDockWidget::~KibaDockWidget() {
+  if (Shell::HasInstance() && Shell::Get()->activation_client()) {
+    Shell::Get()->activation_client()->RemoveObserver(this);
+  }
+  for (const auto& window : observed_windows_) {
+    if (window) {
+      window->RemoveObserver(this);
+    }
+  }
+  observed_windows_.clear();
+  for (const auto& window : observed_containers_) {
+    if (window) {
+      window->RemoveObserver(this);
+    }
+  }
+  observed_containers_.clear();
   if (container_) {
     container_->RemoveObserver(this);
   }
@@ -452,24 +676,217 @@ KibaDockWidget::~KibaDockWidget() {
 
 void KibaDockWidget::OnSessionStateChanged(session_manager::SessionState) {
   UpdateForSessionState();
+  RefreshAppStates();
+}
+
+void KibaDockWidget::OnWindowAdded(aura::Window* new_window) {
+  if (!new_window || !new_window->parent()) {
+    return;
+  }
+  if (!observed_containers_.contains(new_window->parent())) {
+    return;
+  }
+  if (observed_windows_.insert(new_window).second) {
+    new_window->AddObserver(this);
+    RefreshAppStates();
+  }
+}
+
+void KibaDockWidget::OnWindowRemoved(aura::Window* removed_window) {
+  if (!removed_window || observed_windows_.erase(removed_window) == 0) {
+    return;
+  }
+  removed_window->RemoveObserver(this);
+  // A window moved to another desk is still a desktop window.
+  if (removed_window->parent() &&
+      observed_containers_.contains(removed_window->parent()) &&
+      observed_windows_.insert(removed_window).second) {
+    removed_window->AddObserver(this);
+  }
+  RefreshAppStates();
+}
+
+void KibaDockWidget::OnWindowPropertyChanged(aura::Window* window,
+                                             const void* key,
+                                             intptr_t /*old*/) {
+  if ((key == kAppIDKey || key == kShelfIDKey) &&
+      observed_windows_.contains(window)) {
+    RefreshAppStates();
+  }
+}
+
+void KibaDockWidget::OnWindowVisibilityChanged(aura::Window* window,
+                                               bool /*visible*/) {
+  if (observed_windows_.contains(window)) {
+    RefreshAppStates();
+  }
 }
 
 void KibaDockWidget::OnWindowBoundsChanged(aura::Window* window,
-                                           const gfx::Rect& old_bounds,
-                                           const gfx::Rect& new_bounds,
-                                           ui::PropertyChangeReason reason) {
+                                           const gfx::Rect& /*old_bounds*/,
+                                           const gfx::Rect& /*new_bounds*/,
+                                           ui::PropertyChangeReason) {
   if (window == container_ || window == root_window_) {
     PlaceDock();
   }
 }
 
 void KibaDockWidget::OnWindowDestroying(aura::Window* window) {
+  if (observed_windows_.erase(window) > 0) {
+    // The window is still in the MRU list while it is being destroyed, so
+    // recompute the slot state after this destruction finishes.
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE, base::BindOnce(&KibaDockWidget::RefreshAppStates,
+                                  weak_ptr_factory_.GetWeakPtr()));
+  }
+  observed_containers_.erase(window);
   if (window == container_) {
     container_ = nullptr;
   }
   if (window == root_window_) {
     root_window_ = nullptr;
   }
+}
+
+void KibaDockWidget::OnWindowTitleChanged(aura::Window* window) {
+  if (observed_windows_.contains(window)) {
+    RefreshAppStates();
+  }
+}
+
+void KibaDockWidget::OnWindowActivated(ActivationReason /*reason*/,
+                                       aura::Window* /*gained_active*/,
+                                       aura::Window* /*lost_active*/) {
+  RefreshAppStates();
+}
+
+void KibaDockWidget::ObserveDesktopWindows() {
+  if (!Shell::HasInstance()) {
+    return;
+  }
+  aura::Window::Windows roots = Shell::GetAllRootWindows();
+  if (root_window_ &&
+      std::ranges::find(roots, root_window_.get()) == roots.end()) {
+    // The first shelf is created while the root window is still being set up,
+    // so it may not be in the host manager's list yet.
+    roots.push_back(root_window_.get());
+  }
+  constexpr int kExtraContainerIds[] = {kShellWindowId_FloatContainer,
+                                        kShellWindowId_AlwaysOnTopContainer};
+  for (aura::Window* root : roots) {
+    if (!root) {
+      continue;
+    }
+    std::vector<aura::Window*> containers =
+        desks_util::GetDesksContainers(root);
+    for (int container_id : kExtraContainerIds) {
+      if (aura::Window* container = Shell::GetContainer(root, container_id)) {
+        containers.push_back(container);
+      }
+    }
+    for (aura::Window* container : containers) {
+      if (!container || !observed_containers_.insert(container).second) {
+        continue;
+      }
+      container->AddObserver(this);
+      for (aura::Window* child : container->children()) {
+        if (observed_windows_.insert(child).second) {
+          child->AddObserver(this);
+        }
+      }
+    }
+  }
+}
+
+void KibaDockWidget::RefreshAppStates() {
+  std::array<bool, kSlotCount> running{};
+  std::array<bool, kSlotCount> active{};
+  if (Shell::HasInstance() && Shell::Get()->mru_window_tracker()) {
+    aura::Window* active_window = window_util::GetActiveWindow();
+    const MruWindowTracker::WindowList windows =
+        Shell::Get()->mru_window_tracker()->BuildMruWindowList(
+            DesksMruType::kActiveDesk);
+    for (aura::Window* window : windows) {
+      if (!window || window == GetNativeWindow()) {
+        continue;
+      }
+      const std::optional<kibaos::KibaApp> app = AppForWindow(window);
+      if (!app) {
+        continue;
+      }
+      const std::optional<int> slot = SlotForApp(*app);
+      if (!slot) {
+        continue;
+      }
+      running[*slot] = true;
+      if (window == active_window) {
+        active[*slot] = true;
+      }
+    }
+  }
+  if (dock_view_) {
+    static_cast<KibaDockView*>(dock_view_.get())->SetAppState(running, active);
+  }
+}
+
+bool KibaDockWidget::ActivateOrMinimizeExistingWindow(kibaos::KibaApp app) {
+  if (!Shell::HasInstance() || !Shell::Get()->mru_window_tracker()) {
+    return false;
+  }
+  std::vector<aura::Window*> matching;
+  const MruWindowTracker::WindowList windows =
+      Shell::Get()->mru_window_tracker()->BuildMruWindowList(
+          DesksMruType::kActiveDesk);
+  for (aura::Window* window : windows) {
+    if (!window || window == GetNativeWindow()) {
+      continue;
+    }
+    const std::optional<kibaos::KibaApp> window_app = AppForWindow(window);
+    if (window_app && *window_app == app) {
+      matching.push_back(window);
+    }
+  }
+  if (matching.empty()) {
+    return false;
+  }
+
+  aura::Window* const active_window = window_util::GetActiveWindow();
+  const auto active_it = std::ranges::find(matching, active_window);
+  aura::Window* target = nullptr;
+  if (active_it != matching.end()) {
+    if (matching.size() == 1) {
+      WindowState* const state = WindowState::Get(active_window);
+      if (state && state->CanMinimize()) {
+        state->Minimize();
+      }
+      // The app is already active and has one window: a second click must not
+      // start another copy, even when the window cannot be minimized.
+      return true;
+    }
+    // Several windows of the active app: cycle to the next most recent one.
+    const size_t index = static_cast<size_t>(active_it - matching.begin());
+    target = matching[(index + 1) % matching.size()];
+  } else {
+    target = matching.front();
+  }
+
+  WindowState* const state = WindowState::Get(target);
+  if (state && state->IsMinimized()) {
+    state->Unminimize();
+  }
+  ::wm::ActivateWindow(target);
+  return true;
+}
+
+void KibaDockWidget::OnAppClicked(kibaos::KibaApp app) {
+  if (app == kibaos::KibaApp::kTrash || app == kibaos::KibaApp::kSettings) {
+    kibaos::OpenKibaApp(app);
+    return;
+  }
+  if (ActivateOrMinimizeExistingWindow(app)) {
+    return;
+  }
+  kibaos::OpenKibaApp(app);
 }
 
 void KibaDockWidget::UpdateForSessionState() {

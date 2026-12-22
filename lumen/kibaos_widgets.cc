@@ -12,6 +12,7 @@
 #include "ash/style/kibaos_theme.h"
 #include "base/check.h"
 #include "cc/paint/paint_flags.h"
+#include "lumen/kibaos_desktop_menu.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "third_party/skia/include/core/SkPathBuilder.h"
 #include "ui/aura/window.h"
@@ -125,6 +126,10 @@ class KibaLogoView : public views::View {
 KibaWidgets::KibaWidgets() = default;
 
 KibaWidgets::~KibaWidgets() {
+  if (desktop_menu_) {
+    desktop_menu_->Detach();
+    desktop_menu_.reset();
+  }
   if (wallpaper_container_) {
     wallpaper_container_->RemoveObserver(this);
   }
@@ -161,6 +166,11 @@ void KibaWidgets::Start(aura::Window* wallpaper_container) {
 
   PlaceLogo();
   logo_widget_->ShowInactive();
+
+  // The desktop context menu listens on the wallpaper container only, so a
+  // right-click on an app window or on the Quick Settings panel is untouched.
+  desktop_menu_ = std::make_unique<DesktopContextMenu>(logo_widget_.get());
+  desktop_menu_->Attach(wallpaper_container_);
 }
 
 void KibaWidgets::OnWindowBoundsChanged(aura::Window* window,
@@ -176,6 +186,10 @@ void KibaWidgets::OnWindowDestroying(aura::Window* window) {
   // The window removes its observers after OnWindowDestroying returns, so the
   // pointer only has to stop being used; removing it again would be too late.
   if (window == wallpaper_container_) {
+    if (desktop_menu_) {
+      desktop_menu_->Detach();
+      desktop_menu_.reset();
+    }
     wallpaper_container_ = nullptr;
   }
 }

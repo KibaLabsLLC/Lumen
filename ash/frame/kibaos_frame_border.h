@@ -41,6 +41,10 @@ class ASH_EXPORT KibaosFrameBorder : public ui::LayerDelegate,
   KibaosFrameBorder& operator=(const KibaosFrameBorder&) = delete;
   ~KibaosFrameBorder() override;
 
+  // Shows or hides the outline without removing the layer. A framed window
+  // hides its outline while its standard frame is disabled.
+  void SetFrameEnabled(bool enabled);
+
   // ui::LayerDelegate:
   void OnPaintLayer(const ui::PaintContext& context) override;
   void OnDeviceScaleFactorChanged(float old_device_scale_factor,
@@ -74,6 +78,10 @@ class ASH_EXPORT KibaosFrameBorder : public ui::LayerDelegate,
   // The radii of the outline. Only the top two corners are round, because the
   // frame header paints those; the client view below them is square.
   gfx::RoundedCornersF corners_;
+
+  // False when the frame view disabled its standard frame. The layer stays in
+  // the window's layer tree but paints nothing while disabled.
+  bool frame_enabled_ = true;
 
   base::ScopedObservation<aura::Window, aura::WindowObserver>
       window_observation_{this};

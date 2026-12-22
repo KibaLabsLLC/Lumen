@@ -1,0 +1,862 @@
+// Copyright 2025 The KibaOS Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "lumen/lumen_settings_window.h"
+
+#include <algorithm>
+#include <cmath>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <utility>
+
+#include "ash/public/cpp/night_light_controller.h"
+#include "ash/public/cpp/style/color_mode_observer.h"
+#include "ash/shell.h"
+#include "ash/style/dark_light_mode_controller_impl.h"
+#include "ash/style/kibaos_theme.h"
+#include "ash/style/switch.h"
+#include "ash/system/night_light/night_light_controller_impl.h"
+#include "base/functional/bind.h"
+#include "base/location.h"
+#include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
+#include "base/strings/string_number_conversions.h"
+#include "base/strings/utf_string_conversions.h"
+#include "base/task/sequenced_task_runner.h"
+#include "chromeos/ash/components/audio/cras_audio_handler.h"
+#include "chromeos/ash/components/network/network_handler.h"
+#include "chromeos/ash/components/network/network_handler_callbacks.h"
+#include "chromeos/ash/components/network/network_state.h"
+#include "chromeos/ash/components/network/network_state_handler.h"
+#include "chromeos/ash/components/network/network_state_handler_observer.h"
+#include "chromeos/ash/components/network/network_type_pattern.h"
+#include "chromeos/ash/components/network/technology_state_controller.h"
+#include "components/version_info/version_info.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "ui/display/display.h"
+#include "ui/display/manager/display_manager.h"
+#include "ui/display/manager/display_manager_observer.h"
+#include "ui/display/manager/util/display_manager_util.h"
+#include "ui/display/screen.h"
+#include "ui/gfx/font_list.h"
+#include "ui/gfx/geometry/insets.h"
+#include "ui/gfx/geometry/rect.h"
+#include "ui/gfx/geometry/size.h"
+#include "ui/message_center/message_center.h"
+#include "ui/message_center/message_center_observer.h"
+#include "ui/views/background.h"
+#include "ui/views/controls/button/button.h"
+#include "ui/views/controls/button/toggle_button.h"
+#include "ui/views/controls/label.h"
+#include "ui/views/controls/slider.h"
+#include "ui/views/layout/box_layout.h"
+#include "ui/views/layout/box_layout_view.h"
+#include "ui/views/view.h"
+#include "ui/views/widget/widget.h"
+#include "ui/views/widget/widget_delegate.h"
+
+namespace kibaos {
+
+namespace {
+
+constexpr int kWindowWidth = 840;
+constexpr int kWindowHeight = 700;
+constexpr int kOuterPadding = 24;
+constexpr int kColumnSpacing = 18;
+constexpr int kCardPadding = 14;
+constexpr int kCardSpacing = 8;
+constexpr int kRowSpacing = 12;
+constexpr float kWindowRadius = 20.0f;
+constexpr float kCardRadius = 16.0f;
+
+// Opaque KibaOS navy and blue surfaces. The window is opaque, so the blue
+// glass family is painted as solid colours with the same palette as the
+// desktop widgets.
+constexpr SkColor kSurfaceColor = ash::kibaos::kNavyDeep;
+constexpr SkColor kCardColor = SkColorSetRGB(0x20, 0x42, 0x8A);
+constexpr SkColor kTextColor = ash::kibaos::kMockupText;
+constexpr SkColor kMutedTextColor = ash::kibaos::kMockupTextMuted;
+constexpr SkColor kAccentColor = ash::kibaos::kMockupActive;
+constexpr SkColor kToggleOffColor = SkColorSetRGB(0x1B, 0x3D, 0x82);
+
+std::u16string DisplayName(const display::Display& display, size_t index) {
+  std::u16string name = base::UTF8ToUTF16(display.label());
+  if (name.empty()) {
+    name = u"Display " + base::NumberToString16(static_cast<int>(index + 1));
+  }
+  return name;
+}
+
+std::u16string NetworkName(const ash::NetworkState* network) {
+  std::u16string name = base::UTF8ToUTF16(network->name());
+  if (name.empty()) {
+    name = base::UTF8ToUTF16(network->type());
+  }
+  if (name.empty()) {
+    name = u"Network";
+  }
+  return name;
+}
+
+class LumenSettingsWindow;
+LumenSettingsWindow* g_settings_window = nullptr;
+
+// The single Settings window. It is created on demand and deleted when the
+// user closes the window or when CloseLumenSettingsWindow() is called.
+class LumenSettingsWindow : public views::WidgetDelegate,
+                            public views::SliderListener,
+                            public ash::ColorModeObserver,
+                            public message_center::MessageCenterObserver,
+                            public ash::NetworkStateHandlerObserver,
+                            public ash::CrasAudioHandler::AudioObserver,
+                            public ash::NightLightController::Observer,
+                            public display::DisplayManagerObserver {
+ public:
+  LumenSettingsWindow() {
+    set_internal_name("KibaoSettings");
+    SetTitle(u"Settings");
+    SetAccessibleTitle(u"Settings");
+    SetCanMinimize(true);
+    SetCanMaximize(true);
+    SetCanResize(true);
+
+    BuildUi();
+    InitWidget();
+    RegisterObservers();
+    RefreshAll();
+  }
+
+  LumenSettingsWindow(const LumenSettingsWindow&) = delete;
+  LumenSettingsWindow& operator=(const LumenSettingsWindow&) = delete;
+
+  ~LumenSettingsWindow() override {
+    weak_factory_.InvalidateWeakPtrs();
+    RemoveObservers();
+    widget_.reset();
+    contents_ = nullptr;
+  }
+
+  views::Widget* widget() const { return widget_.get(); }
+
+  // views::WidgetDelegate:
+  std::u16string GetWindowTitle() const override { return u"Settings"; }
+  std::string GetWindowName() const override { return "KibaoSettings"; }
+  views::View* GetContentsView() override { return contents_; }
+
+  void Show() {
+    if (!widget_) {
+      return;
+    }
+    if (!widget_->IsVisible()) {
+      widget_->CenterWindow(gfx::Size(kWindowWidth, kWindowHeight));
+    }
+    widget_->Show();
+    if (!widget_->IsClosed()) {
+      widget_->Activate();
+    }
+  }
+
+  void WidgetIsZombie(views::Widget* widget) override {
+    if (widget != widget_.get()) {
+      return;
+    }
+    // The native window went away while the client still owns the Widget. Let
+    // the event loop finish the close before the singleton is deleted.
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE, base::BindOnce(&LumenSettingsWindow::DeleteIfClosed,
+                                  weak_factory_.GetWeakPtr()));
+  }
+
+  // views::SliderListener:
+  void SliderValueChanged(views::Slider* /*sender*/,
+                          float value,
+                          float /*old_value*/,
+                          views::SliderChangeReason reason) override {
+    if (reason != views::SliderChangeReason::kByUser || updating_volume_ ||
+        !audio_handler_) {
+      return;
+    }
+    const int percent = static_cast<int>(
+        std::lround(std::clamp(value, 0.0f, 1.0f) * 100.0f));
+    audio_handler_->SetOutputVolumePercent(percent);
+    if (volume_status_) {
+      volume_status_->SetText(u"Output volume: " +
+                              base::NumberToString16(percent) + u"%");
+    }
+  }
+
+  // ash::ColorModeObserver:
+  void OnColorModeChanged(bool dark_mode_enabled) override {
+    if (dark_mode_toggle_) {
+      dark_mode_toggle_->SetIsOn(dark_mode_enabled);
+    }
+  }
+
+  // message_center::MessageCenterObserver:
+  void OnQuietModeChanged(bool in_quiet_mode) override {
+    if (dnd_toggle_) {
+      dnd_toggle_->SetIsOn(in_quiet_mode);
+    }
+  }
+
+  // ash::NetworkStateHandlerObserver:
+  void NetworkListChanged() override { RefreshNetwork(); }
+  void DeviceListChanged() override { RefreshNetwork(); }
+  void DefaultNetworkChanged(const ash::NetworkState* /*network*/) override {
+    RefreshNetwork();
+  }
+  void NetworkConnectionStateChanged(
+      const ash::NetworkState* /*network*/) override {
+    RefreshNetwork();
+  }
+  void OnShuttingDown() override {
+    observing_network_ = false;
+    network_state_handler_ = nullptr;
+  }
+
+  // ash::CrasAudioHandler::AudioObserver:
+  void OnOutputNodeVolumeChanged(uint64_t /*node_id*/,
+                                 int /*volume*/) override {
+    RefreshSound();
+  }
+  void OnOutputMuteChanged(bool /*mute_on*/) override { RefreshSound(); }
+  void OnAudioNodesChanged() override { RefreshSound(); }
+  void OnActiveOutputNodeChanged() override { RefreshSound(); }
+
+  // ash::NightLightController::Observer:
+  void OnNightLightEnabledChanged(bool enabled) override {
+    if (night_light_toggle_) {
+      night_light_toggle_->SetIsOn(enabled);
+    }
+  }
+
+  // display::DisplayManagerObserver:
+  void OnDisplaysInitialized() override { RefreshDisplays(); }
+  void OnDidProcessDisplayChanges(
+      const display::DisplayManagerObserver::DisplayConfigurationChange&
+          /*configuration_change*/) override {
+    RefreshDisplays();
+  }
+  void OnDidApplyDisplayChanges() override { RefreshDisplays(); }
+
+ private:
+  void InitWidget() {
+    views::Widget::InitParams params(
+        views::Widget::InitParams::CLIENT_OWNS_WIDGET,
+        views::Widget::InitParams::TYPE_WINDOW);
+    params.delegate = this;
+    params.name = "KibaoSettings";
+    params.bounds = gfx::Rect(0, 0, kWindowWidth, kWindowHeight);
+    params.opacity = views::Widget::InitParams::WindowOpacity::kOpaque;
+    if (ash::Shell::HasInstance()) {
+      params.context = ash::Shell::GetPrimaryRootWindow();
+    }
+    widget_ = std::make_unique<views::Widget>();
+    widget_->Init(std::move(params));
+  }
+
+  views::BoxLayoutView* AddCard(views::BoxLayoutView* column,
+                                const std::u16string& title) {
+    auto* card = column->AddChildView(std::make_unique<views::BoxLayoutView>());
+    card->SetOrientation(views::BoxLayout::Orientation::kVertical);
+    card->SetInsideBorderInsets(gfx::Insets(kCardPadding));
+    card->SetBetweenChildSpacing(kCardSpacing);
+    card->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+    card->SetBackground(
+        views::CreateRoundedRectBackground(kCardColor, kCardRadius));
+
+    auto* title_label = card->AddChildView(std::make_unique<views::Label>(title));
+    title_label->SetFontList(gfx::FontList().DeriveWithSizeDelta(2));
+    title_label->SetEnabledColor(kTextColor);
+    title_label->SetAutoColorReadabilityEnabled(false);
+    return card;
+  }
+
+  views::Label* AddStatusLabel(views::BoxLayoutView* card,
+                               const std::u16string& text) {
+    auto* label = card->AddChildView(std::make_unique<views::Label>(text));
+    label->SetFontList(gfx::FontList().DeriveWithSizeDelta(-1));
+    label->SetEnabledColor(kMutedTextColor);
+    label->SetAutoColorReadabilityEnabled(false);
+    label->SetMultiLine(true);
+    label->SetMaxLines(6);
+    return label;
+  }
+
+  views::BoxLayoutView* AddRow(views::BoxLayoutView* card,
+                               const std::u16string& label_text) {
+    auto* row = card->AddChildView(std::make_unique<views::BoxLayoutView>());
+    row->SetOrientation(views::BoxLayout::Orientation::kHorizontal);
+    row->SetCrossAxisAlignment(views::LayoutAlignment::kCenter);
+    row->SetBetweenChildSpacing(kRowSpacing);
+
+    auto* label = row->AddChildView(std::make_unique<views::Label>(label_text));
+    label->SetEnabledColor(kTextColor);
+    label->SetAutoColorReadabilityEnabled(false);
+    row->SetFlexForView(label, 1);
+    return row;
+  }
+
+  ash::Switch* AddToggle(views::BoxLayoutView* row,
+                         const std::u16string& accessible_name,
+                         views::Button::PressedCallback callback) {
+    auto* toggle = row->AddChildView(
+        std::make_unique<ash::Switch>(std::move(callback)));
+    toggle->SetThumbOnColor(kTextColor);
+    toggle->SetThumbOffColor(kMutedTextColor);
+    toggle->SetTrackOnColor(kAccentColor);
+    toggle->SetTrackOffColor(kToggleOffColor);
+    toggle->SetAccessibleName(accessible_name);
+    return toggle;
+  }
+
+  void BuildUi() {
+    auto* root = new views::BoxLayoutView();
+    contents_ = root;
+    root->SetOrientation(views::BoxLayout::Orientation::kVertical);
+    root->SetInsideBorderInsets(gfx::Insets(kOuterPadding));
+    root->SetBetweenChildSpacing(kColumnSpacing);
+    root->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+    root->SetBackground(
+        views::CreateRoundedRectBackground(kSurfaceColor, kWindowRadius));
+
+    auto* heading = root->AddChildView(std::make_unique<views::Label>(u"Settings"));
+    heading->SetFontList(gfx::FontList().DeriveWithSizeDelta(10));
+    heading->SetEnabledColor(kTextColor);
+    heading->SetAutoColorReadabilityEnabled(false);
+
+    auto* subtitle = root->AddChildView(std::make_unique<views::Label>(
+        u"LumenDE system settings"));
+    subtitle->SetFontList(gfx::FontList().DeriveWithSizeDelta(-1));
+    subtitle->SetEnabledColor(kMutedTextColor);
+    subtitle->SetAutoColorReadabilityEnabled(false);
+
+    auto* columns = root->AddChildView(std::make_unique<views::BoxLayoutView>());
+    root->SetFlexForView(columns, 1);
+    columns->SetOrientation(views::BoxLayout::Orientation::kHorizontal);
+    columns->SetBetweenChildSpacing(kColumnSpacing);
+    columns->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+
+    auto* left_column = columns->AddChildView(std::make_unique<views::BoxLayoutView>());
+    columns->SetFlexForView(left_column, 1);
+    left_column->SetOrientation(views::BoxLayout::Orientation::kVertical);
+    left_column->SetBetweenChildSpacing(kCardSpacing);
+    left_column->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+
+    auto* right_column = columns->AddChildView(std::make_unique<views::BoxLayoutView>());
+    columns->SetFlexForView(right_column, 1);
+    right_column->SetOrientation(views::BoxLayout::Orientation::kVertical);
+    right_column->SetBetweenChildSpacing(kCardSpacing);
+    right_column->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+
+    // Appearance.
+    auto* appearance = AddCard(left_column, u"Appearance");
+    auto* dark_row = AddRow(appearance, u"Dark Mode");
+    dark_mode_toggle_ = AddToggle(
+        dark_row, u"Dark Mode",
+        base::BindRepeating(&LumenSettingsWindow::OnDarkModeToggle,
+                            weak_factory_.GetWeakPtr()));
+
+    // Notifications.
+    auto* notifications = AddCard(left_column, u"Notifications");
+    auto* dnd_row = AddRow(notifications, u"Do Not Disturb");
+    dnd_toggle_ = AddToggle(
+        dnd_row, u"Do Not Disturb",
+        base::BindRepeating(&LumenSettingsWindow::OnDndToggle,
+                            weak_factory_.GetWeakPtr()));
+
+    // Network.
+    auto* network = AddCard(left_column, u"Network");
+    auto* wifi_row = AddRow(network, u"Wi-Fi");
+    wifi_toggle_ = AddToggle(
+        wifi_row, u"Wi-Fi",
+        base::BindRepeating(&LumenSettingsWindow::OnWifiToggle,
+                            weak_factory_.GetWeakPtr()));
+    network_status_ = AddStatusLabel(network, u"Checking network state...");
+
+    // Sound.
+    auto* sound = AddCard(right_column, u"Sound");
+    auto* volume_row = AddRow(sound, u"Output volume");
+    volume_status_ = volume_row->AddChildView(std::make_unique<views::Label>());
+    volume_status_->SetEnabledColor(kMutedTextColor);
+    volume_status_->SetAutoColorReadabilityEnabled(false);
+
+    volume_slider_ = sound->AddChildView(std::make_unique<views::Slider>(this));
+    volume_slider_->SetAccessibleName(u"Output volume");
+    volume_slider_->SetPreferredSize(gfx::Size(300, 36));
+    volume_slider_->SetValueIndicatorRadius(8.0f);
+
+    auto* mute_row = AddRow(sound, u"Mute output");
+    mute_toggle_ = AddToggle(
+        mute_row, u"Mute output",
+        base::BindRepeating(&LumenSettingsWindow::OnMuteToggle,
+                            weak_factory_.GetWeakPtr()));
+
+    // Display.
+    auto* display = AddCard(right_column, u"Display");
+    display_status_ = AddStatusLabel(display, u"Checking displays...");
+
+    auto* night_light_row = AddRow(display, u"Night Light");
+    night_light_toggle_ = AddToggle(
+        night_light_row, u"Night Light",
+        base::BindRepeating(&LumenSettingsWindow::OnNightLightToggle,
+                            weak_factory_.GetWeakPtr()));
+
+    mirror_row_ = AddRow(display, u"Mirror displays");
+    mirror_row_->SetVisible(false);
+    mirror_toggle_ = AddToggle(
+        mirror_row_, u"Mirror displays",
+        base::BindRepeating(&LumenSettingsWindow::OnMirrorToggle,
+                            weak_factory_.GetWeakPtr()));
+
+    // About.
+    auto* about = AddCard(right_column, u"About");
+    auto* product = about->AddChildView(
+        std::make_unique<views::Label>(u"LumenDE (LDE) / KibaOS"));
+    product->SetEnabledColor(kTextColor);
+    product->SetAutoColorReadabilityEnabled(false);
+
+    const std::u16string version =
+        base::UTF8ToUTF16(version_info::GetProductName()) + u" " +
+        base::UTF8ToUTF16(version_info::GetVersionNumber());
+    auto* version_label = about->AddChildView(std::make_unique<views::Label>(
+        u"Base version: " + version));
+    version_label->SetFontList(gfx::FontList().DeriveWithSizeDelta(-1));
+    version_label->SetEnabledColor(kMutedTextColor);
+    version_label->SetAutoColorReadabilityEnabled(false);
+
+    auto* description = about->AddChildView(std::make_unique<views::Label>(
+        u"Wayland-native desktop built on Ash, Aura, Views and Chromium's "
+        u"compositor. It has no browser, WebUI or JavaScript engine."));
+    description->SetFontList(gfx::FontList().DeriveWithSizeDelta(-1));
+    description->SetEnabledColor(kMutedTextColor);
+    description->SetAutoColorReadabilityEnabled(false);
+    description->SetMultiLine(true);
+  }
+
+  void RegisterObservers() {
+    if (ash::DarkLightModeControllerImpl* dark =
+            ash::DarkLightModeControllerImpl::Get()) {
+      dark_light_controller_ = dark;
+      dark_light_controller_->AddObserver(this);
+      observing_dark_mode_ = true;
+    }
+
+    if (message_center::MessageCenter* message_center =
+            message_center::MessageCenter::Get()) {
+      message_center_ = message_center;
+      message_center_->AddObserver(this);
+      observing_message_center_ = true;
+    }
+
+    if (ash::NetworkHandler::IsInitialized()) {
+      if (ash::NetworkHandler* network_handler = ash::NetworkHandler::Get()) {
+        network_handler_ = network_handler;
+        if (ash::NetworkStateHandler* state_handler =
+                network_handler->network_state_handler()) {
+          network_state_handler_ = state_handler;
+          network_state_handler_->AddObserver(this);
+          observing_network_ = true;
+        }
+      }
+    }
+
+    if (ash::CrasAudioHandler* audio_handler = ash::CrasAudioHandler::Get()) {
+      audio_handler_ = audio_handler;
+      audio_handler_->AddAudioObserver(this);
+      observing_audio_ = true;
+    }
+
+    if (ash::Shell::HasInstance()) {
+      if (ash::NightLightControllerImpl* night_light =
+              ash::Shell::Get()->night_light_controller()) {
+        night_light_ = night_light;
+        night_light_->AddObserver(this);
+        observing_night_light_ = true;
+      }
+      if (display::DisplayManager* display_manager =
+              ash::Shell::Get()->display_manager()) {
+        display_manager_ = display_manager;
+        display_manager_->AddDisplayManagerObserver(this);
+        observing_displays_ = true;
+      }
+    }
+  }
+
+  void RemoveObservers() {
+    if (observing_displays_ && display_manager_ &&
+        ash::Shell::HasInstance() &&
+        ash::Shell::Get()->display_manager() == display_manager_) {
+      display_manager_->RemoveDisplayManagerObserver(this);
+    }
+    observing_displays_ = false;
+
+    if (observing_night_light_ && night_light_ &&
+        ash::Shell::HasInstance() &&
+        ash::Shell::Get()->night_light_controller() == night_light_) {
+      night_light_->RemoveObserver(this);
+    }
+    observing_night_light_ = false;
+
+    if (observing_audio_ && audio_handler_ &&
+        ash::CrasAudioHandler::Get() == audio_handler_) {
+      audio_handler_->RemoveAudioObserver(this);
+    }
+    observing_audio_ = false;
+
+    if (observing_network_ && network_state_handler_ &&
+        ash::NetworkHandler::IsInitialized() &&
+        ash::NetworkHandler::Get() == network_handler_) {
+      network_state_handler_->RemoveObserver(this);
+    }
+    observing_network_ = false;
+
+    if (observing_message_center_ && message_center_ &&
+        message_center::MessageCenter::Get() == message_center_) {
+      message_center_->RemoveObserver(this);
+    }
+    observing_message_center_ = false;
+
+    if (observing_dark_mode_ && dark_light_controller_ &&
+        ash::DarkLightModeControllerImpl::Get() == dark_light_controller_) {
+      dark_light_controller_->RemoveObserver(this);
+    }
+    observing_dark_mode_ = false;
+  }
+
+  void RefreshAll() {
+    RefreshAppearance();
+    RefreshNotifications();
+    RefreshNetwork();
+    RefreshSound();
+    RefreshDisplays();
+  }
+
+  void RefreshAppearance() {
+    if (!dark_mode_toggle_) {
+      return;
+    }
+    const bool available = dark_light_controller_ != nullptr;
+    dark_mode_toggle_->SetEnabled(available);
+    dark_mode_toggle_->SetIsOn(available &&
+                               dark_light_controller_->IsDarkModeEnabled());
+  }
+
+  void RefreshNotifications() {
+    if (!dnd_toggle_) {
+      return;
+    }
+    const bool available = message_center_ != nullptr;
+    dnd_toggle_->SetEnabled(available);
+    dnd_toggle_->SetIsOn(available && message_center_->IsQuietMode());
+  }
+
+  void RefreshNetwork() {
+    if (!wifi_toggle_ || !network_status_) {
+      return;
+    }
+    ash::NetworkStateHandler* handler =
+        (ash::NetworkHandler::IsInitialized() && network_handler_)
+            ? network_handler_->network_state_handler()
+            : nullptr;
+    if (!handler) {
+      wifi_toggle_->SetEnabled(false);
+      wifi_toggle_->SetIsOn(false);
+      network_status_->SetText(u"Network state is not available.");
+      return;
+    }
+
+    const ash::NetworkStateHandler::TechnologyState state =
+        handler->GetTechnologyState(ash::NetworkTypePattern::WiFi());
+    const bool controllable =
+        state != ash::NetworkStateHandler::TECHNOLOGY_UNAVAILABLE &&
+        state != ash::NetworkStateHandler::TECHNOLOGY_PROHIBITED &&
+        state != ash::NetworkStateHandler::TECHNOLOGY_UNINITIALIZED;
+    wifi_toggle_->SetEnabled(controllable);
+    wifi_toggle_->SetIsOn(
+        state == ash::NetworkStateHandler::TECHNOLOGY_ENABLED ||
+        state == ash::NetworkStateHandler::TECHNOLOGY_ENABLING);
+
+    const ash::NetworkState* default_network = handler->DefaultNetwork();
+    std::u16string status;
+    switch (state) {
+      case ash::NetworkStateHandler::TECHNOLOGY_UNAVAILABLE:
+        status = u"Wi-Fi is not available.";
+        break;
+      case ash::NetworkStateHandler::TECHNOLOGY_PROHIBITED:
+        status = u"Wi-Fi is disabled by policy.";
+        break;
+      case ash::NetworkStateHandler::TECHNOLOGY_UNINITIALIZED:
+        status = u"Wi-Fi is starting.";
+        break;
+      case ash::NetworkStateHandler::TECHNOLOGY_DISABLING:
+        status = u"Wi-Fi is turning off.";
+        break;
+      case ash::NetworkStateHandler::TECHNOLOGY_AVAILABLE:
+        status = u"Wi-Fi is off.";
+        break;
+      case ash::NetworkStateHandler::TECHNOLOGY_ENABLING:
+        status = u"Wi-Fi is turning on.";
+        break;
+      case ash::NetworkStateHandler::TECHNOLOGY_ENABLED:
+        if (!default_network) {
+          status = u"Wi-Fi is on. No network is connected.";
+        } else {
+          status = NetworkName(default_network);
+          if (default_network->IsConnectedState()) {
+            status += u" - Connected";
+          } else if (default_network->IsConnectingState()) {
+            status += u" - Connecting";
+          } else {
+            status += u" - Not connected";
+          }
+        }
+        break;
+    }
+
+    if (state != ash::NetworkStateHandler::TECHNOLOGY_ENABLED &&
+        default_network) {
+      status += u" Current network: " + NetworkName(default_network);
+    }
+    network_status_->SetText(status);
+  }
+
+  void RefreshSound() {
+    if (!volume_slider_ || !mute_toggle_ || !volume_status_) {
+      return;
+    }
+    if (!audio_handler_) {
+      volume_slider_->SetEnabled(false);
+      mute_toggle_->SetEnabled(false);
+      volume_status_->SetText(u"Audio output is not available.");
+      return;
+    }
+
+    const int volume = std::clamp(audio_handler_->GetOutputVolumePercent(), 0, 100);
+    updating_volume_ = true;
+    volume_slider_->SetValue(volume / 100.0f);
+    updating_volume_ = false;
+    volume_status_->SetText(u"Output volume: " + base::NumberToString16(volume) +
+                            u"%");
+    mute_toggle_->SetIsOn(audio_handler_->IsOutputMuted());
+    mute_toggle_->SetEnabled(true);
+    volume_slider_->SetEnabled(true);
+  }
+
+  void RefreshDisplays() {
+    if (!display_status_ || !night_light_toggle_ || !mirror_row_ ||
+        !mirror_toggle_) {
+      return;
+    }
+    display::DisplayManager* display_manager =
+        ash::Shell::HasInstance() ? ash::Shell::Get()->display_manager()
+                                  : nullptr;
+    if (!display_manager) {
+      display_status_->SetText(u"Display information is not available.");
+      night_light_toggle_->SetEnabled(false);
+      night_light_toggle_->SetIsOn(false);
+      mirror_row_->SetVisible(false);
+      return;
+    }
+
+    const auto& displays = display_manager->active_display_list();
+    const display::Display* primary_display =
+        display::Screen::Get() ? &display::Screen::Get()->GetPrimaryDisplay()
+                               : nullptr;
+    std::u16string status;
+    for (size_t i = 0; i < displays.size(); ++i) {
+      const display::Display& display = displays[i];
+      if (!status.empty()) {
+        status += u"\n";
+      }
+      status += DisplayName(display, i);
+      const gfx::Size dip_size = display.bounds().size();
+      const gfx::Size pixel_size = display.GetSizeInPixel();
+      status += u" - " + base::NumberToString16(dip_size.width()) + u"x" +
+                base::NumberToString16(dip_size.height());
+      if (pixel_size != dip_size) {
+        status += u" (";
+        status += base::NumberToString16(pixel_size.width()) + u"x" +
+                  base::NumberToString16(pixel_size.height()) + u" px)";
+      }
+      const float scale = display.device_scale_factor();
+      status += u", " +
+                base::NumberToString16(
+                    static_cast<int>(std::lround(scale * 100.0f))) +
+                u"% scale";
+      if (primary_display && primary_display->id() == display.id()) {
+        status += u", primary";
+      }
+    }
+    if (status.empty()) {
+      status = u"No active display.";
+    }
+    if (display_manager->IsInMirrorMode()) {
+      status += u"\nMirroring is on.";
+    }
+    display_status_->SetText(status);
+
+    const bool night_light_available = night_light_ != nullptr;
+    night_light_toggle_->SetEnabled(night_light_available);
+    night_light_toggle_->SetIsOn(night_light_available &&
+                                 night_light_->IsNightLightEnabled());
+
+    const bool can_mirror = display_manager->num_connected_displays() > 1;
+    mirror_row_->SetVisible(can_mirror);
+    if (can_mirror) {
+      mirror_toggle_->SetIsOn(display_manager->IsInMirrorMode());
+    }
+  }
+
+  void OnDarkModeToggle() {
+    if (!dark_light_controller_) {
+      RefreshAppearance();
+      return;
+    }
+    dark_light_controller_->ToggleColorMode();
+    RefreshAppearance();
+  }
+
+  void OnDndToggle() {
+    if (!message_center_) {
+      RefreshNotifications();
+      return;
+    }
+    message_center_->SetQuietMode(!message_center_->IsQuietMode());
+    RefreshNotifications();
+  }
+
+  void OnWifiToggle() {
+    if (!ash::NetworkHandler::IsInitialized() || !network_handler_) {
+      RefreshNetwork();
+      return;
+    }
+    ash::NetworkStateHandler* state_handler =
+        network_handler_->network_state_handler();
+    ash::TechnologyStateController* technology_controller =
+        network_handler_->technology_state_controller();
+    if (!state_handler || !technology_controller) {
+      RefreshNetwork();
+      return;
+    }
+    const ash::NetworkStateHandler::TechnologyState state =
+        state_handler->GetTechnologyState(ash::NetworkTypePattern::WiFi());
+    if (state == ash::NetworkStateHandler::TECHNOLOGY_UNAVAILABLE ||
+        state == ash::NetworkStateHandler::TECHNOLOGY_PROHIBITED ||
+        state == ash::NetworkStateHandler::TECHNOLOGY_UNINITIALIZED) {
+      RefreshNetwork();
+      return;
+    }
+    const bool enabled =
+        state == ash::NetworkStateHandler::TECHNOLOGY_ENABLED ||
+        state == ash::NetworkStateHandler::TECHNOLOGY_ENABLING;
+    technology_controller->SetTechnologiesEnabled(
+        ash::NetworkTypePattern::WiFi(), !enabled,
+        ash::network_handler::ErrorCallback());
+    RefreshNetwork();
+  }
+
+  void OnMuteToggle() {
+    if (!audio_handler_) {
+      RefreshSound();
+      return;
+    }
+    audio_handler_->SetOutputMute(!audio_handler_->IsOutputMuted());
+    RefreshSound();
+  }
+
+  void OnNightLightToggle() {
+    if (!night_light_ || !ash::Shell::HasInstance()) {
+      RefreshDisplays();
+      return;
+    }
+    night_light_->Toggle();
+    RefreshDisplays();
+  }
+
+  void OnMirrorToggle() {
+    display::DisplayManager* display_manager =
+        ash::Shell::HasInstance() ? ash::Shell::Get()->display_manager()
+                                  : nullptr;
+    if (!display_manager || display_manager->num_connected_displays() <= 1) {
+      RefreshDisplays();
+      return;
+    }
+    display_manager->SetMirrorMode(
+        display_manager->IsInMirrorMode() ? display::MirrorMode::kOff
+                                          : display::MirrorMode::kNormal,
+        std::nullopt);
+    RefreshDisplays();
+  }
+
+  void DeleteIfClosed() {
+    if (!widget_ || widget_->IsClosed()) {
+      if (g_settings_window == this) {
+        g_settings_window = nullptr;
+        delete this;
+      }
+    }
+  }
+
+  raw_ptr<views::BoxLayoutView> contents_ = nullptr;
+  std::unique_ptr<views::Widget> widget_;
+
+  raw_ptr<views::ToggleButton> dark_mode_toggle_ = nullptr;
+  raw_ptr<views::ToggleButton> dnd_toggle_ = nullptr;
+  raw_ptr<views::ToggleButton> wifi_toggle_ = nullptr;
+  raw_ptr<views::Slider> volume_slider_ = nullptr;
+  raw_ptr<views::Label> volume_status_ = nullptr;
+  raw_ptr<views::ToggleButton> mute_toggle_ = nullptr;
+  raw_ptr<views::ToggleButton> night_light_toggle_ = nullptr;
+  raw_ptr<views::BoxLayoutView> mirror_row_ = nullptr;
+  raw_ptr<views::ToggleButton> mirror_toggle_ = nullptr;
+  raw_ptr<views::Label> network_status_ = nullptr;
+  raw_ptr<views::Label> display_status_ = nullptr;
+
+  raw_ptr<ash::DarkLightModeControllerImpl> dark_light_controller_ = nullptr;
+  raw_ptr<message_center::MessageCenter> message_center_ = nullptr;
+  raw_ptr<ash::NetworkHandler> network_handler_ = nullptr;
+  raw_ptr<ash::NetworkStateHandler> network_state_handler_ = nullptr;
+  raw_ptr<ash::CrasAudioHandler> audio_handler_ = nullptr;
+  raw_ptr<ash::NightLightControllerImpl> night_light_ = nullptr;
+  raw_ptr<display::DisplayManager> display_manager_ = nullptr;
+
+  bool observing_dark_mode_ = false;
+  bool observing_message_center_ = false;
+  bool observing_network_ = false;
+  bool observing_audio_ = false;
+  bool observing_night_light_ = false;
+  bool observing_displays_ = false;
+  bool updating_volume_ = false;
+
+  base::WeakPtrFactory<LumenSettingsWindow> weak_factory_{this};
+};
+
+}  // namespace
+
+void ShowLumenSettingsWindow() {
+  if (!ash::Shell::HasInstance()) {
+    return;
+  }
+  if (g_settings_window) {
+    if (g_settings_window->widget() &&
+        !g_settings_window->widget()->IsClosed()) {
+      g_settings_window->Show();
+      return;
+    }
+    delete g_settings_window;
+    g_settings_window = nullptr;
+  }
+  g_settings_window = new LumenSettingsWindow();
+  g_settings_window->Show();
+}
+
+void CloseLumenSettingsWindow() {
+  delete g_settings_window;
+  g_settings_window = nullptr;
+}
+
+}  // namespace kibaos
