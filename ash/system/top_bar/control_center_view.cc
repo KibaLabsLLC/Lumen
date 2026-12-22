@@ -12,6 +12,7 @@
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
 #include "ash/system/brightness_control_delegate.h"
+#include "ash/system/kibaos/kiba_app_launcher.h"
 #include "base/i18n/time_formatting.h"
 #include "base/location.h"
 #include "base/time/time.h"
@@ -591,6 +592,7 @@ void ControlCenterView::ToggleTile(int index) {
       break;
     case 4:
       // Settings is an action tile, not a toggle.
+      kibaos::OpenKibaApp(kibaos::KibaApp::kSettings);
       return;
   }
   SchedulePaint();

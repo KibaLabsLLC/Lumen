@@ -21,7 +21,8 @@ namespace ash {
 // The KibaOS floating dock: a blue glass pill at the bottom centre of the
 // desktop. It replaces the stock shelf surface while the Liquid Shell is on:
 // launcher, Files, Firefox, Discord, Terminal, Spotify, Steam, a separator and
-// Trash, with a blue running indicator under Terminal.
+// Trash, with a blue running indicator under Terminal. Clicking an app icon
+// starts that desktop app; Trash opens the trash folder in the Files app.
 class ASH_EXPORT KibaDockWidget : public views::Widget,
                                   public SessionObserver,
                                   public aura::WindowObserver {

@@ -3032,3 +3032,36 @@ LDE its own product and give a Wayland path to test on.
   dock geometry at real DPI, widget stacking over app windows, control-center
   click/drag behavior, brightness/volume platform writes, dark-mode toggle,
   launcher click, and wallpaper loading after install.
+
+- Desktop app actions (dock icons and Settings tile):
+  - New `ash/system/kibaos/kiba_app_launcher.{h,cc}` resolves desktop app
+    commands in PATH, launches the first installed one with
+    `base::LaunchProcess`, clears `PR_SET_NO_NEW_PRIVS` for normal app
+    helpers, redirects app stdio, and lets a short-lived shell detach the
+    app so Lumen does not hold or wait on it. The outer shell is reaped on
+    the thread pool. Candidates cover KibaOS wrappers and common Linux
+    commands: Files (`kibaos-open-folder`, Nemo, then other file managers),
+    Firefox (`firefox`, Flatpak/Snap, then Helium/Chromium/KibaOS browser),
+    Discord, Terminal, Spotify, Steam, Settings (`kibaos-settings`, GNOME
+    Control Center, Plasma System Settings, and other desktop settings
+    apps), and Trash via the file manager.
+  - `ash/shelf/kiba_dock_widget.cc` now maps dock slots 1-6 to Files,
+    Firefox, Discord, Terminal, Spotify and Steam, keeps slot 0 on the app
+    list, and opens Trash from the right of the separator. The painted dock
+    look and Terminal active dot are unchanged.
+  - `ash/system/top_bar/control_center_view.cc` now runs the Settings app
+    when tile 4 is clicked instead of returning with no action. All painted
+    tile, slider, media and footer geometry stays the same.
+  - `ash/BUILD.gn` adds the launcher sources to `//ash`; `README.md` notes
+    the dock and Settings actions.
+
+  **Checked:** read the edited sources against the base process/thread-pool
+  headers; `git diff --check`; `tools/lumen/testonly_sweep.py //lumen:lde`
+  (no production-to-test-only edge). `g++ -std=c++23 -fsyntax-only` on
+  `kiba_app_launcher.cc` with local base/path/process stubs.
+
+  **Not checked:** no real `gn`/`ninja`/clang compile, link or runtime run.
+  Not observed: clicking each dock icon or Settings tile in a real Ash
+  session, which candidate command exists on the KibaOS image, whether each
+  launched app opens a Wayland window, app startup errors after launch, and
+  the Files D-Bus FileManager1 service.

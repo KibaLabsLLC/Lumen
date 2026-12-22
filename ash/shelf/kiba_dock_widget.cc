@@ -14,6 +14,7 @@
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/kibaos_theme.h"
+#include "ash/system/kibaos/kiba_app_launcher.h"
 #include "base/check.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
@@ -300,12 +301,33 @@ void PaintSlotIcon(gfx::Canvas* canvas, int slot, const gfx::Point& center) {
   }
 }
 
+ash::kibaos::KibaApp AppForSlot(int slot) {
+  switch (slot) {
+    case 1:
+      return ash::kibaos::KibaApp::kFiles;
+    case 2:
+      return ash::kibaos::KibaApp::kFirefox;
+    case 3:
+      return ash::kibaos::KibaApp::kDiscord;
+    case 4:
+      return ash::kibaos::KibaApp::kTerminal;
+    case 5:
+      return ash::kibaos::KibaApp::kSpotify;
+    case 6:
+      return ash::kibaos::KibaApp::kSteam;
+    default:
+      return ash::kibaos::KibaApp::kFiles;
+  }
+}
+
 class KibaDockView : public views::View {
  public:
   using LauncherCallback = base::RepeatingCallback<void(base::TimeTicks)>;
+  using AppCallback =
+      base::RepeatingCallback<void(ash::kibaos::KibaApp)>;
 
-  explicit KibaDockView(LauncherCallback on_launcher)
-      : on_launcher_(std::move(on_launcher)) {}
+  KibaDockView(LauncherCallback on_launcher, AppCallback on_app)
+      : on_launcher_(std::move(on_launcher)), on_app_(std::move(on_app)) {}
 
   KibaDockView(const KibaDockView&) = delete;
   KibaDockView& operator=(const KibaDockView&) = delete;
@@ -366,17 +388,25 @@ class KibaDockView : public views::View {
       const int center_x = kFirstSlotCenterX + slot * kSlotSpacing;
       if (location.x() >= center_x - kSlotSpacing / 2 &&
           location.x() < center_x + kSlotSpacing / 2) {
-        if (slot == 0 && on_launcher_) {
-          on_launcher_.Run(event.time_stamp());
+        if (slot == 0) {
+          if (on_launcher_) {
+            on_launcher_.Run(event.time_stamp());
+          }
+        } else if (on_app_) {
+          on_app_.Run(AppForSlot(slot));
         }
         return true;
       }
+    }
+    if (location.x() >= kSeparatorX && on_app_) {
+      on_app_.Run(ash::kibaos::KibaApp::kTrash);
     }
     return true;
   }
 
  private:
   LauncherCallback on_launcher_;
+  AppCallback on_app_;
 };
 
 }  // namespace
@@ -401,8 +431,11 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
   Init(std::move(params));
   set_focus_on_creation(false);
 
-  SetContentsView(std::make_unique<KibaDockView>(base::BindRepeating(
-      &KibaDockWidget::OpenAppList, base::Unretained(this))));
+  SetContentsView(std::make_unique<KibaDockView>(
+      base::BindRepeating(&KibaDockWidget::OpenAppList,
+                          base::Unretained(this)),
+      base::BindRepeating(
+          base::IgnoreResult(&ash::kibaos::OpenKibaApp))));
   PlaceDock();
   UpdateForSessionState();
   StackAtTop();
