@@ -1308,7 +1308,7 @@ BASE_FEATURE(kWebAuthNAuthDialogMerge, base::FEATURE_ENABLED_BY_DEFAULT);
 
 // Enables the Liquid Shell design: liquid sliders, the dynamic island, the
 // Control Center and the organic shape language. See PLAN.md.
-BASE_FEATURE(kLiquidShell, base::FEATURE_DISABLED_BY_DEFAULT);
+BASE_FEATURE(kLiquidShell, base::FEATURE_ENABLED_BY_DEFAULT);
 
 BASE_FEATURE(kLiveCaptionUserMicrophone, base::FEATURE_DISABLED_BY_DEFAULT);
 

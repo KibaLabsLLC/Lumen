@@ -865,6 +865,15 @@ void ShelfWidget::CalculateTargetBounds() {
 void ShelfWidget::UpdateLayout(bool animate) {
   const ShelfLayoutManager* layout_manager = shelf_->shelf_layout_manager();
   hide_animation_observer_.reset();
+  // The Liquid Shell paints the floating dock instead of the full taskbar.
+  // Keep the stock shelf widget in the layout (the work area and focus code
+  // still expect it) but make it transparent so it paints nothing.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      Shell::HasInstance() &&
+      !Shell::Get()->session_controller()->IsUserSessionBlocked()) {
+    GetLayer()->SetOpacity(0.0f);
+    return;
+  }
   gfx::Rect current_shelf_bounds = GetWindowBoundsInScreen();
 
   const float target_opacity = layout_manager->GetOpacity();

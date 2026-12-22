@@ -20,25 +20,20 @@ namespace ash {
 
 class ControlCenterBubble;
 class TopBarView;
-class UnifiedSystemTray;
 
-// The height of the KibaOS top bar in DIP. It is the shelf's clamshell height
-// (`ShelfConfig::shelf_size()`), so the two strips of the desktop share one
-// rhythm.
+// The height of the strip the KibaOS dynamic island occupies at the top of the
+// desktop. The island itself is 32 DIP tall and sits 6 DIP below the edge; the
+// constant remains the shelf rhythm other shell code expects.
 inline constexpr int kTopBarHeight = 48;
 
-// The KibaOS top bar: a glass strip across the top edge of its display, with
-// the clock on the start edge and the button that opens the system tray on the
-// end edge. That button is the shell's one entry point to the tray, because the
-// status area that used to open it left the shelf.
+// The KibaOS top bar is a floating dynamic island: a small frameless pill
+// centred at the top of each display, holding the status dot, the clock, the
+// Wi-Fi icon and the battery icon. It is not a border-to-border strip and it
+// reserves no work-area inset, so windows and the wallpaper run behind it.
 //
-// The bar is a widget in the shelf container, so it stacks above the desktop
-// and below the bubbles. While it shows it owns the top inset of the work area
-// (ash/wm/work_area_insets.h), so windows start below it.
-//
-// The bar only exists for a user session. The login and lock screens keep their
-// own clock and tray on the shelf, so the bar hides there and its work-area
-// inset goes back to zero.
+// The widget lives in the shelf container, above the desktop and below the
+// bubbles. Clicking the island toggles the control center panel, which opens by
+// default in a user session to match the KibaOS desktop.
 class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
  public:
   explicit TopBarWidget(aura::Window* container);
@@ -46,8 +41,7 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
   TopBarWidget& operator=(const TopBarWidget&) = delete;
   ~TopBarWidget() override;
 
-  // Opens the system tray, or closes it when it is open. When the tray refuses
-  // to open, the control center panel stands in for it.
+  // Toggles the control center panel.
   void ToggleControlCenter();
 
   // SessionObserver:
@@ -57,30 +51,27 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
   bool OnNativeWidgetActivationChanged(bool active) override;
 
  private:
-  // Shows the bar in a user session, hides it outside one, and keeps the
-  // work-area inset equal to what the bar covers.
+  // Shows the island in a user session, hides it outside one, and keeps the
+  // control center in step.
   void UpdateForSessionState();
 
-  // Adds the bar to the shell focus cycle, or takes it out. The bar takes the
-  // place the status area left, so Tab has to reach it while it shows and must
-  // not reach it while it hides.
+  // Adds the island to the shell focus cycle, or takes it out.
   void SetInFocusCycle(bool in_focus_cycle);
 
-  // The system tray of this display, or null when there is no shelf yet.
-  UnifiedSystemTray* SystemTray() const;
+  // Positions the island centred at the top of its display.
+  void PlaceIsland();
 
-  void ShowControlCenter(views::View* anchor);
+  void ShowControlCenter();
   void HideControlCenter();
 
-  // The root window the bar lives on. Unused after it is gone.
+  // The root window the island lives on. Unused after it is gone.
   raw_ptr<aura::Window> root_window_ = nullptr;
   raw_ptr<TopBarView> view_ = nullptr;
 
   // Null while the control center is closed.
   std::unique_ptr<ControlCenterBubble> control_center_;
 
-  // True while the shell focus cycle holds this bar. `FocusCycler::AddWidget()`
-  // CHECKs against a second add, so the state is tracked here.
+  // True while the shell focus cycle holds this widget.
   bool in_focus_cycle_ = false;
 
   // Declared last, so the observation ends before the other members.

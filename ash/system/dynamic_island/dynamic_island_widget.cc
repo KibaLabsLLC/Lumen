@@ -10,6 +10,7 @@
 #include <string>
 #include <utility>
 
+#include "ash/constants/ash_features.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/ash_color_id.h"
@@ -17,6 +18,7 @@
 #include "ash/style/liquid_physics.h"
 #include "ash/system/dynamic_island/dynamic_island_model.h"
 #include "base/check.h"
+#include "base/feature_list.h"
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "ui/aura/window.h"
@@ -155,6 +157,16 @@ DynamicIslandWidget::~DynamicIslandWidget() {
 }
 
 void DynamicIslandWidget::UpdateForSessionState() {
+  // The Liquid Shell already draws the dynamic island in TopBarWidget. Keep
+  // this activity pill hidden so the desktop never shows two islands.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
+    StopAnimation();
+    Hide();
+    progress_ = start_progress_ = target_progress_ = 0.0;
+    ApplyProgress();
+    return;
+  }
+
   const bool visible =
       !Shell::Get()->session_controller()->IsUserSessionBlocked();
   if (visible) {

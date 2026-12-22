@@ -9,6 +9,7 @@
 
 #include "ash/accessibility/ui/accessibility_focusable_widget_delegate.h"
 #include "ash/constants/ash_features.h"
+#include "ash/session/session_controller_impl.h"
 #include "ash/focus/focus_cycler.h"
 #include "ash/keyboard/ui/keyboard_ui_controller.h"
 #include "ash/public/cpp/shelf_config.h"
@@ -26,6 +27,7 @@
 #include "ash/style/system_decoration.h"
 #include "ash/system/status_area_widget.h"
 #include "ash/wm/overview/overview_controller.h"
+#include "base/feature_list.h"
 #include "base/i18n/rtl.h"
 #include "base/memory/raw_ptr.h"
 #include "chromeos/constants/chromeos_features.h"
@@ -1015,6 +1017,15 @@ gfx::Rect HotseatWidget::GetTargetBounds() const {
 }
 
 void HotseatWidget::UpdateLayout(bool animate) {
+  // The Liquid Shell shows the floating KibaDockWidget instead of the stock
+  // hotseat, so keep the hotseat out of sight during an active user session.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      Shell::HasInstance() &&
+      !Shell::Get()->session_controller()->IsUserSessionBlocked()) {
+    Hide();
+    return;
+  }
+
   const LayoutInputs new_layout_inputs = GetLayoutInputs();
   if (layout_inputs_ == new_layout_inputs)
     return;

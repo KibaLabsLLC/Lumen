@@ -15,17 +15,21 @@
 #include <utility>
 #include <vector>
 
+#include "ash/constants/ash_switches.h"
 #include "ash/shell.h"
 #include "ash/shell_init_params.h"
 #include "ash/wm/desks/desks_util.h"
+#include "base/base_paths.h"
 #include "base/check.h"
 #include "base/command_line.h"
 #include "base/files/file_path.h"
+#include "base/files/file_util.h"
 #include "base/functional/bind.h"
 #include "base/logging.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/observer_list.h"
+#include "base/path_service.h"
 #include "base/run_loop.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/audio/audio_devices_pref_handler_impl.h"
@@ -394,6 +398,34 @@ void SyncAshDisplaysFromOzone() {
   display_manager->OnNativeDisplaysChanged(infos);
 }
 
+// Uses the KibaOS wallpaper shipped next to the binary when the session did not
+// pass one with --default-wallpaper-large. WallpaperController reads the switch
+// when Ash creates the first user's wallpaper, so it has to be set before the
+// shell starts.
+void UseBundledWallpaperIfUnset() {
+  base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
+  if (!command_line->GetSwitchValuePath(ash::switches::kDefaultWallpaperLarge)
+           .empty()) {
+    return;
+  }
+
+  std::vector<base::FilePath> candidates;
+  base::FilePath assets;
+  if (base::PathService::Get(base::DIR_ASSETS, &assets)) {
+    candidates.push_back(assets.AppendASCII("default-wallpaper.png"));
+  }
+  candidates.push_back(
+      base::FilePath("/usr/share/kibaos/default-wallpaper.png"));
+  for (const base::FilePath& candidate : candidates) {
+    if (base::PathExists(candidate)) {
+      command_line->AppendSwitchPath(ash::switches::kDefaultWallpaperLarge,
+                                     candidate);
+      LOG(INFO) << "Using KibaOS wallpaper " << candidate.value();
+      return;
+    }
+  }
+}
+
 }  // namespace
 
 AshShellInit::AshShellInit() = default;
@@ -404,6 +436,7 @@ AshShellInit::~AshShellInit() {
 
 bool AshShellInit::InitPlatform() {
   auto* command_line = base::CommandLine::ForCurrentProcess();
+  UseBundledWallpaperIfUnset();
 
   // With --lde-drm LDE owns the machine: start the DRM/KMS output and seat
   // input before Ozone, then let Ozone's Wayland platform connect to LDE's own

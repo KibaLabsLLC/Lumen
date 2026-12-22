@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "ash/accessibility/ui/accessibility_focusable_widget_delegate.h"
+#include "ash/constants/ash_features.h"
 #include "ash/focus/focus_cycler.h"
 #include "ash/public/cpp/shelf_prefs.h"
 #include "ash/public/cpp/shelf_types.h"
@@ -20,6 +21,7 @@
 #include "ash/wm/desks/desk_button/desk_button_container.h"
 #include "ash/wm/desks/desks_constants.h"
 #include "ash/wm/overview/overview_controller.h"
+#include "base/feature_list.h"
 #include "base/i18n/rtl.h"
 #include "ui/aura/window_targeter.h"
 #include "ui/compositor/scoped_layer_animation_settings.h"
@@ -213,6 +215,14 @@ gfx::Rect DeskButtonWidget::GetTargetBounds() const {
 }
 
 void DeskButtonWidget::UpdateLayout(bool animate) {
+  // The Liquid Shell has no desk button on the floating dock.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      Shell::HasInstance() &&
+      !Shell::Get()->session_controller()->IsUserSessionBlocked()) {
+    Hide();
+    return;
+  }
+
   const gfx::Rect initial_bounds = GetWindowBoundsInScreen();
   const bool visibility = GetVisible();
   const bool target_visibility = ShouldBeVisible();

@@ -20,6 +20,7 @@
 #include "ash/root_window_controller.h"
 #include "ash/shelf/desk_button_widget.h"
 #include "ash/shelf/hotseat_widget.h"
+#include "ash/shelf/kiba_dock_widget.h"
 #include "ash/shelf/login_shelf_widget.h"
 #include "ash/shelf/scrollable_shelf_view.h"
 #include "ash/shelf/shelf_controller.h"
@@ -490,15 +491,15 @@ void Shelf::CreateShelfWidget(aura::Window* root) {
   status_area_widget_->InitializeAccessibleProperties();
   status_area_widget_->InitializeTrayButtonsAccessibleNavFocus();
 
-  // The Liquid Shell moves the status area into a top bar. Every display gets
-  // its own bar and island: both are built from this shelf's container, so the
-  // bar's bounds and its work-area inset stay on the root window it belongs to.
+  // The Liquid Shell moves the status area into a top bar and replaces the
+  // taskbar with the floating dock. Every display gets its own bar and dock:
+  // both are built from this shelf's container, so their bounds stay on the
+  // root window they belong to.
   if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
     top_bar_widget_ = std::make_unique<TopBarWidget>(shelf_container);
-    // Created after the bar, so the island stacks above it and its glass reads
-    // as part of the same strip.
-    dynamic_island_controller_ =
-        std::make_unique<DynamicIslandController>(shelf_container);
+    // The top bar now owns the single dynamic island, so no separate island
+    // controller is created here.
+    kiba_dock_widget_ = std::make_unique<KibaDockWidget>(shelf_container);
   }
 }
 
@@ -508,6 +509,7 @@ void Shelf::ShutdownShelfWidget() {
 
   // The top bar owns a work-area inset, so it must go before the shelf layout
   // manager does. The island sits on top of the bar, so it goes first.
+  kiba_dock_widget_.reset();
   dynamic_island_controller_.reset();
   top_bar_widget_.reset();
 
@@ -526,6 +528,7 @@ void Shelf::ShutdownShelfWidget() {
 
 void Shelf::DestroyShelfWidget() {
   DCHECK(shelf_widget_);
+  kiba_dock_widget_.reset();
   dynamic_island_controller_.reset();
   top_bar_widget_.reset();
   shelf_widget_.reset();

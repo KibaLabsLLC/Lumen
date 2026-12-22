@@ -8,15 +8,11 @@
 #include <utility>
 
 #include "ash/public/cpp/shell_window_ids.h"
-#include "ash/shelf/shelf.h"
 #include "ash/shell.h"
-#include "ash/strings/grit/ash_strings.h"
-#include "ash/style/kibaos_theme.h"
 #include "ash/system/top_bar/control_center_view.h"
-#include "ash/system/tray/tray_background_view.h"
+#include "ui/aura/kibaos_window_effects.h"
 #include "ui/aura/window.h"
-#include "ui/base/l10n/l10n_util.h"
-#include "ui/views/bubble/bubble_dialog_delegate_view.h"
+#include "ui/gfx/geometry/rect.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget.h"
 
@@ -24,111 +20,77 @@ namespace ash {
 
 namespace {
 
-// The width of the panel, in DIP: the Quick Settings menu is 372 wide
-// (kWideTrayMenuWidth); the control center keeps a little less, so it reads as
-// a panel and not as the old tray.
-constexpr int kControlCenterWidth = 360;
-
-// The tallest the panel may grow, in DIP. The anchor is at the top of the
-// screen, so this keeps the panel clear of the shelf below it.
-constexpr int kControlCenterMaxHeight = 560;
+// The mockup panel geometry in DIP.
+constexpr int kPanelWidth = 444;
+constexpr int kPanelHeight = 338;
+constexpr int kPanelTop = 46;  // Below the 6 + 32 island, with an 8 DIP gap.
+constexpr int kPanelCornerRadius = 28;
 
 }  // namespace
 
 ControlCenterBubble::ControlCenterBubble(views::View* anchor_view,
-                                         Shelf* shelf,
-                                         base::RepeatingClosure on_closed)
-    : anchor_view_(anchor_view),
-      shelf_(shelf),
-      on_closed_(std::move(on_closed)) {}
+                                         Shelf* /*shelf*/,
+                                         base::RepeatingClosure /*on_closed*/)
+    : anchor_view_(anchor_view) {}
 
 ControlCenterBubble::~ControlCenterBubble() {
-  // The panel holds the slider controllers, so remove it before the widget
-  // goes away.
-  if (bubble_view_) {
-    bubble_view_->RemoveAllChildViews();
-    bubble_view_->ResetDelegate();
-    bubble_view_ = nullptr;
-  }
   if (bubble_widget_) {
-    bubble_widget_->RemoveObserver(this);
-    bubble_widget_->Close();
-    bubble_widget_ = nullptr;
+    bubble_widget_->CloseNow();
+    bubble_widget_.reset();
   }
 }
 
 void ControlCenterBubble::Show() {
-  if (bubble_widget_) {
+  if (bubble_widget_ || !anchor_view_ || !anchor_view_->GetWidget()) {
     return;
   }
-  DCHECK(anchor_view_);
-  DCHECK(anchor_view_->GetWidget());
 
-  TrayBubbleView::InitParams params;
-  params.delegate = GetWeakPtr();
-  params.parent_window = Shell::GetContainer(
-      anchor_view_->GetWidget()->GetNativeWindow()->GetRootWindow(),
-      kShellWindowId_ShelfBubbleContainer);
-  params.anchor_view = anchor_view_;
-  params.anchor_mode = TrayBubbleView::AnchorMode::kView;
-  // The bar is not the status area, so the bubble must not take its position
-  // rules from it.
-  params.is_anchored_to_status_area = false;
-  params.preferred_width = kControlCenterWidth;
-  params.max_height = kControlCenterMaxHeight;
-  params.close_on_deactivate = true;
-  params.corner_radius = kibaos::kPanelCornerRadius;
-  // The panel paints its own glass, so the bubble only supplies the arrow, the
-  // shadow and the close-on-deactivate rule.
-  params.translucent = true;
-  params.has_shadow = true;
+  aura::Window* root_window =
+      anchor_view_->GetWidget()->GetNativeWindow()->GetRootWindow();
+  if (!root_window) {
+    return;
+  }
+  aura::Window* container =
+      Shell::GetContainer(root_window, kShellWindowId_ShelfBubbleContainer);
+  if (!container) {
+    return;
+  }
 
-  bubble_view_ = new TrayBubbleView(params);
-  bubble_view_->SetMaxHeight(kControlCenterMaxHeight);
-  bubble_view_->AddChildView(
-      std::make_unique<ControlCenterView>(shelf_, on_closed_));
+  views::Widget::InitParams params(
+      views::Widget::InitParams::CLIENT_OWNS_WIDGET,
+      views::Widget::InitParams::TYPE_WINDOW_FRAMELESS);
+  params.name = "KibaControlCenterWidget";
+  params.opacity = views::Widget::InitParams::WindowOpacity::kTranslucent;
+  params.shadow_type = views::Widget::InitParams::ShadowType::kNone;
+  params.activatable = views::Widget::InitParams::Activatable::kNo;
+  params.parent = container;
 
-  bubble_widget_ = views::BubbleDialogDelegateView::CreateBubble(bubble_view_);
-  bubble_widget_->AddObserver(this);
-  TrayBackgroundView::InitializeBubbleAnimations(bubble_widget_);
-  bubble_view_->InitializeAndShowBubble();
+  bubble_widget_ = std::make_unique<views::Widget>();
+  bubble_widget_->Init(std::move(params));
+  bubble_widget_->SetContentsView(std::make_unique<ControlCenterView>());
+
+  // Blue glass: the compositor rounds and blurs the panel, and the view paints
+  // the blue fill and light rim inside it.
+  aura::kibaos::SurfaceStyle style =
+      aura::kibaos::SurfaceStyleForLayer(aura::kibaos::SurfaceLayer::kOverlay);
+  style.corner_radius = kPanelCornerRadius;
+  style.backdrop_blur_sigma = 24.0f;
+  style.surface_alpha = 0.7f;
+  aura::kibaos::ApplySurfaceStyle(bubble_widget_->GetNativeWindow(), style);
+
+  const gfx::Rect screen = root_window->GetBoundsInRootWindow();
+  const int x = screen.x() + (screen.width() - kPanelWidth) / 2;
+  const int y = screen.y() + kPanelTop;
+  bubble_widget_->SetBounds(gfx::Rect(x, y, kPanelWidth, kPanelHeight));
+  bubble_widget_->ShowInactive();
 }
 
 void ControlCenterBubble::Close() {
-  if (bubble_widget_) {
-    bubble_widget_->Close();
+  if (!bubble_widget_) {
+    return;
   }
-}
-
-void ControlCenterBubble::BubbleViewDestroyed() {
-  bubble_view_ = nullptr;
-}
-
-void ControlCenterBubble::HideBubble(const TrayBubbleView* bubble_view) {
-  Close();
-}
-
-std::u16string ControlCenterBubble::GetAccessibleNameForBubble() {
-  return l10n_util::GetStringUTF16(IDS_ASH_LIQUID_CONTROL_CENTER);
-}
-
-bool ControlCenterBubble::ShouldEnableExtraKeyboardAccessibility() {
-  return false;
-}
-
-void ControlCenterBubble::OnWidgetClosing(views::Widget* widget) {
-  // The view is destroyed with the widget; drop the pointer first.
-  bubble_view_ = nullptr;
-}
-
-void ControlCenterBubble::OnWidgetDestroying(views::Widget* widget) {
-  widget->RemoveObserver(this);
-  bubble_view_ = nullptr;
-  bubble_widget_ = nullptr;
-  // The owner drops this object here; do not touch any member after this.
-  if (on_closed_) {
-    std::move(on_closed_).Run();
-  }
+  bubble_widget_->CloseNow();
+  bubble_widget_.reset();
 }
 
 }  // namespace ash

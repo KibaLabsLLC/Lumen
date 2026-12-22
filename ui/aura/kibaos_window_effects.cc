@@ -23,17 +23,18 @@ constexpr float kOpaqueSurfaceAlpha = 0.995f;
 // through a sheet and the blur how much of its detail: the layer a surface
 // belongs to is what makes a stack of sheets read as depth rather than as
 // several unrelated panels.
-constexpr float kBaseSurfaceAlpha = 0.88f;
-constexpr float kRaisedSurfaceAlpha = 0.94f;
-constexpr float kOverlaySurfaceAlpha = 0.90f;
+constexpr float kBaseSurfaceAlpha = 0.78f;
+constexpr float kRaisedSurfaceAlpha = 0.72f;
+constexpr float kOverlaySurfaceAlpha = 0.62f;
 
 constexpr float kBaseBackdropBlurSigma = 12.0f;
 constexpr float kRaisedBackdropBlurSigma = 18.0f;
 constexpr float kOverlayBackdropBlurSigma = 24.0f;
 
 // Cards and navigation controls sit inside a base surface, so they take the
-// card radius; dialogs are full panels and take the panel radius.
+// card radius; dialogs and quick settings panels take the 28 px mockup radius.
 constexpr float kRaisedCornerRadius = 20.0f;
+constexpr float kOverlayCornerRadius = 28.0f;
 
 // The compositor rejects blur qualities outside of this range.
 constexpr float kMinBackdropBlurQuality = 0.1f;
@@ -55,7 +56,7 @@ SurfaceStyle SurfaceStyleForLayer(SurfaceLayer layer) {
       style.backdrop_blur_sigma = kRaisedBackdropBlurSigma;
       break;
     case SurfaceLayer::kOverlay:
-      style.corner_radius = kWindowCornerRadius;
+      style.corner_radius = kOverlayCornerRadius;
       style.surface_alpha = kOverlaySurfaceAlpha;
       style.backdrop_blur_sigma = kOverlayBackdropBlurSigma;
       break;

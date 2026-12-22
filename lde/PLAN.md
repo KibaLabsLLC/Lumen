@@ -2967,3 +2967,68 @@ LDE its own product and give a Wayland path to test on.
   screenshot's `/usr/bin/chromiumos-ash-session-child` log directory error
   comes from the out-of-tree KibaOS session script, which must create
   `"$HOME/.local/state/kibaos"` before redirecting `ash.log`.
+
+- Full KibaOS mockup desktop pass (Liquid Shell enabled by default):
+  - Verified `//ui/display/manager` stays in the `ash_shell_init` deps in
+    `lumen/BUILD.gn` (used by `display_manager.h`/`managed_display_info.h`
+    and `OnNativeDisplaysChanged`).
+  - Hash/UI: `kLiquidShell` is `FEATURE_ENABLED_BY_DEFAULT`; new blue-glass
+    palette constants in `ash/style/kibaos_theme.h`; `kibaos_theme.cc` and
+    `liquid_glass.cc` paint blue glass with a light rim, and
+    `ui/aura/kibaos_window_effects.cc` uses translucent 0.78/0.72/0.62
+    layers with 28 px overlay radius. Existing QuickSettings/Liquid sliders
+    and media artwork use the mockup blue/white style.
+  - Top bar and Quick Settings: `ash/system/top_bar/top_bar_widget.{h,cc}`
+    is a 212x32 centered floating dynamic island (blue dot, live clock,
+    Wi-Fi and battery glyphs); `control_center_bubble.{h,cc}` is a
+    frameless centered 444x338 widget below it; `control_center_view.{h,cc}`
+    custom-paints the blue-glass panel, five toggle tiles (Wi-Fi active,
+    Bluetooth, Do Not Disturb, Dark Mode, Settings), brightness/volume
+    sliders wired to `BrightnessControlDelegate` and CrasAudioHandler,
+    Dreamscape/KibaOS Music media row with painted album art and playback
+    controls, and battery 78%/Connected/date-time footer. The panel opens by
+    default in a user session; clicking the island toggles it. The separate
+    `DynamicIslandWidget` is hidden while `kLiquidShell` is on.
+  - Dock/shelf: new `ash/shelf/kiba_dock_widget.{h,cc}` (registered in
+    `ash/BUILD.gn`) paints the 714x87 bottom-center blue-glass dock with
+    launcher, Files, Firefox, Discord, Terminal, Spotify, Steam, separator,
+    Trash and the blue Terminal indicator; launcher toggles the app list,
+    session state hides it outside a user session. `shelf.cc` owns it and
+    stops creating the duplicate dynamic island; ShelfWidget, HotseatWidget,
+    ShelfNavigationWidget and DeskButtonWidget hide their stock surfaces in
+    Liquid Shell user sessions.
+  - Lumen integration: `lumen/BUILD.gn` copies
+    `desktop_render/assets/wallpaper.png` to `$root_out_dir/default-wallpaper.png`
+    and ships it in `lde` `data_deps`; `ash_shell_init.cc` sets
+    `--default-wallpaper-large` to that bundled file (or
+    `/usr/share/kibaos/default-wallpaper.png`) when the session did not pass
+    one; `lumen/kibaos_widgets.{h,cc}` replaced the old top-right clock with
+    a click-through centered 190x190 KibaOS logo. Also enabled `//cc/paint`
+    for the widgets target and kept `//ui/display/manager` in
+    `ash_shell_init` deps.
+  - Static reference: `lumen/desktop_render/{index.html,desktop.css,desktop.js}`
+    rebuilt to the 1600x900 mockup (wallpaper, island, panel, tiles, sliders,
+    media row, footer, center logo, dock) and a new blue landscape
+    `assets/wallpaper.png` was generated and old unused assets
+    `desktop.png`/`assets/icons` were replaced or removed. `desktop.png` was
+    regenerated from the render with Playwright at 1600x900.
+  - `README.md` updated for the enabled-by-default Liquid Shell and bundled
+    wallpaper.
+
+  **Checked:** read the edited sources against the tree declarations;
+  `node --check lumen/desktop_render/desktop.js`, Python HTMLParser and CSS
+  brace balance on `lumen/desktop_render/index.html`/`desktop.css`;
+  `git diff --check`; `tools/lumen/testonly_sweep.py //lumen:lde` (no
+  production-to-test-only edge). Confirmed `//ui/display/manager` in
+  `ash_shell_init` deps. Rendered the static reference with Playwright at
+  1600x900 and measured the boxes: island 212x32 at (694,6), panel 444x338 at
+  (578,45), logo 190x190 at (705,360), dock 714x87 at (443,807); inspected
+  the screenshot and regenerated `desktop.png`. No real compile or link was
+  possible here because this workspace has no `gn`, `ninja`, clang, Ash or
+  Chromium headers.
+
+  **Not checked:** no real `gn`/`ninja`/clang compile, link or runtime run.
+  Not observed: actual Ash desktop rendered against the mockup, island/panel/
+  dock geometry at real DPI, widget stacking over app windows, control-center
+  click/drag behavior, brightness/volume platform writes, dark-mode toggle,
+  launcher click, and wallpaper loading after install.

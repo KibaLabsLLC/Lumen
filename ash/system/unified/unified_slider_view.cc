@@ -9,6 +9,7 @@
 
 #include "ash/constants/ash_features.h"
 #include "ash/constants/quick_settings_catalogs.h"
+#include "ash/style/kibaos_theme.h"
 #include "ash/style/liquid_slider.h"
 #include "ash/system/tray/tray_constants.h"
 #include "ash/system/unified/quick_settings_metrics_util.h"
@@ -90,7 +91,10 @@ UnifiedSliderView::UnifiedSliderView(views::Button::PressedCallback callback,
       &icon, accessible_name_id,
       /*is_togglable=*/true,
       /*has_border=*/true));
-  slider_button_->SetIconColor(cros_tokens::kCrosSysSystemOnPrimaryContainer);
+  slider_button_->SetIconColor(
+      base::FeatureList::IsEnabled(features::kLiquidShell)
+          ? kibaos::kMockupText
+          : cros_tokens::kCrosSysSystemOnPrimaryContainer);
   // The `slider_button_` should be focusable by the ChromeVox.
   slider_button_->SetFocusBehavior(FocusBehavior::ACCESSIBLE_ONLY);
   // `slider_button_` should disable event processing if it's not togglable.

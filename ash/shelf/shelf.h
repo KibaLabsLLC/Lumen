@@ -49,6 +49,7 @@ class ShelfWidget;
 class StatusAreaWidget;
 class ShelfObserver;
 class DynamicIslandController;
+class KibaDockWidget;
 class TopBarWidget;
 class WorkAreaInsets;
 class ShelfTooltipManager;
@@ -273,6 +274,11 @@ class ASH_EXPORT Shelf : public ShelfLayoutManagerObserver {
   DynamicIslandController* dynamic_island_controller() const {
     return dynamic_island_controller_.get();
   }
+  // The Liquid Shell floating dock of this display, or null unless
+  // kLiquidShell is on.
+  KibaDockWidget* kiba_dock_widget() const {
+    return kiba_dock_widget_.get();
+  }
   ShelfNavigationWidget* navigation_widget() const {
     return navigation_widget_.get();
   }
@@ -360,6 +366,9 @@ class ASH_EXPORT Shelf : public ShelfLayoutManagerObserver {
 
   // The Liquid Shell dynamic island. Null unless kLiquidShell is on.
   std::unique_ptr<DynamicIslandController> dynamic_island_controller_;
+
+  // The Liquid Shell floating dock. Null unless kLiquidShell is on.
+  std::unique_ptr<KibaDockWidget> kiba_dock_widget_;
 
   // These initial values hide the shelf until user preferences are available.
   ShelfAlignment alignment_ = ShelfAlignment::kBottomLocked;

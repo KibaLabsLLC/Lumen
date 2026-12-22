@@ -6,8 +6,10 @@
 
 #include <array>
 
+#include "ash/constants/ash_features.h"
 #include "ash/style/ash_color_id.h"
 #include "base/containers/span.h"
+#include "base/feature_list.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_mixer.h"
@@ -48,6 +50,18 @@ constexpr SkColor kDialogSurfaceDark = SkColorSetRGB(0x1E, 0x28, 0x3C);
 constexpr SkColor kMenuSurfaceLight = SkColorSetRGB(0xFB, 0xFC, 0xFF);
 constexpr SkColor kMenuSurfaceDark = SkColorSetRGB(0x23, 0x2B, 0x39);
 
+// Blue glass surface hues for Liquid Shell. The mockup paints one glass family
+// over the blue landscape, so the layer colors shift from white/navy to these
+// royal-blue tones while keeping each layer's alpha from window effects.
+constexpr SkColor kBlueSurfaceLight = SkColorSetRGB(0x2A, 0x58, 0xAE);
+constexpr SkColor kBlueSurfaceDark = SkColorSetRGB(0x15, 0x2A, 0x5E);
+constexpr SkColor kBlueInactiveLight = SkColorSetRGB(0x25, 0x4D, 0x9B);
+constexpr SkColor kBlueInactiveDark = SkColorSetRGB(0x11, 0x22, 0x4E);
+constexpr SkColor kBlueDialogLight = SkColorSetRGB(0x2B, 0x59, 0xB5);
+constexpr SkColor kBlueDialogDark = SkColorSetRGB(0x17, 0x2D, 0x63);
+constexpr SkColor kBlueMenuLight = SkColorSetRGB(0x1B, 0x3D, 0x82);
+constexpr SkColor kBlueMenuDark = SkColorSetRGB(0x12, 0x27, 0x55);
+
 constexpr SkColor kTooltipBackground = SkColorSetRGB(0x16, 0x21, 0x4A);
 constexpr SkColor kTooltipForeground = SkColorSetRGB(0xEC, 0xF3, 0xFE);
 
@@ -57,6 +71,10 @@ constexpr SkColor kShadowKey = SkColorSetARGB(0x33, 0x1E, 0x28, 0x3C);
 
 bool IsDarkMode(const ui::ColorProviderKey& key) {
   return key.color_mode == ui::ColorProviderKey::ColorMode::kDark;
+}
+
+bool IsLiquidShell() {
+  return base::FeatureList::IsEnabled(features::kLiquidShell);
 }
 
 // The alpha byte of `layer`'s surface, for the colors whose base hue differs
@@ -100,8 +118,11 @@ aura::kibaos::SurfaceStyle SurfaceStyleFor(aura::kibaos::SurfaceLayer layer) {
 }
 
 SkColor SurfaceColor(aura::kibaos::SurfaceLayer layer, bool dark) {
-  return SkColorSetA(dark ? kSurfaceDark : kSurfaceLight,
-                     SurfaceAlphaByte(layer));
+  SkColor base = dark ? kSurfaceDark : kSurfaceLight;
+  if (IsLiquidShell()) {
+    base = dark ? kBlueSurfaceDark : kBlueSurfaceLight;
+  }
+  return SkColorSetA(base, SurfaceAlphaByte(layer));
 }
 
 void AddKibaosColorMixer(ui::ColorProvider* provider,
@@ -113,25 +134,34 @@ void AddKibaosColorMixer(ui::ColorProvider* provider,
   // its layer's alpha so the blur installed by aura::kibaos::ApplySurfaceStyle
   // shows the desktop through the sheet. A user-selected custom theme owns the
   // frame colors, so only apply the KibaOS frame when there is no custom theme.
+  const bool liquid = IsLiquidShell();
   if (!key.custom_theme) {
     mixer[ui::kColorFrameActive] = {
         SurfaceColor(aura::kibaos::SurfaceLayer::kBase, dark)};
     mixer[ui::kColorFrameInactive] = {
-        SkColorSetA(dark ? kSurfaceInactiveDark : kSurfaceInactiveLight,
+        SkColorSetA(liquid ? (dark ? kBlueInactiveDark : kBlueInactiveLight)
+                           : (dark ? kSurfaceInactiveDark : kSurfaceInactiveLight),
                     SurfaceAlphaByte(aura::kibaos::SurfaceLayer::kBase))};
   }
-  // Dialogs are the overlay layer: the most translucent sheet of the stack.
+  // Dialogs are the overlay layer: the most translucent blue glass sheet of
+  // the stack when Liquid Shell is on, otherwise the stock KibaOS surface.
+  const SkColor dialog_base =
+      liquid ? (dark ? kBlueDialogDark : kBlueDialogLight)
+             : (dark ? kDialogSurfaceDark : kDialogSurfaceLight);
   mixer[kColorAshKibaosDialogBackgroundColor] = {
-      SkColorSetA(dark ? kDialogSurfaceDark : kDialogSurfaceLight,
+      SkColorSetA(dialog_base,
                   SurfaceAlphaByte(aura::kibaos::SurfaceLayer::kOverlay))};
-  // Menus are raised surfaces: they sit on a panel, not on the desktop.
+  // Menus are raised surfaces: deep blue glass over a panel in Liquid Shell.
+  const SkColor menu_base =
+      liquid ? (dark ? kBlueMenuDark : kBlueMenuLight)
+             : (dark ? kMenuSurfaceDark : kMenuSurfaceLight);
   mixer[ui::kColorAshSystemUIMenuBackground] = {
-      SkColorSetA(dark ? kMenuSurfaceDark : kMenuSurfaceLight,
+      SkColorSetA(menu_base,
                   SurfaceAlphaByte(aura::kibaos::SurfaceLayer::kRaised))};
   // Menu rows use the sheet's pale blue selection fill.
   const SkColor menu_selection =
       dark ? SkColorSetA(SkColorSetRGB(0x7E, 0xA9, 0xF6), 0x3D)
-           : SkColorSetA(kPrimary, 0x24);
+           : SkColorSetA(liquid ? kMockupActive : kPrimary, 0x3D);
   mixer[ui::kColorAshSystemUIMenuItemBackgroundSelected] = {menu_selection};
   mixer[ui::kColorMenuItemBackgroundSelected] = {menu_selection};
   mixer[kColorAshWindowHeaderStrokeColor] = {kHairline};
@@ -144,7 +174,9 @@ void AddKibaosColorMixer(ui::ColorProvider* provider,
   // pale blue track of the design sheet with a white knob.
   mixer[ui::kColorToggleButtonTrackOn] = {kPrimary};
   mixer[ui::kColorToggleButtonTrackOff] = {
-      dark ? SkColorSetRGB(0x33, 0x3D, 0x52) : SkColorSetRGB(0xE3, 0xEA, 0xF6)};
+      dark ? SkColorSetRGB(0x33, 0x3D, 0x52)
+           : (liquid ? SkColorSetRGB(0x1B, 0x3D, 0x82)
+                     : SkColorSetRGB(0xE3, 0xEA, 0xF6))};
   mixer[ui::kColorToggleButtonThumbOn] = {SK_ColorWHITE};
   mixer[ui::kColorToggleButtonThumbOff] = {SK_ColorWHITE};
   mixer[ui::kColorRadioButtonForegroundChecked] = {kPrimary};

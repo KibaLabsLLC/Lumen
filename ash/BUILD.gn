@@ -1193,6 +1193,8 @@ component("ash") {
     "shelf/hotseat_widget.h",
     "shelf/in_app_to_home_nudge_controller.cc",
     "shelf/in_app_to_home_nudge_controller.h",
+    "shelf/kiba_dock_widget.cc",
+    "shelf/kiba_dock_widget.h",
     "shelf/kiosk_app_instruction_bubble.cc",
     "shelf/kiosk_app_instruction_bubble.h",
     "shelf/kiosk_apps_button.cc",

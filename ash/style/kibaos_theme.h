@@ -48,10 +48,11 @@ ASH_EXPORT inline constexpr SkColor kSky = SkColorSetRGB(0x7E, 0xA9, 0xF6);
 ASH_EXPORT inline constexpr SkColor kSkySoft = SkColorSetRGB(0xAE, 0xC8, 0xF9);
 ASH_EXPORT inline constexpr SkColor kSkyMist = SkColorSetRGB(0xD8, 0xE4, 0xFC);
 
-// The default desktop backdrop: a vertical blue gradient.
-ASH_EXPORT inline constexpr SkColor kCanvasTop = SkColorSetRGB(0xDC, 0xE8, 0xFB);
+// The default desktop backdrop: a vertical blue gradient matching the mockup
+// landscape when no wallpaper image is present.
+ASH_EXPORT inline constexpr SkColor kCanvasTop = SkColorSetRGB(0x8F, 0xBA, 0xFF);
 ASH_EXPORT inline constexpr SkColor kCanvasBottom =
-    SkColorSetRGB(0xEE, 0xF4, 0xFE);
+    SkColorSetRGB(0x1E, 0x4C, 0x9E);
 
 // Text on KibaOS surfaces.
 ASH_EXPORT inline constexpr SkColor kTextPrimary = SkColorSetRGB(0x0F, 0x1B, 0x33);
@@ -62,11 +63,28 @@ ASH_EXPORT inline constexpr SkColor kTextSecondary =
 ASH_EXPORT inline constexpr SkColor kHairline =
     SkColorSetARGB(0x1F, 0x0F, 0x1B, 0x33);
 
-// Metrics. KibaOS uses one radius scale: 24 px for windows and panels, 20 px
-// for cards and menus, 16 px for controls, and a soft-square 12 px taskbar
-// that stretches border to border.
+// Liquid Shell mockup palette: the blue glass surfaces of the KibaOS desktop.
+// Every widget paints these same colors so the island, control center, logo
+// and dock read as one glass family over the blue landscape wallpaper.
+ASH_EXPORT inline constexpr SkColor kMockupIsland = SkColorSetARGB(0xF2, 0x10, 0x26, 0x5C);
+ASH_EXPORT inline constexpr SkColor kMockupPanel = SkColorSetARGB(0x8C, 0x2B, 0x59, 0xB5);
+ASH_EXPORT inline constexpr SkColor kMockupGlass = SkColorSetARGB(0xB0, 0x2A, 0x58, 0xAE);
+ASH_EXPORT inline constexpr SkColor kMockupGlassBorder =
+    SkColorSetARGB(0x66, 0xC7, 0xE3, 0xFF);
+ASH_EXPORT inline constexpr SkColor kMockupTile = SkColorSetARGB(0x99, 0x1B, 0x3D, 0x82);
+ASH_EXPORT inline constexpr SkColor kMockupActive = SkColorSetRGB(0x3B, 0xA7, 0xFF);
+ASH_EXPORT inline constexpr SkColor kMockupAccent = SkColorSetRGB(0x44, 0xB8, 0xFF);
+ASH_EXPORT inline constexpr SkColor kMockupText = SK_ColorWHITE;
+ASH_EXPORT inline constexpr SkColor kMockupTextMuted =
+    SkColorSetRGB(0xCF, 0xE2, 0xFF);
+ASH_EXPORT inline constexpr SkColor kMockupLogoCircle =
+    SkColorSetARGB(0xE6, 0xCB, 0xDF, 0xFF);
+
+// Metrics. KibaOS uses one radius scale: 24 px for windows, 28 px for glass
+// panels, 20 px for cards and menus, 16 px for controls, and a soft-square
+// 12 px taskbar that stretches border to border.
 ASH_EXPORT inline constexpr int kWindowCornerRadius = 24;
-ASH_EXPORT inline constexpr int kPanelCornerRadius = 24;
+ASH_EXPORT inline constexpr int kPanelCornerRadius = 28;
 ASH_EXPORT inline constexpr int kCardCornerRadius = 20;
 ASH_EXPORT inline constexpr int kControlCornerRadius = 16;
 ASH_EXPORT inline constexpr int kTaskbarCornerRadius = 12;

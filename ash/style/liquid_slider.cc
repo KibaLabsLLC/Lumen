@@ -8,6 +8,7 @@
 #include <cmath>
 #include <string>
 
+#include "ash/style/kibaos_theme.h"
 #include "base/i18n/rtl.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
@@ -40,11 +41,11 @@ constexpr char kValueBubbleFormat[] = "%d%%";
 
 // The filled tube is shorter than the Quick Settings tube so a slosh has room
 // to rise inside the view without being clipped.
-constexpr double kTubeHeight = 22.0;
+constexpr double kTubeHeight = 14.0;
 
 // Half of the handle at rest. The stretch from the physics is added to the
 // width, up to liquid::LiquidPhysics::kMaxHandleStretch.
-constexpr double kHandleRadius = 9.0;
+constexpr double kHandleRadius = 11.0;
 
 // Length of the tapered bridge that joins the liquid to the handle. The brief
 // allows this in place of a blur plus alpha-threshold pass: the neck costs one
@@ -270,10 +271,8 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
   cc::PaintFlags flags;
   flags.setAntiAlias(true);
 
-  // GetTroughColor() and GetThumbColor() are private in QuickSettingsSlider,
-  // so they are called through the virtuals in Slider.
-  // The empty tube.
-  flags.setColor(views::Slider::GetTroughColor());
+  // The empty tube uses the mockup's dark blue track.
+  flags.setColor(kibaos::kMockupTile);
   canvas->DrawRoundRect(
       gfx::RectF(content.x(), tube_top, content.width(), kTubeHeight),
       kTubeHeight / 2.0, flags);
@@ -314,7 +313,7 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
   canvas->Save();
   canvas->ClipPath(water_clip, /*do_anti_alias=*/true);
 
-  flags.setColor(views::Slider::GetThumbColor());
+  flags.setColor(kibaos::kMockupAccent);
   if (drawn_length > 0.0) {
     SkPathBuilder liquid;
     liquid.moveTo(content.x(), tube_bottom);
@@ -366,10 +365,10 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
         static_cast<float>(kDropletRadius), flags);
   }
 
-  // The handle, stretched along the track by its speed.
+  // The handle, stretched along the track by its speed. The mockup uses a
+  // white round thumb over the cyan water.
   const float stretch = static_cast<float>(physics_.handle_stretch());
-  flags.setColor(
-      GetColorProvider()->GetColor(cros_tokens::kCrosSysOnSurface));
+  flags.setColor(kibaos::kMockupText);
   canvas->DrawRoundRect(
       gfx::RectF(handle_x - kHandleRadius - stretch,
                  center_y - kHandleRadius,
@@ -402,12 +401,10 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
         static_cast<int>((1.0 - scale) * bubble_center.y())));
     canvas->Scale(static_cast<float>(scale), static_cast<float>(scale));
 
-    flags.setColor(
-        GetColorProvider()->GetColor(cros_tokens::kCrosSysOnSurface));
+    flags.setColor(kibaos::kMockupGlass);
     canvas->DrawRoundRect(bubble, kBubbleHeight / 2.0, flags);
     canvas->DrawStringRectWithFlags(
-        text, font,
-        GetColorProvider()->GetColor(cros_tokens::kCrosSysSurface),
+        text, font, kibaos::kMockupText,
         gfx::ToEnclosingRect(bubble),
         gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
     canvas->Restore();
@@ -419,7 +416,7 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
     ring.setAntiAlias(true);
     ring.setStyle(cc::PaintFlags::kStroke_Style);
     ring.setStrokeWidth(kFocusStrokeWidth);
-    ring.setColor(GetColorProvider()->GetColor(cros_tokens::kCrosSysPrimary));
+    ring.setColor(kibaos::kMockupAccent);
     canvas->DrawRoundRect(
         gfx::RectF(content.x() - kFocusOffset, tube_top - kFocusOffset,
                    content.width() + 2.0 * kFocusOffset,

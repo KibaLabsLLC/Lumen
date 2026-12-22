@@ -5,6 +5,7 @@
 #include "ash/shelf/shelf_navigation_widget.h"
 
 #include "ash/accessibility/ui/accessibility_focusable_widget_delegate.h"
+#include "ash/constants/ash_features.h"
 #include "ash/focus/focus_cycler.h"
 #include "ash/public/cpp/metrics_util.h"
 #include "ash/public/cpp/shelf_config.h"
@@ -16,10 +17,12 @@
 #include "ash/shelf/shelf_layout_manager_observer.h"
 #include "ash/shelf/shelf_view.h"
 #include "ash/shelf/shelf_widget.h"
+#include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/strings/grit/ash_strings.h"
 #include "ash/style/kibaos_theme.h"
 #include "ash/system/status_area_widget.h"
+#include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/i18n/rtl.h"
 #include "base/memory/raw_ptr.h"
@@ -529,6 +532,14 @@ gfx::Rect ShelfNavigationWidget::GetTargetBounds() const {
 }
 
 void ShelfNavigationWidget::UpdateLayout(bool animate) {
+  // The Liquid Shell replaces the shelf controls with the floating dock.
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      Shell::HasInstance() &&
+      !Shell::Get()->session_controller()->IsUserSessionBlocked()) {
+    Hide();
+    return;
+  }
+
   const bool back_button_shown =
       IsBackButtonShown(shelf_->IsHorizontalAlignment());
   const bool home_button_shown = IsHomeButtonShown();

@@ -4,8 +4,13 @@
 
 #include "ash/system/unified/quick_settings_slider.h"
 
+#include <algorithm>
+
+#include "ash/constants/ash_features.h"
 #include "ash/strings/grit/ash_strings.h"
 #include "ash/style/color_util.h"
+#include "ash/style/kibaos_theme.h"
+#include "base/feature_list.h"
 #include "base/notreached.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
@@ -151,6 +156,10 @@ void QuickSettingsSlider::SetIsToggleableVolumeSlider(
 }
 
 SkColor QuickSettingsSlider::GetThumbColor() const {
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      slider_style_ == Style::kDefault) {
+    return kibaos::kMockupText;
+  }
   switch (slider_style_) {
     case Style::kDefault:
     case Style::kRadioActive:
@@ -169,6 +178,10 @@ SkColor QuickSettingsSlider::GetThumbColor() const {
 }
 
 SkColor QuickSettingsSlider::GetTroughColor() const {
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      slider_style_ == Style::kDefault) {
+    return kibaos::kMockupTile;
+  }
   switch (slider_style_) {
     case Style::kDefault:
       return GetColorProvider()->GetColor(
@@ -188,6 +201,62 @@ SkColor QuickSettingsSlider::GetTroughColor() const {
 
 void QuickSettingsSlider::OnPaint(gfx::Canvas* canvas) {
   const gfx::Rect content = GetContentsBounds();
+  if (content.IsEmpty()) {
+    return;
+  }
+
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      (slider_style_ == Style::kDefault ||
+       slider_style_ == Style::kDefaultMuted)) {
+    // The Liquid Shell mockup track: a 14 DIP pill with a cyan fill and a
+    // round white thumb. The divider keeps the icon on the left and the track
+    // on the right of the row.
+    constexpr float kTrackHeight = 14.f;
+    constexpr float kThumbRadius = 10.f;
+    const float track_top = content.CenterPoint().y() - kTrackHeight / 2.f;
+    const float track_left = content.x();
+    const float track_width = content.width();
+    const float usable =
+        std::max(1.f, track_width - 2.f * kThumbRadius);
+    const float thumb_x = track_left + kThumbRadius + GetAnimatingValue() * usable;
+    const bool muted = slider_style_ == Style::kDefaultMuted;
+
+    cc::PaintFlags flags;
+    flags.setAntiAlias(true);
+    flags.setColor(muted ? SkColorSetARGB(0x66, 0x1B, 0x3D, 0x82)
+                          : kibaos::kMockupTile);
+    canvas->DrawRoundRect(
+        gfx::RectF(track_left, track_top, track_width, kTrackHeight),
+        kTrackHeight / 2.f, flags);
+
+    const float fill_width = std::max(0.f, thumb_x - track_left);
+    if (fill_width > 0.f) {
+      flags.setColor(muted ? kibaos::kMockupGlass : kibaos::kMockupAccent);
+      canvas->DrawRoundRect(
+          gfx::RectF(track_left, track_top, fill_width, kTrackHeight),
+          kTrackHeight / 2.f, flags);
+    }
+
+    flags.setColor(muted ? kibaos::kMockupTextMuted : kibaos::kMockupText);
+    canvas->DrawCircle(gfx::PointF(thumb_x, content.CenterPoint().y()),
+                       kThumbRadius, flags);
+
+    if (HasFocus()) {
+      cc::PaintFlags highlight_border;
+      highlight_border.setColor(kibaos::kMockupAccent);
+      highlight_border.setAntiAlias(true);
+      highlight_border.setStyle(cc::PaintFlags::kStroke_Style);
+      highlight_border.setStrokeWidth(kLineThickness);
+      canvas->DrawRoundRect(
+          gfx::RectF(track_left - kFocusOffset,
+                     track_top - kFocusOffset,
+                     track_width + 2.f * kFocusOffset,
+                     kTrackHeight + 2.f * kFocusOffset),
+          kTrackHeight / 2.f + kFocusOffset, highlight_border);
+    }
+    return;
+  }
+
   const float slider_width = GetSliderWidth(slider_style_);
   const float slider_radius = GetSliderRoundedCornerRadius(slider_style_);
   const int width = content.width() - slider_width;

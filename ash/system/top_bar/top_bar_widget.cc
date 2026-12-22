@@ -5,36 +5,37 @@
 #include "ash/system/top_bar/top_bar_widget.h"
 
 #include <memory>
+#include <string>
 #include <utility>
 
 #include "ash/focus/focus_cycler.h"
-#include "ash/shelf/shelf.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
-#include "ash/strings/grit/ash_strings.h"
-#include "ash/style/ash_color_id.h"
 #include "ash/style/kibaos_theme.h"
-#include "ash/style/liquid_glass.h"
-#include "ash/system/status_area_widget.h"
 #include "ash/system/top_bar/control_center_bubble.h"
-#include "ash/system/unified/unified_system_tray.h"
 #include "ash/wm/work_area_insets.h"
+#include "base/check.h"
 #include "base/functional/bind.h"
-#include "base/i18n/rtl.h"
+#include "base/functional/callback_helpers.h"
 #include "base/i18n/time_formatting.h"
+#include "base/location.h"
+#include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "base/timer/timer.h"
+#include "cc/paint/paint_flags.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkRRect.h"
+#include "third_party/skia/include/core/SkRect.h"
+#include "ui/aura/kibaos_window_effects.h"
 #include "ui/aura/window.h"
-#include "ui/base/l10n/l10n_util.h"
-#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
-#include "ui/gfx/geometry/insets.h"
+#include "ui/gfx/canvas.h"
+#include "ui/gfx/font_list.h"
+#include "ui/events/event.h"
+#include "ui/gfx/geometry/point.h"
+#include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
-#include "ui/gfx/geometry/rounded_corners_f.h"
+#include "ui/gfx/geometry/rect_f.h"
 #include "ui/views/accessible_pane_view.h"
-#include "ui/views/background.h"
-#include "ui/views/controls/button/label_button.h"
-#include "ui/views/controls/label.h"
-#include "ui/views/layout/box_layout.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget_delegate.h"
 
@@ -42,81 +43,113 @@ namespace ash {
 
 namespace {
 
-// The inner spacing of the bar, in DIP. It is the KibaOS card padding, so the
-// clock and the button line up with the content of a card.
-constexpr int kBarPadding = 16;
+constexpr int kIslandWidth = 212;
+constexpr int kIslandHeight = 32;
+constexpr int kIslandTopMargin = 6;
+constexpr int kIslandCornerRadius = 16;
 
-// The time left in the current minute on the local clock. The label shows
-// hours and minutes only, so the timer runs to the next whole minute instead
-// of on a fixed interval, which would let the label lag behind the clock.
+// Time left in the current minute, so the clock changes when the minute rolls
+// over instead of up to a second late.
 base::TimeDelta DelayToNextClockMinute(base::Time now) {
   base::Time::Exploded exploded = {};
   now.LocalExplode(&exploded);
-  // The part of the current second already spent, so the update lands on the
-  // minute and not up to a second after it.
   const base::TimeDelta into_second = base::Milliseconds(
       (now - base::Time::UnixEpoch()).InMilliseconds() % 1000);
   return base::Seconds(60 - exploded.second) - into_second;
 }
 
+SkPath PillPath(const gfx::RectF& rect, float radius) {
+  return SkPath::RRect(SkRRect::MakeRectXY(
+      SkRect::MakeXYWH(rect.x(), rect.y(), rect.width(), rect.height()),
+      radius, radius));
+}
+
+void DrawCircleIcon(gfx::Canvas* canvas,
+                    const gfx::PointF& center,
+                    float radius,
+                    SkColor color) {
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setColor(color);
+  canvas->DrawCircle(center, radius, flags);
+}
+
+void DrawArc(gfx::Canvas* canvas,
+             const gfx::PointF& center,
+             float radius,
+             float start_angle,
+             float sweep_angle,
+             float stroke_width,
+             SkColor color) {
+  SkPath path;
+  path.addArc(SkRect::MakeLTRB(center.x() - radius, center.y() - radius,
+                               center.x() + radius, center.y() + radius),
+              start_angle, sweep_angle);
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setStyle(cc::PaintFlags::kStroke_Style);
+  flags.setStrokeWidth(stroke_width);
+  flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
+  flags.setColor(color);
+  canvas->DrawPath(path, flags);
+}
+
+// The Wi-Fi glyph: two open arcs above a dot, all in white.
+void DrawWifiIcon(gfx::Canvas* canvas,
+                  const gfx::PointF& center,
+                  float scale,
+                  SkColor color) {
+  DrawArc(canvas, gfx::PointF(center.x(), center.y() + 2.0f * scale),
+          7.0f * scale, 225.0f, 90.0f, 1.7f * scale, color);
+  DrawArc(canvas, gfx::PointF(center.x(), center.y() + 2.0f * scale),
+          4.0f * scale, 225.0f, 90.0f, 1.7f * scale, color);
+  DrawCircleIcon(canvas, gfx::PointF(center.x(), center.y() + 4.2f * scale),
+                 1.25f * scale, color);
+}
+
+// The battery glyph: a rounded outline, a partial fill and a small terminal.
+void DrawBatteryIcon(gfx::Canvas* canvas,
+                     const gfx::PointF& center,
+                     float percent,
+                     SkColor color) {
+  const gfx::RectF body(center.x() - 8.0f, center.y() - 4.0f, 15.0f, 8.0f);
+  cc::PaintFlags outline;
+  outline.setAntiAlias(true);
+  outline.setStyle(cc::PaintFlags::kStroke_Style);
+  outline.setStrokeWidth(1.5f);
+  outline.setColor(color);
+  canvas->DrawRoundRect(body, 2.5f, outline);
+
+  const float inner_width = 11.0f * percent;
+  if (inner_width > 0.0f) {
+    cc::PaintFlags fill;
+    fill.setAntiAlias(true);
+    fill.setColor(color);
+    canvas->DrawRoundRect(
+        gfx::RectF(body.x() + 2.0f, body.y() + 2.0f, inner_width, 4.0f), 1.2f,
+        fill);
+  }
+
+  cc::PaintFlags nub;
+  nub.setAntiAlias(true);
+  nub.setColor(color);
+  canvas->DrawRoundRect(
+      gfx::RectF(body.right() + 1.0f, center.y() - 2.0f, 2.0f, 4.0f), 1.0f,
+      nub);
+}
+
 }  // namespace
 
-// The contents of the bar.
-//
-// The view is an `AccessiblePaneView` because that is what the shell focus
-// cycle expects of a widget it holds: the pane takes focus as one unit, Tab
-// stays inside it, and `SetPaneFocusAndFocusDefault()` puts focus on the one
-// control when the cycle activates the bar. `StatusAreaWidgetDelegate` is the
-// same pair of bases.
-//
-// The class sits at namespace scope, not inside TopBarWidget, because
-// `views::WidgetDelegateView` and its `SetOwnedByWidget()` pass key take only
-// the classes named in the friend lists of ui/views/widget/widget_delegate.h,
-// and a nested class does not inherit the access of its enclosing class.
+// The island contents. One custom-painted view keeps the pill, the blue dot,
+// the clock and the status icons aligned on the pixel grid.
 class TopBarView : public views::AccessiblePaneView,
                    public views::WidgetDelegate {
  public:
-  explicit TopBarView(TopBarWidget* owner) : owner_(owner) {
+  explicit TopBarView(base::RepeatingClosure on_click)
+      : on_click_(std::move(on_click)) {
     SetOwnedByWidget(OwnedByWidgetPassKey());
-
-    // The bar meets the top edge of the screen, so only its lower corners
-    // round: the card radius, squared off where it touches the edge.
-    SetBackground(liquid::CreateLiquidGlassBackground(
-        kColorAshKibaosDialogBackgroundColor,
-        gfx::RoundedCornersF(0.0f, 0.0f, kibaos::kCardCornerRadius,
-                             kibaos::kCardCornerRadius)));
-
-    views::BoxLayout* layout = SetLayoutManager(std::make_unique<views::BoxLayout>(
-        views::BoxLayout::Orientation::kHorizontal,
-        gfx::Insets::VH(0, kBarPadding), 8));
-
-    auto clock = std::make_unique<views::Label>();
-    clock_ = clock.get();
-    clock_->SetHorizontalAlignment(gfx::ALIGN_LEFT);
-    clock_->SetEnabledColor(cros_tokens::kCrosSysOnSurface);
-
-    auto control_center_button = std::make_unique<views::LabelButton>(
-        base::BindRepeating(&TopBarWidget::ToggleControlCenter,
-                            base::Unretained(owner_)),
-        l10n_util::GetStringUTF16(IDS_ASH_LIQUID_CONTROL_CENTER));
-    control_center_button_ = control_center_button.get();
-    control_center_button_->SetTooltipText(
-        l10n_util::GetStringUTF16(IDS_ASH_LIQUID_CONTROL_CENTER));
-
-    // BoxLayout puts its first child at the physical left and does not mirror
-    // itself, so the child order is the RTL switch: the clock sits on the start
-    // edge and the button on the end edge. The view between them takes the free
-    // space.
-    if (base::i18n::IsRTL()) {
-      AddChildView(std::move(control_center_button));
-      layout->SetFlexForView(AddChildView(std::make_unique<views::View>()), 1);
-      AddChildView(std::move(clock));
-    } else {
-      AddChildView(std::move(clock));
-      layout->SetFlexForView(AddChildView(std::make_unique<views::View>()), 1);
-      AddChildView(std::move(control_center_button));
-    }
-
+    SetPreferredSize(gfx::Size(kIslandWidth, kIslandHeight));
+    SetAccessibleName(u"KibaOS dynamic island");
     UpdateClock();
     ScheduleClockUpdate();
   }
@@ -125,35 +158,93 @@ class TopBarView : public views::AccessiblePaneView,
   TopBarView& operator=(const TopBarView&) = delete;
   ~TopBarView() override = default;
 
-  // views::WidgetDelegate. The view is its own contents view, and it reports
-  // the widget it lives in, because both bases declare `GetWidget()`.
+  // views::WidgetDelegate. The view is its own contents view.
   views::View* GetContentsView() override { return this; }
   views::Widget* GetWidget() override { return View::GetWidget(); }
   const views::Widget* GetWidget() const override { return View::GetWidget(); }
 
-  views::View* control_center_button() { return control_center_button_; }
-
-  void UpdateClock() {
-    clock_->SetText(base::TimeFormatTimeOfDay(base::Time::Now()));
+  bool OnMousePressed(const ui::MouseEvent& event) override {
+    if (event.IsOnlyLeftMouseButton()) {
+      pressed_ = true;
+      SchedulePaint();
+      return true;
+    }
+    return views::View::OnMousePressed(event);
   }
 
-  // The label changes once a minute, so one timer per minute is enough. The
-  // delay is taken from the clock again on every fire, so a time zone change, a
-  // manual clock change or a resume from sleep is followed at the next tick.
+  bool OnMouseReleased(const ui::MouseEvent& event) override {
+    if (pressed_) {
+      pressed_ = false;
+      SchedulePaint();
+      if (on_click_) {
+        on_click_.Run();
+      }
+      return true;
+    }
+    return views::View::OnMouseReleased(event);
+  }
+
+  void OnMouseCaptureLost() override {
+    pressed_ = false;
+    SchedulePaint();
+    views::View::OnMouseCaptureLost();
+  }
+
+  void OnPaint(gfx::Canvas* canvas) override {
+    const gfx::RectF bounds(GetLocalBounds());
+    cc::PaintFlags fill;
+    fill.setAntiAlias(true);
+    fill.setColor(pressed_ ? SkColorSetA(kibaos::kMockupIsland, 0xFF)
+                           : kibaos::kMockupIsland);
+    canvas->DrawRoundRect(bounds, kIslandCornerRadius, fill);
+
+    cc::PaintFlags rim;
+    rim.setAntiAlias(true);
+    rim.setStyle(cc::PaintFlags::kStroke_Style);
+    rim.setStrokeWidth(1.0f);
+    rim.setColor(kibaos::kMockupGlassBorder);
+    canvas->DrawRoundRect(gfx::RectF(0.5f, 0.5f, bounds.width() - 1.0f,
+                                     bounds.height() - 1.0f),
+                          kIslandCornerRadius - 0.5f, rim);
+
+    // Blue live dot.
+    DrawCircleIcon(canvas, gfx::PointF(38.0f, height() / 2.0f), 5.0f,
+                   kibaos::kMockupActive);
+
+    // Clock.
+    const gfx::FontList clock_font =
+        gfx::FontList().DeriveWithSizeDelta(1);
+    canvas->DrawStringRectWithFlags(
+        clock_, clock_font, kibaos::kMockupText,
+        gfx::Rect(54, 0, 86, height()),
+        gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+
+    // Wi-Fi and battery.
+    DrawWifiIcon(canvas, gfx::PointF(158.0f, height() / 2.0f - 1.0f), 1.0f,
+                 kibaos::kMockupText);
+    DrawBatteryIcon(canvas, gfx::PointF(188.0f, height() / 2.0f), 0.78f,
+                    kibaos::kMockupText);
+  }
+
+  void UpdateClock() {
+    clock_ = base::TimeFormatTimeOfDay(base::Time::Now());
+    SchedulePaint();
+  }
+
   void ScheduleClockUpdate() {
     clock_timer_.Start(FROM_HERE, DelayToNextClockMinute(base::Time::Now()),
                        this, &TopBarView::OnClockTimer);
   }
 
+ private:
   void OnClockTimer() {
     UpdateClock();
     ScheduleClockUpdate();
   }
 
- private:
-  raw_ptr<TopBarWidget> owner_;
-  raw_ptr<views::Label> clock_ = nullptr;
-  raw_ptr<views::LabelButton> control_center_button_ = nullptr;
+  base::RepeatingClosure on_click_;
+  std::u16string clock_;
+  bool pressed_ = false;
   base::OneShotTimer clock_timer_;
 };
 
@@ -166,22 +257,45 @@ TopBarWidget::TopBarWidget(aura::Window* container) {
       views::Widget::InitParams::TYPE_WINDOW_FRAMELESS);
   params.name = "TopBarWidget";
   params.opacity = views::Widget::InitParams::WindowOpacity::kTranslucent;
+  params.shadow_type = views::Widget::InitParams::ShadowType::kNone;
   params.parent = container;
-  view_ = new TopBarView(this);
+  view_ = new TopBarView(base::BindRepeating(
+      &TopBarWidget::ToggleControlCenter, base::Unretained(this)));
   params.delegate = view_;
   Init(std::move(params));
   set_focus_on_creation(false);
   SetContentsView(view_);
 
-  // The bar covers the full width of the display at the top edge. It belongs to
-  // the display of its root window, and every display has its own bar.
-  gfx::Rect bounds(root_window_->GetBoundsInRootWindow().size());
-  bounds.set_height(kTopBarHeight);
-  SetBounds(bounds);
+  // The island is a small glass pill, so the compositor rounds and blurs just
+  // the pill rather than a bar across the screen.
+  aura::kibaos::SurfaceStyle island_style;
+  island_style.corner_radius = kIslandCornerRadius;
+  island_style.backdrop_blur_sigma = 16.0f;
+  island_style.surface_alpha = 0.9f;
+  aura::kibaos::ApplySurfaceStyle(GetNativeWindow(), island_style);
 
-  // The shelf is created before the first session state arrives, so the bar
-  // takes its visibility from the controller now and then follows it.
+  PlaceIsland();
   UpdateForSessionState();
+}
+
+TopBarWidget::~TopBarWidget() {
+  control_center_.reset();
+  SetInFocusCycle(false);
+  if (root_window_ && Shell::HasInstance()) {
+    if (WorkAreaInsets* insets = WorkAreaInsets::ForWindow(root_window_)) {
+      insets->SetTopBarHeight(0);
+    }
+  }
+}
+
+void TopBarWidget::PlaceIsland() {
+  if (!root_window_) {
+    return;
+  }
+  const gfx::Rect screen = root_window_->GetBoundsInRootWindow();
+  const int x = screen.x() + (screen.width() - kIslandWidth) / 2;
+  SetBounds(gfx::Rect(x, screen.y() + kIslandTopMargin, kIslandWidth,
+                      kIslandHeight));
 }
 
 void TopBarWidget::UpdateForSessionState() {
@@ -189,22 +303,22 @@ void TopBarWidget::UpdateForSessionState() {
       !Shell::Get()->session_controller()->IsUserSessionBlocked();
 
   if (visible) {
+    PlaceIsland();
     ShowInactive();
+    // The KibaOS desktop keeps the control center open below the island.
+    if (!control_center_) {
+      ShowControlCenter();
+    }
   } else {
-    // A hidden bar also drops its work-area inset, so the login and lock
-    // screens get the full display back.
     Hide();
-    control_center_.reset();
+    HideControlCenter();
   }
 
-  // The bar takes the place of the status area in the focus cycle, so it joins
-  // while it shows and leaves while it hides. A hidden widget must not be a
-  // stop on the Tab route.
   SetInFocusCycle(visible);
-
   if (root_window_ && Shell::HasInstance()) {
     if (WorkAreaInsets* insets = WorkAreaInsets::ForWindow(root_window_)) {
-      insets->SetTopBarHeight(visible ? kTopBarHeight : 0);
+      // The floating island does not reserve a strip of the desktop.
+      insets->SetTopBarHeight(0);
     }
   }
 }
@@ -217,9 +331,6 @@ bool TopBarWidget::OnNativeWidgetActivationChanged(bool active) {
   if (!Widget::OnNativeWidgetActivationChanged(active)) {
     return false;
   }
-  // The focus cycle reaches the bar by activating it, so the pane takes the
-  // default focus here. Without this the bar would be active with no focused
-  // view, and the user would see no focus until the next Tab.
   if (active) {
     view_->SetPaneFocusAndFocusDefault();
   }
@@ -242,71 +353,20 @@ void TopBarWidget::SetInFocusCycle(bool in_focus_cycle) {
   in_focus_cycle_ = in_focus_cycle;
 }
 
-TopBarWidget::~TopBarWidget() {
-  control_center_.reset();
-  // The cycler drops a destroyed widget itself, but leaving it here costs one
-  // call and keeps the member state honest.
-  SetInFocusCycle(false);
-  // The bar is gone, so its inset must go with it. The shell check covers the
-  // teardown path: RootWindowController::ForWindow() needs a live shell, and the
-  // work area object belongs to the root window controller.
-  if (root_window_ && Shell::HasInstance()) {
-    if (WorkAreaInsets* insets = WorkAreaInsets::ForWindow(root_window_)) {
-      insets->SetTopBarHeight(0);
-    }
-  }
-}
-
 void TopBarWidget::ToggleControlCenter() {
-  // The system tray is the shell's tray, and this button is its one entry
-  // point: the status area that used to open it left the shelf in phase 5. The
-  // tray still lives in that status area widget, so the bar only asks it to
-  // show or close its bubble and never builds a second tray of its own.
-  UnifiedSystemTray* tray = SystemTray();
-  if (tray && tray->IsBubbleShown()) {
-    tray->CloseBubble();
-    return;
-  }
-  if (tray) {
-    // Only one surface at a time: the panel below is the fallback, not a second
-    // tray to sit next to.
+  if (control_center_ && control_center_->IsShown()) {
     HideControlCenter();
-    tray->ShowBubble();
-    if (tray->IsBubbleShown()) {
-      return;
-    }
+  } else {
+    ShowControlCenter();
   }
-
-  // The tray refuses to open in kiosk app mode, so the panel stands in rather
-  // than leaving the button dead.
-  if (control_center_) {
-    HideControlCenter();
-    return;
-  }
-  ShowControlCenter(view_->control_center_button());
 }
 
-UnifiedSystemTray* TopBarWidget::SystemTray() const {
-  if (!root_window_ || !Shell::HasInstance()) {
-    return nullptr;
-  }
-  Shelf* shelf = Shelf::ForWindow(root_window_);
-  if (!shelf) {
-    return nullptr;
-  }
-  StatusAreaWidget* status_area = shelf->status_area_widget();
-  return status_area ? status_area->unified_system_tray() : nullptr;
-}
-
-void TopBarWidget::ShowControlCenter(views::View* anchor) {
-  Shelf* shelf = Shelf::ForWindow(GetNativeWindow());
-  if (!shelf) {
+void TopBarWidget::ShowControlCenter() {
+  if (control_center_ && control_center_->IsShown()) {
     return;
   }
   control_center_ = std::make_unique<ControlCenterBubble>(
-      anchor, shelf,
-      base::BindRepeating(&TopBarWidget::HideControlCenter,
-                          base::Unretained(this)));
+      view_, nullptr, base::DoNothing());
   control_center_->Show();
 }
 

@@ -4,84 +4,661 @@
 
 #include "ash/system/top_bar/control_center_view.h"
 
+#include <algorithm>
+#include <cmath>
 #include <memory>
-#include <utility>
 
-#include "ash/shelf/shelf.h"
-#include "ash/strings/grit/ash_strings.h"
-#include "ash/style/ash_color_id.h"
+#include "ash/shell.h"
+#include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
-#include "ash/style/liquid_glass.h"
-#include "ash/system/brightness/unified_brightness_slider_controller.h"
-#include "ash/system/unified/unified_slider_view.h"
-#include "ash/system/unified/unified_system_tray_model.h"
-#include "base/functional/callback.h"
-#include "base/i18n/rtl.h"
-#include "base/memory/scoped_refptr.h"
-#include "ui/base/l10n/l10n_util.h"
-#include "ui/base/metadata/metadata_impl_macros.h"
-#include "ui/chromeos/styles/cros_tokens_color_mappings.h"
-#include "ui/gfx/geometry/insets.h"
-#include "ui/gfx/geometry/rounded_corners_f.h"
-#include "ui/views/background.h"
-#include "ui/views/controls/button/button.h"
-#include "ui/views/controls/label.h"
-#include "ui/views/layout/box_layout.h"
+#include "ash/system/brightness_control_delegate.h"
+#include "base/i18n/time_formatting.h"
+#include "base/location.h"
+#include "base/time/time.h"
+#include "cc/paint/paint_flags.h"
+#include "chromeos/ash/components/audio/cras_audio_handler.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkRRect.h"
+#include "third_party/skia/include/core/SkRect.h"
+#include "ui/events/event.h"
+#include "ui/gfx/canvas.h"
+#include "ui/gfx/font_list.h"
+#include "ui/gfx/geometry/point_f.h"
+#include "ui/gfx/geometry/rect.h"
+#include "ui/gfx/geometry/rect_f.h"
 
 namespace ash {
 
-ControlCenterView::ControlCenterView(Shelf* shelf,
-                                     base::RepeatingClosure on_close)
-    : on_close_(std::move(on_close)) {
-  // The panel is the overlay layer of the glass stack: the KibaOS dialog color,
-  // at the panel radius. The bubble around it is transparent, so this is the
-  // only surface the control center paints.
-  SetBackground(liquid::CreateLiquidGlassBackground(
-      kColorAshKibaosDialogBackgroundColor,
-      gfx::RoundedCornersF(kibaos::kPanelCornerRadius)));
+namespace {
 
-  views::BoxLayout* layout = SetLayoutManager(std::make_unique<views::BoxLayout>(
-      views::BoxLayout::Orientation::kVertical, gfx::Insets(16), 8));
-  layout->set_cross_axis_alignment(
-      views::BoxLayout::CrossAxisAlignment::kStretch);
+constexpr int kPanelWidth = 444;
+constexpr int kPanelHeight = 338;
+constexpr float kPanelRadius = 28.0f;
 
-  views::Label* title = AddChildView(std::make_unique<views::Label>(
-      l10n_util::GetStringUTF16(IDS_ASH_LIQUID_CONTROL_CENTER)));
-  // `gfx::ALIGN_LEFT` is a physical edge, so the title takes the start edge
-  // itself: the right one when the UI runs right to left.
-  title->SetHorizontalAlignment(base::i18n::IsRTL() ? gfx::ALIGN_RIGHT
-                                                    : gfx::ALIGN_LEFT);
-  title->SetEnabledColor(cros_tokens::kCrosSysOnSurface);
+constexpr int kTileSize = 72;
+constexpr int kTileRadius = 22;
+constexpr int kTileLeft = 24;
+constexpr int kTileTop = 17;
+constexpr int kTileGap = 9;
+constexpr int kTileLabelTop = 94;
+constexpr int kTileLabelHeight = 18;
 
-  // The volume slider is the Quick Settings view, so it keeps its icon, its
-  // mute behaviour and its announcement; with kLiquidShell on, its slider is
-  // the LiquidSlider.
-  volume_controller_ = std::make_unique<UnifiedVolumeSliderController>(this);
-  AddChildView(volume_controller_->CreateView());
+constexpr int kSliderIconX = 34;
+constexpr int kSliderLeft = 62;
+constexpr int kSliderRight = 422;
+constexpr int kSliderWidth = kSliderRight - kSliderLeft;
+constexpr float kTrackHeight = 12.0f;
+constexpr int kBrightnessRowY = 132;
+constexpr int kVolumeRowY = 180;
+constexpr float kThumbRadius = 11.0f;
 
-  // The brightness view observes the tray model for the display brightness, so
-  // the panel needs a model of its own: the shelf's one belongs to the status
-  // area, which phase 5 removes.
-  model_ = base::MakeRefCounted<UnifiedSystemTrayModel>(shelf);
-  // The slider's button opens the display detailed view, which is part of a
-  // later phase, so like the audio settings button it closes the panel instead
-  // of leading nowhere.
-  brightness_controller_ = std::make_unique<UnifiedBrightnessSliderController>(
-      model_, views::Button::PressedCallback(on_close_));
-  AddChildView(brightness_controller_->CreateView());
+constexpr int kMediaTop = 207;
+constexpr int kMediaArtSize = 62;
+constexpr int kMediaArtLeft = 22;
+constexpr int kMediaCenterY = 238;
+constexpr int kPrevButtonX = 292;
+constexpr int kPlayButtonX = 340;
+constexpr int kNextButtonX = 388;
+
+constexpr int kFooterLineY = 286;
+constexpr int kFooterCenterY = 314;
+
+constexpr SkColor kTrackColor = SkColorSetARGB(0xAA, 0x17, 0x35, 0x72);
+constexpr SkColor kFooterLine = SkColorSetARGB(0x38, 0xFF, 0xFF, 0xFF);
+
+SkPath RoundedPath(float x, float y, float w, float h, float radius) {
+  return SkPath::RRect(SkRRect::MakeRectXY(SkRect::MakeXYWH(x, y, w, h),
+                                           radius, radius));
+}
+
+void DrawCircle(gfx::Canvas* canvas, const gfx::PointF& c, float r,
+                SkColor color) {
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setColor(color);
+  canvas->DrawCircle(c, r, flags);
+}
+
+void DrawRoundRect(gfx::Canvas* canvas, const gfx::RectF& rect, float radius,
+                   SkColor color) {
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setColor(color);
+  canvas->DrawRoundRect(rect, radius, flags);
+}
+
+void DrawRoundRectStroke(gfx::Canvas* canvas, const gfx::RectF& rect,
+                         float radius, float width, SkColor color) {
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setStyle(cc::PaintFlags::kStroke_Style);
+  flags.setStrokeWidth(width);
+  flags.setColor(color);
+  canvas->DrawRoundRect(rect, radius, flags);
+}
+
+void DrawArc(gfx::Canvas* canvas, const gfx::PointF& center, float radius,
+             float start_angle, float sweep_angle, float stroke_width,
+             SkColor color) {
+  SkPath path;
+  path.addArc(SkRect::MakeLTRB(center.x() - radius, center.y() - radius,
+                               center.x() + radius, center.y() + radius),
+              start_angle, sweep_angle);
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setStyle(cc::PaintFlags::kStroke_Style);
+  flags.setStrokeWidth(stroke_width);
+  flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
+  flags.setColor(color);
+  canvas->DrawPath(path, flags);
+}
+
+void DrawLine(gfx::Canvas* canvas, const gfx::PointF& a, const gfx::PointF& b,
+              float width, SkColor color) {
+  SkPath path;
+  path.moveTo(a.x(), a.y());
+  path.lineTo(b.x(), b.y());
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setStyle(cc::PaintFlags::kStroke_Style);
+  flags.setStrokeWidth(width);
+  flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
+  flags.setColor(color);
+  canvas->DrawPath(path, flags);
+}
+
+void DrawWifiGlyph(gfx::Canvas* canvas, const gfx::PointF& center, float scale,
+                   float stroke, SkColor color) {
+  DrawArc(canvas, gfx::PointF(center.x(), center.y() + 2.0f * scale),
+          7.2f * scale, 225.0f, 90.0f, stroke, color);
+  DrawArc(canvas, gfx::PointF(center.x(), center.y() + 2.0f * scale),
+          4.3f * scale, 225.0f, 90.0f, stroke, color);
+  DrawCircle(canvas, gfx::PointF(center.x(), center.y() + 4.2f * scale),
+             1.3f * scale, color);
+}
+
+void DrawBluetoothGlyph(gfx::Canvas* canvas, const gfx::PointF& c, SkColor color) {
+  const float w = 1.8f;
+  DrawLine(canvas, gfx::PointF(c.x() - 4.0f, c.y() - 2.8f),
+           gfx::PointF(c.x() + 4.0f, c.y() + 3.0f), w, color);
+  DrawLine(canvas, gfx::PointF(c.x() - 4.0f, c.y() + 2.8f),
+           gfx::PointF(c.x() + 4.0f, c.y() - 3.0f), w, color);
+  DrawLine(canvas, gfx::PointF(c.x(), c.y() - 8.0f),
+           gfx::PointF(c.x(), c.y() + 8.0f), w, color);
+  DrawLine(canvas, gfx::PointF(c.x(), c.y() - 8.0f),
+           gfx::PointF(c.x() + 4.0f, c.y() - 3.0f), w, color);
+  DrawLine(canvas, gfx::PointF(c.x(), c.y() + 8.0f),
+           gfx::PointF(c.x() + 4.0f, c.y() + 3.0f), w, color);
+}
+
+void DrawMoonGlyph(gfx::Canvas* canvas, const gfx::PointF& c, SkColor color) {
+  SkPath crescent;
+  crescent.addCircle(c.x(), c.y(), 9.0f);
+  crescent.addCircle(c.x() + 4.2f, c.y() - 3.4f, 8.0f);
+  crescent.setFillType(SkPathFillType::kEvenOdd);
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setColor(color);
+  canvas->DrawPath(crescent, flags);
+}
+
+void DrawContrastGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
+                       SkColor color) {
+  cc::PaintFlags ring;
+  ring.setAntiAlias(true);
+  ring.setStyle(cc::PaintFlags::kStroke_Style);
+  ring.setStrokeWidth(2.0f);
+  ring.setColor(color);
+  canvas->DrawCircle(c, 8.0f, ring);
+
+  SkPath half;
+  half.addArc(SkRect::MakeLTRB(c.x() - 8.0f, c.y() - 8.0f, c.x() + 8.0f,
+                               c.y() + 8.0f),
+              -90.0f, 180.0f);
+  half.close();
+  cc::PaintFlags fill;
+  fill.setAntiAlias(true);
+  fill.setColor(color);
+  canvas->DrawPath(half, fill);
+}
+
+void DrawGearGlyph(gfx::Canvas* canvas, const gfx::PointF& c, SkColor color) {
+  cc::PaintFlags ring;
+  ring.setAntiAlias(true);
+  ring.setStyle(cc::PaintFlags::kStroke_Style);
+  ring.setStrokeWidth(2.4f);
+  ring.setColor(color);
+  canvas->DrawCircle(c, 6.2f, ring);
+  for (int i = 0; i < 8; ++i) {
+    const double angle = i * 3.14159265358979323846 / 4.0;
+    const float x0 = c.x() + std::cos(angle) * 6.8f;
+    const float y0 = c.y() + std::sin(angle) * 6.8f;
+    const float x1 = c.x() + std::cos(angle) * 9.6f;
+    const float y1 = c.y() + std::sin(angle) * 9.6f;
+    DrawLine(canvas, gfx::PointF(x0, y0), gfx::PointF(x1, y1), 2.2f, color);
+  }
+  DrawCircle(canvas, c, 2.2f, color);
+}
+
+void DrawSunGlyph(gfx::Canvas* canvas, const gfx::PointF& c, SkColor color) {
+  DrawCircle(canvas, c, 4.0f, color);
+  for (int i = 0; i < 8; ++i) {
+    const double angle = i * 3.14159265358979323846 / 4.0;
+    DrawLine(canvas,
+             gfx::PointF(c.x() + std::cos(angle) * 6.5f,
+                         c.y() + std::sin(angle) * 6.5f),
+             gfx::PointF(c.x() + std::cos(angle) * 9.0f,
+                         c.y() + std::sin(angle) * 9.0f),
+             1.8f, color);
+  }
+}
+
+void DrawSpeakerGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
+                      SkColor color) {
+  SkPath body;
+  body.moveTo(c.x() - 9.0f, c.y() - 3.0f);
+  body.lineTo(c.x() - 5.0f, c.y() - 3.0f);
+  body.lineTo(c.x(), c.y() - 7.5f);
+  body.lineTo(c.x(), c.y() + 7.5f);
+  body.lineTo(c.x() - 5.0f, c.y() + 3.0f);
+  body.lineTo(c.x() - 9.0f, c.y() + 3.0f);
+  body.close();
+  cc::PaintFlags fill;
+  fill.setAntiAlias(true);
+  fill.setColor(color);
+  canvas->DrawPath(body, fill);
+  DrawArc(canvas, gfx::PointF(c.x() + 1.0f, c.y()), 6.0f, -45.0f, 90.0f, 1.7f,
+          color);
+  DrawArc(canvas, gfx::PointF(c.x() + 1.0f, c.y()), 10.0f, -45.0f, 90.0f, 1.7f,
+          color);
+}
+
+void DrawPlayPauseGlyph(gfx::Canvas* canvas, const gfx::PointF& c, bool playing,
+                        SkColor color) {
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setColor(color);
+  if (playing) {
+    canvas->DrawRoundRect(gfx::RectF(c.x() - 6.0f, c.y() - 7.0f, 4.0f, 14.0f),
+                          1.2f, flags);
+    canvas->DrawRoundRect(gfx::RectF(c.x() + 2.0f, c.y() - 7.0f, 4.0f, 14.0f),
+                          1.2f, flags);
+    return;
+  }
+  SkPath triangle;
+  triangle.moveTo(c.x() - 5.0f, c.y() - 8.0f);
+  triangle.lineTo(c.x() + 8.0f, c.y());
+  triangle.lineTo(c.x() - 5.0f, c.y() + 8.0f);
+  triangle.close();
+  canvas->DrawPath(triangle, flags);
+}
+
+void DrawSkipGlyph(gfx::Canvas* canvas, const gfx::PointF& c, bool forward,
+                   SkColor color) {
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setColor(color);
+  const float dir = forward ? 1.0f : -1.0f;
+  for (int i = 0; i < 2; ++i) {
+    const float offset = i == 0 ? -4.5f : 2.5f;
+    SkPath triangle;
+    triangle.moveTo(c.x() + dir * (offset - 4.0f), c.y() - 6.5f);
+    triangle.lineTo(c.x() + dir * (offset + 5.0f + 1.5f), c.y());
+    triangle.lineTo(c.x() + dir * (offset - 4.0f), c.y() + 6.5f);
+    triangle.close();
+    canvas->DrawPath(triangle, flags);
+  }
+  canvas->DrawRoundRect(
+      gfx::RectF(c.x() + dir * 8.5f - 1.0f, c.y() - 7.0f, 2.0f, 14.0f), 1.0f,
+      flags);
+}
+
+void DrawMediaArtwork(gfx::Canvas* canvas, const gfx::RectF& rect) {
+  canvas->Save();
+  canvas->ClipPath(RoundedPath(rect.x(), rect.y(), rect.width(), rect.height(),
+                               14.0f),
+                   true);
+  DrawRoundRect(canvas, rect, 0.0f, SkColorSetRGB(0x3B, 0x2D, 0x8C));
+
+  // Dusk sky bands.
+  cc::PaintFlags sky;
+  sky.setAntiAlias(true);
+  sky.setColor(SkColorSetRGB(0x6A, 0x5B, 0xD8));
+  SkPath sky_path;
+  sky_path.moveTo(rect.x(), rect.y());
+  sky_path.lineTo(rect.right(), rect.y());
+  sky_path.lineTo(rect.right(), rect.y() + 27.0f);
+  sky_path.lineTo(rect.x(), rect.y() + 38.0f);
+  sky_path.close();
+  canvas->DrawPath(sky_path, sky);
+
+  // Far mountains.
+  SkPath far;
+  far.moveTo(rect.x(), rect.bottom());
+  far.lineTo(rect.x(), rect.y() + 42.0f);
+  far.lineTo(rect.x() + 18.0f, rect.y() + 26.0f);
+  far.lineTo(rect.x() + 34.0f, rect.y() + 38.0f);
+  far.lineTo(rect.x() + 49.0f, rect.y() + 22.0f);
+  far.lineTo(rect.right(), rect.y() + 45.0f);
+  far.lineTo(rect.right(), rect.bottom());
+  far.close();
+  cc::PaintFlags far_flags;
+  far_flags.setAntiAlias(true);
+  far_flags.setColor(SkColorSetRGB(0x8E, 0x7C, 0xEB));
+  canvas->DrawPath(far, far_flags);
+
+  // Near dark ridge with pink snow.
+  SkPath near;
+  near.moveTo(rect.x(), rect.bottom());
+  near.lineTo(rect.x(), rect.y() + 52.0f);
+  near.lineTo(rect.x() + 24.0f, rect.y() + 36.0f);
+  near.lineTo(rect.x() + 45.0f, rect.y() + 52.0f);
+  near.lineTo(rect.right(), rect.y() + 34.0f);
+  near.lineTo(rect.right(), rect.bottom());
+  near.close();
+  cc::PaintFlags near_flags;
+  near_flags.setAntiAlias(true);
+  near_flags.setColor(SkColorSetRGB(0x2D, 0x30, 0x91));
+  canvas->DrawPath(near, near_flags);
+
+  SkPath snow;
+  snow.moveTo(rect.x() + 8.0f, rect.y() + 46.0f);
+  snow.lineTo(rect.x() + 24.0f, rect.y() + 33.0f);
+  snow.lineTo(rect.x() + 39.0f, rect.y() + 46.0f);
+  snow.lineTo(rect.x() + 28.0f, rect.y() + 41.0f);
+  snow.lineTo(rect.x() + 20.0f, rect.y() + 47.0f);
+  snow.close();
+  cc::PaintFlags snow_flags;
+  snow_flags.setAntiAlias(true);
+  snow_flags.setColor(SkColorSetRGB(0xE6, 0x9B, 0xD8));
+  canvas->DrawPath(snow, snow_flags);
+  canvas->Restore();
+
+  DrawRoundRectStroke(canvas, rect, 14.0f, 1.0f,
+                      SkColorSetARGB(0x50, 0xFF, 0xFF, 0xFF));
+}
+
+void DrawBatteryGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
+                      SkColor color) {
+  const gfx::RectF body(c.x() - 8.0f, c.y() - 4.0f, 15.0f, 8.0f);
+  DrawRoundRectStroke(canvas, body, 2.5f, 1.4f, color);
+  DrawRoundRect(canvas, gfx::RectF(body.x() + 2.0f, body.y() + 2.0f, 7.5f, 4.0f),
+                1.2f, color);
+  DrawRoundRect(canvas, gfx::RectF(body.right() + 1.0f, c.y() - 2.0f, 2.0f, 4.0f),
+                1.0f, color);
+}
+
+}  // namespace
+
+ControlCenterView::ControlCenterView() {
+  SetPreferredSize(gfx::Size(kPanelWidth, kPanelHeight));
+  SetAccessibleName(u"KibaOS control center");
+  UpdateFooterClock();
+  minute_timer_.Start(FROM_HERE, base::Seconds(1), this,
+                      &ControlCenterView::OnMinuteTimer);
 }
 
 ControlCenterView::~ControlCenterView() = default;
 
-void ControlCenterView::OnAudioSettingsButtonClicked() {
-  // The audio detailed view is part of the later phases; for now the button
-  // closes the panel instead of opening a view that does not exist yet.
-  if (on_close_) {
-    on_close_.Run();
+gfx::Size ControlCenterView::CalculatePreferredSize(
+    const views::SizeBounds& available_size) const {
+  return gfx::Size(kPanelWidth, kPanelHeight);
+}
+
+void ControlCenterView::OnMinuteTimer() {
+  const std::u16string old_clock = footer_clock_;
+  UpdateFooterClock();
+  if (footer_clock_ != old_clock) {
+    SchedulePaint();
   }
 }
 
-BEGIN_METADATA(ControlCenterView)
-END_METADATA
+void ControlCenterView::UpdateFooterClock() {
+  const base::Time now = base::Time::Now();
+  footer_clock_ = base::TimeFormatShortDate(now) + u" \u2022 " +
+                  base::TimeFormatTimeOfDay(now);
+}
+
+void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
+  const gfx::RectF bounds(0.0f, 0.0f, kPanelWidth, kPanelHeight);
+
+  // Blue glass panel and light rim.
+  DrawRoundRect(canvas, bounds, kPanelRadius, kibaos::kMockupPanel);
+  DrawRoundRectStroke(canvas,
+                      gfx::RectF(1.0f, 1.0f, bounds.width() - 2.0f,
+                                 bounds.height() - 2.0f),
+                      kPanelRadius - 1.0f, 1.5f, kibaos::kMockupGlassBorder);
+
+  const gfx::FontList tile_font = gfx::FontList().DeriveWithSizeDelta(-1);
+  const gfx::FontList title_font = gfx::FontList().DeriveWithSizeDelta(1);
+  const gfx::FontList footer_font = gfx::FontList().DeriveWithSizeDelta(-2);
+  const int flags = gfx::Canvas::TEXT_ALIGN_CENTER |
+                    gfx::Canvas::NO_SUBPIXEL_RENDERING;
+
+  // Quick-setting tiles.
+  const char16_t* labels[] = {u"Wi-Fi", u"Bluetooth", u"Do Not Disturb",
+                              u"Dark Mode", u"Settings"};
+  const bool active[] = {wifi_on_, bluetooth_on_, dnd_on_, dark_mode_on_, false};
+  for (int i = 0; i < 5; ++i) {
+    const int x = kTileLeft + i * (kTileSize + kTileGap);
+    const gfx::RectF tile(x, kTileTop, kTileSize, kTileSize);
+    const gfx::PointF center(x + kTileSize / 2.0f,
+                             kTileTop + kTileSize / 2.0f);
+
+    if (active[i]) {
+      // Glow around the active tile.
+      DrawRoundRect(canvas,
+                    gfx::RectF(tile.x() - 4.0f, tile.y() - 4.0f,
+                               tile.width() + 8.0f, tile.height() + 8.0f),
+                    kTileRadius + 3.0f,
+                    SkColorSetARGB(0x55, 0x4D, 0xB9, 0xFF));
+      DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupActive);
+      DrawRoundRectStroke(canvas, tile, kTileRadius, 1.5f,
+                          SkColorSetARGB(0xB0, 0xBF, 0xE7, 0xFF));
+    } else {
+      DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupTile);
+      DrawRoundRectStroke(canvas, tile, kTileRadius, 1.2f,
+                          SkColorSetARGB(0x45, 0xC7, 0xE3, 0xFF));
+    }
+
+    switch (i) {
+      case 0:
+        DrawWifiGlyph(canvas, gfx::PointF(center.x(), center.y() - 2.0f), 1.55f,
+                      2.4f, kibaos::kMockupText);
+        break;
+      case 1:
+        DrawBluetoothGlyph(canvas, center, kibaos::kMockupText);
+        break;
+      case 2:
+        DrawMoonGlyph(canvas, center, kibaos::kMockupText);
+        break;
+      case 3:
+        DrawContrastGlyph(canvas, center, kibaos::kMockupText);
+        break;
+      case 4:
+        DrawGearGlyph(canvas, center, kibaos::kMockupText);
+        break;
+    }
+
+    canvas->DrawStringRectWithFlags(
+        labels[i], tile_font, kibaos::kMockupText,
+        gfx::Rect(x - 6, kTileLabelTop, kTileSize + 12, kTileLabelHeight),
+        flags);
+  }
+
+  // Sliders.
+  const double values[] = {brightness_, volume_};
+  const int row_ys[] = {kBrightnessRowY, kVolumeRowY};
+  for (int i = 0; i < 2; ++i) {
+    const float cy = static_cast<float>(row_ys[i]);
+    if (i == 0) {
+      DrawSunGlyph(canvas, gfx::PointF(kSliderIconX, cy), kibaos::kMockupText);
+    } else {
+      DrawSpeakerGlyph(canvas, gfx::PointF(kSliderIconX, cy),
+                       kibaos::kMockupText);
+    }
+
+    const gfx::RectF track(kSliderLeft, cy - kTrackHeight / 2.0f, kSliderWidth,
+                           kTrackHeight);
+    DrawRoundRect(canvas, track, kTrackHeight / 2.0f, kTrackColor);
+
+    const float fill_width =
+        std::max(kTrackHeight, static_cast<float>(values[i]) * kSliderWidth);
+    if (values[i] > 0.0) {
+      DrawRoundRect(canvas,
+                    gfx::RectF(kSliderLeft, track.y(), fill_width, kTrackHeight),
+                    kTrackHeight / 2.0f, kibaos::kMockupAccent);
+    }
+
+    const float thumb_x =
+        kSliderLeft + static_cast<float>(values[i]) * kSliderWidth;
+    DrawCircle(canvas, gfx::PointF(thumb_x, cy), kThumbRadius + 2.0f,
+               SkColorSetARGB(0x40, 0x06, 0x1B, 0x48));
+    DrawCircle(canvas, gfx::PointF(thumb_x, cy), kThumbRadius,
+               SK_ColorWHITE);
+  }
+
+  // Media row.
+  const gfx::RectF art(kMediaArtLeft, kMediaTop, kMediaArtSize,
+                       kMediaArtSize);
+  DrawMediaArtwork(canvas, art);
+
+  canvas->DrawStringRectWithFlags(
+      u"Dreamscape", title_font, kibaos::kMockupText,
+      gfx::Rect(99, kMediaTop + 5, 150, 22),
+      gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+  canvas->DrawStringRectWithFlags(
+      u"KibaOS Music", footer_font, kibaos::kMockupTextMuted,
+      gfx::Rect(99, kMediaTop + 28, 150, 18),
+      gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+
+  DrawSkipGlyph(canvas, gfx::PointF(kPrevButtonX, kMediaCenterY), false,
+                kibaos::kMockupText);
+  DrawPlayPauseGlyph(canvas, gfx::PointF(kPlayButtonX, kMediaCenterY),
+                     playing_, kibaos::kMockupText);
+  DrawSkipGlyph(canvas, gfx::PointF(kNextButtonX, kMediaCenterY), true,
+                kibaos::kMockupText);
+
+  // Footer.
+  DrawRoundRect(canvas,
+                gfx::RectF(18.0f, kFooterLineY, kPanelWidth - 36.0f, 1.0f),
+                0.5f, kFooterLine);
+
+  const float fy = static_cast<float>(kFooterCenterY);
+  DrawBatteryGlyph(canvas, gfx::PointF(38.0f, fy), kibaos::kMockupText);
+  canvas->DrawStringRectWithFlags(
+      u"78%", footer_font, kibaos::kMockupText,
+      gfx::Rect(52, kFooterCenterY - 9, 38, 18),
+      gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+
+  DrawRoundRect(canvas, gfx::RectF(102.0f, fy - 9.0f, 1.0f, 18.0f), 0.5f,
+                kFooterLine);
+
+  DrawWifiGlyph(canvas, gfx::PointF(124.0f, fy - 1.0f), 1.05f, 1.8f,
+                kibaos::kMockupText);
+  canvas->DrawStringRectWithFlags(
+      u"Connected", footer_font, kibaos::kMockupText,
+      gfx::Rect(137, kFooterCenterY - 9, 80, 18),
+      gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+
+  DrawRoundRect(canvas, gfx::RectF(226.0f, fy - 9.0f, 1.0f, 18.0f), 0.5f,
+                kFooterLine);
+
+  canvas->DrawStringRectWithFlags(
+      footer_clock_, footer_font, kibaos::kMockupText,
+      gfx::Rect(238, kFooterCenterY - 9, 190, 18),
+      gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+}
+
+void ControlCenterView::SetSliderFromX(DragTarget target, int x,
+                                       bool notify_platform) {
+  const double value =
+      std::clamp((x - kSliderLeft) / static_cast<double>(kSliderWidth), 0.0,
+                 1.0);
+  if (target == DragTarget::kBrightness) {
+    brightness_ = value;
+    if (notify_platform) {
+      ApplyBrightness();
+    }
+  } else if (target == DragTarget::kVolume) {
+    volume_ = value;
+    if (notify_platform) {
+      ApplyVolume();
+    }
+  }
+  SchedulePaint();
+}
+
+void ControlCenterView::ApplyBrightness() {
+  if (!Shell::HasInstance()) {
+    return;
+  }
+  BrightnessControlDelegate* delegate =
+      Shell::Get()->brightness_control_delegate();
+  if (!delegate) {
+    return;
+  }
+  delegate->SetBrightnessPercent(
+      std::max(1.0, brightness_ * 100.0), /*gradual=*/true,
+      BrightnessControlDelegate::BrightnessChangeSource::kQuickSettings);
+}
+
+void ControlCenterView::ApplyVolume() {
+  if (CrasAudioHandler* handler = CrasAudioHandler::Get()) {
+    handler->SetOutputVolumePercent(
+        static_cast<int>(std::lround(volume_ * 100.0)));
+  }
+}
+
+void ControlCenterView::ToggleTile(int index) {
+  switch (index) {
+    case 0:
+      wifi_on_ = !wifi_on_;
+      break;
+    case 1:
+      bluetooth_on_ = !bluetooth_on_;
+      break;
+    case 2:
+      dnd_on_ = !dnd_on_;
+      break;
+    case 3:
+      dark_mode_on_ = !dark_mode_on_;
+      if (DarkLightModeControllerImpl* controller =
+              DarkLightModeControllerImpl::Get()) {
+        controller->ToggleColorMode();
+        dark_mode_on_ = controller->IsDarkModeEnabled();
+      }
+      break;
+    case 4:
+      // Settings is an action tile, not a toggle.
+      return;
+  }
+  SchedulePaint();
+}
+
+bool ControlCenterView::OnMousePressed(const ui::MouseEvent& event) {
+  if (!event.IsOnlyLeftMouseButton()) {
+    return views::View::OnMousePressed(event);
+  }
+  const gfx::Point p = event.location();
+
+  // Tiles and labels.
+  for (int i = 0; i < 5; ++i) {
+    const int x = kTileLeft + i * (kTileSize + kTileGap);
+    if (gfx::Rect(x, kTileTop, kTileSize, kTileLabelTop + kTileLabelHeight -
+                                            kTileTop)
+            .Contains(p)) {
+      ToggleTile(i);
+      return true;
+    }
+  }
+
+  // Media transport buttons.
+  if (gfx::Rect(kPrevButtonX - 18, kMediaCenterY - 18, 36, 36).Contains(p)) {
+    playing_ = false;
+    SchedulePaint();
+    return true;
+  }
+  if (gfx::Rect(kPlayButtonX - 18, kMediaCenterY - 18, 36, 36).Contains(p)) {
+    playing_ = !playing_;
+    SchedulePaint();
+    return true;
+  }
+  if (gfx::Rect(kNextButtonX - 18, kMediaCenterY - 18, 36, 36).Contains(p)) {
+    playing_ = true;
+    SchedulePaint();
+    return true;
+  }
+
+  // Slider tracks, with a generous vertical hit region.
+  if (std::abs(p.y() - kBrightnessRowY) <= 16) {
+    dragging_ = DragTarget::kBrightness;
+    SetSliderFromX(dragging_, p.x(), /*notify_platform=*/true);
+    return true;
+  }
+  if (std::abs(p.y() - kVolumeRowY) <= 16) {
+    dragging_ = DragTarget::kVolume;
+    SetSliderFromX(dragging_, p.x(), /*notify_platform=*/true);
+    return true;
+  }
+
+  return views::View::OnMousePressed(event);
+}
+
+bool ControlCenterView::OnMouseDragged(const ui::MouseEvent& event) {
+  if (dragging_ != DragTarget::kNone) {
+    SetSliderFromX(dragging_, event.location().x(), /*notify_platform=*/true);
+    return true;
+  }
+  return views::View::OnMouseDragged(event);
+}
+
+void ControlCenterView::OnMouseReleased(const ui::MouseEvent& event) {
+  if (dragging_ != DragTarget::kNone) {
+    dragging_ = DragTarget::kNone;
+    return;
+  }
+  views::View::OnMouseReleased(event);
+}
 
 }  // namespace ash

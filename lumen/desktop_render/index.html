@@ -1,9 +1,10 @@
 <!doctype html>
-<!-- KibaOS desktop render.
-     A static 1:1 reconstruction of the Ash desktop the Lumen shell paints: the
-     KibaOS wallpaper, one KibaOS window (the translucent base surface with a
-     raised card inside it), the shelf stretched border to border, the launcher
-     pill at its left edge, and the status area at its right edge. -->
+<!-- KibaOS Liquid Shell desktop render.
+     A static 1:1 reconstruction of the KibaOS desktop from the design mockup:
+     the blue landscape wallpaper, top-centre dynamic island, open Quick
+     Settings glass panel, centre KibaOS logo and bottom floating dock. The
+     real shell paints the same pieces in ash/system/top_bar, ash/shelf and
+     lumen/kibaos_widgets. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -12,49 +13,361 @@
     <link rel="stylesheet" href="desktop.css" />
   </head>
   <body>
-    <div class="desktop">
-      <!-- One KibaOS window. The frame is the base layer of the surface stack:
-           a translucent white sheet with a 24 px radius and a 12 sigma backdrop
-           blur. The card inside it is the raised layer. -->
-      <div class="window" role="img" aria-label="KibaOS window">
-        <div class="window__header">
-          <span class="window__title">KibaOS</span>
+    <main class="desktop" aria-label="KibaOS desktop">
+      <!-- Centre K-kite mark, painted by lumen/kibaos_widgets on the wallpaper
+           container. It sits behind the Quick Settings panel. -->
+      <div class="logo" role="img" aria-label="KibaOS">
+        <svg viewBox="0 0 190 190" aria-hidden="true">
+          <defs>
+            <linearGradient id="logo-blue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#56b9ff" />
+              <stop offset="0.5" stop-color="#2f86ee" />
+              <stop offset="1" stop-color="#2465d6" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M80 124 L103 44 L124 44 L101 124 Z"
+            fill="url(#logo-blue)"
+          />
+          <path d="M103 96 L161 148 L88 148 Z" fill="url(#logo-blue)" />
+        </svg>
+      </div>
+
+      <!-- Dynamic island (ash/system/top_bar/top_bar_widget.cc): a compact
+           navy pill at the top centre with status dot, clock, Wi-Fi and
+           battery. -->
+      <header class="island" role="banner" aria-label="KibaOS status">
+        <span class="island__dot" aria-hidden="true"></span>
+        <span class="island__time js-clock">5:17 PM</span>
+        <svg class="island__icon island__wifi" viewBox="0 0 24 24" aria-label="Wi-Fi">
+          <path
+            d="M12 18.5a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4Z"
+            fill="currentColor"
+          />
+          <path
+            d="M7.2 12.6a6.8 6.8 0 0 1 9.6 0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M4.2 9.4a11.2 11.2 0 0 1 15.6 0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <svg class="island__icon island__battery" viewBox="0 0 28 16" aria-label="Battery 78%">
+          <rect
+            x="1"
+            y="2.5"
+            width="23"
+            height="11"
+            rx="3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          />
+          <rect x="3.4" y="4.9" width="15.5" height="6.2" rx="1.4" fill="currentColor" />
+          <rect x="25.2" y="6" width="2" height="4" rx="1" fill="currentColor" />
+        </svg>
+      </header>
+
+      <!-- Quick Settings panel (ash/system/top_bar/control_center_view.cc).
+           Blue glass with five toggle tiles, brightness and volume sliders,
+           a media card and the status footer. -->
+      <section class="quick-settings" aria-label="Quick Settings">
+        <div class="tiles" role="group" aria-label="Quick settings toggles">
+          <button class="tile tile--active" type="button" aria-pressed="true">
+            <span class="tile__surface">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path
+                  d="M16 24.2a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M10.1 16.7a8.2 8.2 0 0 1 11.8 0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M6.4 12.7a13.4 13.4 0 0 1 19.2 0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <span class="tile__label">Wi-Fi</span>
+          </button>
+          <button class="tile" type="button" aria-pressed="false">
+            <span class="tile__surface">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path
+                  d="M16 5.5 10.5 14h11L16 5.5Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M16 26.5 21.5 18h-11L16 26.5Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path d="M16 11v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="tile__label">Bluetooth</span>
+          </button>
+          <button class="tile" type="button" aria-pressed="false">
+            <span class="tile__surface">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path
+                  d="M23.7 19.6A9.2 9.2 0 0 1 12.4 8.3a9.5 9.5 0 1 0 11.3 11.3Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+            <span class="tile__label">Do Not Disturb</span>
+          </button>
+          <button class="tile" type="button" aria-pressed="false">
+            <span class="tile__surface">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M16 7a9 9 0 0 0 0 18V7Z" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="tile__label">Dark Mode</span>
+          </button>
+          <button class="tile" type="button" aria-pressed="false">
+            <span class="tile__surface">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path
+                  d="M16 5.5l1.8 4.7 4.7 1.8-4.7 1.8L16 18.5l-1.8-4.7L9.5 12l4.7-1.8L16 5.5Z"
+                  fill="currentColor"
+                  transform="translate(0 -2)"
+                />
+                <path
+                  d="M16 9.2l1.8 4.7 4.7 1.8-4.7 1.8L16 22.2l-1.8-4.7-4.7-1.8 4.7-1.8L16 9.2Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <circle cx="16" cy="15.7" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </span>
+            <span class="tile__label">Settings</span>
+          </button>
         </div>
-        <div class="window__content">
-          <div class="card">
-            <!-- The eight accent dots of ash::kibaos::AccentColors(). -->
-            <div class="card__accents"></div>
+
+        <div class="sliders">
+          <div class="slider-row">
+            <span class="slider-row__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path
+                  d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <div class="slider" style="--value: 70%" role="slider" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" tabindex="0">
+              <div class="slider__track">
+                <div class="slider__fill"></div>
+                <div class="slider__thumb"></div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-row">
+            <span class="slider-row__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M15.2 9a4.4 4.4 0 0 1 0 6M18 6.4a8.1 8.1 0 0 1 0 11.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <div class="slider" style="--value: 80%" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" tabindex="0">
+              <div class="slider__track">
+                <div class="slider__fill"></div>
+                <div class="slider__thumb"></div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="taskbar">
-        <!-- ShelfNavigationWidget: the navigation controls' own surface. -->
-        <div class="navigation">
-          <!-- HomeButton, which in clamshell is the launcher. -->
-          <div class="launcher" role="img" aria-label="Launcher"></div>
+        <div class="media" aria-label="Now playing">
+          <div class="media__art" role="img" aria-label="Dreamscape album art">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <defs>
+                <linearGradient id="art-sky" x1="0" y1="0" x2="0.8" y2="1">
+                  <stop offset="0" stop-color="#7b6ae8" />
+                  <stop offset="0.45" stop-color="#b07be8" />
+                  <stop offset="0.72" stop-color="#f3a6c8" />
+                  <stop offset="1" stop-color="#f8c6b0" />
+                </linearGradient>
+                <linearGradient id="art-hill-back" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7765d8" />
+                  <stop offset="1" stop-color="#4d4fb8" />
+                </linearGradient>
+                <linearGradient id="art-hill-front" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4d54c4" />
+                  <stop offset="1" stop-color="#2d3a86" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" fill="url(#art-sky)" />
+              <path d="M0 43c10-10 17-14 26-11 9 3 12 7 20 5 8-2 13-6 18-10v37H0V43Z" fill="url(#art-hill-back)" />
+              <path d="M0 50c9-5 17-6 24-3 9 4 15 8 24 5 6-2 11-5 16-7v19H0V50Z" fill="url(#art-hill-front)" />
+              <path d="M9 60c1.5-7 4-10 7-11 3 1 5 4 6 11H9ZM39 61c1.5-8 4-12 7-13 3 1 5 5 6 13H39Z" fill="#1f2b66" opacity=".85" />
+            </svg>
+          </div>
+          <div class="media__meta">
+            <div class="media__title">Dreamscape</div>
+            <div class="media__subtitle">KibaOS Music</div>
+          </div>
+          <div class="media__controls" role="group" aria-label="Media playback">
+            <button class="media__button" type="button" aria-label="Previous">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M18 5.5 9 12l9 6.5V5.5Z" fill="currentColor" />
+              </svg>
+            </button>
+            <button class="media__button media__button--play" type="button" aria-label="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.5 4.8 19 12 7.5 19.2V4.8Z" fill="currentColor" />
+              </svg>
+            </button>
+            <button class="media__button" type="button" aria-label="Next">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M6 5.5 15 12l-9 6.5V5.5Z" fill="currentColor" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <!-- StatusAreaWidget, right aligned: UnifiedSystemTray, which is the
-             clock followed by the network and power tray items. NetworkTrayView
-             draws ActiveNetworkIcon's image; with no connected network and the
-             WiFi device enabled, ActiveNetworkIcon::GetDefaultImageForNoNetwork
-             returns network_icon::GetImageForWiFiNoConnections(), which is the
-             unified_menu_wifi_no_connection vector copied into assets/icons.
-             The power tray item hides itself when no battery is present
-             (PowerTrayView::UpdateStatus), so a machine without a battery shows
-             no battery: the network icon is the last item. -->
-        <div class="status-area">
-          <span class="status-area__clock" id="clock"></span>
-          <span
-            class="status-area__icon"
-            data-icon="assets/icons/wifi_no_connection.svg"
-            role="img"
-            aria-label="Network"
-          ></span>
-        </div>
-      </div>
-    </div>
+        <footer class="status-footer">
+          <span class="status-footer__item">
+            <svg viewBox="0 0 24 14" aria-hidden="true">
+              <rect x="1" y="1.5" width="19" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <rect x="3.2" y="3.7" width="12.5" height="6.6" rx="1.5" fill="currentColor" />
+              <rect x="21.2" y="5" width="1.8" height="4" rx=".9" fill="currentColor" />
+            </svg>
+            78%
+          </span>
+          <span class="status-footer__divider" aria-hidden="true"></span>
+          <span class="status-footer__item">
+            <svg class="status-footer__wifi" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="18.2" r="1.6" fill="currentColor" />
+              <path d="M7.6 13.3a6.3 6.3 0 0 1 8.8 0M4.8 10.2a10.5 10.5 0 0 1 14.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            Connected
+          </span>
+          <span class="status-footer__divider" aria-hidden="true"></span>
+          <span class="status-footer__item status-footer__date js-date">Mon, Dec 22 • 5:17 PM</span>
+        </footer>
+      </section>
+
+      <!-- Floating dock (ash/shelf/kiba_dock_widget.cc). Launcher, pinned apps,
+           separator and Trash, with the active-app dot under Terminal. -->
+      <nav class="dock" aria-label="Dock">
+        <button class="dock__item dock__item--launcher" type="button" aria-label="Launcher">
+          <span class="dock__grid" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <i></i><i></i><i></i>
+            <i></i><i></i><i></i>
+          </span>
+        </button>
+        <button class="dock__item dock__item--files" type="button" aria-label="Files">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M14 21a5 5 0 0 1 5-5h9l4.5 5H45a5 5 0 0 1 5 5v2H14v-7Z" fill="#d6ecff" opacity=".88" />
+            <path d="M14 25h37a4 4 0 0 1 4 4.6l-2.2 14A5 5 0 0 1 47.9 48H17.4a5 5 0 0 1-4.9-4.1L10.7 29.5A4 4 0 0 1 14.7 25H14Z" fill="#eaf5ff" />
+          </svg>
+        </button>
+        <button class="dock__item dock__item--firefox" type="button" aria-label="Firefox">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="ff-tail" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd15c" />
+                <stop offset=".55" stop-color="#ff7a2f" />
+                <stop offset="1" stop-color="#d92b5a" />
+              </linearGradient>
+              <linearGradient id="ff-body" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffb44a" />
+                <stop offset=".6" stop-color="#f24b6a" />
+                <stop offset="1" stop-color="#7b52e8" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="33" r="20" fill="url(#ff-body)" />
+            <path d="M15 38c2 9 10 15 19 14 9-1 15-8 16-17-4 4-9 5-14 4-7-2-9-7-15-8-3 0-5 2-6 7Z" fill="#7b52e8" opacity=".7" />
+            <path d="M47 18c-5-5-15-5-22 1 6-1 11 1 13 5 3 5 0 10 4 14 2 2 5 3 8 1 2-7 1-15-3-21Z" fill="url(#ff-tail)" />
+            <path d="M14 29c2-7 8-10 14-9-4 2-6 5-6 9 0 5 5 8 13 9 9 2 11 8 8 14-8 4-20 1-26-7-4-5-5-10-3-16Z" fill="#ffb44a" opacity=".8" />
+          </svg>
+        </button>
+        <button class="dock__item dock__item--discord" type="button" aria-label="Discord">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M25 22c-4 .7-8 2.5-10 5-2.5 5-3 12-2 19 3 2.5 6.5 4 10 4.8l2.3-3.3c-2-.7-4-1.8-5.5-3.2 4 1.8 8.3 2.7 12.7 2.7s8.7-.9 12.7-2.7c-1.5 1.4-3.5 2.5-5.5 3.2L42 50.8c3.5-.8 7-2.3 10-4.8 1-7 .5-14-2-19-2-2.5-6-4.3-10-5l-1.6 3c-3.8-1-8-1-11.8 0L25 22Z" fill="#fff" />
+            <ellipse cx="24" cy="35" rx="4.2" ry="4.6" fill="#5865f2" />
+            <ellipse cx="40" cy="35" rx="4.2" ry="4.6" fill="#5865f2" />
+          </svg>
+        </button>
+        <button class="dock__item dock__item--terminal" type="button" aria-label="Terminal">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M20 24l9 8-9 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M34 41h12" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button class="dock__item dock__item--spotify" type="button" aria-label="Spotify">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="23" fill="#1ed760" />
+            <path d="M20 25c9-3 18-2 26 2" fill="none" stroke="#123c2a" stroke-width="4" stroke-linecap="round" />
+            <path d="M22 33c7-2 14-1.5 20 1.5" fill="none" stroke="#123c2a" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M24 40c5-1.5 10-1 15 1" fill="none" stroke="#123c2a" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button class="dock__item dock__item--steam" type="button" aria-label="Steam">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="23" fill="#1b2d48" stroke="#8fb8e8" stroke-width="2" />
+            <path d="M15 38l10-8 8 2 9-13 10 3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="17" cy="39" r="5" fill="#cfd9e8" />
+            <circle cx="42" cy="18" r="6" fill="#cfd9e8" />
+            <circle cx="33" cy="32" r="4" fill="#cfd9e8" />
+          </svg>
+        </button>
+        <span class="dock__divider" aria-hidden="true"></span>
+        <button class="dock__item dock__item--trash" type="button" aria-label="Trash">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M23 20h18" stroke="#dfefff" stroke-width="3" stroke-linecap="round" />
+            <path d="M27 17h10" stroke="#dfefff" stroke-width="3" stroke-linecap="round" />
+            <path d="M22 23h20l-1.5 22a4 4 0 0 1-4 3.5H27.5a4 4 0 0 1-4-3.5L22 23Z" fill="rgba(223,239,255,.55)" stroke="#dfefff" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M28 28v14M32 28v14M36 28v14" stroke="#2b5fb5" stroke-width="2" stroke-linecap="round" opacity=".8" />
+          </svg>
+        </button>
+        <span class="dock__active-dot" aria-hidden="true"></span>
+      </nav>
+    </main>
     <script src="desktop.js"></script>
   </body>
 </html>

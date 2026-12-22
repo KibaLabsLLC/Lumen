@@ -91,11 +91,21 @@ source_set("kibaos_widgets") {
     "//ash",
     "//base",
     "//base:i18n",
+    "//cc/paint",
+    "//skia",
     "//ui/aura",
     "//ui/gfx",
     "//ui/gfx/geometry",
     "//ui/views",
   ]
+}
+
+# The KibaOS default wallpaper, copied next to the binary. Lumen's start-up
+# points --default-wallpaper-large at this file when the session did not choose
+# a wallpaper of its own.
+copy("lumen_wallpaper") {
+  sources = [ "desktop_render/assets/wallpaper.png" ]
+  outputs = [ "$root_out_dir/default-wallpaper.png" ]
 }
 
 # LumenShellDelegate as a standalone target so kibaos_glue can depend on it
@@ -393,6 +403,7 @@ executable("lde") {
     ":lumen_common_pak",
     ":lumen_locale_pak",
     ":lumen_resources_pak",
+    ":lumen_wallpaper",
   ]
 }
 

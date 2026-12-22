@@ -4,26 +4,21 @@
 
 #include "lumen/kibaos_widgets.h"
 
+#include <algorithm>
+#include <iterator>
 #include <memory>
 #include <utility>
 
 #include "ash/style/kibaos_theme.h"
 #include "base/check.h"
-#include "base/i18n/time_formatting.h"
-#include "base/location.h"
-#include "base/memory/raw_ptr.h"
-#include "base/time/time.h"
-#include "base/timer/timer.h"
-#include "ui/aura/kibaos_window_effects.h"
+#include "cc/paint/paint_flags.h"
+#include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 #include "ui/aura/window.h"
-#include "ui/gfx/font_list.h"
-#include "ui/gfx/geometry/insets.h"
-#include "ui/gfx/geometry/point.h"
+#include "ui/gfx/canvas.h"
+#include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
-#include "ui/views/background.h"
-#include "ui/views/controls/label.h"
-#include "ui/views/layout/box_layout.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget.h"
 
@@ -31,71 +26,98 @@ namespace kibaos {
 
 namespace {
 
-// The clock widget's geometry, in DIP: a card-sized panel in the top-right
-// corner of the desktop, clear of the taskbar. The size fits a time (12- or
-// 24-hour) and a short date on one line each.
-constexpr int kClockWidthDip = 240;
-constexpr int kClockHeightDip = 116;
-constexpr int kClockMarginDip = 48;
-constexpr int kClockPaddingDip = 20;
-constexpr int kClockSpacingDip = 2;
-constexpr int kTimeFontSizeDelta = 18;
+// The emblem's geometry, in DIP. The circle fills the widget; the K mark is
+// drawn from a 190 x 190 design space and scaled to the widget's size.
+constexpr int kLogoSizeDip = 190;
 
-// The clock: the time above the date, on one KibaOS surface.
-//
-// It formats through base/i18n, so the session's locale decides the clock type
-// (12- or 24-hour) and the date order; the widget carries no format strings of
-// its own.
-class ClockView : public views::View {
+// The KibaOS K: a slanted left stem with the two arms of the letter, all in
+// Kiba Blue. The points are in the 190 x 190 design space.
+constexpr float kLogoStem[] = {
+    60.0f, 44.0f, 84.0f, 44.0f, 116.0f, 146.0f, 92.0f, 146.0f,
+};
+constexpr float kLogoUpperArm[] = {
+    96.0f, 92.0f, 130.0f, 44.0f, 151.0f, 44.0f, 119.0f, 94.0f,
+};
+constexpr float kLogoLowerArm[] = {
+    103.0f, 92.0f, 151.0f, 146.0f, 125.0f, 146.0f, 92.0f, 109.0f,
+};
+
+void AddPolygon(SkPathBuilder* path,
+                const float* points,
+                size_t point_count,
+                const gfx::PointF& center,
+                float scale) {
+  for (size_t i = 0; i < point_count; ++i) {
+    const float x =
+        center.x() + (points[2 * i] - kLogoSizeDip / 2.0f) * scale;
+    const float y =
+        center.y() + (points[2 * i + 1] - kLogoSizeDip / 2.0f) * scale;
+    if (i == 0) {
+      path->moveTo(x, y);
+    } else {
+      path->lineTo(x, y);
+    }
+  }
+  path->close();
+}
+
+// The desktop logo: a light blue-white circle with a pale rim and the KibaOS K
+// mark in its center. It has no background or surface layer of its own, so the
+// wallpaper shows through the translucent fill.
+class KibaLogoView : public views::View {
  public:
-  ClockView() {
-    SetLayoutManager(std::make_unique<views::BoxLayout>(
-        views::BoxLayout::Orientation::kVertical, gfx::Insets(kClockPaddingDip),
-        kClockSpacingDip));
-    // The base layer is the layer that meets the desktop
-    // (ui/aura/kibaos_window_effects.cc), and it takes the window radius of the
-    // KibaOS radius scale. The compositor rounds and blurs the window itself;
-    // this fill is the sheet that shows over the blurred wallpaper.
-    SetBackground(views::CreateRoundedRectBackground(
-        ash::kibaos::SurfaceColor(aura::kibaos::SurfaceLayer::kBase,
-                                  /*dark=*/false),
-        static_cast<float>(ash::kibaos::kWindowCornerRadius)));
-    SetPreferredSize(gfx::Size(kClockWidthDip, kClockHeightDip));
-
-    time_ = AddChildView(std::make_unique<views::Label>());
-    time_->SetEnabledColor(ash::kibaos::kTextPrimary);
-    time_->SetFontList(gfx::FontList().DeriveWithSizeDelta(kTimeFontSizeDelta));
-    time_->SetCanProcessEventsWithinSubtree(false);
-
-    date_ = AddChildView(std::make_unique<views::Label>());
-    date_->SetEnabledColor(ash::kibaos::kTextSecondary);
-    date_->SetCanProcessEventsWithinSubtree(false);
-
-    Update();
+  KibaLogoView() {
+    SetCanProcessEventsWithinSubtree(false);
+    SetPreferredSize(gfx::Size(kLogoSizeDip, kLogoSizeDip));
   }
 
-  ClockView(const ClockView&) = delete;
-  ClockView& operator=(const ClockView&) = delete;
+  KibaLogoView(const KibaLogoView&) = delete;
+  KibaLogoView& operator=(const KibaLogoView&) = delete;
 
-  ~ClockView() override = default;
+  ~KibaLogoView() override = default;
 
-  // Draws the current time and date, then wakes just after the next minute
-  // boundary. A minute is the shortest thing this widget shows, so it does no
-  // work in between and the displayed minute is never stale.
-  void Update() {
-    const base::Time now = base::Time::Now();
-    time_->SetText(base::TimeFormatTimeOfDay(now));
-    date_->SetText(base::TimeFormatShortDate(now));
+  // views::View:
+  void OnPaint(gfx::Canvas* canvas) override {
+    if (width() <= 0 || height() <= 0) {
+      return;
+    }
 
-    timer_.Start(FROM_HERE, base::Seconds(60 - now.ToTimeT() % 60 + 1), this,
-                 &ClockView::Update);
+    const gfx::PointF center(width() / 2.0f, height() / 2.0f);
+    const float scale = std::min(width(), height()) / float{kLogoSizeDip};
+    const float radius = std::min(width(), height()) / 2.0f - 1.0f;
+
+    cc::PaintFlags circle_flags;
+    circle_flags.setAntiAlias(true);
+    circle_flags.setStyle(cc::PaintFlags::kFill_Style);
+    circle_flags.setColor(ash::kibaos::kMockupLogoCircle);
+    canvas->DrawCircle(center, radius, circle_flags);
+
+    cc::PaintFlags rim_flags;
+    rim_flags.setAntiAlias(true);
+    rim_flags.setStyle(cc::PaintFlags::kStroke_Style);
+    rim_flags.setStrokeWidth(1.5f);
+    rim_flags.setColor(SkColorSetARGB(0x80, 0xFF, 0xFF, 0xFF));
+    canvas->DrawCircle(center, radius - 0.75f, rim_flags);
+
+    cc::PaintFlags mark_flags;
+    mark_flags.setAntiAlias(true);
+    mark_flags.setStyle(cc::PaintFlags::kFill_Style);
+    mark_flags.setColor(ash::kibaos::kPrimary);
+
+    SkPathBuilder stem;
+    AddPolygon(&stem, kLogoStem, std::size(kLogoStem), center, scale);
+    canvas->DrawPath(stem.detach(), mark_flags);
+
+    SkPathBuilder upper_arm;
+    AddPolygon(&upper_arm, kLogoUpperArm, std::size(kLogoUpperArm), center,
+               scale);
+    canvas->DrawPath(upper_arm.detach(), mark_flags);
+
+    SkPathBuilder lower_arm;
+    AddPolygon(&lower_arm, kLogoLowerArm, std::size(kLogoLowerArm), center,
+               scale);
+    canvas->DrawPath(lower_arm.detach(), mark_flags);
   }
-
- private:
-  raw_ptr<views::Label> time_ = nullptr;
-  raw_ptr<views::Label> date_ = nullptr;
-  // Cancelled by its destructor, so the widget never ticks after it is gone.
-  base::RepeatingTimer timer_;
 };
 
 }  // namespace
@@ -106,8 +128,8 @@ KibaWidgets::~KibaWidgets() {
   if (wallpaper_container_) {
     wallpaper_container_->RemoveObserver(this);
   }
-  if (clock_widget_) {
-    clock_widget_->CloseNow();
+  if (logo_widget_) {
+    logo_widget_->CloseNow();
   }
 }
 
@@ -118,29 +140,27 @@ void KibaWidgets::Start(aura::Window* wallpaper_container) {
   wallpaper_container_->AddObserver(this);
 
   // Furniture, not a window: frameless, no shadow, never activated, and
-  // transparent around its rounded fill.
+  // transparent around the painted circle.
   views::Widget::InitParams params(
       views::Widget::InitParams::CLIENT_OWNS_WIDGET,
       views::Widget::InitParams::TYPE_WINDOW_FRAMELESS);
   params.parent = wallpaper_container;
-  params.name = "KibaClockWidget";
+  params.name = "KibaLogoWidget";
   params.opacity = views::Widget::InitParams::WindowOpacity::kTranslucent;
   params.shadow_type = views::Widget::InitParams::ShadowType::kNone;
   params.activatable = views::Widget::InitParams::Activatable::kNo;
 
-  clock_widget_ = std::make_unique<views::Widget>();
-  clock_widget_->Init(std::move(params));
-  clock_widget_->SetContentsView(std::make_unique<ClockView>());
+  logo_widget_ = std::make_unique<views::Widget>();
+  logo_widget_->Init(std::move(params));
+  logo_widget_->SetContentsView(std::make_unique<KibaLogoView>());
+  // The logo is decoration: pointers pass straight through it to whatever is
+  // behind. The view paints the circle itself, so no surface style is applied.
+  logo_widget_->GetNativeWindow()->SetEventTargetingPolicy(
+      aura::EventTargetingPolicy::kNone);
+  logo_widget_->GetContentsView()->SetCanProcessEventsWithinSubtree(false);
 
-  // KibaOS glass, as a window: the compositor rounds the layer and blurs the
-  // wallpaper behind it (ui/aura/kibaos_window_effects.h), and ClockView paints
-  // the matching surface color (ash/style/kibaos_theme.h).
-  aura::kibaos::ApplySurfaceStyle(
-      clock_widget_->GetNativeWindow(),
-      aura::kibaos::SurfaceStyleForLayer(aura::kibaos::SurfaceLayer::kBase));
-
-  PlaceClock();
-  clock_widget_->ShowInactive();
+  PlaceLogo();
+  logo_widget_->ShowInactive();
 }
 
 void KibaWidgets::OnWindowBoundsChanged(aura::Window* window,
@@ -148,7 +168,7 @@ void KibaWidgets::OnWindowBoundsChanged(aura::Window* window,
                                         const gfx::Rect&,
                                         ui::PropertyChangeReason) {
   if (window == wallpaper_container_) {
-    PlaceClock();
+    PlaceLogo();
   }
 }
 
@@ -160,18 +180,19 @@ void KibaWidgets::OnWindowDestroying(aura::Window* window) {
   }
 }
 
-void KibaWidgets::PlaceClock() {
-  if (!clock_widget_ || !wallpaper_container_) {
+void KibaWidgets::PlaceLogo() {
+  if (!logo_widget_ || !wallpaper_container_) {
     return;
   }
   // The wallpaper container spans the display, so its bounds are the desktop
-  // rectangle: place the widget against its top-right corner.
+  // rectangle: center the emblem on it.
   const gfx::Rect area = wallpaper_container_->GetBoundsInScreen();
-  const gfx::Size size(kClockWidthDip, kClockHeightDip);
-  clock_widget_->SetBounds(
-      gfx::Rect(gfx::Point(area.right() - size.width() - kClockMarginDip,
-                           area.y() + kClockMarginDip),
-                size));
+  const gfx::Point center = area.CenterPoint();
+  const gfx::Size size(kLogoSizeDip, kLogoSizeDip);
+  logo_widget_->SetBounds(gfx::Rect(
+      gfx::Point(center.x() - size.width() / 2,
+                 center.y() - size.height() / 2),
+      size));
 }
 
 }  // namespace kibaos

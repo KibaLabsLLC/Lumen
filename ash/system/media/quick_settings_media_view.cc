@@ -181,9 +181,11 @@ void QuickSettingsMediaView::ShowItem(
     std::unique_ptr<global_media_controls::MediaItemUIView> item) {
   DCHECK(!items_.contains(id));
   if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
-    // The KibaOS artwork is cut at the control radius, so it reads as one of
-    // the shell's controls instead of the stock 12 DIP square.
-    item->SetArtworkCornerRadius(kibaos::kControlCornerRadius);
+    // The mockup media row uses a 14 DIP rounded-square thumbnail. The
+    // liquid glass controls keep their 16 DIP radius, while the artwork
+    // reads as the compact album tile next to the title.
+    constexpr int kKibaosMediaArtworkCornerRadius = 14;
+    item->SetArtworkCornerRadius(kKibaosMediaArtworkCornerRadius);
   }
   items_[id] = media_scroll_view_->contents()->AddChildView(std::move(item));
 

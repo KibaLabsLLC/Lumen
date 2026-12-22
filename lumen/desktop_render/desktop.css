@@ -1,133 +1,25 @@
-/* KibaOS desktop render.
+/* KibaOS Liquid Shell desktop render.
  *
- * Every value below is copied from the code that paints the real desktop. The
- * source of each one is named next to it, so the render can be checked against
- * the shell rather than against a design file.
+ * Reconstructs the 1600x900 KibaOS mockup: blue landscape wallpaper, top
+ * dynamic island, open blue-glass Quick Settings panel, centre K logo and
+ * bottom floating dock. Geometry matches the real Views widgets; source files
+ * are named on each block.
  */
 
 :root {
-  /* ash/style/kibaos_theme.h: kCanvasTop describes "the default desktop
-   * backdrop". The launcher passes the wallpaper in with
-   * --default-wallpaper-large (the kibaos-kai art package installs
-   * /usr/share/kibaos/default-wallpaper.png, which is not part of this
-   * checkout). The render reads the wallpaper from the repo instead:
-   * lumen/desktop_render/assets/wallpaper.png. Put your own picture at that
-   * path, with that name, and the desktop shows it. When no wallpaper is set
-   * the shell falls back to a solid kCanvasTop
-   * (ash/wallpaper/wallpaper_controller_impl.cc kDefaultWallpaperColor). */
-  --kibaos-canvas-top: #dce8fb;
-  --kibaos-canvas-bottom: #eef4fe;
+  /* ash/style/kibaos_theme.h: KibaOS mockup blue-glass palette. */
+  --mockup-island: rgba(16, 38, 92, 0.95);
+  --mockup-panel: rgba(43, 89, 181, 0.55);
+  --mockup-glass: rgba(42, 88, 174, 0.69);
+  --mockup-glass-border: rgba(199, 227, 255, 0.42);
+  --mockup-tile: rgba(27, 61, 130, 0.62);
+  --mockup-active: #3ba7ff;
+  --mockup-accent: #44b8ff;
+  --mockup-text: #ffffff;
+  --mockup-text-muted: #cfe2ff;
+  --mockup-logo: rgba(203, 223, 255, 0.92);
 
-  /* ui/chromeos/styles/cros_sys_colors.json5 `system-base-elevated`
-   * (= `surface3` = blend(primary40 11%, neutral99)):
-   * 0x0b/0x5b/0xe6 at 11% over 0xfb/0xfc/0xff.
-   * ShelfConfig::GetShelfBaseLayerColorId() picks it when the system blur
-   * feature is on, which is how KibaOS ships. */
-  --taskbar-surface: #e0eafc;
-
-  /* ash/style/kibaos_theme.h kTaskbarCornerRadius: "a 12 px soft-square
-   * taskbar that stretches border to border". Applied to the two top corners
-   * by ShelfBackgroundView::SetRoundedCornerRadius. */
-  --taskbar-radius: 12px;
-
-  /* ash/public/cpp/shelf_config.cc: clamshell shelf_size() is 48 and
-   * control_size() is 36; control_border_radius() is control_size() / 2. */
-  --shelf-height: 48px;
-  --control-size: 36px;
-  --control-radius: 18px;
-  /* control_button_edge_spacing(is_primary_axis_edge=true) in clamshell. */
-  --control-edge: 6px;
-
-  /* The launcher pill: HomeButton paints a rounded rect of
-   * `cros.sys.system-on-base` = rgba(neutralvariant99 #f9fbff, 0.6), and a ring
-   * of `cros.sys.on-surface` (neutral10) at radius 7 with a 1.5 px stroke
-   * (ash/shelf/home_button.cc PaintButtonContents). */
-  --launcher-surface: rgba(249, 251, 255, 0.6);
-  --launcher-ring: #101724;
-  --launcher-ring-radius: 6.25px; /* ceil(7) - 1.5 / 2 */
-  --launcher-ring-width: 1.5px;
-
-  /* ash/system/tray/tray_constants.h: kTrayItemSize 32, kUnifiedTrayIconSize 18,
-   * kTrayTextFontSizeIncrease 2. ash/system/status_area_widget_delegate.cc:
-   * kPaddingBetweenTrayItems 8, and the edge child gets the shelf's primary
-   * edge spacing (6). The tray container adds 4 px of hit-region padding. */
-  --tray-item-size: 32px;
-  --tray-icon-size: 18px;
-  --tray-gap: 8px;
-  --tray-edge: 6px;
-  --tray-hit-padding: 4px;
-  --on-surface: #101724;
-
-  /* Ash derives the tray text from the default font list with
-   * kTrayTextFontSizeIncrease (2) added, in medium weight. KibaOS typography
-   * (ui/chromeos/styles/cros_gm3_typography.json5) names Kiba Sans. */
-  --tray-font: "Kiba Sans Text", "Kiba Sans", "Noto Sans", Roboto, sans-serif;
-  --tray-font-size: 14px;
-
-  /* The KibaOS window surface (ui/aura/kibaos_window_effects.cc):
-   *   base layer    -> alpha 0.88 (kBaseSurfaceAlpha), blur sigma 12
-   *                    (kBaseBackdropBlurSigma), radius 24
-   *                    (kWindowCornerRadius = chromeos::kRoundedWindowCornerRadius).
-   * The frame color is `ui::kColorFrameActive` = ash::kibaos::SurfaceColor(kBase,
-   * light) = white at the base alpha (ash/style/kibaos_theme.cc mixer). */
-  --window-radius: 24px;
-  --window-surface: rgba(255, 255, 255, 0.88);
-  --window-blur: 12px;
-  /* The blur quality is 0.33 of the layer (kBackdropBlurQuality, and
-   * ApplySurfaceStyle clamps it into the compositor's 0.1 to 1 range). It sets
-   * how many samples the backdrop blur takes, so it has no CSS equivalent: a
-   * backdrop-filter takes the sigma and always samples at full quality. */
-  --window-blur-quality: 0.33;
-  /* The layer animator runs with gfx::Tween::LINEAR by default
-   * (ui/compositor/layer_animation_element.cc), so the keyframes are linear. */
-
-  /* The frame header height is the caption button container's height:
-   * views::GetCaptionButtonLayoutSize(kNonBrowserCaption) is 40 when rounded
-   * windows are on (ui/views/window/caption_button_layout_constants.cc), and
-   * FrameHeader::GetHeaderHeight() returns exactly that.
-   * The title color is DefaultFrameHeader::GetTitleColor(): the frame is light,
-   * so the title is SkColorSetRGB(40, 40, 40) blended for contrast. */
-  --window-header-height: 40px;
-  --window-title: #282828;
-  --window-title-size: 13px;
-  --window-title-inset: 8px;
-  /* ui::kColorAshWindowHeaderStrokeColor = kHairline = ARGB(0x1F, 0x0F,
-   * 0x1B, 0x33) (ash/style/kibaos_theme.cc). */
-  --window-hairline: rgba(15, 27, 51, 0.12);
-
-  /* The card inside the window is an ash::RoundedContainer
-   * (ash/style/rounded_container.cc): a solid background of
-   * `cros.sys.system-on-base` = rgba(neutralvariant99 #f9fbff, 0.6) on a layer
-   * that does not fill its bounds opaquely, at the KibaOS card radius 20
-   * (kCardCornerRadius). The container paints no blur of its own: it lets the
-   * glass of the window under it show through, which is where the blur is.
-   *
-   * The 0.94 raised alpha (kRaisedSurfaceAlpha) belongs to menus, not cards:
-   * the mixer paints it on kColorAshSystemUIMenuBackground. */
-  --card-surface: rgba(249, 251, 255, 0.6);
-  --card-radius: 20px;
-  --card-padding: 20px;
-
-  /* The window decoration is ui::decoration::Shadow in the ChromeOS system UI
-   * style (ui/wm/core/decoration_controller.cc CreateDecorationForWindow),
-   * at the elevation of an active window: kShadowElevationActiveWindow = 24
-   * (ui/wm/core/shadow_types.h), while a window has no shadow when it is
-   * maximized, fullscreen, occluded, in overview or snapped
-   * (ash/wm/wm_decoration_controller_delegate.cc).
-   *
-   * gfx::ShadowValue::MakeChromeOSSystemUIShadowValues gives the two values:
-   * the key shadow is offset by the elevation and the ambient shadow has no
-   * offset; both blur by the elevation. (The function doubles the blur for
-   * Skia, which is why its own comment spells elevation 24 as
-   * `0 24px 24px rgba(0, 0, 0, .24), 0 0 24px rgba(0, 0, 0, .10)`.)
-   *
-   * The colors are the KibaOS ones the mixer feeds to
-   * kColorShadowValueKeyShadowElevationTwentyFour and its ambient pair: key
-   * kShadowKey ARGB(0x33, 0x1E, 0x28, 0x3C), ambient kShadowAmbient
-   * ARGB(0x1A, 0x1E, 0x28, 0x3C) (ash/style/kibaos_theme.cc). */
-  --window-shadow-elevation: 24px;
-  --window-shadow-key: rgba(30, 40, 60, 0.2);
-  --window-shadow-ambient: rgba(30, 40, 60, 0.1);
+  --font: "Kiba Sans Text", "Kiba Sans", "Noto Sans", Inter, Roboto, system-ui, sans-serif;
 }
 
 html,
@@ -137,201 +29,538 @@ body {
 }
 
 body {
-  /* The wallpaper the session is given, loaded from
-   * lumen/desktop_render/assets/wallpaper.png; the canvas color stays
-   * underneath as the shell's own fallback. WallpaperController scales the
-   * image to cover the display, which is what `cover` does here, so any size
-   * and aspect ratio works. */
-  background-color: var(--kibaos-canvas-top);
+  background-color: #2c62c8;
   background-image: url("assets/wallpaper.png");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
   overflow: hidden;
+  font-family: var(--font);
+  color: var(--mockup-text);
+  -webkit-font-smoothing: antialiased;
 }
 
 .desktop {
   position: fixed;
   inset: 0;
+  overflow: hidden;
 }
 
-/* One KibaOS window over the desktop. Its size and position are the only values
- * in this file that the code cannot supply: a window's bounds are the session's,
- * not the style's. The surface is the base layer of the glass stack, so the
- * wallpaper shows through it and the blur softens what is behind. */
-.window {
+/* The centre K-kite logo (lumen/kibaos_widgets.cc): a 190 px light-blue circle
+ * sitting at x = 50%, y = 455, behind the Quick Settings panel and above the
+ * wallpaper. */
+.logo {
   position: absolute;
-  left: 32%;
-  top: 26%;
-  width: 640px;
-  height: 360px;
-  transform: translate(-50%, -50%);
-  box-sizing: border-box;
-  border-radius: var(--window-radius);
-  background: var(--window-surface);
-  -webkit-backdrop-filter: blur(var(--window-blur));
-  backdrop-filter: blur(var(--window-blur));
+  left: 50%;
+  top: 360px;
+  width: 190px;
+  height: 190px;
+  margin-left: -95px;
+  border-radius: 50%;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.98), rgba(226, 238, 255, 0.92) 48%, rgba(190, 215, 255, 0.88) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.7);
   box-shadow:
-    0 var(--window-shadow-elevation) var(--window-shadow-elevation)
-      var(--window-shadow-key),
-    0 0 var(--window-shadow-elevation) var(--window-shadow-ambient);
-  /* FrameViewAsh clips the window layer to the window radius, so the header and
-   * the content share one rounded sheet. */
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  /* The show animation: Ash sets the layer's opacity from 0 to 1 over
-   * kFadeInAnimationMs (200 ms) in AnimateShowWindow_FadeIn
-   * (ash/wm/window_animations.cc). */
-  animation: kibaos-window-show 200ms linear both;
-}
-
-@keyframes kibaos-window-show {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* The frame header: caption button height tall, title on the left, a hairline
- * under it. */
-.window__header {
-  height: var(--window-header-height);
-  flex: none;
-  display: flex;
-  align-items: center;
-  padding: 0 var(--window-title-inset);
-  border-bottom: 1px solid var(--window-hairline);
+    0 16px 40px rgba(4, 26, 92, 0.22),
+    inset 0 2px 10px rgba(255, 255, 255, 0.75);
   box-sizing: border-box;
+  display: grid;
+  place-items: center;
 }
 
-.window__title {
-  font: 500 var(--window-title-size) / 1 var(--tray-font);
-  color: var(--window-title);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.logo svg {
+  width: 150px;
+  height: 150px;
+  display: block;
+  filter: drop-shadow(0 5px 8px rgba(29, 84, 180, 0.25));
 }
 
-.window__content {
-  flex: 1;
-  padding: 16px;
-  box-sizing: border-box;
-  display: flex;
-}
-
-/* The card, painted the way ash::RoundedContainer paints one: 60% white over
- * the window's glass, so the desktop hue stays in the sheet. */
-.card {
-  flex: 1;
-  border-radius: var(--card-radius);
-  background: var(--card-surface);
-  padding: var(--card-padding);
+/* Dynamic island (ash/system/top_bar/top_bar_widget.cc): 212x32 at top 6,
+ * horizontal centre, navy pill with dot, clock, Wi-Fi and battery. */
+.island {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 212px;
+  height: 32px;
+  margin-left: -106px;
+  z-index: 3;
+  border-radius: 16px;
+  background: var(--mockup-island);
+  border: 1px solid rgba(150, 195, 255, 0.18);
+  box-shadow:
+    0 10px 26px rgba(3, 16, 56, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
+  color: var(--mockup-text);
+  padding: 0 10px;
 }
 
-/* ash::kibaos::AccentColors(): the eight accent colors of the KibaOS palette,
- * left to right. The dot size and spacing are the render's own. */
-.card__accents {
-  display: flex;
-  gap: 8px;
-}
-
-.card__accents span {
-  width: 20px;
-  height: 20px;
+.island__dot {
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
+  flex: none;
+  background: radial-gradient(circle at 38% 35%, #7dd3ff, #2f9bff 62%, #1b78e6 100%);
+  box-shadow: 0 0 8px rgba(62, 166, 255, 0.75);
 }
 
-/* The shelf (ShelfWidget) covers the bottom of the display border to border.
- * Its background layer sits above window content. */
-.taskbar {
+.island__time {
+  font-size: 15.5px;
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+.island__icon {
+  color: #ffffff;
+  flex: none;
+  display: block;
+}
+
+.island__wifi {
+  width: 18px;
+  height: 18px;
+}
+
+.island__battery {
+  width: 24px;
+  height: 14px;
+}
+
+/* Quick Settings panel (ash/system/top_bar/control_center_view.cc): 444x338,
+ * radius 28, top 45, blue glass with a light rim. */
+.quick-settings {
   position: absolute;
-  inset: auto 0 0 0;
+  top: 45px;
+  left: 50%;
+  width: 444px;
+  height: 338px;
+  margin-left: -222px;
   z-index: 2;
-  height: var(--shelf-height);
-  border-radius: var(--taskbar-radius) var(--taskbar-radius) 0 0;
-  background: var(--taskbar-surface);
-  /* ShelfBackgroundView::OnPaintBorder draws a views::HighlightBorder of
-   * kHighlightBorderThickness (1) over the background. */
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  box-sizing: border-box;
+  padding: 16px 18px 10px;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(126, 176, 248, 0.24), rgba(36, 78, 170, 0.08) 38%, rgba(30, 67, 152, 0.18)),
+    var(--mockup-panel);
+  border: 1.5px solid var(--mockup-glass-border);
+  box-shadow:
+    0 26px 60px rgba(0, 18, 76, 0.34),
+    0 4px 14px rgba(5, 28, 92, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.3),
+    inset 0 0 0 1px rgba(62, 126, 224, 0.18);
+  -webkit-backdrop-filter: blur(22px) saturate(1.18);
+  backdrop-filter: blur(22px) saturate(1.18);
+  display: flex;
+  flex-direction: column;
 }
 
-/* The navigation controls share a widget (ShelfNavigationWidget). Its layer is
- * rounded and translucent (SurfaceStyleFor(kRaised), radius
- * control_border_radius), but the widget paints no fill of its own: what shows
- * is the blur of the taskbar behind it. The pill below is the only surface the
- * launcher actually paints. */
-.navigation {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: calc(var(--control-size) + 2 * var(--control-edge));
-  height: var(--shelf-height);
+/* Row of five 72 px rounded-square tiles with white labels below. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 72px);
+  justify-content: space-between;
+  column-gap: 0;
+  padding: 0 2px;
 }
 
-/* HomeButton: a 36 px rounded square of the shelf control color at radius 18,
- * holding the launcher ring. */
-.launcher {
-  position: absolute;
-  left: var(--control-edge);
-  top: calc((var(--shelf-height) - var(--control-size)) / 2);
-  width: var(--control-size);
-  height: var(--control-size);
-  border-radius: var(--control-radius);
-  background: var(--launcher-surface);
+.tile {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--mockup-text);
+  font: inherit;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.tile__surface {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  background: var(--mockup-tile);
+  border: 1px solid rgba(177, 215, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 14px rgba(8, 28, 84, 0.2);
   display: grid;
   place-items: center;
 }
 
-.launcher::before {
-  content: "";
-  width: calc(2 * var(--launcher-ring-radius));
-  height: calc(2 * var(--launcher-ring-radius));
-  border-radius: 50%;
-  border: var(--launcher-ring-width) solid var(--launcher-ring);
-  box-sizing: border-box;
+.tile__surface svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+  color: #ffffff;
 }
 
-/* The status area is flush with the right edge of the shelf. The unified tray
- * holds the clock and then the network icon; each item is 32 px on the primary
- * axis and 48 px tall, with the shelf's vertical padding. */
-.status-area {
-  position: absolute;
-  right: var(--tray-edge);
-  bottom: 0;
-  height: var(--shelf-height);
+.tile--active .tile__surface {
+  background:
+    radial-gradient(circle at 35% 22%, rgba(170, 227, 255, 0.85), rgba(72, 169, 255, 0.25) 55%),
+    linear-gradient(150deg, #56b9ff, #2f8ff8 58%, #2676dc);
+  border-color: rgba(210, 239, 255, 0.68);
+  box-shadow:
+    0 0 24px rgba(78, 183, 255, 0.64),
+    0 0 8px rgba(126, 208, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.tile__label {
+  margin-top: 7px;
+  font-size: 11.5px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(6, 28, 84, 0.35);
+}
+
+/* Brightness and volume sliders: 360 px track, 14 px tall, cyan fill with a
+ * white 22 px thumb. */
+.sliders {
+  margin-top: 4px;
+}
+
+.slider-row {
+  height: 42px;
   display: flex;
   align-items: center;
-  gap: var(--tray-gap);
-  padding: 0 var(--tray-hit-padding);
+  padding: 0 4px 0 12px;
 }
 
-.status-area__clock {
-  font: 500 var(--tray-font-size) / 1 var(--tray-font);
-  color: var(--on-surface);
-  white-space: nowrap;
-  padding: 0 var(--tray-hit-padding);
-  /* TimeView keeps the label on a single line, vertically centered in the
-   * 32 px item. */
-  line-height: var(--tray-item-size);
-}
-
-.status-area__icon {
-  width: var(--tray-item-size);
-  height: var(--tray-item-size);
+.slider-row__icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  margin-right: 8px;
+  color: #ffffff;
   display: grid;
   place-items: center;
-  color: var(--on-surface);
+  filter: drop-shadow(0 1px 2px rgba(8, 28, 86, 0.3));
 }
 
-.status-area__icon svg {
-  width: var(--tray-icon-size);
-  height: var(--tray-icon-size);
+.slider-row__icon svg {
+  width: 23px;
+  height: 23px;
   display: block;
+}
+
+.slider {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  outline: none;
+}
+
+.slider__track {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(18, 48, 106, 0.76);
+  box-shadow:
+    inset 0 1px 2px rgba(4, 18, 58, 0.32),
+    inset 0 0 0 1px rgba(140, 190, 255, 0.12);
+}
+
+.slider__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--value);
+  border-radius: 7px;
+  background: linear-gradient(90deg, #3b9eff 0%, #4cc1ff 60%, #6ad0ff 100%);
+  box-shadow:
+    0 0 12px rgba(74, 183, 255, 0.55),
+    inset 0 1px 0 rgba(210, 242, 255, 0.45);
+}
+
+.slider__thumb {
+  position: absolute;
+  left: var(--value);
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 3px 8px rgba(4, 22, 72, 0.3),
+    0 0 0 1px rgba(220, 238, 255, 0.6);
+}
+
+/* Media row: 62 px album art, title and subtitle, three white transport
+ * buttons. */
+.media {
+  margin-top: 20px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 4px;
+}
+
+.media__art {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex: none;
+  box-shadow:
+    0 6px 16px rgba(4, 20, 72, 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  background: #5a54c8;
+}
+
+.media__art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.media__meta {
+  margin-left: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.media__title {
+  font-size: 16.5px;
+  line-height: 1.15;
+  font-weight: 650;
+  color: #ffffff;
+  letter-spacing: 0.05px;
+  white-space: nowrap;
+}
+
+.media__subtitle {
+  margin-top: 5px;
+  font-size: 11.5px;
+  line-height: 1.1;
+  font-weight: 500;
+  color: var(--mockup-text-muted);
+  white-space: nowrap;
+}
+
+.media__controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-right: 10px;
+  flex: none;
+}
+
+.media__button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  border-radius: 50%;
+  filter: drop-shadow(0 2px 3px rgba(4, 20, 72, 0.32));
+}
+
+.media__button svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.media__button--play svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Status footer: battery 78%, Connected, date and time. */
+.status-footer {
+  margin-top: 22px;
+  padding: 10px 4px 0;
+  border-top: 1px solid rgba(195, 224, 255, 0.17);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  line-height: 1;
+  font-weight: 550;
+  color: #f1f7ff;
+  white-space: nowrap;
+}
+
+.status-footer__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-footer__item svg {
+  width: 20px;
+  height: 12px;
+  display: block;
+  flex: none;
+  color: #ffffff;
+}
+
+.status-footer__item .status-footer__wifi {
+  width: 15px;
+  height: 15px;
+}
+
+.status-footer__divider {
+  width: 1px;
+  height: 14px;
+  flex: none;
+  background: rgba(202, 228, 255, 0.35);
+}
+
+.status-footer__date {
+  margin-left: auto;
+  padding-right: 2px;
+  color: #f1f7ff;
+}
+
+/* Floating dock (ash/shelf/kiba_dock_widget.cc): 714x87, radius 28, bottom 6,
+ * centred. Eight 64 px icons, a vertical separator and the active dot. */
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 714px;
+  height: 87px;
+  margin-left: -357px;
+  z-index: 3;
+  box-sizing: border-box;
+  padding: 0 0 0 18px;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(132, 183, 250, 0.22), rgba(34, 77, 168, 0.12)),
+    var(--mockup-glass);
+  border: 1.5px solid var(--mockup-glass-border);
+  box-shadow:
+    0 22px 52px rgba(0, 18, 76, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(22px) saturate(1.16);
+  backdrop-filter: blur(22px) saturate(1.16);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dock__item {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 18px;
+  box-sizing: border-box;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  box-shadow:
+    0 6px 14px rgba(3, 18, 66, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.dock__item svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+}
+
+.dock__item--launcher {
+  background: linear-gradient(150deg, #65c2ff 0%, #3596ff 55%, #2575e6 100%);
+}
+
+.dock__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 8px);
+  grid-template-rows: repeat(3, 8px);
+  gap: 6px;
+}
+
+.dock__grid i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(8, 44, 112, 0.15);
+}
+
+.dock__item--files {
+  background: linear-gradient(150deg, #72ceff 0%, #3c9cff 55%, #297fea 100%);
+}
+
+.dock__item--firefox {
+  background: radial-gradient(circle at 68% 24%, #ffb64e, #f05a58 46%, #6e4be8 100%);
+}
+
+.dock__item--discord {
+  background: linear-gradient(150deg, #6f7bff 0%, #5865f2 55%, #4855d8 100%);
+}
+
+.dock__item--terminal {
+  background: linear-gradient(150deg, #373d44 0%, #202328 58%, #14161a 100%);
+}
+
+.dock__item--spotify {
+  background: linear-gradient(150deg, #252b31 0%, #171a1f 100%);
+}
+
+.dock__item--steam {
+  background: linear-gradient(150deg, #223d64 0%, #14233b 60%, #0e1a2e 100%);
+}
+
+.dock__item--trash {
+  background: rgba(37, 74, 150, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 5px 12px rgba(3, 18, 66, 0.18);
+}
+
+.dock__divider {
+  width: 1px;
+  height: 44px;
+  flex: none;
+  margin: 0 2px;
+  background: rgba(218, 235, 255, 0.46);
+  box-shadow: 0 0 0 0.5px rgba(20, 52, 118, 0.12);
+}
+
+.dock__active-dot {
+  position: absolute;
+  left: 386px;
+  bottom: 2px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #45b8ff;
+  box-shadow: 0 0 8px rgba(69, 184, 255, 0.8);
 }
