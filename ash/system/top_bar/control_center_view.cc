@@ -31,6 +31,7 @@
 #include "chromeos/ash/components/network/technology_state_controller.h"
 #include "chromeos/ash/services/bluetooth_config/public/cpp/cros_bluetooth_config_util.h"
 #include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 #include "third_party/skia/include/core/SkRRect.h"
 #include "third_party/skia/include/core/SkRect.h"
 #include "ui/events/event.h"
@@ -118,7 +119,7 @@ void DrawRoundRectStroke(gfx::Canvas* canvas, const gfx::RectF& rect,
 void DrawArc(gfx::Canvas* canvas, const gfx::PointF& center, float radius,
              float start_angle, float sweep_angle, float stroke_width,
              SkColor color) {
-  SkPath path;
+  SkPathBuilder path;
   path.addArc(SkRect::MakeLTRB(center.x() - radius, center.y() - radius,
                                center.x() + radius, center.y() + radius),
               start_angle, sweep_angle);
@@ -128,12 +129,12 @@ void DrawArc(gfx::Canvas* canvas, const gfx::PointF& center, float radius,
   flags.setStrokeWidth(stroke_width);
   flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
   flags.setColor(color);
-  canvas->DrawPath(path, flags);
+  canvas->DrawPath(path.detach(), flags);
 }
 
 void DrawLine(gfx::Canvas* canvas, const gfx::PointF& a, const gfx::PointF& b,
               float width, SkColor color) {
-  SkPath path;
+  SkPathBuilder path;
   path.moveTo(a.x(), a.y());
   path.lineTo(b.x(), b.y());
   cc::PaintFlags flags;
@@ -142,7 +143,7 @@ void DrawLine(gfx::Canvas* canvas, const gfx::PointF& a, const gfx::PointF& b,
   flags.setStrokeWidth(width);
   flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
   flags.setColor(color);
-  canvas->DrawPath(path, flags);
+  canvas->DrawPath(path.detach(), flags);
 }
 
 void DrawWifiGlyph(gfx::Canvas* canvas, const gfx::PointF& center, float scale,
@@ -170,14 +171,13 @@ void DrawBluetoothGlyph(gfx::Canvas* canvas, const gfx::PointF& c, SkColor color
 }
 
 void DrawMoonGlyph(gfx::Canvas* canvas, const gfx::PointF& c, SkColor color) {
-  SkPath crescent;
+  SkPathBuilder crescent(SkPathFillType::kEvenOdd);
   crescent.addCircle(c.x(), c.y(), 9.0f);
   crescent.addCircle(c.x() + 4.2f, c.y() - 3.4f, 8.0f);
-  crescent.setFillType(SkPathFillType::kEvenOdd);
   cc::PaintFlags flags;
   flags.setAntiAlias(true);
   flags.setColor(color);
-  canvas->DrawPath(crescent, flags);
+  canvas->DrawPath(crescent.detach(), flags);
 }
 
 void DrawContrastGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
@@ -189,7 +189,7 @@ void DrawContrastGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
   ring.setColor(color);
   canvas->DrawCircle(c, 8.0f, ring);
 
-  SkPath half;
+  SkPathBuilder half;
   half.addArc(SkRect::MakeLTRB(c.x() - 8.0f, c.y() - 8.0f, c.x() + 8.0f,
                                c.y() + 8.0f),
               -90.0f, 180.0f);
@@ -197,7 +197,7 @@ void DrawContrastGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
   cc::PaintFlags fill;
   fill.setAntiAlias(true);
   fill.setColor(color);
-  canvas->DrawPath(half, fill);
+  canvas->DrawPath(half.detach(), fill);
 }
 
 void DrawGearGlyph(gfx::Canvas* canvas, const gfx::PointF& c, SkColor color) {
@@ -233,7 +233,7 @@ void DrawSunGlyph(gfx::Canvas* canvas, const gfx::PointF& c, SkColor color) {
 
 void DrawSpeakerGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
                       SkColor color) {
-  SkPath body;
+  SkPathBuilder body;
   body.moveTo(c.x() - 9.0f, c.y() - 3.0f);
   body.lineTo(c.x() - 5.0f, c.y() - 3.0f);
   body.lineTo(c.x(), c.y() - 7.5f);
@@ -244,7 +244,7 @@ void DrawSpeakerGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
   cc::PaintFlags fill;
   fill.setAntiAlias(true);
   fill.setColor(color);
-  canvas->DrawPath(body, fill);
+  canvas->DrawPath(body.detach(), fill);
   DrawArc(canvas, gfx::PointF(c.x() + 1.0f, c.y()), 6.0f, -45.0f, 90.0f, 1.7f,
           color);
   DrawArc(canvas, gfx::PointF(c.x() + 1.0f, c.y()), 10.0f, -45.0f, 90.0f, 1.7f,
@@ -263,12 +263,12 @@ void DrawPlayPauseGlyph(gfx::Canvas* canvas, const gfx::PointF& c, bool playing,
                           1.2f, flags);
     return;
   }
-  SkPath triangle;
+  SkPathBuilder triangle;
   triangle.moveTo(c.x() - 5.0f, c.y() - 8.0f);
   triangle.lineTo(c.x() + 8.0f, c.y());
   triangle.lineTo(c.x() - 5.0f, c.y() + 8.0f);
   triangle.close();
-  canvas->DrawPath(triangle, flags);
+  canvas->DrawPath(triangle.detach(), flags);
 }
 
 void DrawSkipGlyph(gfx::Canvas* canvas, const gfx::PointF& c, bool forward,
@@ -279,12 +279,12 @@ void DrawSkipGlyph(gfx::Canvas* canvas, const gfx::PointF& c, bool forward,
   const float dir = forward ? 1.0f : -1.0f;
   for (int i = 0; i < 2; ++i) {
     const float offset = i == 0 ? -4.5f : 2.5f;
-    SkPath triangle;
+    SkPathBuilder triangle;
     triangle.moveTo(c.x() + dir * (offset - 4.0f), c.y() - 6.5f);
     triangle.lineTo(c.x() + dir * (offset + 5.0f + 1.5f), c.y());
     triangle.lineTo(c.x() + dir * (offset - 4.0f), c.y() + 6.5f);
     triangle.close();
-    canvas->DrawPath(triangle, flags);
+    canvas->DrawPath(triangle.detach(), flags);
   }
   canvas->DrawRoundRect(
       gfx::RectF(c.x() + dir * 8.5f - 1.0f, c.y() - 7.0f, 2.0f, 14.0f), 1.0f,
@@ -302,16 +302,16 @@ void DrawMediaArtwork(gfx::Canvas* canvas, const gfx::RectF& rect) {
   cc::PaintFlags sky;
   sky.setAntiAlias(true);
   sky.setColor(SkColorSetRGB(0x6A, 0x5B, 0xD8));
-  SkPath sky_path;
+  SkPathBuilder sky_path;
   sky_path.moveTo(rect.x(), rect.y());
   sky_path.lineTo(rect.right(), rect.y());
   sky_path.lineTo(rect.right(), rect.y() + 27.0f);
   sky_path.lineTo(rect.x(), rect.y() + 38.0f);
   sky_path.close();
-  canvas->DrawPath(sky_path, sky);
+  canvas->DrawPath(sky_path.detach(), sky);
 
   // Far mountains.
-  SkPath far;
+  SkPathBuilder far;
   far.moveTo(rect.x(), rect.bottom());
   far.lineTo(rect.x(), rect.y() + 42.0f);
   far.lineTo(rect.x() + 18.0f, rect.y() + 26.0f);
@@ -323,10 +323,10 @@ void DrawMediaArtwork(gfx::Canvas* canvas, const gfx::RectF& rect) {
   cc::PaintFlags far_flags;
   far_flags.setAntiAlias(true);
   far_flags.setColor(SkColorSetRGB(0x8E, 0x7C, 0xEB));
-  canvas->DrawPath(far, far_flags);
+  canvas->DrawPath(far.detach(), far_flags);
 
   // Near dark ridge with pink snow.
-  SkPath near;
+  SkPathBuilder near;
   near.moveTo(rect.x(), rect.bottom());
   near.lineTo(rect.x(), rect.y() + 52.0f);
   near.lineTo(rect.x() + 24.0f, rect.y() + 36.0f);
@@ -337,9 +337,9 @@ void DrawMediaArtwork(gfx::Canvas* canvas, const gfx::RectF& rect) {
   cc::PaintFlags near_flags;
   near_flags.setAntiAlias(true);
   near_flags.setColor(SkColorSetRGB(0x2D, 0x30, 0x91));
-  canvas->DrawPath(near, near_flags);
+  canvas->DrawPath(near.detach(), near_flags);
 
-  SkPath snow;
+  SkPathBuilder snow;
   snow.moveTo(rect.x() + 8.0f, rect.y() + 46.0f);
   snow.lineTo(rect.x() + 24.0f, rect.y() + 33.0f);
   snow.lineTo(rect.x() + 39.0f, rect.y() + 46.0f);
@@ -349,7 +349,7 @@ void DrawMediaArtwork(gfx::Canvas* canvas, const gfx::RectF& rect) {
   cc::PaintFlags snow_flags;
   snow_flags.setAntiAlias(true);
   snow_flags.setColor(SkColorSetRGB(0xE6, 0x9B, 0xD8));
-  canvas->DrawPath(snow, snow_flags);
+  canvas->DrawPath(snow.detach(), snow_flags);
   canvas->Restore();
 
   DrawRoundRectStroke(canvas, rect, 14.0f, 1.0f,

@@ -3353,3 +3353,31 @@ LDE its own product and give a Wayland path to test on.
   source/target action negotiation and ASK resolution, data transfer over the
   drag offer pipe, Escape and release-outside cancellation, and teardown when a
   source, icon, target or client disappears mid-drag.
+
+- KibaOS top-bar/dock build fix: the KibaOS build failed in
+  `ash/system/top_bar/` and `ash/shelf/kiba_dock_widget.cc`:
+  - `control_center_bubble.h` forward-declared `views::View` and
+    `views::Widget` inside `namespace ash`, which created `ash::views` and
+    shadowed `::views` in every file that includes the header (for example
+    `ash/shell.h` then reported `ash::views::FrameView` and `ash::views::corewm`
+    as missing). The forward declarations now sit in the global `namespace
+    views` before `namespace ash`, and `TopBarView` calls
+    `views::View::GetWidget()` explicitly for its `WidgetDelegate` overrides.
+  - `control_center_view.cc`, `top_bar_widget.cc` and `kiba_dock_widget.cc`
+    called `moveTo`, `lineTo`, `quadTo`, `addArc`, `addCircle` and `close` on
+    `SkPath`. This tree's `SkPath` has no drawing calls; the paths are now
+    built with `SkPathBuilder` and passed to `DrawPath` as `.detach()`.
+    `TopBarView::OnMouseReleased` now returns `void` to match
+    `views::View::OnMouseReleased`.
+
+  **Checked:** read the edited sources against the failing clang diagnostics,
+  `ui/views/view.h`, `ui/views/widget/widget_delegate.h`,
+  `ui/views/widget/widget.h`, `ui/gfx/canvas.h` and the `SkPathBuilder` use in
+  `ash/accessibility/autoclick/autoclick_ring_handler.cc` and
+  `ash/system/time/calendar_up_next_view_background_painter.cc`;
+  `git diff --check`.
+
+  **Not checked:** no `gn`, `ninja`, clang or Skia headers exist in this
+  workspace, so the files were not recompiled here. Not observed: the next
+  KibaOS build result for these files and for any later file in the same
+  build.

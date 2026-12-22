@@ -26,6 +26,7 @@
 #include "base/timer/timer.h"
 #include "cc/paint/paint_flags.h"
 #include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 #include "third_party/skia/include/core/SkRRect.h"
 #include "third_party/skia/include/core/SkRect.h"
 #include "ui/aura/kibaos_window_effects.h"
@@ -83,7 +84,7 @@ void DrawArc(gfx::Canvas* canvas,
              float sweep_angle,
              float stroke_width,
              SkColor color) {
-  SkPath path;
+  SkPathBuilder path;
   path.addArc(SkRect::MakeLTRB(center.x() - radius, center.y() - radius,
                                center.x() + radius, center.y() + radius),
               start_angle, sweep_angle);
@@ -93,7 +94,7 @@ void DrawArc(gfx::Canvas* canvas,
   flags.setStrokeWidth(stroke_width);
   flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
   flags.setColor(color);
-  canvas->DrawPath(path, flags);
+  canvas->DrawPath(path.detach(), flags);
 }
 
 // The Wi-Fi glyph: two open arcs above a dot, all in white.
@@ -171,8 +172,10 @@ class TopBarView : public views::AccessiblePaneView,
 
   // views::WidgetDelegate. The view is its own contents view.
   views::View* GetContentsView() override { return this; }
-  views::Widget* GetWidget() override { return View::GetWidget(); }
-  const views::Widget* GetWidget() const override { return View::GetWidget(); }
+  views::Widget* GetWidget() override { return views::View::GetWidget(); }
+  const views::Widget* GetWidget() const override {
+    return views::View::GetWidget();
+  }
 
   bool OnMousePressed(const ui::MouseEvent& event) override {
     if (event.IsOnlyLeftMouseButton()) {
@@ -183,16 +186,16 @@ class TopBarView : public views::AccessiblePaneView,
     return views::View::OnMousePressed(event);
   }
 
-  bool OnMouseReleased(const ui::MouseEvent& event) override {
+  void OnMouseReleased(const ui::MouseEvent& event) override {
     if (pressed_) {
       pressed_ = false;
       SchedulePaint();
       if (on_click_) {
         on_click_.Run();
       }
-      return true;
+      return;
     }
-    return views::View::OnMouseReleased(event);
+    views::View::OnMouseReleased(event);
   }
 
   void OnMouseCaptureLost() override {

@@ -11,14 +11,14 @@
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 
-namespace ash {
-
-class Shelf;
-
 namespace views {
 class View;
 class Widget;
 }  // namespace views
+
+namespace ash {
+
+class Shelf;
 
 // The KibaOS quick settings panel: a frameless translucent widget that sits
 // directly below the floating dynamic island, horizontally centred on the

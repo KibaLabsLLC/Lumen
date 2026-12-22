@@ -51,6 +51,7 @@
 #include "ui/wm/public/activation_client.h"
 #include "cc/paint/paint_flags.h"
 #include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 #include "third_party/skia/include/core/SkRect.h"
 
 namespace ash {
@@ -337,7 +338,7 @@ void PaintFirefox(gfx::Canvas* canvas, const gfx::Point& center) {
   PaintCircle(canvas, gfx::PointF(c.x() + 2, c.y() + 6), 9.0f,
               SkColorSetRGB(0x3A, 0x1E, 0x8A));
   // The bright flame crest.
-  SkPath flame;
+  SkPathBuilder flame;
   flame.moveTo(c.x() - 22, c.y() - 6);
   flame.quadTo(c.x() - 10, c.y() - 27, c.x() + 8, c.y() - 18);
   flame.quadTo(c.x() - 3, c.y() - 13, c.x() + 1, c.y() - 2);
@@ -345,7 +346,7 @@ void PaintFirefox(gfx::Canvas* canvas, const gfx::Point& center) {
   cc::PaintFlags flags;
   flags.setAntiAlias(true);
   flags.setColor(SkColorSetRGB(0xFF, 0xD1, 0x3D));
-  canvas->DrawPath(flame, flags);
+  canvas->DrawPath(flame.detach(), flags);
 }
 
 void PaintDiscord(gfx::Canvas* canvas, const gfx::Point& center) {
@@ -399,14 +400,14 @@ void PaintSpotify(gfx::Canvas* canvas, const gfx::Point& center) {
   constexpr float kWidths[] = {28.0f, 23.0f, 17.0f};
   constexpr float kHeights[] = {8.0f, 7.0f, 5.0f};
   for (int i = 0; i < 3; ++i) {
-    SkPath wave;
+    SkPathBuilder wave;
     const float y = center.y() + kOffsets[i];
     wave.moveTo(center.x() - kWidths[i] / 2, y + 4);
     wave.quadTo(center.x(), y - kHeights[i], center.x() + kWidths[i] / 2,
                 y + 1);
     cc::PaintFlags wave_flags = flags;
     wave_flags.setColor(wave_color);
-    canvas->DrawPath(wave, wave_flags);
+    canvas->DrawPath(wave.detach(), wave_flags);
   }
 }
 
@@ -441,7 +442,7 @@ void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
                    gfx::RectF(center.x() - 7, center.y() - 23, 14, 6), 3.0f,
                    body);
   // Can body, tapering slightly.
-  SkPath can;
+  SkPathBuilder can;
   can.moveTo(center.x() - 14, center.y() - 10);
   can.lineTo(center.x() + 14, center.y() - 10);
   can.lineTo(center.x() + 11, center.y() + 23);
@@ -450,7 +451,7 @@ void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
   cc::PaintFlags flags;
   flags.setAntiAlias(true);
   flags.setColor(body);
-  canvas->DrawPath(can, flags);
+  canvas->DrawPath(can.detach(), flags);
   // Two soft ribs.
   PaintLine(canvas, gfx::PointF(center.x() - 5, center.y() - 4),
             gfx::PointF(center.x() - 4, center.y() + 17),
