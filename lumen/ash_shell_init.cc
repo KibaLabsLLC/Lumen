@@ -19,6 +19,7 @@
 #include "ash/shell.h"
 #include "ash/shell_init_params.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
+#include "ash/system/kibaos/kiba_remote_windows.h"
 #include "ash/wm/desks/desks_util.h"
 #include "base/base_paths.h"
 #include "base/check.h"
@@ -673,6 +674,41 @@ bool AshShellInit::Init(ShellGlue* glue) {
     return true;
   }));
 
+  // In --lde-drm mode external client windows are compositor surfaces, not
+  // Aura windows. Give the dock their list and a way to focus or minimize
+  // them. The server posts the list on the UI thread, and dock clicks post
+  // commands back to the server thread.
+  if (owns_display_ && wayland_server_) {
+    ash::kibaos::SetKibaRemoteWindowCommand(base::BindRepeating(
+        [](AshShellInit* init, uint32_t surface_id, bool minimize) {
+          if (!init->wayland_server_) {
+            return;
+          }
+          if (minimize) {
+            init->wayland_server_->MinimizeWindow(surface_id);
+          } else {
+            init->wayland_server_->FocusWindow(surface_id);
+          }
+        },
+        base::Unretained(this)));
+    wayland_server_->SetWindowListCallback(base::BindRepeating(
+        [](const std::vector<LdeWaylandServer::WindowInfo>& windows) {
+          std::vector<ash::kibaos::KibaRemoteWindow> remote;
+          remote.reserve(windows.size());
+          for (const LdeWaylandServer::WindowInfo& window : windows) {
+            ash::kibaos::KibaRemoteWindow entry;
+            entry.id = window.surface_id;
+            entry.app_id = window.app_id;
+            entry.title = window.title;
+            entry.active = window.active;
+            entry.minimized = window.minimized;
+            entry.stack_order = window.stack_order;
+            remote.push_back(std::move(entry));
+          }
+          ash::kibaos::SetKibaRemoteWindows(std::move(remote));
+        }));
+  }
+
   // On Ozone Wayland, Ozone's Wayland screen owns the display list. Make sure
   // Ash's DisplayManager has the same displays before the desktop furniture is
   // placed on the root window.
@@ -912,6 +948,14 @@ void AshShellInit::Shutdown() {
   StopShutdownSignalHandling();
 
   if (ash::Shell::HasInstance()) {
+    // Drop the dock bridge before any shell window goes away: the window list
+    // callback holds the UI-side registry, and the command holds the server.
+    if (wayland_server_) {
+      wayland_server_->SetWindowListCallback({});
+    }
+    ash::kibaos::SetKibaRemoteWindowCommand({});
+    ash::kibaos::SetKibaRemoteWindows({});
+
     // The card is parented to the root window and the widgets to a shell
     // container, so they have to go before the shell destroys its windows.
     // When another compositor owns the display, the Wayland server goes before

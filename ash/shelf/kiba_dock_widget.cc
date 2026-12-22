@@ -173,6 +173,14 @@ std::optional<ash::kibaos::KibaApp> AppFromTitle(std::string_view raw_title) {
   return std::nullopt;
 }
 
+std::optional<ash::kibaos::KibaApp> AppForRemoteWindow(
+    const ash::kibaos::KibaRemoteWindow& window) {
+  if (std::optional<ash::kibaos::KibaApp> app = AppFromId(window.app_id)) {
+    return app;
+  }
+  return AppFromTitle(window.title);
+}
+
 std::optional<ash::kibaos::KibaApp> AppForWindow(aura::Window* window) {
   if (!window) {
     return std::nullopt;
@@ -642,6 +650,7 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
   if (Shell::HasInstance() && Shell::Get()->activation_client()) {
     Shell::Get()->activation_client()->AddObserver(this);
   }
+  kibaos::AddKibaRemoteWindowsObserver(this);
   ObserveDesktopWindows();
   RefreshAppStates();
 
@@ -651,6 +660,7 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
 }
 
 KibaDockWidget::~KibaDockWidget() {
+  kibaos::RemoveKibaRemoteWindowsObserver(this);
   if (Shell::HasInstance() && Shell::Get()->activation_client()) {
     Shell::Get()->activation_client()->RemoveObserver(this);
   }
@@ -760,6 +770,12 @@ void KibaDockWidget::OnWindowActivated(ActivationReason /*reason*/,
   RefreshAppStates();
 }
 
+void KibaDockWidget::OnRemoteWindowsChanged(
+    const std::vector<kibaos::KibaRemoteWindow>& windows) {
+  remote_windows_ = windows;
+  RefreshAppStates();
+}
+
 void KibaDockWidget::ObserveDesktopWindows() {
   if (!Shell::HasInstance()) {
     return;
@@ -800,7 +816,7 @@ void KibaDockWidget::ObserveDesktopWindows() {
 
 void KibaDockWidget::RefreshAppStates() {
   std::array<bool, kSlotCount> running{};
-  std::array<bool, kSlotCount> active{};
+  std::array<bool, kSlotCount> aura_active{};
   if (Shell::HasInstance() && Shell::Get()->mru_window_tracker()) {
     aura::Window* active_window = window_util::GetActiveWindow();
     const MruWindowTracker::WindowList windows =
@@ -820,10 +836,35 @@ void KibaDockWidget::RefreshAppStates() {
       }
       running[*slot] = true;
       if (window == active_window) {
-        active[*slot] = true;
+        aura_active[*slot] = true;
       }
     }
   }
+
+  std::array<bool, kSlotCount> remote_active{};
+  bool any_remote_active = false;
+  for (const kibaos::KibaRemoteWindow& window : remote_windows_) {
+    any_remote_active |= window.active;
+    const std::optional<kibaos::KibaApp> app = AppForRemoteWindow(window);
+    if (!app) {
+      continue;
+    }
+    const std::optional<int> slot = SlotForApp(*app);
+    if (!slot) {
+      continue;
+    }
+    // A minimized compositor window is still running.
+    running[*slot] = true;
+    if (window.active) {
+      remote_active[*slot] = true;
+    }
+  }
+
+  // In --lde-drm mode an external window can hold the compositor keyboard
+  // focus while Ash still remembers the last Aura window. The external active
+  // window is the real focused app then, so it replaces the Aura active dot.
+  const std::array<bool, kSlotCount> active =
+      any_remote_active ? remote_active : aura_active;
   if (dock_view_) {
     static_cast<KibaDockView*>(dock_view_.get())->SetAppState(running, active);
   }
@@ -878,12 +919,53 @@ bool KibaDockWidget::ActivateOrMinimizeExistingWindow(kibaos::KibaApp app) {
   return true;
 }
 
+bool KibaDockWidget::ActivateOrMinimizeExternalWindow(kibaos::KibaApp app) {
+  std::vector<const kibaos::KibaRemoteWindow*> matching;
+  for (const kibaos::KibaRemoteWindow& window : remote_windows_) {
+    const std::optional<kibaos::KibaApp> window_app =
+        AppForRemoteWindow(window);
+    if (window_app && *window_app == app) {
+      matching.push_back(&window);
+    }
+  }
+  if (matching.empty()) {
+    return false;
+  }
+
+  const auto active_it = std::ranges::find_if(
+      matching, [](const kibaos::KibaRemoteWindow* window) {
+        return window->active;
+      });
+  uint32_t target_id = 0;
+  bool minimize = false;
+  if (active_it != matching.end()) {
+    if (matching.size() == 1) {
+      target_id = (*active_it)->id;
+      minimize = true;
+    } else {
+      // Several windows of the active app: cycle to the next one, as the Aura
+      // path does.
+      const size_t index = static_cast<size_t>(active_it - matching.begin());
+      target_id = matching[(index + 1) % matching.size()]->id;
+    }
+  } else {
+    target_id = matching.front()->id;
+  }
+  // The app is already running, so a failed command must not start a second
+  // copy.
+  kibaos::RunKibaRemoteWindowCommand(target_id, minimize);
+  return true;
+}
+
 void KibaDockWidget::OnAppClicked(kibaos::KibaApp app) {
   if (app == kibaos::KibaApp::kTrash || app == kibaos::KibaApp::kSettings) {
     kibaos::OpenKibaApp(app);
     return;
   }
   if (ActivateOrMinimizeExistingWindow(app)) {
+    return;
+  }
+  if (ActivateOrMinimizeExternalWindow(app)) {
     return;
   }
   kibaos::OpenKibaApp(app);

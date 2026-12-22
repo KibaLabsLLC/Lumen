@@ -1797,6 +1797,8 @@ component("ash") {
     "system/keyboard_brightness_control_delegate.h",
     "system/kibaos/kiba_app_launcher.cc",
     "system/kibaos/kiba_app_launcher.h",
+    "system/kibaos/kiba_remote_windows.cc",
+    "system/kibaos/kiba_remote_windows.h",
     "system/locale/locale_detailed_view.cc",
     "system/locale/locale_detailed_view.h",
     "system/locale/locale_feature_pod_controller.cc",

@@ -96,6 +96,24 @@ class LdeWaylandServer {
   using FrameCallback = base::RepeatingCallback<void(const Frame&)>;
   using ClosedCallback = base::RepeatingCallback<void(uint32_t surface_id)>;
 
+  // One external application window tracked by the compositor in DRM mode.
+  // LDE's own Ash desktop and socket-mode Aura windows are not listed.
+  struct WindowInfo {
+    uint32_t surface_id = 0;
+    std::string app_id;
+    std::string title;
+    // True when this window holds the keyboard focus.
+    bool active = false;
+    // Minimized windows stay listed so the dock keeps their running dot and
+    // can restore them on a click.
+    bool minimized = false;
+    // Stacking order; higher values are on top. Lists are sorted topmost
+    // first.
+    uint64_t stack_order = 0;
+  };
+  using WindowListCallback =
+      base::RepeatingCallback<void(const std::vector<WindowInfo>&)>;
+
   // One display the server publishes and composes. |origin| and |size| are in
   // desktop pixels; outputs do not overlap in the left-to-right layout.
   struct OutputInfo {
@@ -156,6 +174,16 @@ class LdeWaylandServer {
 
   // What a client puts in WAYLAND_DISPLAY to reach this server.
   const std::string& socket_name() const { return socket_name_; }
+
+  // DRM-mode window tracking for the desktop dock. SetWindowListCallback
+  // installs a UI-thread callback that receives the external window list now
+  // and after every change. It may be called after Start(); an empty callback
+  // stops the updates. FocusWindow and MinimizeWindow act on a window from
+  // that list; they are safe to call from the UI thread. All three do nothing
+  // in socket-only mode.
+  void SetWindowListCallback(WindowListCallback callback);
+  void FocusWindow(uint32_t surface_id);
+  void MinimizeWindow(uint32_t surface_id);
 
  private:
   std::unique_ptr<Server> server_;

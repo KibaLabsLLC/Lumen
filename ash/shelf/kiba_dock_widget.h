@@ -6,10 +6,12 @@
 #define ASH_SHELF_KIBA_DOCK_WIDGET_H_
 
 #include <set>
+#include <vector>
 
 #include "ash/ash_export.h"
 #include "ash/public/cpp/session/session_observer.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
+#include "ash/system/kibaos/kiba_remote_windows.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/time/time.h"
@@ -33,13 +35,16 @@ namespace ash {
 // Trash. Each app slot shows a blue dot while that app has an open window;
 // the dot is larger when that app owns the active window. Clicking a slot
 // focuses or minimizes its existing window, and starts the app only when no
-// window exists. The launcher opens the app list and Trash opens the trash
-// folder in the Files app.
+// window exists. Open windows include Aura windows and, in --lde-drm mode,
+// the compositor's external client windows from KibaRemoteWindowsObserver.
+// The launcher opens the app list and Trash opens the trash folder in the Files
+// app.
 class ASH_EXPORT KibaDockWidget
     : public views::Widget,
       public SessionObserver,
       public aura::WindowObserver,
-      public ::wm::ActivationChangeObserver {
+      public ::wm::ActivationChangeObserver,
+      public kibaos::KibaRemoteWindowsObserver {
  public:
   explicit KibaDockWidget(aura::Window* container);
   KibaDockWidget(const KibaDockWidget&) = delete;
@@ -68,6 +73,10 @@ class ASH_EXPORT KibaDockWidget
                          aura::Window* gained_active,
                          aura::Window* lost_active) override;
 
+  // kibaos::KibaRemoteWindowsObserver:
+  void OnRemoteWindowsChanged(
+      const std::vector<kibaos::KibaRemoteWindow>& windows) override;
+
  private:
   void UpdateForSessionState();
   void PlaceDock();
@@ -79,9 +88,12 @@ class ASH_EXPORT KibaDockWidget
   void ObserveDesktopWindows();
   // Recomputes the per-slot running and active state from the open windows.
   void RefreshAppStates();
-  // Focuses, cycles, or minimizes a matching window. Returns false when no
-  // matching window exists, so the caller starts the app.
+  // Focuses, cycles, or minimizes a matching Aura window. Returns false when
+  // no matching window exists.
   bool ActivateOrMinimizeExistingWindow(kibaos::KibaApp app);
+  // Focuses, cycles, or minimizes a matching compositor window in --lde-drm
+  // mode. Returns false when no matching window exists.
+  bool ActivateOrMinimizeExternalWindow(kibaos::KibaApp app);
   // Handles a click on an app slot and Trash.
   void OnAppClicked(kibaos::KibaApp app);
 
@@ -92,6 +104,10 @@ class ASH_EXPORT KibaDockWidget
   // Containers whose child windows are tracked, and those child windows.
   std::set<raw_ptr<aura::Window>> observed_containers_;
   std::set<raw_ptr<aura::Window>> observed_windows_;
+
+  // External client windows pushed by the embedder's DRM compositor, topmost
+  // first. Empty in socket mode and when no remote windows are open.
+  std::vector<kibaos::KibaRemoteWindow> remote_windows_;
 
   // Last, so pending state refreshes are invalidated first on destruction.
   base::WeakPtrFactory<KibaDockWidget> weak_ptr_factory_{this};

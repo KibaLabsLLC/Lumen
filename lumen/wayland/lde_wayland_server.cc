@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/eventfd.h>
 #include <sys/mman.h>
 #include <unistd.h>
 
@@ -17,6 +18,7 @@
 #include <cmath>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <set>
 #include <string>
 #include <utility>
@@ -113,6 +115,12 @@ void DeliverFrame(
 void DeliverClose(base::RepeatingCallback<void(uint32_t)> on_closed,
                   uint32_t surface_id) {
   on_closed.Run(surface_id);
+}
+
+void DeliverWindowList(
+    LdeWaylandServer::WindowListCallback on_windows,
+    std::vector<LdeWaylandServer::WindowInfo> windows) {
+  on_windows.Run(windows);
 }
 
 }  // namespace
@@ -242,9 +250,27 @@ class LdeWaylandServer::Server {
   void PostFrame(LdeWaylandServer::Frame frame);
   void PostClosed(uint32_t surface_id);
 
+  void SetWindowListCallback(LdeWaylandServer::WindowListCallback callback);
+  void PostFocusWindow(uint32_t surface_id);
+  void PostMinimizeWindow(uint32_t surface_id);
+
  private:
   static int OnDrmEvent(int fd, uint32_t mask, void* data);
   static int OnInputEvent(int fd, uint32_t mask, void* data);
+  static int OnWindowCommandEvent(int fd, uint32_t mask, void* data);
+
+  // A UI-thread request the server loop runs on its own thread.
+  struct WindowCommand {
+    enum class Type { kFocus, kMinimize, kRefreshWindowList };
+    Type type = Type::kRefreshWindowList;
+    uint32_t surface_id = 0;
+  };
+  void PostWindowCommand(WindowCommand command);
+  void HandleWindowCommands();
+  void FocusWindowSurface(Surface* surface);
+  void MinimizeWindowSurface(Surface* surface);
+  std::vector<LdeWaylandServer::WindowInfo> BuildWindowList() const;
+  void NotifyWindowsChanged();
 
   void InitKeymap();
   void SendFrameCallbacks(Surface* surface);
@@ -341,6 +367,14 @@ class LdeWaylandServer::Server {
   LdeWaylandServer::FrameCallback on_frame_;
   LdeWaylandServer::ClosedCallback on_closed_;
   scoped_refptr<base::SequencedTaskRunner> ui_runner_;
+
+  // Dock requests from the UI thread and the window list callback. Guarded by
+  // window_mutex_; the eventfd wakes the server loop to run the commands.
+  std::mutex window_mutex_;
+  int window_command_fd_ = -1;
+  wl_event_source* window_command_source_ = nullptr;
+  std::vector<WindowCommand> pending_window_commands_;
+  LdeWaylandServer::WindowListCallback window_list_callback_;
 
   // Server-owned outputs, seat input and clipboard (OutputOptions::use_drm or
   // socket mode). drm_ is null in the socket-only role, where another
@@ -515,6 +549,9 @@ struct Surface {
   bool fullscreen = false;
   bool tiled_left = false;
   bool tiled_right = false;
+  // Minimized windows stay mapped for their client but are not composed,
+  // hit-tested, focused or cycled until they are restored.
+  bool minimized = false;
   // Frame callbacks wait for the page flip that presents this commit.
   // |frame_callbacks_presented| is set when a flip that contains them is
   // queued, so callbacks from a later commit are not answered early.
@@ -2234,6 +2271,22 @@ bool LdeWaylandServer::Server::Start(
   wl_event_loop* event_loop = wl_display_get_event_loop(display_);
 
   if (drm_) {
+    // Wakeup for dock clicks, which run on the UI thread and must reach the
+    // window state on the server thread.
+    window_command_fd_ = eventfd(0, EFD_CLOEXEC | EFD_NONBLOCK);
+    if (window_command_fd_ >= 0) {
+      window_command_source_ = wl_event_loop_add_fd(
+          event_loop, window_command_fd_, WL_EVENT_READABLE,
+          &Server::OnWindowCommandEvent, this);
+      if (!window_command_source_) {
+        close(window_command_fd_);
+        window_command_fd_ = -1;
+      }
+    }
+    if (window_command_fd_ < 0) {
+      LOG(WARNING) << "Could not create the window command wakeup; dock clicks "
+                      "cannot focus or minimize client windows.";
+    }
     drm_event_source_ = wl_event_loop_add_fd(
         event_loop, drm_->fd(), WL_EVENT_READABLE, &Server::OnDrmEvent, this);
     if (!drm_event_source_) {
@@ -2310,6 +2363,19 @@ void LdeWaylandServer::Server::Run(const std::atomic<bool>* running) {
 
 void LdeWaylandServer::Server::Shutdown() {
   shutting_down_ = true;
+  if (window_command_source_) {
+    wl_event_source_remove(window_command_source_);
+    window_command_source_ = nullptr;
+  }
+  {
+    std::lock_guard<std::mutex> lock(window_mutex_);
+    pending_window_commands_.clear();
+    window_list_callback_ = {};
+    if (window_command_fd_ >= 0) {
+      close(window_command_fd_);
+      window_command_fd_ = -1;
+    }
+  }
   for (wl_event_source* source : input_event_sources_) {
     wl_event_source_remove(source);
   }
@@ -2515,6 +2581,7 @@ void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
   if (drm_) {
     MarkOutputDirty();
   }
+  NotifyWindowsChanged();
   PostClosed(id);
 }
 
@@ -2630,6 +2697,7 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
           }
           UpdateSurfaceOutputs(surface);
           UpdatePointerFocus();
+          NotifyWindowsChanged();
         } else if (surface->xdg_popup != nullptr) {
           surface->mapped = true;
           surface->map_order = ++next_map_order_;
@@ -2650,7 +2718,7 @@ void LdeWaylandServer::Server::CommitSurface(Surface* surface) {
         // A mapped toplevel takes the size of its buffer unless the server
         // owns its rectangle (maximized, tiled, fullscreen or being resized).
         if (surface->xdg_toplevel != nullptr && !surface->is_background &&
-            !surface->view_configured) {
+            !surface->view_configured && !surface->minimized) {
           if (!(surface->maximized || surface->fullscreen ||
                 surface->tiled_left || surface->tiled_right)) {
             surface->view_size = logical;
@@ -2829,6 +2897,7 @@ void LdeWaylandServer::Server::UnmapSurface(Surface* surface) {
   surface->fullscreen = false;
   surface->tiled_left = false;
   surface->tiled_right = false;
+  surface->minimized = false;
   surface->has_saved_geometry = false;
   surface->fullscreen_output = -1;
   if (surface->is_background) {
@@ -2854,6 +2923,7 @@ void LdeWaylandServer::Server::UnmapSurface(Surface* surface) {
   if (drm_) {
     MarkOutputDirty();
   }
+  NotifyWindowsChanged();
 }
 
 // wl_subsurface.
@@ -3042,6 +3112,7 @@ void LdeWaylandServer::Server::SetToplevelTitle(Surface* surface,
     if (drm_) {
       MarkOutputDirty();
     }
+    NotifyWindowsChanged();
   }
 }
 
@@ -3053,6 +3124,7 @@ void LdeWaylandServer::Server::SetToplevelAppId(Surface* surface,
     if (drm_) {
       MarkOutputDirty();
     }
+    NotifyWindowsChanged();
   }
 }
 
@@ -3282,6 +3354,44 @@ void LdeWaylandServer::Server::RaiseWindow(Surface* surface) {
   if (drm_) {
     MarkOutputDirty();
   }
+  NotifyWindowsChanged();
+}
+
+void LdeWaylandServer::Server::FocusWindowSurface(Surface* surface) {
+  if (!surface || !surface->mapped || surface->is_background ||
+      surface->xdg_toplevel == nullptr || shutting_down_ || !display_) {
+    return;
+  }
+  surface->minimized = false;
+  RaiseWindow(surface);
+  SetKeyboardFocus(surface);
+  UpdatePointerFocus();
+  if (drm_) {
+    MarkOutputDirty();
+  }
+}
+
+void LdeWaylandServer::Server::MinimizeWindowSurface(Surface* surface) {
+  if (!surface || !surface->mapped || surface->is_background ||
+      surface->xdg_toplevel == nullptr || surface->minimized ||
+      shutting_down_) {
+    return;
+  }
+  surface->minimized = true;
+  if (grab_surface_id_ == surface->id) {
+    EndGrab(/*send_configure=*/false);
+  }
+  if (pointer_surface_ == surface) {
+    pointer_surface_ = nullptr;
+    UpdatePointerFocus();
+  }
+  if (keyboard_surface_ == surface) {
+    RefocusAfterDestroy();
+  }
+  if (drm_) {
+    MarkOutputDirty();
+  }
+  NotifyWindowsChanged();
 }
 
 void LdeWaylandServer::Server::BeginGrab(Surface* surface,
@@ -3380,6 +3490,123 @@ void LdeWaylandServer::Server::PostClosed(uint32_t surface_id) {
   }
   ui_runner_->PostTask(
       FROM_HERE, base::BindOnce(&DeliverClose, on_closed_, surface_id));
+}
+
+void LdeWaylandServer::Server::SetWindowListCallback(
+    LdeWaylandServer::WindowListCallback callback) {
+  const bool has_callback = !callback.is_null();
+  {
+    std::lock_guard<std::mutex> lock(window_mutex_);
+    window_list_callback_ = std::move(callback);
+  }
+  if (has_callback) {
+    PostWindowCommand(
+        WindowCommand{WindowCommand::Type::kRefreshWindowList, 0});
+  }
+}
+
+void LdeWaylandServer::Server::PostFocusWindow(uint32_t surface_id) {
+  PostWindowCommand(WindowCommand{WindowCommand::Type::kFocus, surface_id});
+}
+
+void LdeWaylandServer::Server::PostMinimizeWindow(uint32_t surface_id) {
+  PostWindowCommand(WindowCommand{WindowCommand::Type::kMinimize, surface_id});
+}
+
+void LdeWaylandServer::Server::PostWindowCommand(WindowCommand command) {
+  std::lock_guard<std::mutex> lock(window_mutex_);
+  if (window_command_fd_ < 0) {
+    return;
+  }
+  pending_window_commands_.push_back(command);
+  const uint64_t wake = 1;
+  if (write(window_command_fd_, &wake, sizeof(wake)) !=
+      static_cast<ssize_t>(sizeof(wake))) {
+    pending_window_commands_.pop_back();
+  }
+}
+
+// static
+int LdeWaylandServer::Server::OnWindowCommandEvent(int /*fd*/,
+                                                   uint32_t /*mask*/,
+                                                   void* data) {
+  auto* server = static_cast<Server*>(data);
+  if (server) {
+    server->HandleWindowCommands();
+  }
+  return 0;
+}
+
+void LdeWaylandServer::Server::HandleWindowCommands() {
+  std::vector<WindowCommand> commands;
+  {
+    std::lock_guard<std::mutex> lock(window_mutex_);
+    if (window_command_fd_ >= 0) {
+      uint64_t value = 0;
+      while (read(window_command_fd_, &value, sizeof(value)) > 0) {
+      }
+    }
+    commands.swap(pending_window_commands_);
+  }
+  for (const WindowCommand& command : commands) {
+    if (shutting_down_) {
+      return;
+    }
+    switch (command.type) {
+      case WindowCommand::Type::kFocus:
+        FocusWindowSurface(FindSurface(command.surface_id));
+        break;
+      case WindowCommand::Type::kMinimize:
+        MinimizeWindowSurface(FindSurface(command.surface_id));
+        break;
+      case WindowCommand::Type::kRefreshWindowList:
+        NotifyWindowsChanged();
+        break;
+    }
+  }
+}
+
+std::vector<LdeWaylandServer::WindowInfo>
+LdeWaylandServer::Server::BuildWindowList() const {
+  std::vector<LdeWaylandServer::WindowInfo> windows;
+  for (const auto& entry : surfaces_) {
+    Surface* surface = entry.second.get();
+    if (!surface || !surface->mapped || surface->is_background ||
+        surface->xdg_toplevel == nullptr) {
+      continue;
+    }
+    LdeWaylandServer::WindowInfo info;
+    info.surface_id = surface->id;
+    info.app_id = surface->app_id;
+    info.title = surface->title;
+    info.active = keyboard_surface_ == surface;
+    info.minimized = surface->minimized;
+    info.stack_order = surface->map_order;
+    windows.push_back(std::move(info));
+  }
+  std::sort(windows.begin(), windows.end(),
+            [](const LdeWaylandServer::WindowInfo& a,
+               const LdeWaylandServer::WindowInfo& b) {
+              return a.stack_order > b.stack_order;
+            });
+  return windows;
+}
+
+void LdeWaylandServer::Server::NotifyWindowsChanged() {
+  if (!drm_ || shutting_down_) {
+    return;
+  }
+  LdeWaylandServer::WindowListCallback callback;
+  {
+    std::lock_guard<std::mutex> lock(window_mutex_);
+    callback = window_list_callback_;
+  }
+  if (callback.is_null()) {
+    return;
+  }
+  ui_runner_->PostTask(
+      FROM_HERE, base::BindOnce(&DeliverWindowList, callback,
+                                BuildWindowList()));
 }
 
 // static
@@ -4100,6 +4327,9 @@ Surface* LdeWaylandServer::Server::SurfaceAt(double x, double y) const {
     if (surface->xdg_toplevel == nullptr && surface->xdg_popup == nullptr) {
       continue;
     }
+    if (surface->minimized) {
+      continue;
+    }
     // A server-side title bar is not client surface: the pointer over it does
     // not enter the client.
     const gfx::Rect rect = OutputRectOf(*surface);
@@ -4128,7 +4358,7 @@ Surface* LdeWaylandServer::Server::WindowAt(double x, double y) const {
   for (const auto& entry : surfaces_) {
     Surface* surface = entry.second.get();
     if (!surface->mapped || surface->subsurface != nullptr ||
-        surface->xdg_toplevel == nullptr) {
+        surface->xdg_toplevel == nullptr || surface->minimized) {
       continue;
     }
     const gfx::Rect rect = WindowRectOf(*surface);
@@ -4234,6 +4464,7 @@ void LdeWaylandServer::Server::SetKeyboardFocus(Surface* surface) {
   if (surface && surface->xdg_toplevel) {
     SendConfigure(surface);
   }
+  NotifyWindowsChanged();
 }
 
 Surface* LdeWaylandServer::Server::FocusedWindow() const {
@@ -4244,7 +4475,8 @@ Surface* LdeWaylandServer::Server::FocusedWindow() const {
   Surface* topmost = nullptr;
   for (const auto& entry : surfaces_) {
     Surface* surface = entry.second.get();
-    if (!surface->mapped || surface->is_background || !surface->xdg_toplevel) {
+    if (!surface->mapped || surface->is_background ||
+        !surface->xdg_toplevel || surface->minimized) {
       continue;
     }
     if (!topmost || surface->map_order > topmost->map_order) {
@@ -4262,7 +4494,7 @@ void LdeWaylandServer::Server::RefocusAfterDestroy() {
   for (const auto& entry : surfaces_) {
     Surface* surface = entry.second.get();
     if (!surface->mapped || surface->is_background ||
-        surface->xdg_toplevel == nullptr) {
+        surface->xdg_toplevel == nullptr || surface->minimized) {
       continue;
     }
     if (!next || surface->map_order > next->map_order) {
@@ -4274,9 +4506,32 @@ void LdeWaylandServer::Server::RefocusAfterDestroy() {
   }
   if (next) {
     SetKeyboardFocus(next);
-  } else if (keyboard_surface_ == nullptr && clipboard_) {
+  } else if (keyboard_surface_) {
+    // Nothing is left to focus (for example the only window was minimized and
+    // there is no desktop background): take the keyboard focus away so a
+    // minimized window does not stay active.
+    Surface* old_surface = keyboard_surface_;
+    keyboard_surface_ = nullptr;
+    if (display_ && old_surface->resource) {
+      const uint32_t serial = wl_display_next_serial(display_);
+      wl_client* old_client = old_surface->client;
+      for (wl_resource* keyboard : keyboards_) {
+        if (wl_resource_get_client(keyboard) == old_client) {
+          wl_keyboard_send_leave(keyboard, serial, old_surface->resource);
+          wl_keyboard_send_modifiers(keyboard, serial, 0, 0, 0, 0);
+        }
+      }
+    }
+    if (clipboard_) {
+      clipboard_->SetFocusClient(nullptr);
+    }
+    if (old_surface->xdg_toplevel) {
+      SendConfigure(old_surface);
+    }
+  } else if (clipboard_) {
     clipboard_->SetFocusClient(nullptr);
   }
+  NotifyWindowsChanged();
 }
 
 void LdeWaylandServer::Server::UpdateModifiers(uint32_t key, bool pressed) {
@@ -5036,7 +5291,7 @@ void LdeWaylandServer::Server::CycleFocus(bool reverse) {
   for (const auto& entry : surfaces_) {
     Surface* surface = entry.second.get();
     if (surface->mapped && !surface->is_background &&
-        surface->xdg_toplevel != nullptr) {
+        surface->xdg_toplevel != nullptr && !surface->minimized) {
       windows.push_back(surface);
     }
   }
@@ -5249,6 +5504,15 @@ void LdeWaylandServer::Server::ComposeOutput(size_t output_index) {
     if (surface->xdg_toplevel == nullptr && surface->xdg_popup == nullptr) {
       continue;
     }
+    if (surface->minimized) {
+      continue;
+    }
+    if (surface->xdg_popup && surface->xdg_popup->parent_id != 0) {
+      Surface* parent = FindSurface(surface->xdg_popup->parent_id);
+      if (parent && parent->minimized) {
+        continue;
+      }
+    }
     if (!surface->has_committed_frame || surface->committed_size.IsEmpty()) {
       continue;
     }
@@ -5413,6 +5677,24 @@ void LdeWaylandServer::Stop() {
   server_->Shutdown();
   server_.reset();
   socket_name_.clear();
+}
+
+void LdeWaylandServer::SetWindowListCallback(WindowListCallback callback) {
+  if (server_) {
+    server_->SetWindowListCallback(std::move(callback));
+  }
+}
+
+void LdeWaylandServer::FocusWindow(uint32_t surface_id) {
+  if (server_) {
+    server_->PostFocusWindow(surface_id);
+  }
+}
+
+void LdeWaylandServer::MinimizeWindow(uint32_t surface_id) {
+  if (server_) {
+    server_->PostMinimizeWindow(surface_id);
+  }
 }
 
 }  // namespace kibaos

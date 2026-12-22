@@ -3188,3 +3188,57 @@ LDE its own product and give a Wayland path to test on.
   attached to a non-first output (mapped to the first output), and dock
   tracking or control of external client surfaces in `--lde-drm` mode (not
   wired).
+
+- Dock tracking for DRM client windows:
+  - `lumen/wayland/lde_wayland_server.{h,cc}` adds a `minimized` state to
+    toplevel surfaces. Minimized windows stay mapped for their client but are
+    left out of composition, hit-testing, focus fallback, focused-window lookup
+    and Alt+Tab/Super+Tab cycling; stage commits do not resize them. Minimizing
+    the focused window moves keyboard focus to the next mapped window or the
+    desktop background, sends the deactivated configure, and clears focus when
+    nothing is left to focus. Unminimizing keeps the saved geometry. The server
+    builds a `WindowInfo` list of external toplevels (surface id, app id, title,
+    active, minimized, stacking order), posts it to the UI thread on map, unmap,
+    destroy, focus, raise, minimize and title/app-id changes, and accepts focus
+    and minimize commands for a surface id from the UI thread through a
+    non-blocking eventfd watched by the Wayland event loop. The list and command
+    plumbing exist only in DRM mode; socket-only mode is unchanged.
+  - `ash/system/kibaos/kiba_remote_windows.{h,cc}` is the Ash-side registry
+    between the embedder and the dock: a UI-thread observer list with the
+    current `KibaRemoteWindow` snapshot, plus a command callback the embedder
+    installs for focus/minimize. `ash/BUILD.gn` adds the two sources to the
+    `ash` component.
+  - `ash/shelf/kiba_dock_widget.{h,cc}` observes the remote list, counts
+    matching external windows as running and uses their active state for the
+    active dot. When an external window is active it replaces the Aura active
+    dot because Ash can still remember its own last active window while an
+    external client holds compositor keyboard focus. A dock click acts on
+    external windows after the Aura path: it focuses the topmost or next
+    window of a multi-window app, minimizes the only window of the active app,
+    restores and focuses a minimized window, and does not launch a second copy
+    when the app is already running. Dot geometry, colours, icons and the dock
+    frame are unchanged.
+  - `lumen/ash_shell_init.cc` registers the server window-list callback and the
+    dock focus/minimize command when `--lde-drm` is active, and clears both
+    before shell teardown so no posted command or callback reaches a destroyed
+    object. `README.md` documents the DRM dock tracking.
+
+  **Checked:** `git diff --check`; `tools/lumen/testonly_sweep.py //lumen:lde`
+  (no production-to-test-only edge in the closure); `g++ -std=c++20
+  -fsyntax-only` with `/tmp` stub headers for `lde_wayland_server.cc`,
+  `kiba_remote_windows.cc` and `kiba_dock_widget.cc`; read the edited sources
+  against the tree declarations (`LdeWaylandServer`, `Server::SetKeyboardFocus`,
+  `Server::RefocusAfterDestroy`, `Server::ComposeOutput`,
+  `KibaRemoteWindowsObserver`, `KibaDockWidget`, `AshShellInit::Init` and
+  `Shutdown`, `base::ObserverList`, `base::NoDestructor`,
+  `base::SequencedTaskRunner::PostTask`, `wl_event_loop_add_fd`, `eventfd`).
+  `ash_shell_init.cc` was checked by reading only. No fixed dot or paint
+  constants changed.
+
+  **Not checked:** no real `gn`/`ninja`/clang compile, link or runtime run in
+  this workspace. Not observed: external client windows connected over the
+  `--lde-drm` socket appearing in the dock with running/active dots, dock click
+  focus/cycle/minimize/restore on real Wayland clients, keyboard focus moving
+  off a minimized window and its configure state, a minimized window's frame
+  callbacks on DRM hardware, multiple windows of one app cycling in real
+  stacking order, and teardown with external windows open.
