@@ -45,6 +45,7 @@
 #include "chromeos/ash/components/dbus/hermes/hermes_profile_client.h"
 #include "chromeos/ash/components/dbus/session_manager/session_manager_client.h"
 #include "chromeos/ash/components/dbus/shill/shill_clients.h"
+#include "chromeos/ash/components/login/login_state/login_state.h"
 #include "chromeos/ash/components/network/network_handler.h"
 #include "chromeos/ash/services/bluetooth_config/in_process_instance.h"
 #include "chromeos/dbus/power/power_manager_client.h"
@@ -646,6 +647,10 @@ bool AshShellInit::InitPlatform() {
   ash::bluetooth_config::SetPrefs(/*logged_in_profile_prefs=*/nullptr,
                                   local_state_.get());
 
+  if (!ash::LoginState::IsInitialized()) {
+    ash::LoginState::Initialize();
+  }
+
   LOG(INFO) << "Platform clients ready.";
   return true;
 }
@@ -1075,6 +1080,10 @@ void AshShellInit::Shutdown() {
   if (input_method_initialised_) {
     ui::ShutdownInputMethod();
     input_method_initialised_ = false;
+  }
+
+  if (ash::LoginState::IsInitialized()) {
+    ash::LoginState::Shutdown();
   }
 
   glue_ = nullptr;
