@@ -40,6 +40,9 @@
 #include "chromeos/ash/components/audio/audio_devices_pref_handler_impl.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "chromeos/ash/components/dbus/audio/cras_audio_client.h"
+#include "chromeos/ash/components/dbus/hermes/hermes_euicc_client.h"
+#include "chromeos/ash/components/dbus/hermes/hermes_manager_client.h"
+#include "chromeos/ash/components/dbus/hermes/hermes_profile_client.h"
 #include "chromeos/ash/components/dbus/session_manager/session_manager_client.h"
 #include "chromeos/ash/components/dbus/shill/shill_clients.h"
 #include "chromeos/ash/components/network/network_handler.h"
@@ -597,6 +600,16 @@ bool AshShellInit::InitPlatform() {
     ash::SessionManagerClient::InitializeFake();
   }
 
+  if (dbus_bus_) {
+    ash::HermesProfileClient::Initialize(dbus_bus_.get());
+    ash::HermesEuiccClient::Initialize(dbus_bus_.get());
+    ash::HermesManagerClient::Initialize(dbus_bus_.get());
+  } else {
+    ash::HermesProfileClient::InitializeFake();
+    ash::HermesEuiccClient::InitializeFake();
+    ash::HermesManagerClient::InitializeFake();
+  }
+
   // The network stack: Ash calls NetworkHandler::Get() as soon as a network
   // view exists, and NetworkHandler is built on the shill clients. The real
   // clients only make sense when shill itself answers on the bus, so a plain
@@ -1016,6 +1029,9 @@ void AshShellInit::Shutdown() {
     // NetworkHandler observes the shill clients, so it goes before them.
     ash::NetworkHandler::Shutdown();
     ash::shill_clients::Shutdown();
+    ash::HermesManagerClient::Shutdown();
+    ash::HermesEuiccClient::Shutdown();
+    ash::HermesProfileClient::Shutdown();
     // The handler observes the audio client, so it goes first.
     ash::CrasAudioHandler::Shutdown();
     ash::CrasAudioClient::Shutdown();
