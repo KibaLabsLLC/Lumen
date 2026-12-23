@@ -40,11 +40,18 @@
 #include "chromeos/ash/components/audio/audio_devices_pref_handler_impl.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "chromeos/ash/components/dbus/audio/cras_audio_client.h"
+#include "chromeos/ash/components/dbus/dlcservice/dlcservice_client.h"
 #include "chromeos/ash/components/dbus/hermes/hermes_euicc_client.h"
 #include "chromeos/ash/components/dbus/hermes/hermes_manager_client.h"
 #include "chromeos/ash/components/dbus/hermes/hermes_profile_client.h"
+#include "chromeos/ash/components/dbus/human_presence/human_presence_dbus_client.h"
 #include "chromeos/ash/components/dbus/session_manager/session_manager_client.h"
 #include "chromeos/ash/components/dbus/shill/shill_clients.h"
+#include "chromeos/ash/components/dbus/system_clock/system_clock_client.h"
+#include "chromeos/ash/components/dbus/typecd/typecd_client.h"
+#include "chromeos/ash/components/dbus/update_engine/update_engine_client.h"
+#include "chromeos/ash/components/dbus/userdataauth/userdataauth_client.h"
+#include "chromeos/ash/components/login/login_state/login_state.h"
 #include "chromeos/ash/components/network/network_handler.h"
 #include "chromeos/ash/services/bluetooth_config/in_process_instance.h"
 #include "chromeos/dbus/power/power_manager_client.h"
@@ -88,6 +95,7 @@
 #include "ui/gfx/geometry/size.h"
 #include "ui/gl/gpu_preference.h"
 #include "ui/gl/init/gl_factory.h"
+#include "ui/message_center/message_center.h"
 #include "ui/ozone/public/ozone_platform.h"
 
 namespace kibaos {
@@ -610,6 +618,22 @@ bool AshShellInit::InitPlatform() {
     ash::HermesManagerClient::InitializeFake();
   }
 
+  if (dbus_bus_) {
+    ash::TypecdClient::Initialize(dbus_bus_.get());
+    ash::SystemClockClient::Initialize(dbus_bus_.get());
+    ash::HumanPresenceDBusClient::Initialize(dbus_bus_.get());
+    ash::DlcserviceClient::Initialize(dbus_bus_.get());
+    ash::UpdateEngineClient::Initialize(dbus_bus_.get());
+    ash::UserDataAuthClient::Initialize(dbus_bus_.get());
+  } else {
+    ash::TypecdClient::InitializeFake();
+    ash::SystemClockClient::InitializeFake();
+    ash::HumanPresenceDBusClient::InitializeFake();
+    ash::DlcserviceClient::InitializeFake();
+    ash::UpdateEngineClient::InitializeFake();
+    ash::UserDataAuthClient::InitializeFake();
+  }
+
   // The network stack: Ash calls NetworkHandler::Get() as soon as a network
   // view exists, and NetworkHandler is built on the shill clients. The real
   // clients only make sense when shill itself answers on the bus, so a plain
@@ -645,6 +669,13 @@ bool AshShellInit::InitPlatform() {
   }
   ash::bluetooth_config::SetPrefs(/*logged_in_profile_prefs=*/nullptr,
                                   local_state_.get());
+
+  if (!message_center::MessageCenter::Get()) {
+    message_center::MessageCenter::Initialize();
+  }
+  if (!ash::LoginState::IsInitialized()) {
+    ash::LoginState::Initialize();
+  }
 
   LOG(INFO) << "Platform clients ready.";
   return true;
@@ -1032,6 +1063,12 @@ void AshShellInit::Shutdown() {
     ash::HermesManagerClient::Shutdown();
     ash::HermesEuiccClient::Shutdown();
     ash::HermesProfileClient::Shutdown();
+    ash::TypecdClient::Shutdown();
+    ash::SystemClockClient::Shutdown();
+    ash::HumanPresenceDBusClient::Shutdown();
+    ash::DlcserviceClient::Shutdown();
+    ash::UpdateEngineClient::Shutdown();
+    ash::UserDataAuthClient::Shutdown();
     // The handler observes the audio client, so it goes first.
     ash::CrasAudioHandler::Shutdown();
     ash::CrasAudioClient::Shutdown();
@@ -1075,6 +1112,13 @@ void AshShellInit::Shutdown() {
   if (input_method_initialised_) {
     ui::ShutdownInputMethod();
     input_method_initialised_ = false;
+  }
+
+  if (ash::LoginState::IsInitialized()) {
+    ash::LoginState::Shutdown();
+  }
+  if (message_center::MessageCenter::Get()) {
+    message_center::MessageCenter::Shutdown();
   }
 
   glue_ = nullptr;
