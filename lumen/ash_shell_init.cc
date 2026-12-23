@@ -95,7 +95,6 @@
 #include "ui/gfx/geometry/size.h"
 #include "ui/gl/gpu_preference.h"
 #include "ui/gl/init/gl_factory.h"
-#include "ui/message_center/message_center.h"
 #include "ui/ozone/public/ozone_platform.h"
 
 namespace kibaos {
@@ -670,9 +669,6 @@ bool AshShellInit::InitPlatform() {
   ash::bluetooth_config::SetPrefs(/*logged_in_profile_prefs=*/nullptr,
                                   local_state_.get());
 
-  if (!message_center::MessageCenter::Get()) {
-    message_center::MessageCenter::Initialize();
-  }
   if (!ash::LoginState::IsInitialized()) {
     ash::LoginState::Initialize();
   }
@@ -1116,9 +1112,6 @@ void AshShellInit::Shutdown() {
 
   if (ash::LoginState::IsInitialized()) {
     ash::LoginState::Shutdown();
-  }
-  if (message_center::MessageCenter::Get()) {
-    message_center::MessageCenter::Shutdown();
   }
 
   glue_ = nullptr;
