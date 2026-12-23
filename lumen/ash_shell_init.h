@@ -33,7 +33,9 @@ class ScreenOzone;
 }
 
 namespace base {
+class FileDescriptorWatcher;
 class RunLoop;
+class Thread;
 }
 
 namespace keyboard {
@@ -129,6 +131,8 @@ class AshShellInit {
   // The system D-Bus connection the platform clients use. Null when no bus
   // answered, in which case the clients run as fakes.
   scoped_refptr<dbus::Bus> dbus_bus_;
+  std::unique_ptr<base::Thread> main_fd_watcher_io_thread_;
+  std::unique_ptr<base::FileDescriptorWatcher> main_fd_watcher_;
   std::unique_ptr<PrefService> local_state_;
   std::unique_ptr<aura::ScreenOzone> screen_;
   std::unique_ptr<LumenViewsDelegate> views_delegate_;

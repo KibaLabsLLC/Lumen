@@ -24,15 +24,18 @@
 #include "base/base_paths.h"
 #include "base/check.h"
 #include "base/command_line.h"
+#include "base/files/file_descriptor_watcher_posix.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/functional/bind.h"
 #include "base/logging.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
+#include "base/message_loop/message_pump_type.h"
 #include "base/observer_list.h"
 #include "base/path_service.h"
 #include "base/run_loop.h"
+#include "base/threading/thread.h"
 #include "base/time/time.h"
 #include "chromeos/ash/components/audio/audio_devices_pref_handler_impl.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
@@ -445,6 +448,16 @@ AshShellInit::~AshShellInit() {
 bool AshShellInit::InitPlatform() {
   auto* command_line = base::CommandLine::ForCurrentProcess();
   UseBundledWallpaperIfUnset();
+
+  main_fd_watcher_io_thread_ = std::make_unique<base::Thread>("LdeFdWatch");
+  if (!main_fd_watcher_io_thread_->StartWithOptions(
+          base::Thread::Options(base::MessagePumpType::IO, 0))) {
+    LOG(ERROR) << "Failed to start the LDE fd-watch IO thread.";
+    main_fd_watcher_io_thread_.reset();
+    return false;
+  }
+  main_fd_watcher_ = std::make_unique<base::FileDescriptorWatcher>(
+      main_fd_watcher_io_thread_->task_runner());
 
   // With --lde-drm LDE owns the machine: start the DRM/KMS output and seat
   // input before Ozone, then let Ozone's Wayland platform connect to LDE's own
@@ -935,7 +948,8 @@ void AshShellInit::Shutdown() {
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
       run_loop_ || signal_handling_installed_ || glue_ != nullptr ||
       owns_display_ || platform_clients_available_ ||
-      bluetooth_backend_ != BluetoothBackend::kNone;
+      bluetooth_backend_ != BluetoothBackend::kNone ||
+      main_fd_watcher_ || main_fd_watcher_io_thread_;
   if (!has_state) {
     return;
   }
@@ -1030,6 +1044,9 @@ void AshShellInit::Shutdown() {
     dbus_bus_->ShutdownAndBlock();
     dbus_bus_.reset();
   }
+
+  main_fd_watcher_.reset();
+  main_fd_watcher_io_thread_.reset();
 
   // Order matters: the screen, ViewsDelegate, prefs and the compositor must
   // outlive the shell and the widgets it owns.
