@@ -24,6 +24,7 @@
 #include "base/path_service.h"
 #include "base/power_monitor/power_monitor.h"
 #include "base/power_monitor/power_monitor_device_source.h"
+#include "base/system/system_monitor.h"
 #include "base/task/single_thread_task_executor.h"
 #include "base/task/thread_pool/thread_pool_instance.h"
 #include "lumen/ash_shell_init.h"
@@ -196,6 +197,7 @@ int main(int argc, char** argv) {
   }
 
   // Create Ash and hand the shell delegate over.
+  base::SystemMonitor system_monitor;
   kibaos::AshShellInit ash_shell_init;
   if (!ash_shell_init.Init(&glue)) {
     LOG(ERROR) << "KibaOS AshShellInit::Init() failed – aborting.";
