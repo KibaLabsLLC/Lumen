@@ -402,17 +402,18 @@ CaptureModeCameraController::CaptureModeCameraController(
     CaptureModeDelegate* delegate)
     : delegate_(delegate) {
   DCHECK(delegate_);
-  DCHECK(base::SystemMonitor::Get())
-      << "No instance of SystemMonitor exists. If this is a unit test, please "
-         "create one.";
 
-  base::SystemMonitor::Get()->AddDevicesChangedObserver(this);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->AddDevicesChangedObserver(this);
+  }
   ReconnectToVideoSourceProvider();
   Shell::Get()->system_tray_notifier()->AddSystemTrayObserver(this);
 }
 
 CaptureModeCameraController::~CaptureModeCameraController() {
-  base::SystemMonitor::Get()->RemoveDevicesChangedObserver(this);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->RemoveDevicesChangedObserver(this);
+  }
   Shell::Get()->system_tray_notifier()->RemoveSystemTrayObserver(this);
 }
 

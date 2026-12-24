@@ -459,6 +459,10 @@ bool AshShellInit::InitPlatform() {
   auto* command_line = base::CommandLine::ForCurrentProcess();
   UseBundledWallpaperIfUnset();
 
+  if (!ash::LoginState::IsInitialized()) {
+    ash::LoginState::Initialize();
+  }
+
   main_fd_watcher_io_thread_ = std::make_unique<base::Thread>("LdeFdWatch");
   if (!main_fd_watcher_io_thread_->StartWithOptions(
           base::Thread::Options(base::MessagePumpType::IO, 0))) {
@@ -668,10 +672,6 @@ bool AshShellInit::InitPlatform() {
   }
   ash::bluetooth_config::SetPrefs(/*logged_in_profile_prefs=*/nullptr,
                                   local_state_.get());
-
-  if (!ash::LoginState::IsInitialized()) {
-    ash::LoginState::Initialize();
-  }
 
   LOG(INFO) << "Platform clients ready.";
   return true;
@@ -989,7 +989,8 @@ void AshShellInit::Shutdown() {
       run_loop_ || signal_handling_installed_ || glue_ != nullptr ||
       owns_display_ || platform_clients_available_ ||
       bluetooth_backend_ != BluetoothBackend::kNone ||
-      main_fd_watcher_ || main_fd_watcher_io_thread_;
+      ash::LoginState::IsInitialized() || main_fd_watcher_ ||
+      main_fd_watcher_io_thread_;
   if (!has_state) {
     return;
   }

@@ -68,8 +68,10 @@ void FakeAudioSystemInfo::GetInputDeviceDescriptions(
 }
 
 void FakeAudioSystemInfo::NotifyDevicesChanged() {
-  base::SystemMonitor::Get()->ProcessDevicesChanged(
-      base::SystemMonitor::DeviceType::DEVTYPE_AUDIO);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->ProcessDevicesChanged(
+        base::SystemMonitor::DeviceType::DEVTYPE_AUDIO);
+  }
 }
 
 // static

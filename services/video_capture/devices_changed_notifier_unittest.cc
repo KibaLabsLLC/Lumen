@@ -38,23 +38,26 @@ class DevicesChangedNotifierTest : public testing::Test {
 };
 
 TEST_F(DevicesChangedNotifierTest, RegisterObserver) {
+  auto* monitor = base::SystemMonitor::Get();
+  ASSERT(monitor);
+
   mojo::PendingRemote<mojom::DevicesChangedObserver> observer_remote;
   FakeDevicesChangedObserver devices_changed_observer(
       observer_remote.InitWithNewPipeAndPassReceiver());
   devices_changed_notifier_.RegisterObserver(std::move(observer_remote));
   base::RunLoop().RunUntilIdle();
 
-  base::SystemMonitor::Get()->ProcessDevicesChanged(
+  monitor->ProcessDevicesChanged(
       base::SystemMonitor::DeviceType::DEVTYPE_VIDEO_CAPTURE);
   base::RunLoop().RunUntilIdle();
   EXPECT_EQ(1u, devices_changed_observer.devices_changed_call_count());
 
-  base::SystemMonitor::Get()->ProcessDevicesChanged(
+  monitor->ProcessDevicesChanged(
       base::SystemMonitor::DeviceType::DEVTYPE_AUDIO);
   base::RunLoop().RunUntilIdle();
   EXPECT_EQ(1u, devices_changed_observer.devices_changed_call_count());
 
-  base::SystemMonitor::Get()->ProcessDevicesChanged(
+  monitor->ProcessDevicesChanged(
       base::SystemMonitor::DeviceType::DEVTYPE_VIDEO_CAPTURE);
   base::RunLoop().RunUntilIdle();
   EXPECT_EQ(2u, devices_changed_observer.devices_changed_call_count());

@@ -353,8 +353,9 @@ void DeviceMonitorMac::StartMonitoring() {
 
 void DeviceMonitorMac::NotifyDeviceChanged() {
   DCHECK(thread_checker_.CalledOnValidThread());
-  base::SystemMonitor::Get()->ProcessDevicesChanged(
-      base::SystemMonitor::DEVTYPE_VIDEO_CAPTURE);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->ProcessDevicesChanged(base::SystemMonitor::DEVTYPE_VIDEO_CAPTURE);
+  }
 }
 
 }  // namespace media

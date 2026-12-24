@@ -24,6 +24,7 @@
 #include "base/path_service.h"
 #include "base/power_monitor/power_monitor.h"
 #include "base/power_monitor/power_monitor_device_source.h"
+#include "base/system/system_monitor.h"
 #include "base/task/single_thread_task_executor.h"
 #include "base/task/thread_pool/thread_pool_instance.h"
 #include "lumen/ash_shell_init.h"
@@ -178,6 +179,11 @@ int main(int argc, char** argv) {
   // can configure the ipcz node.
   mojo::core::InitFeatures();
   mojo::core::Init();
+
+  std::unique_ptr<base::SystemMonitor> system_monitor;
+  if (!base::SystemMonitor::Get()) {
+    system_monitor = std::make_unique<base::SystemMonitor>();
+  }
 
   // Ash's power, display and session code observes base::PowerMonitor.
   base::PowerMonitor::GetInstance()->Initialize(

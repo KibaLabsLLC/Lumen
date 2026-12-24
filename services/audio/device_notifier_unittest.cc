@@ -66,6 +66,9 @@ class DeviceNotifierTest : public ::testing::Test {
 };
 
 TEST_F(DeviceNotifierTest, DeviceNotifierNotifies) {
+  auto* monitor = base::SystemMonitor::Get();
+  ASSERT(monitor);
+
   CreateDeviceNotifier();
 
   mojo::PendingRemote<mojom::DeviceListener> remote_device_listener;
@@ -75,20 +78,20 @@ TEST_F(DeviceNotifierTest, DeviceNotifierNotifies) {
   // Simulate audio-device event, but no callback should be invoked before the
   // listener is registered.
   EXPECT_CALL(listener, DevicesChanged()).Times(0);
-  base::SystemMonitor::Get()->ProcessDevicesChanged(
+  monitor->ProcessDevicesChanged(
       base::SystemMonitor::DEVTYPE_AUDIO);
   task_environment_.RunUntilIdle();
 
   // Register the listener and simulate an audio-device event.
   remote_device_notifier_->RegisterListener(std::move(remote_device_listener));
   EXPECT_CALL(listener, DevicesChanged());
-  base::SystemMonitor::Get()->ProcessDevicesChanged(
+  monitor->ProcessDevicesChanged(
       base::SystemMonitor::DEVTYPE_AUDIO);
   task_environment_.RunUntilIdle();
 
   // Simulate a video-device event, which should be ignored.
   EXPECT_CALL(listener, DevicesChanged()).Times(0);
-  base::SystemMonitor::Get()->ProcessDevicesChanged(
+  monitor->ProcessDevicesChanged(
       base::SystemMonitor::DEVTYPE_VIDEO_CAPTURE);
   task_environment_.RunUntilIdle();
 

@@ -767,7 +767,9 @@ MidiManagerWin::~MidiManagerWin() {
 
   // Unregisters on the I/O thread. OnDevicesChanged() won't be called any more.
   CHECK(thread_runner_->BelongsToCurrentThread());
-  base::SystemMonitor::Get()->RemoveDevicesChangedObserver(this);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->RemoveDevicesChangedObserver(this);
+  }
 
   // Posts tasks that finalize each device port without MidiManager instance
   // on TaskRunner. If another MidiManager instance is created, its
@@ -801,7 +803,9 @@ void MidiManagerWin::StartInitialization() {
   }
   // Registers on the I/O thread to be notified on the I/O thread.
   CHECK(thread_runner_->BelongsToCurrentThread());
-  base::SystemMonitor::Get()->AddDevicesChangedObserver(this);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->AddDevicesChangedObserver(this);
+  }
 
   // Starts asynchronous initialization on TaskRunner.
   PostTask(base::BindOnce(&MidiManagerWin::InitializeOnTaskRunner,

@@ -44,8 +44,9 @@ Service::Service(std::unique_ptr<AudioManagerAccessor> audio_manager_accessor,
   DCHECK(audio_manager_accessor_);
 
   if (enable_remote_client_support_) {
-    CHECK(!base::SystemMonitor::Get());
-    system_monitor_ = std::make_unique<base::SystemMonitor>();
+    if (!base::SystemMonitor::Get()) {
+      system_monitor_ = std::make_unique<base::SystemMonitor>();
+    }
     log_factory_manager_ = std::make_unique<LogFactoryManager>();
     audio_manager_accessor_->SetAudioLogFactory(
         log_factory_manager_->GetLogFactory());
