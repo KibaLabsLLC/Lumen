@@ -13,12 +13,16 @@ namespace video_capture {
 
 DevicesChangedNotifier::DevicesChangedNotifier()
     : task_runner_(base::SequencedTaskRunner::GetCurrentDefault()) {
-  base::SystemMonitor::Get()->AddDevicesChangedObserver(this);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->AddDevicesChangedObserver(this);
+  }
 }
 
 DevicesChangedNotifier::~DevicesChangedNotifier() {
   DCHECK(task_runner_->RunsTasksInCurrentSequence());
-  base::SystemMonitor::Get()->RemoveDevicesChangedObserver(this);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->RemoveDevicesChangedObserver(this);
+  }
 }
 
 void DevicesChangedNotifier::RegisterObserver(

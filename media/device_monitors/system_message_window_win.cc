@@ -146,7 +146,9 @@ LRESULT SystemMessageWindowWin::OnDeviceChange(UINT event_type, LPARAM data) {
       return TRUE;
   }
 
-  monitor->ProcessDevicesChanged(device_type);
+  if (monitor) {
+    monitor->ProcessDevicesChanged(device_type);
+  }
 
   return TRUE;
 }

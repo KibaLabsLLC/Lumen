@@ -111,7 +111,9 @@ void DeviceMonitorLinux::BlockingTaskRunnerHelper::OnDevicesChanged(
 
   // base::SystemMonitor takes care of notifying each observer in their own task
   // runner via base::ObserverListThreadSafe.
-  base::SystemMonitor::Get()->ProcessDevicesChanged(type);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->ProcessDevicesChanged(type);
+  }
 }
 
 DeviceMonitorLinux::DeviceMonitorLinux()

@@ -14,12 +14,16 @@ namespace audio {
 
 DeviceNotifier::DeviceNotifier()
     : task_runner_(base::SequencedTaskRunner::GetCurrentDefault()) {
-  base::SystemMonitor::Get()->AddDevicesChangedObserver(this);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->AddDevicesChangedObserver(this);
+  }
 }
 
 DeviceNotifier::~DeviceNotifier() {
   DCHECK(task_runner_->RunsTasksInCurrentSequence());
-  base::SystemMonitor::Get()->RemoveDevicesChangedObserver(this);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->RemoveDevicesChangedObserver(this);
+  }
 }
 
 void DeviceNotifier::Bind(

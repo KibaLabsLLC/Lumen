@@ -180,6 +180,11 @@ int main(int argc, char** argv) {
   mojo::core::InitFeatures();
   mojo::core::Init();
 
+  std::unique_ptr<base::SystemMonitor> system_monitor;
+  if (!base::SystemMonitor::Get()) {
+    system_monitor = std::make_unique<base::SystemMonitor>();
+  }
+
   // Ash's power, display and session code observes base::PowerMonitor.
   base::PowerMonitor::GetInstance()->Initialize(
       std::make_unique<base::PowerMonitorDeviceSource>());
@@ -197,7 +202,6 @@ int main(int argc, char** argv) {
   }
 
   // Create Ash and hand the shell delegate over.
-  base::SystemMonitor system_monitor;
   kibaos::AshShellInit ash_shell_init;
   if (!ash_shell_init.Init(&glue)) {
     LOG(ERROR) << "KibaOS AshShellInit::Init() failed – aborting.";
