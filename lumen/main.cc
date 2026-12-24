@@ -8,12 +8,16 @@
 
 #include <cstdio>
 #include <memory>
+#include <string>
 
+#include "ash/constants/ash_paths.h"
+#include "ash/constants/chrome_switches.h"
 #include "base/at_exit.h"
 #include "base/base_paths.h"
 #include "base/containers/span.h"
 #include "base/base_switches.h"
 #include "base/command_line.h"
+#include "base/environment.h"
 #include "base/feature_list.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
@@ -27,6 +31,7 @@
 #include "base/system/system_monitor.h"
 #include "base/task/single_thread_task_executor.h"
 #include "base/task/thread_pool/thread_pool_instance.h"
+#include "chromeos/dbus/constants/dbus_paths.h"
 #include "lumen/ash_shell_init.h"
 #include "lumen/icu_data.h"
 #include "lumen/kibaos_environment.h"
@@ -37,6 +42,38 @@
 #include "ui/base/ui_base_paths.h"
 
 namespace {
+
+bool InitializeUserDataDir() {
+  base::FilePath user_data_dir =
+      base::CommandLine::ForCurrentProcess()->GetSwitchValuePath(
+          ash::chrome_switches::kUserDataDir);
+  auto environment = base::Environment::Create();
+  if (user_data_dir.empty()) {
+    const std::string env_user_data_dir =
+        environment->GetVar("CHROME_USER_DATA_DIR").value_or(std::string());
+    if (!env_user_data_dir.empty()) {
+      user_data_dir = base::FilePath::FromUTF8Unsafe(env_user_data_dir);
+    } else {
+      const std::string data_home =
+          environment->GetVar("XDG_DATA_HOME").value_or(std::string());
+      if (!data_home.empty()) {
+        user_data_dir = base::FilePath::FromUTF8Unsafe(data_home)
+                            .Append("kibaos/chromiumos-ash");
+      } else {
+        base::FilePath home;
+        if (!base::PathService::Get(base::DIR_HOME, &home)) {
+          return false;
+        }
+        user_data_dir = home.Append(".local/share/kibaos/chromiumos-ash");
+      }
+    }
+  }
+  if (user_data_dir.empty()) {
+    return false;
+  }
+  return base::PathService::OverrideAndCreateIfNeeded(
+      ash::DIR_USER_DATA, user_data_dir, false, true);
+}
 
 // Ash resolves its paks and, when the binary has no ICU data of its own, the
 // ICU data file through base::DIR_ASSETS. Chrome's browser process used to
@@ -161,6 +198,13 @@ int main(int argc, char** argv) {
                   "lde_icu_data_file) or put icudtl.dat next to the binary.";
     return 1;
   }
+
+  if (!InitializeUserDataDir()) {
+    LOG(ERROR) << "Failed to initialize the LDE user data directory.";
+    return 1;
+  }
+  ash::RegisterPathProvider();
+  chromeos::dbus_paths::RegisterPathProvider();
 
   // ui::DIR_LOCALES (base::DIR_ASSETS/locales) is a ui path key, not a base
   // one, so its provider has to be registered before the bundle looks it up.
