@@ -76,8 +76,10 @@ void FakeVideoSourceProvider::GetVideoSource(
 void FakeVideoSourceProvider::Close(CloseCallback callback) {}
 
 void FakeVideoSourceProvider::NotifyDevicesChanged() {
-  base::SystemMonitor::Get()->ProcessDevicesChanged(
-      base::SystemMonitor::DeviceType::DEVTYPE_VIDEO_CAPTURE);
+  if (auto* monitor = base::SystemMonitor::Get()) {
+    monitor->ProcessDevicesChanged(
+        base::SystemMonitor::DeviceType::DEVTYPE_VIDEO_CAPTURE);
+  }
 }
 
 }  // namespace media_effects
