@@ -29,6 +29,7 @@ class Bus;
 }
 
 namespace aura {
+class Env;
 class ScreenOzone;
 }
 
@@ -134,6 +135,7 @@ class AshShellInit {
   std::unique_ptr<base::Thread> main_fd_watcher_io_thread_;
   std::unique_ptr<base::FileDescriptorWatcher> main_fd_watcher_;
   std::unique_ptr<PrefService> local_state_;
+  std::unique_ptr<aura::Env> env_;
   std::unique_ptr<aura::ScreenOzone> screen_;
   std::unique_ptr<LumenViewsDelegate> views_delegate_;
   std::unique_ptr<LumenContextFactory> context_factory_;

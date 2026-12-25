@@ -77,6 +77,7 @@
 #include "third_party/cros_system_api/dbus/audio/dbus-constants.h"
 #include "third_party/cros_system_api/dbus/login_manager/dbus-constants.h"
 #include "third_party/cros_system_api/dbus/shill/dbus-constants.h"
+#include "ui/aura/env.h"
 #include "ui/aura/screen_ozone.h"
 #include "ui/aura/window.h"
 #include "ui/base/ime/init/input_method_initializer.h"
@@ -541,6 +542,12 @@ bool AshShellInit::InitPlatform() {
   // before the shell.
   screen_ = std::make_unique<aura::ScreenOzone>();
 
+  env_ = aura::Env::CreateInstance();
+  if (!env_) {
+    LOG(ERROR) << "Failed to create the Aura environment.";
+    return false;
+  }
+
   // Ash creates Views widgets (shelf, system tray, ...) during shell start-up.
   views_delegate_ = std::make_unique<LumenViewsDelegate>();
 
@@ -982,7 +989,7 @@ void AshShellInit::Shutdown() {
   // test covers a partial start-up too, so a failed Init() still stops the
   // DRM/KMS server it started before Ozone and releases the D-Bus clients.
   const bool has_state =
-      initialised_ || screen_ || views_delegate_ || local_state_ ||
+      initialised_ || env_ || screen_ || views_delegate_ || local_state_ ||
       context_factory_ || keyboard_ui_factory_ || wayland_server_ ||
       wayland_windows_ || widgets_ || assistant_ ||
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
@@ -1100,6 +1107,10 @@ void AshShellInit::Shutdown() {
 
   // Order matters: the screen, ViewsDelegate, prefs and the compositor must
   // outlive the shell and the widgets it owns.
+  if (env_) {
+    env_->set_context_factory(nullptr);
+  }
+  env_.reset();
   screen_.reset();
   views_delegate_.reset();
   local_state_.reset();
