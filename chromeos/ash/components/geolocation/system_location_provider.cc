@@ -71,6 +71,17 @@ void SystemLocationProvider::Initialize(
 }
 
 // static
+bool SystemLocationProvider::IsInitialized() {
+  return g_geolocation_provider != nullptr;
+}
+
+// static
+void SystemLocationProvider::Shutdown() {
+  delete g_geolocation_provider;
+  g_geolocation_provider = nullptr;
+}
+
+// static
 SystemLocationProvider* SystemLocationProvider::GetInstance() {
   CHECK_NE(g_geolocation_provider, nullptr);
   return g_geolocation_provider;
