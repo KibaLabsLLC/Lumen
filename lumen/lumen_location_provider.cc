@@ -2,6 +2,8 @@
 
 #include <utility>
 
+#include "chromeos/ash/components/geolocation/location_fetcher.h"
+
 namespace kibaos {
 
 LumenLocationProvider::LumenLocationProvider() : LocationProvider(nullptr) {}
