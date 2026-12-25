@@ -64,6 +64,10 @@ class COMPONENT_EXPORT(CHROMEOS_ASH_COMPONENTS_GEOLOCATION)
   // NOTE: Must be called before accessing other members.
   static void Initialize(std::unique_ptr<LocationProvider> location_provider);
 
+  static bool IsInitialized();
+
+  static void Shutdown();
+
   static SystemLocationProvider* GetInstance();
 
   GeolocationAccessLevel GetGeolocationAccessLevel() const;

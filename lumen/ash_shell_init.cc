@@ -51,6 +51,7 @@
 #include "chromeos/ash/components/dbus/typecd/typecd_client.h"
 #include "chromeos/ash/components/dbus/update_engine/update_engine_client.h"
 #include "chromeos/ash/components/dbus/userdataauth/userdataauth_client.h"
+#include "chromeos/ash/components/geolocation/system_location_provider.h"
 #include "chromeos/ash/components/login/login_state/login_state.h"
 #include "chromeos/ash/components/network/network_handler.h"
 #include "chromeos/ash/services/bluetooth_config/in_process_instance.h"
@@ -67,6 +68,8 @@
 #include "lumen/kibaos_shell_glue.h"
 #include "lumen/kibaos_widgets.h"
 #include "lumen/lumen_context_factory.h"
+#include "lumen/lumen_input_method_manager.h"
+#include "lumen/lumen_location_provider.h"
 #include "lumen/wayland/lde_wayland_server.h"
 #include "lumen/wayland/lde_wayland_windows.h"
 #include "lumen/lumen_keyboard_ui_factory.h"
@@ -80,6 +83,7 @@
 #include "ui/aura/env.h"
 #include "ui/aura/screen_ozone.h"
 #include "ui/aura/window.h"
+#include "ui/base/ime/ash/input_method_manager.h"
 #include "ui/base/ime/init/input_method_initializer.h"
 #include "ui/display/display.h"
 #include "ui/display/manager/display_manager.h"
@@ -464,6 +468,12 @@ bool AshShellInit::InitPlatform() {
     ash::LoginState::Initialize();
   }
 
+  if (!ash::SystemLocationProvider::IsInitialized()) {
+    ash::SystemLocationProvider::Initialize(
+        std::make_unique<LumenLocationProvider>());
+    system_location_provider_initialised_ = true;
+  }
+
   main_fd_watcher_io_thread_ = std::make_unique<base::Thread>("LdeFdWatch");
   if (!main_fd_watcher_io_thread_->StartWithOptions(
           base::Thread::Options(base::MessagePumpType::IO, 0))) {
@@ -573,6 +583,11 @@ bool AshShellInit::InitPlatform() {
   // The input method thread-local state must exist before Ash creates its IME.
   ui::InitializeInputMethod();
   input_method_initialised_ = true;
+  if (!ash::input_method::InputMethodManager::Get()) {
+    ash::input_method::InputMethodManager::Initialize(
+        new LumenInputMethodManager());
+    input_method_manager_initialised_ = true;
+  }
 
   // ash::Shell dereferences the chromeos D-Bus clients while it starts. The
   // first is PowerStatus, whose constructor adds a power observer from
@@ -993,7 +1008,9 @@ void AshShellInit::Shutdown() {
       context_factory_ || keyboard_ui_factory_ || wayland_server_ ||
       wayland_windows_ || widgets_ || assistant_ ||
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
-      run_loop_ || signal_handling_installed_ || glue_ != nullptr ||
+      input_method_manager_initialised_ ||
+      system_location_provider_initialised_ || run_loop_ ||
+      signal_handling_installed_ || glue_ != nullptr ||
       owns_display_ || platform_clients_available_ ||
       bluetooth_backend_ != BluetoothBackend::kNone ||
       ash::LoginState::IsInitialized() || main_fd_watcher_ ||
@@ -1055,6 +1072,15 @@ void AshShellInit::Shutdown() {
     wayland_server_.reset();
     wayland_windows_.reset();
     owns_display_ = false;
+  }
+
+  if (input_method_manager_initialised_) {
+    ash::input_method::InputMethodManager::Shutdown();
+    input_method_manager_initialised_ = false;
+  }
+  if (system_location_provider_initialised_) {
+    ash::SystemLocationProvider::Shutdown();
+    system_location_provider_initialised_ = false;
   }
 
   // The clients must outlive the shell: ash::Shell's destructor removes its
