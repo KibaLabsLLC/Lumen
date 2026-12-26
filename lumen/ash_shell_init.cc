@@ -54,6 +54,7 @@
 #include "chromeos/ash/components/geolocation/system_location_provider.h"
 #include "chromeos/ash/components/login/login_state/login_state.h"
 #include "chromeos/ash/components/network/network_handler.h"
+#include "chromeos/ash/components/system/statistics_provider.h"
 #include "chromeos/ash/services/bluetooth_config/in_process_instance.h"
 #include "chromeos/dbus/power/power_manager_client.h"
 #include "chromeos/dbus/power/power_policy_controller.h"
@@ -463,6 +464,14 @@ AshShellInit::~AshShellInit() {
 bool AshShellInit::InitPlatform() {
   auto* command_line = base::CommandLine::ForCurrentProcess();
   UseBundledWallpaperIfUnset();
+
+  auto* statistics_provider = ash::system::StatisticsProvider::GetInstance();
+  if (statistics_provider->GetLoadingState() ==
+      ash::system::StatisticsProvider::LoadingState::kNotStarted) {
+    statistics_provider->StartLoadingMachineStatistics(
+        /*load_oem_manifest=*/false);
+    statistics_provider_loading_started_ = true;
+  }
 
   if (!ash::LoginState::IsInitialized()) {
     ash::LoginState::Initialize();
@@ -1009,7 +1018,8 @@ void AshShellInit::Shutdown() {
       wayland_windows_ || widgets_ || assistant_ ||
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
       input_method_manager_initialised_ ||
-      system_location_provider_initialised_ || run_loop_ ||
+      system_location_provider_initialised_ ||
+      statistics_provider_loading_started_ || run_loop_ ||
       signal_handling_installed_ || glue_ != nullptr ||
       owns_display_ || platform_clients_available_ ||
       bluetooth_backend_ != BluetoothBackend::kNone ||
@@ -1081,6 +1091,10 @@ void AshShellInit::Shutdown() {
   if (system_location_provider_initialised_) {
     ash::SystemLocationProvider::Shutdown();
     system_location_provider_initialised_ = false;
+  }
+  if (statistics_provider_loading_started_) {
+    ash::system::StatisticsProvider::GetInstance()->Shutdown();
+    statistics_provider_loading_started_ = false;
   }
 
   // The clients must outlive the shell: ash::Shell's destructor removes its

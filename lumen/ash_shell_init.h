@@ -148,6 +148,7 @@ class AshShellInit {
   bool input_method_initialised_ = false;
   bool input_method_manager_initialised_ = false;
   bool system_location_provider_initialised_ = false;
+  bool statistics_provider_loading_started_ = false;
   bool signal_handling_installed_ = false;
   int exit_code_ = 0;
 };
