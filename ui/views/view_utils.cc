@@ -92,6 +92,9 @@ void ViewDebugWrapperImpl::ForAllProperties(PropCallback callback) {
 }
 
 std::string PrintViewHierarchy(View* view, bool verbose) {
+  if (!view) {
+    return std::string();
+  }
   ViewDebugWrapperImpl debug_view(view);
   return debug::PrintViewHierarchy(&debug_view, verbose);
 }
