@@ -5,9 +5,14 @@
 #ifndef LUMEN_LUMEN_VIEWS_DELEGATE_H_
 #define LUMEN_LUMEN_VIEWS_DELEGATE_H_
 
+#include <memory>
 #include <string>
 
 #include "ui/views/views_delegate.h"
+
+namespace views {
+class LayoutProvider;
+}
 
 namespace kibaos {
 
@@ -32,6 +37,9 @@ class LumenViewsDelegate : public views::ViewsDelegate {
 
   // views::ViewsDelegate:
   std::string GetApplicationName() override;
+
+ private:
+  std::unique_ptr<views::LayoutProvider> layout_provider_;
 };
 
 }  // namespace kibaos

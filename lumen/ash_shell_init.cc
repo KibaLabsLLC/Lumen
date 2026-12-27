@@ -102,6 +102,7 @@
 #include "ui/gl/gpu_preference.h"
 #include "ui/gl/init/gl_factory.h"
 #include "ui/ozone/public/ozone_platform.h"
+#include "ui/wm/core/wm_state.h"
 
 namespace kibaos {
 
@@ -567,6 +568,8 @@ bool AshShellInit::InitPlatform() {
     return false;
   }
 
+  wm_state_ = std::make_unique<wm::WMState>();
+
   // Ash creates Views widgets (shelf, system tray, ...) during shell start-up.
   views_delegate_ = std::make_unique<LumenViewsDelegate>();
 
@@ -1013,9 +1016,9 @@ void AshShellInit::Shutdown() {
   // test covers a partial start-up too, so a failed Init() still stops the
   // DRM/KMS server it started before Ozone and releases the D-Bus clients.
   const bool has_state =
-      initialised_ || env_ || screen_ || views_delegate_ || local_state_ ||
-      context_factory_ || keyboard_ui_factory_ || wayland_server_ ||
-      wayland_windows_ || widgets_ || assistant_ ||
+      initialised_ || env_ || screen_ || wm_state_ || views_delegate_ ||
+      local_state_ || context_factory_ || keyboard_ui_factory_ ||
+      wayland_server_ || wayland_windows_ || widgets_ || assistant_ ||
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
       input_method_manager_initialised_ ||
       system_location_provider_initialised_ ||
@@ -1083,6 +1086,8 @@ void AshShellInit::Shutdown() {
     wayland_windows_.reset();
     owns_display_ = false;
   }
+
+  wm_state_.reset();
 
   if (input_method_manager_initialised_) {
     ash::input_method::InputMethodManager::Shutdown();

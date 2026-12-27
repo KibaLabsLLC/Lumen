@@ -43,6 +43,10 @@ namespace keyboard {
 class KeyboardUIFactory;
 }
 
+namespace wm {
+class WMState;
+}
+
 namespace kibaos {
 
 class KibaAssistant;
@@ -137,6 +141,7 @@ class AshShellInit {
   std::unique_ptr<PrefService> local_state_;
   std::unique_ptr<aura::Env> env_;
   std::unique_ptr<aura::ScreenOzone> screen_;
+  std::unique_ptr<wm::WMState> wm_state_;
   std::unique_ptr<LumenViewsDelegate> views_delegate_;
   std::unique_ptr<LumenContextFactory> context_factory_;
   std::unique_ptr<keyboard::KeyboardUIFactory> keyboard_ui_factory_;
