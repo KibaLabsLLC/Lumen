@@ -68,6 +68,7 @@
 #include "lumen/kibaos_prefs.h"
 #include "lumen/kibaos_shell_glue.h"
 #include "lumen/kibaos_widgets.h"
+#include "lumen/lumen_ax_platform.h"
 #include "lumen/lumen_context_factory.h"
 #include "lumen/lumen_input_method_manager.h"
 #include "lumen/lumen_location_provider.h"
@@ -568,6 +569,8 @@ bool AshShellInit::InitPlatform() {
     return false;
   }
 
+  ax_platform_ = std::make_unique<LumenAXPlatform>();
+
   wm_state_ = std::make_unique<wm::WMState>();
 
   // Ash creates Views widgets (shelf, system tray, ...) during shell start-up.
@@ -1016,8 +1019,9 @@ void AshShellInit::Shutdown() {
   // test covers a partial start-up too, so a failed Init() still stops the
   // DRM/KMS server it started before Ozone and releases the D-Bus clients.
   const bool has_state =
-      initialised_ || env_ || screen_ || wm_state_ || views_delegate_ ||
-      local_state_ || context_factory_ || keyboard_ui_factory_ ||
+      initialised_ || env_ || screen_ || ax_platform_ || wm_state_ ||
+      views_delegate_ || local_state_ || context_factory_ ||
+      keyboard_ui_factory_ ||
       wayland_server_ || wayland_windows_ || widgets_ || assistant_ ||
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
       input_method_manager_initialised_ ||
@@ -1161,6 +1165,7 @@ void AshShellInit::Shutdown() {
   local_state_.reset();
   context_factory_.reset();
   keyboard_ui_factory_.reset();
+  ax_platform_.reset();
 
   if (input_method_initialised_) {
     ui::ShutdownInputMethod();

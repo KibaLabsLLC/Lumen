@@ -274,6 +274,7 @@ source_set("ash_shell_init") {
   sources = [
     "ash_shell_init.cc",
     "ash_shell_init.h",
+    "lumen_ax_platform.h",
     "lumen_context_factory.cc",
     "lumen_context_factory.h",
     "lumen_input_method_manager.cc",
@@ -314,6 +315,7 @@ source_set("ash_shell_init") {
     "//device/bluetooth",
     "//mojo/public/cpp/bindings",
     "//skia",
+    "//ui/accessibility",
     "//ui/aura",
     "//ui/base/ime/ash",
     "//ui/base/ime/init",
