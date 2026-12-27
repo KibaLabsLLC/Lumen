@@ -4,12 +4,15 @@
 
 #include "lumen/lumen_views_delegate.h"
 
+#include "ui/views/layout/layout_provider.h"
+
 namespace kibaos {
 
 // The ViewsDelegate constructor installs this object as the process-wide
 // instance and the destructor unregisters it, so no extra wiring is needed
 // here.
-LumenViewsDelegate::LumenViewsDelegate() = default;
+LumenViewsDelegate::LumenViewsDelegate()
+    : layout_provider_(std::make_unique<views::LayoutProvider>()) {}
 
 LumenViewsDelegate::~LumenViewsDelegate() = default;
 
