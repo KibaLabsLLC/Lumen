@@ -31,6 +31,12 @@ bool ShouldApplyUserBluetoothSetting(user_manager::UserType user_type) {
          user_type == user_manager::UserType::kChild;
 }
 
+bool HasActiveSession() {
+  session_manager::SessionManager* session_manager =
+      session_manager::SessionManager::Get();
+  return session_manager && session_manager->GetActiveSession();
+}
+
 }  // namespace
 
 // static
@@ -93,7 +99,7 @@ void BluetoothPowerControllerImpl::SetBluetoothHidDetectionInactive(
   CHECK(local_state_)
       << "HID detection finished but unable to restore persisted Bluetooth "
          "state because local_state_ is null.";
-  CHECK(!session_manager::SessionManager::Get()->GetActiveSession());
+  CHECK(!HasActiveSession());
 
   BLUETOOTH_LOG(EVENT)
       << "HID detection finished, restoring persisted Bluetooth state.";
@@ -146,7 +152,7 @@ void BluetoothPowerControllerImpl::InitLocalStatePrefService(
 
   // Apply the local state pref if no user has logged in (still in login
   // screen).
-  if (!session_manager::SessionManager::Get()->GetActiveSession()) {
+  if (!HasActiveSession()) {
     ApplyBluetoothLocalStatePref();
   }
 }
