@@ -18,6 +18,17 @@
 #include "components/prefs/pref_service_factory.h"
 
 namespace kibaos {
+namespace {
+
+std::unique_ptr<PrefService> CreatePrefService(
+    scoped_refptr<PrefRegistrySimple> registry) {
+  PrefServiceFactory factory;
+  factory.set_user_prefs(base::MakeRefCounted<InMemoryPrefStore>());
+  factory.set_async(false);
+  return factory.Create(registry);
+}
+
+}  // namespace
 
 std::unique_ptr<PrefService> CreateLocalState() {
   auto registry = base::MakeRefCounted<PrefRegistrySimple>();
@@ -34,12 +45,21 @@ std::unique_ptr<PrefService> CreateLocalState() {
   ash::bluetooth_config::DeviceNameManagerImpl::RegisterLocalStatePrefs(
       registry.get());
 
-  PrefServiceFactory factory;
-  factory.set_user_prefs(base::MakeRefCounted<InMemoryPrefStore>());
-  // No asynchronous preference load: the shell needs its local state fully
-  // populated before ash::Shell::CreateInstance() runs.
-  factory.set_async(false);
-  return factory.Create(registry);
+  return CreatePrefService(registry);
+}
+
+std::unique_ptr<PrefService> CreateSigninPrefs() {
+  auto registry = base::MakeRefCounted<PrefRegistrySimple>();
+  ash::RegisterSigninProfilePrefs(registry.get(), /*country=*/"",
+                                  /*for_test=*/false);
+  return CreatePrefService(registry);
+}
+
+std::unique_ptr<PrefService> CreateUserPrefs() {
+  auto registry = base::MakeRefCounted<PrefRegistrySimple>();
+  ash::RegisterUserProfilePrefs(registry.get(), /*country=*/"",
+                                /*for_test=*/false);
+  return CreatePrefService(registry);
 }
 
 }  // namespace kibaos

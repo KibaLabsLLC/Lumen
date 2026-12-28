@@ -22,6 +22,8 @@ namespace kibaos {
 // Prefs are currently kept in memory. Persisting them under the KibaOS user
 // data directory is a separate change.
 std::unique_ptr<PrefService> CreateLocalState();
+std::unique_ptr<PrefService> CreateSigninPrefs();
+std::unique_ptr<PrefService> CreateUserPrefs();
 
 }  // namespace kibaos
 
