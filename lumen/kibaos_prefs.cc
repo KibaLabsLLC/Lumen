@@ -7,11 +7,13 @@
 #include <memory>
 #include <utility>
 
+#include "ash/constants/ash_pref_names.h"
 #include "ash/public/cpp/ash_prefs.h"
 #include "base/memory/scoped_refptr.h"
 #include "chromeos/ash/components/audio/audio_devices_pref_handler_impl.h"
 #include "chromeos/ash/services/bluetooth_config/bluetooth_power_controller_impl.h"
 #include "chromeos/ash/services/bluetooth_config/device_name_manager_impl.h"
+#include "components/live_caption/pref_names.h"
 #include "components/prefs/in_memory_pref_store.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
@@ -26,6 +28,21 @@ std::unique_ptr<PrefService> CreatePrefService(
   factory.set_user_prefs(base::MakeRefCounted<InMemoryPrefStore>());
   factory.set_async(false);
   return factory.Create(registry);
+}
+
+void RegisterLdeProfilePrefs(PrefRegistrySimple* registry) {
+  registry->RegisterBooleanPref(::prefs::kLiveCaptionEnabled, false);
+  registry->RegisterIntegerPref(ash::prefs::kAltEventRemappedToRightClick, 0);
+  registry->RegisterIntegerPref(ash::prefs::kSearchEventRemappedToRightClick,
+                                0);
+  registry->RegisterIntegerPref(
+      ash::prefs::kKeyEventRemappedToSixPackDelete, 0);
+  registry->RegisterIntegerPref(ash::prefs::kKeyEventRemappedToSixPackEnd, 0);
+  registry->RegisterIntegerPref(ash::prefs::kKeyEventRemappedToSixPackHome, 0);
+  registry->RegisterIntegerPref(
+      ash::prefs::kKeyEventRemappedToSixPackPageUp, 0);
+  registry->RegisterIntegerPref(
+      ash::prefs::kKeyEventRemappedToSixPackPageDown, 0);
 }
 
 }  // namespace
@@ -52,6 +69,7 @@ std::unique_ptr<PrefService> CreateSigninPrefs() {
   auto registry = base::MakeRefCounted<PrefRegistrySimple>();
   ash::RegisterSigninProfilePrefs(registry.get(), /*country=*/"",
                                   /*for_test=*/false);
+  RegisterLdeProfilePrefs(registry.get());
   return CreatePrefService(registry);
 }
 
@@ -59,6 +77,7 @@ std::unique_ptr<PrefService> CreateUserPrefs() {
   auto registry = base::MakeRefCounted<PrefRegistrySimple>();
   ash::RegisterUserProfilePrefs(registry.get(), /*country=*/"",
                                 /*for_test=*/false);
+  RegisterLdeProfilePrefs(registry.get());
   return CreatePrefService(registry);
 }
 
