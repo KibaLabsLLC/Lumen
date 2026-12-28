@@ -77,6 +77,7 @@
 #include "lumen/lumen_keyboard_ui_factory.h"
 #include "lumen/lumen_settings_window.h"
 #include "lumen/lumen_shell_delegate.h"
+#include "lumen/lumen_session_controller_client.h"
 #include "lumen/lumen_views_delegate.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "third_party/cros_system_api/dbus/audio/dbus-constants.h"
@@ -583,6 +584,12 @@ bool AshShellInit::InitPlatform() {
     LOG(ERROR) << "Failed to create the shell local-state PrefService.";
     return false;
   }
+  signin_prefs_ = CreateSigninPrefs();
+  user_prefs_ = CreateUserPrefs();
+  if (!signin_prefs_ || !user_prefs_) {
+    LOG(ERROR) << "Failed to create the session PrefServices.";
+    return false;
+  }
 
   // The compositor runs in this process, like the rest of the desktop. Window
   // output is on unless the run is headless: a surface that is never shown
@@ -756,6 +763,12 @@ bool AshShellInit::Init(ShellGlue* glue) {
   LOG(INFO) << "Creating Ash shell...";
   ash::Shell::CreateInstance(std::move(shell_init_params));
   LOG(INFO) << "Ash shell instance created.";
+
+  session_controller_client_ = std::make_unique<LumenSessionControllerClient>(
+      ash::Shell::Get()->session_controller(), signin_prefs_.get(),
+      user_prefs_.get());
+  session_controller_client_->Initialize();
+  LOG(INFO) << "LDE session active.";
 
   // The Settings tile, desktop menu and launcher open Lumen's native Settings
   // window before falling back to an installed external settings app.
@@ -1020,8 +1033,8 @@ void AshShellInit::Shutdown() {
   // DRM/KMS server it started before Ozone and releases the D-Bus clients.
   const bool has_state =
       initialised_ || env_ || screen_ || ax_platform_ || wm_state_ ||
-      views_delegate_ || local_state_ || context_factory_ ||
-      keyboard_ui_factory_ ||
+      views_delegate_ || local_state_ || signin_prefs_ || user_prefs_ ||
+      session_controller_client_ || context_factory_ || keyboard_ui_factory_ ||
       wayland_server_ || wayland_windows_ || widgets_ || assistant_ ||
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
       input_method_manager_initialised_ ||
@@ -1042,6 +1055,8 @@ void AshShellInit::Shutdown() {
   }
 
   StopShutdownSignalHandling();
+
+  session_controller_client_.reset();
 
   if (ash::Shell::HasInstance()) {
     // Drop the dock bridge before any shell window goes away: the window list
@@ -1162,6 +1177,8 @@ void AshShellInit::Shutdown() {
   env_.reset();
   screen_.reset();
   views_delegate_.reset();
+  user_prefs_.reset();
+  signin_prefs_.reset();
   local_state_.reset();
   context_factory_.reset();
   keyboard_ui_factory_.reset();

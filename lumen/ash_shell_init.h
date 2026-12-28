@@ -55,6 +55,7 @@ class LdeWaylandServer;
 class LdeWaylandWindows;
 class LumenAXPlatform;
 class LumenContextFactory;
+class LumenSessionControllerClient;
 class LumenViewsDelegate;
 class ShellGlue;
 
@@ -140,6 +141,9 @@ class AshShellInit {
   std::unique_ptr<base::Thread> main_fd_watcher_io_thread_;
   std::unique_ptr<base::FileDescriptorWatcher> main_fd_watcher_;
   std::unique_ptr<PrefService> local_state_;
+  std::unique_ptr<PrefService> signin_prefs_;
+  std::unique_ptr<PrefService> user_prefs_;
+  std::unique_ptr<LumenSessionControllerClient> session_controller_client_;
   std::unique_ptr<aura::Env> env_;
   std::unique_ptr<aura::ScreenOzone> screen_;
   std::unique_ptr<LumenAXPlatform> ax_platform_;
