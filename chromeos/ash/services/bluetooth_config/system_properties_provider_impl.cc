@@ -19,7 +19,11 @@ SystemPropertiesProviderImpl::SystemPropertiesProviderImpl(
   adapter_state_controller_observation_.Observe(
       adapter_state_controller_.get());
   device_cache_observation_.Observe(device_cache_.get());
-  session_manager::SessionManager::Get()->AddObserver(this);
+  session_manager::SessionManager* session_manager =
+      session_manager::SessionManager::Get();
+  if (session_manager) {
+    session_manager->AddObserver(this);
+  }
 }
 
 SystemPropertiesProviderImpl::~SystemPropertiesProviderImpl() {
@@ -64,14 +68,16 @@ SystemPropertiesProviderImpl::ComputeModificationState() const {
   // * the active user is the primary user, and
   // * the session is not in lock screen
   // The changes will affect the primary user's preferences.
-  if (!session_manager::SessionManager::Get()->IsSessionStarted())
+  session_manager::SessionManager* session_manager =
+      session_manager::SessionManager::Get();
+  if (!session_manager || !session_manager->IsSessionStarted())
     return mojom::BluetoothModificationState::kCanModifyBluetooth;
 
-  if (session_manager::SessionManager::Get()->IsScreenLocked())
+  if (session_manager->IsScreenLocked())
     return mojom::BluetoothModificationState::kCannotModifyBluetooth;
 
-  return session_manager::SessionManager::Get()->GetActiveSession() ==
-                 session_manager::SessionManager::Get()->GetPrimarySession()
+  return session_manager->GetActiveSession() ==
+                 session_manager->GetPrimarySession()
              ? mojom::BluetoothModificationState::kCanModifyBluetooth
              : mojom::BluetoothModificationState::kCannotModifyBluetooth;
 }
