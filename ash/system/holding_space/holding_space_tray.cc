@@ -103,6 +103,9 @@ std::vector<base::FilePath> ExtractUnpinnedFilePaths(
       drag_drop::ExtractFilePaths(data, /*fallback_to_filenames=*/true);
 
   HoldingSpaceModel* const model = HoldingSpaceController::Get()->model();
+  if (!model) {
+    return {};
+  }
   std::erase_if(unpinned_file_paths, [model](const base::FilePath& file_path) {
     return model->ContainsItem(HoldingSpaceItem::Type::kPinnedFile, file_path);
   });
@@ -353,7 +356,11 @@ void HoldingSpaceTray::ShowBubble() {
   // likelihood of a suggestions related animation occurring while also
   // animating in the bubble. Note that a suggestions related animation may
   // still occur in the case of a cache miss.
-  HoldingSpaceController::Get()->client()->RefreshSuggestions();
+  HoldingSpaceClient* const client = HoldingSpaceController::Get()->client();
+  if (!client) {
+    return;
+  }
+  client->RefreshSuggestions();
 
   bubble_ = std::make_unique<HoldingSpaceTrayBubble>(this);
   bubble_->Init();
@@ -438,7 +445,12 @@ void HoldingSpaceTray::PerformDrop(
   holding_space_metrics::RecordPodAction(
       holding_space_metrics::PodAction::kDragAndDropToPin);
 
-  HoldingSpaceController::Get()->client()->PinFiles(unpinned_file_paths);
+  HoldingSpaceClient* const client = HoldingSpaceController::Get()->client();
+  if (!client) {
+    output_drag_op = DragOperation::kNone;
+    return;
+  }
+  client->PinFiles(unpinned_file_paths);
 
   did_drop_to_pin_ = true;
   output_drag_op = DragOperation::kCopy;
@@ -767,10 +779,15 @@ void HoldingSpaceTray::UpdatePreviewsIcon() {
     return;
   }
 
+  HoldingSpaceModel* const model = HoldingSpaceController::Get()->model();
+  if (!model) {
+    previews_tray_icon_->Clear();
+    return;
+  }
+
   std::vector<const HoldingSpaceItem*> items_with_previews;
   std::set<base::FilePath> paths_with_previews;
-  for (const auto& item :
-       std::views::reverse(HoldingSpaceController::Get()->model()->items())) {
+  for (const auto& item : std::views::reverse(model->items())) {
     if (!IsPreviewable(item)) {
       continue;
     }

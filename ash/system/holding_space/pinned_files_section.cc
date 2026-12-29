@@ -115,8 +115,8 @@ std::unique_ptr<HoldingSpaceItemView> PinnedFilesSection::CreateView(
 }
 
 std::unique_ptr<views::View> PinnedFilesSection::CreatePlaceholder() {
-  bool drive_disabled =
-      HoldingSpaceController::Get()->client()->IsDriveDisabled();
+  HoldingSpaceClient* const client = HoldingSpaceController::Get()->client();
+  bool drive_disabled = client && client->IsDriveDisabled();
 
   auto placeholder_builder =
       views::Builder<views::BoxLayoutView>()

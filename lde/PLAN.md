@@ -3458,3 +3458,70 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no build tools or display runtime exist in this workspace,
   so the change was not compiled or run. Not observed: the bundled wallpaper
   appearing on the desktop.
+
+- KibaOS LDE startup crash fix: after the wallpaper call, LDE stopped with
+  `data_decoder::ServiceProvider::Set() must be called before any instances of
+  DataDecoder can be used` (`services/data_decoder/public/cpp/data_decoder.cc:156`).
+  The wallpaper path calls `image_util::DecodeImageFile()`, which uses
+  `data_decoder::DataDecoder`. Chrome's browser process installs the service
+  provider; LDE has none. A new `lumen/lumen_data_decoder_provider.{h,cc}`
+  hosts `DataDecoderService` in-process and registers it with
+  `ServiceProvider::Set()` before `ash::Shell` is created. It is kept alive
+  until after `ash::Shell::DeleteInstance()` in `lumen/ash_shell_init.{h,cc}`.
+  `services/data_decoder/BUILD.gn` now lets `//lumen:*` depend on `:lib`, and
+  `//lumen:ash_shell_init` depends on `//services/data_decoder:lib` and
+  `//services/data_decoder/public/cpp`.
+
+  The same startup log had other embedder gaps, fixed in the same pass:
+  - A minimal `lumen/lumen_wallpaper_controller_client.{h,cc}` is set on the
+    wallpaper controller before `SetDefaultWallpaper()`, so wallpaper removal
+    no longer logs `wallpaper_controller_client_ no longer exists`. Its
+    non-empty `GetFilesId()` always runs the removal callback.
+  - Missing screen/keyboard brightness values on session activation are now
+    warnings in `ash/system/brightness/brightness_controller_chromeos.cc` and
+    `ash/system/keyboard_brightness/keyboard_brightness_controller.cc`; the
+    fake power manager used by LDE also gets initial brightness values in
+    `lumen/ash_shell_init.cc`.
+  - `CameraPrivacySwitchController` skips the camera privacy sync when
+    `CameraHalDispatcherImpl` is not started, and the dispatcher's not-started
+    paths are `VLOG(1)` instead of `LOG(ERROR)`.
+  - The first-run missing cached geoposition message is now a warning; the
+    default sunset/sunrise fallback is unchanged.
+  - `LumenSystemTrayClient` and `LumenNewWindowDelegate` are installed in
+    `AshShellInit`, so tray/settings clicks and common shortcuts do not
+    dereference missing browser clients. `QuickInsertController`,
+    `AccessibilityController`, and `SoundscapesDownloaderImpl` got null-guards
+    for their unset embedder clients/factories.
+
+  **Checked:** read the edited sources and the wallpaper decode path
+  (`ash/public/cpp/image_util.cc`, `services/data_decoder/data_decoder.cc`,
+  `services/data_decoder/data_decoder_service.cc`);
+  `tools/lumen/testonly_sweep.py //lumen:lde` reports no production -> test-only
+  edge in the closure; `git diff --check`.
+
+  **Not checked:** no `gn`, `ninja`, `clang` or display runtime exist in this
+  workspace, so the new provider, clients and guards were not compiled or run.
+  Not observed: the fatal log disappearing, the wallpaper decoding, or the
+  new tray/shortcut paths.
+
+- KibaOS LDE startup follow-up: added the remaining embedder clients so Ash's
+  holding-space and login/lock paths do not see a null client.
+  - `lumen/lumen_holding_space_client.{h,cc}` implements `HoldingSpaceClient`
+    as safe no-ops and reports Drive as unavailable. `AshShellInit` owns an
+    empty `ash::HoldingSpaceModel` and registers both for the active account
+    after session activation. Both outlive `ash::Shell`.
+  - `lumen/lumen_login_screen_client.{h,cc}` implements `LoginScreenClient`;
+    authentication callbacks fail and sign-in UI requests are no-ops because
+    LDE starts directly in an active local session. It is set on
+    `LoginScreenController` after the shell is created.
+  - Added null guards in `ash/login/login_screen_controller.cc` and the
+    holding-space views/controller call sites, so a missing client or model
+    returns safely instead of dereferencing null.
+
+  **Checked:** read the client interfaces and all implementations against
+  their pure virtual methods; `git diff --check`; `tools/lumen/testonly_sweep.py
+  //lumen:lde` and `tools/lumen/v8_sweep.py` still pass.
+
+  **Not checked:** no `gn`, `ninja`, `clang`, built binary, or LDE startup log
+  exists in this workspace, so the log could not be read and nothing was
+  compiled or run. Not observed: the next startup log.

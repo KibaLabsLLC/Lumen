@@ -456,16 +456,21 @@ void HoldingSpaceItemView::OnPrimaryActionPressed() {
   }
 
   // Pin.
-  const bool is_item_pinned =
-      HoldingSpaceController::Get()->model()->ContainsItem(
-          HoldingSpaceItem::Type::kPinnedFile, item()->file().file_path);
+  HoldingSpaceController* const controller = HoldingSpaceController::Get();
+  HoldingSpaceModel* const model = controller->model();
+  HoldingSpaceClient* const client = controller->client();
+  if (!model || !client) {
+    return;
+  }
+  const bool is_item_pinned = model->ContainsItem(
+      HoldingSpaceItem::Type::kPinnedFile, item()->file().file_path);
 
   // Unpinning `item()` may result in the destruction of this view.
   auto weak_ptr = weak_factory_.GetWeakPtr();
   if (is_item_pinned) {
-    HoldingSpaceController::Get()->client()->UnpinItems({item()});
+    client->UnpinItems({item()});
   } else {
-    HoldingSpaceController::Get()->client()->PinItems({item()});
+    client->PinItems({item()});
   }
 
   if (weak_ptr)
@@ -492,9 +497,14 @@ void HoldingSpaceItemView::UpdatePrimaryAction() {
                                  item(), HoldingSpaceCommandId::kCancelItem));
 
   // Pin.
-  const bool is_item_pinned =
-      HoldingSpaceController::Get()->model()->ContainsItem(
-          HoldingSpaceItem::Type::kPinnedFile, item()->file().file_path);
+  HoldingSpaceModel* const model = HoldingSpaceController::Get()->model();
+  if (!model) {
+    primary_action_container_->SetVisible(false);
+    OnPrimaryActionVisibilityChanged(false);
+    return;
+  }
+  const bool is_item_pinned = model->ContainsItem(
+      HoldingSpaceItem::Type::kPinnedFile, item()->file().file_path);
   primary_action_pin_->SetToggled(!is_item_pinned);
   primary_action_pin_->SetVisible(!is_item_in_progress);
 

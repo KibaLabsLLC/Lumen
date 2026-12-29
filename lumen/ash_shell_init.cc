@@ -16,11 +16,15 @@
 #include <vector>
 
 #include "ash/constants/ash_switches.h"
+#include "ash/login/login_screen_controller.h"
+#include "ash/public/cpp/holding_space/holding_space_controller.h"
+#include "ash/public/cpp/holding_space/holding_space_model.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/shell_init_params.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
 #include "ash/system/kibaos/kiba_remote_windows.h"
+#include "ash/system/model/system_tray_model.h"
 #include "ash/wallpaper/wallpaper_controller_impl.h"
 #include "ash/wm/desks/desks_util.h"
 #include "base/base_paths.h"
@@ -58,6 +62,7 @@
 #include "chromeos/ash/components/network/network_handler.h"
 #include "chromeos/ash/components/system/statistics_provider.h"
 #include "chromeos/ash/services/bluetooth_config/in_process_instance.h"
+#include "chromeos/dbus/power/fake_power_manager_client.h"
 #include "chromeos/dbus/power/power_manager_client.h"
 #include "chromeos/dbus/power/power_policy_controller.h"
 #include "components/account_id/account_id.h"
@@ -73,8 +78,13 @@
 #include "lumen/kibaos_widgets.h"
 #include "lumen/lumen_ax_platform.h"
 #include "lumen/lumen_context_factory.h"
+#include "lumen/lumen_data_decoder_provider.h"
+#include "lumen/lumen_holding_space_client.h"
 #include "lumen/lumen_input_method_manager.h"
+#include "lumen/lumen_login_screen_client.h"
 #include "lumen/lumen_location_provider.h"
+#include "lumen/lumen_new_window_delegate.h"
+#include "lumen/lumen_system_tray_client.h"
 #include "lumen/wayland/lde_wayland_server.h"
 #include "lumen/wayland/lde_wayland_windows.h"
 #include "lumen/lumen_keyboard_ui_factory.h"
@@ -82,6 +92,7 @@
 #include "lumen/lumen_shell_delegate.h"
 #include "lumen/lumen_session_controller_client.h"
 #include "lumen/lumen_views_delegate.h"
+#include "lumen/lumen_wallpaper_controller_client.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "third_party/cros_system_api/dbus/audio/dbus-constants.h"
 #include "third_party/cros_system_api/dbus/login_manager/dbus-constants.h"
@@ -632,6 +643,12 @@ bool AshShellInit::InitPlatform() {
     LOG(INFO) << "No power manager on the system bus; the power client runs "
                  "as a fake.";
     chromeos::PowerManagerClient::InitializeFake();
+    // The fake reports no initial screen or keyboard brightness, which makes
+    // the brightness controllers fail to save prefs on session activation.
+    chromeos::FakePowerManagerClient* fake_power =
+        chromeos::FakePowerManagerClient::Get();
+    fake_power->set_screen_brightness_percent(80);
+    fake_power->set_keyboard_brightness_percent(50);
   }
   chromeos::PowerPolicyController::Initialize(
       chromeos::PowerManagerClient::Get());
@@ -763,9 +780,23 @@ bool AshShellInit::Init(ShellGlue* glue) {
   shell_init_params.native_display_delegate =
       std::move(native_display_delegate);
 
+  // LDE has no browser process to launch the data_decoder service, so Ash's
+  // image decoding (including the wallpaper) uses this in-process provider.
+  // It must exist before the shell is created and outlive it.
+  data_decoder_provider_ = std::make_unique<LumenDataDecoderProvider>();
+  // Constructing the NewWindowDelegate registers it as Ash's global embedder
+  // delegate; without it, common shortcuts and notifications dereference a
+  // null pointer.
+  new_window_delegate_ = std::make_unique<LumenNewWindowDelegate>();
+  system_tray_client_ = std::make_unique<LumenSystemTrayClient>();
+  holding_space_client_ = std::make_unique<LumenHoldingSpaceClient>();
+  holding_space_model_ = std::make_unique<ash::HoldingSpaceModel>();
+  login_screen_client_ = std::make_unique<LumenLoginScreenClient>();
+
   LOG(INFO) << "Creating Ash shell...";
   ash::Shell::CreateInstance(std::move(shell_init_params));
   LOG(INFO) << "Ash shell instance created.";
+  ash::Shell::Get()->system_tray_model()->SetClient(system_tray_client_.get());
 
   session_controller_client_ = std::make_unique<LumenSessionControllerClient>(
       ash::Shell::Get()->session_controller(), signin_prefs_.get(),
@@ -773,15 +804,35 @@ bool AshShellInit::Init(ShellGlue* glue) {
   session_controller_client_->Initialize();
   LOG(INFO) << "LDE session active.";
 
+  const AccountId active_account_id =
+      ash::Shell::Get()->session_controller()->GetActiveAccountId();
+  // Ash calls these embedder clients from login/lock and holding-space paths.
+  // LDE runs an active local session, so the login client declines auth and
+  // holding space gets an empty model owned by this object.
+  if (ash::LoginScreenController* login_screen_controller =
+          ash::Shell::Get()->login_screen_controller()) {
+    login_screen_controller->SetClient(login_screen_client_.get());
+  }
+  if (ash::HoldingSpaceController* holding_space_controller =
+          ash::HoldingSpaceController::Get()) {
+    holding_space_controller->RegisterClientAndModelForUser(
+        active_account_id, holding_space_client_.get(),
+        holding_space_model_.get());
+  }
+
   // LDE has no login flow that sets the wallpaper, so load the bundled default
   // once the user session is active. The wallpaper controller reads the
   // --default-wallpaper-large path set by UseBundledWallpaperIfUnset().
   if (ash::WallpaperControllerImpl* wallpaper_controller =
           ash::Shell::Get()->wallpaper_controller()) {
-    const AccountId account_id =
-        ash::Shell::Get()->session_controller()->GetActiveAccountId();
+    // Ash needs an embedder client for wallpaper removal and online
+    // wallpapers; LDE has no browser process, so it gets a minimal client that
+    // declines online requests and reports no files to remove.
+    wallpaper_controller_client_ =
+        std::make_unique<LumenWallpaperControllerClient>();
+    wallpaper_controller->SetClient(wallpaper_controller_client_.get());
     wallpaper_controller->SetDefaultWallpaper(
-        account_id, /*show_wallpaper=*/true, base::DoNothing());
+        active_account_id, /*show_wallpaper=*/true, base::DoNothing());
   }
 
   // The Settings tile, desktop menu and launcher open Lumen's native Settings
@@ -1048,7 +1099,10 @@ void AshShellInit::Shutdown() {
   const bool has_state =
       initialised_ || env_ || screen_ || ax_platform_ || wm_state_ ||
       views_delegate_ || local_state_ || signin_prefs_ || user_prefs_ ||
-      session_controller_client_ || context_factory_ || keyboard_ui_factory_ ||
+      session_controller_client_ || wallpaper_controller_client_ ||
+      data_decoder_provider_ || new_window_delegate_ || system_tray_client_ ||
+      holding_space_client_ || holding_space_model_ || login_screen_client_ ||
+      context_factory_ || keyboard_ui_factory_ ||
       wayland_server_ || wayland_windows_ || widgets_ || assistant_ ||
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
       input_method_manager_initialised_ ||
@@ -1106,6 +1160,16 @@ void AshShellInit::Shutdown() {
     LOG(INFO) << "Shutting down Ash shell...";
     ash::Shell::DeleteInstance();
 
+    // The shell's wallpaper controller and system tray used these; drop them
+    // after the shell. The NewWindowDelegate global must go after the shell too.
+    wallpaper_controller_client_.reset();
+    data_decoder_provider_.reset();
+    system_tray_client_.reset();
+    new_window_delegate_.reset();
+    login_screen_client_.reset();
+    holding_space_client_.reset();
+    holding_space_model_.reset();
+
     if (owns_display_) {
       wayland_server_.reset();
       owns_display_ = false;
@@ -1121,6 +1185,15 @@ void AshShellInit::Shutdown() {
   }
 
   wm_state_.reset();
+
+  // Partial start-up may have installed these without creating a shell.
+  wallpaper_controller_client_.reset();
+  data_decoder_provider_.reset();
+  system_tray_client_.reset();
+  new_window_delegate_.reset();
+  login_screen_client_.reset();
+  holding_space_client_.reset();
+  holding_space_model_.reset();
 
   if (input_method_manager_initialised_) {
     ash::input_method::InputMethodManager::Shutdown();

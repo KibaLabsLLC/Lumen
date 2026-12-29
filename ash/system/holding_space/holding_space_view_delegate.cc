@@ -506,7 +506,12 @@ void HoldingSpaceViewDelegate::ExecuteCommand(int command, int event_flags) {
   DCHECK_GE(items.size(), 1u);
 
   const auto command_id = static_cast<HoldingSpaceCommandId>(command);
-  HoldingSpaceClient* const client = HoldingSpaceController::Get()->client();
+  HoldingSpaceController* const controller = HoldingSpaceController::Get();
+  HoldingSpaceClient* const client = controller->client();
+  HoldingSpaceModel* const model = controller->model();
+  if (!client || !model) {
+    return;
+  }
   switch (command_id) {
     case HoldingSpaceCommandId::kCopyImageToClipboard:
       DCHECK_EQ(items.size(), 1u);
@@ -517,7 +522,7 @@ void HoldingSpaceViewDelegate::ExecuteCommand(int command, int event_flags) {
       break;
     case HoldingSpaceCommandId::kRemoveItem: {
       std::vector<base::FilePath> suggested_file_paths;
-      HoldingSpaceController::Get()->model()->RemoveIf(base::BindRepeating(
+      model->RemoveIf(base::BindRepeating(
           [](const std::vector<const HoldingSpaceItem*>& items,
              std::vector<base::FilePath>& suggested_file_paths,
              const HoldingSpaceItem* item) {
@@ -532,8 +537,7 @@ void HoldingSpaceViewDelegate::ExecuteCommand(int command, int event_flags) {
             return remove;
           },
           std::cref(items), std::ref(suggested_file_paths)));
-      HoldingSpaceController::Get()->client()->RemoveSuggestions(
-          suggested_file_paths);
+      client->RemoveSuggestions(suggested_file_paths);
       break;
     }
     case HoldingSpaceCommandId::kShowInFolder:
@@ -622,9 +626,11 @@ ui::SimpleMenuModel* HoldingSpaceViewDelegate::BuildMenuModel() {
     // The "Pin" command should be present if *any* selected holding space item
     // is unpinned. When executing this command, any holding space items that
     // are already pinned will be ignored.
-    is_pinnable = is_pinnable.value_or(false) ||
-                  !model->ContainsItem(HoldingSpaceItem::Type::kPinnedFile,
-                                       item->file().file_path);
+    if (model) {
+      is_pinnable = is_pinnable.value_or(false) ||
+                    !model->ContainsItem(HoldingSpaceItem::Type::kPinnedFile,
+                                         item->file().file_path);
+    }
   }
 
   struct MenuItemModel {
@@ -808,6 +814,11 @@ void HoldingSpaceViewDelegate::OpenItemsAndScheduleClose(
     const std::vector<const HoldingSpaceItemView*>& views) {
   DCHECK_GE(views.size(), 1u);
 
+  HoldingSpaceClient* const client = HoldingSpaceController::Get()->client();
+  if (!client) {
+    return;
+  }
+
   // This `PostTask()` will result in the destruction of the view delegate if it
   // has not already been destroyed.
   base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
@@ -819,8 +830,7 @@ void HoldingSpaceViewDelegate::OpenItemsAndScheduleClose(
           },
           weak_factory_.GetWeakPtr()));
 
-  HoldingSpaceController::Get()->client()->OpenItems(GetItems(views),
-                                                     base::DoNothing());
+  client->OpenItems(GetItems(views), base::DoNothing());
 }
 
 }  // namespace ash

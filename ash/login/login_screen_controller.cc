@@ -463,10 +463,16 @@ void LoginScreenController::HandleAccelerator(
 
 void LoginScreenController::ShowAccountAccessHelpApp(
     gfx::NativeWindow parent_window) {
+  if (!client_) {
+    return;
+  }
   client_->ShowAccountAccessHelpApp(parent_window);
 }
 
 void LoginScreenController::ShowParentAccessHelpApp() {
+  if (!client_) {
+    return;
+  }
   client_->ShowParentAccessHelpApp();
 }
 

@@ -12,6 +12,8 @@ source_set("lib") {
   visibility = [
     ":*",
     "public/cpp:*",
+    # LDE hosts the service in-process; it has no browser process to do it.
+    "//lumen:*",
   ]
 
   sources = [

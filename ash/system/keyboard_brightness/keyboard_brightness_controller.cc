@@ -538,8 +538,8 @@ void KeyboardBrightnessController::OnReceiveKeyboardBrightnessAfterLogin(
   }
 
   if (!keyboard_brightness.has_value()) {
-    LOG(ERROR) << "KeyboardBrightnessController: keyboard_brightness has no "
-                  "value, so cannot set prefs.";
+    LOG(WARNING) << "KeyboardBrightnessController: keyboard_brightness has no "
+                    "value, so cannot set prefs.";
     return;
   }
 

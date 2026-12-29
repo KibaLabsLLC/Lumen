@@ -319,7 +319,7 @@ void GeolocationController::LoadCachedGeopositionIfNeeded() {
           prefs::kDeviceGeolocationCachedLatitude) ||
       !active_user_pref_service_->HasPrefPath(
           prefs::kDeviceGeolocationCachedLongitude)) {
-    LOG(ERROR)
+    LOG(WARNING)
         << "No valid current geoposition and no valid cached geoposition"
            " are available. Will use default times for sunset / sunrise.";
     geoposition_.reset();

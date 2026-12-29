@@ -109,7 +109,10 @@ class Header : public views::Button {
     holding_space_metrics::RecordDownloadsAction(
         holding_space_metrics::DownloadsAction::kClick);
 
-    HoldingSpaceController::Get()->client()->OpenDownloads(base::DoNothing());
+    if (HoldingSpaceClient* const client =
+            HoldingSpaceController::Get()->client()) {
+      client->OpenDownloads(base::DoNothing());
+    }
   }
 
   // Owned by view hierarchy.

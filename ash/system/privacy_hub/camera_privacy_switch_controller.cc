@@ -45,17 +45,22 @@ class VCDPrivacyAdapter : public CameraPrivacySwitchAPI {
 
 void VCDPrivacyAdapter::SetCameraSWPrivacySwitch(
     CameraSWPrivacySwitchSetting camera_switch_setting) {
+  media::CameraHalDispatcherImpl* dispatcher =
+      media::CameraHalDispatcherImpl::GetInstance();
+  if (!dispatcher->IsStarted()) {
+    // The camera service is not available (for example in LDE, which has no
+    // ChromeOS camera service), so there is no backend state to update.
+    return;
+  }
   switch (camera_switch_setting) {
     case CameraSWPrivacySwitchSetting::kEnabled: {
-      media::CameraHalDispatcherImpl::GetInstance()
-          ->SetCameraSWPrivacySwitchState(
-              cros::mojom::CameraPrivacySwitchState::OFF);
+      dispatcher->SetCameraSWPrivacySwitchState(
+          cros::mojom::CameraPrivacySwitchState::OFF);
       break;
     }
     case CameraSWPrivacySwitchSetting::kDisabled: {
-      media::CameraHalDispatcherImpl::GetInstance()
-          ->SetCameraSWPrivacySwitchState(
-              cros::mojom::CameraPrivacySwitchState::ON);
+      dispatcher->SetCameraSWPrivacySwitchState(
+          cros::mojom::CameraPrivacySwitchState::ON);
       break;
     }
   }

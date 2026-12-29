@@ -39,6 +39,10 @@ class RunLoop;
 class Thread;
 }
 
+namespace ash {
+class HoldingSpaceModel;
+}
+
 namespace keyboard {
 class KeyboardUIFactory;
 }
@@ -55,8 +59,14 @@ class LdeWaylandServer;
 class LdeWaylandWindows;
 class LumenAXPlatform;
 class LumenContextFactory;
+class LumenDataDecoderProvider;
+class LumenHoldingSpaceClient;
+class LumenLoginScreenClient;
+class LumenNewWindowDelegate;
 class LumenSessionControllerClient;
+class LumenSystemTrayClient;
 class LumenViewsDelegate;
+class LumenWallpaperControllerClient;
 class ShellGlue;
 
 class AshShellInit {
@@ -144,6 +154,22 @@ class AshShellInit {
   std::unique_ptr<PrefService> signin_prefs_;
   std::unique_ptr<PrefService> user_prefs_;
   std::unique_ptr<LumenSessionControllerClient> session_controller_client_;
+  // Ash's embedder-side wallpaper client and the in-process data_decoder
+  // service. LDE has no browser process to provide either; both outlive
+  // ash::Shell because its wallpaper controller uses them.
+  std::unique_ptr<LumenWallpaperControllerClient> wallpaper_controller_client_;
+  std::unique_ptr<LumenDataDecoderProvider> data_decoder_provider_;
+  // Ash delegates browser-window actions and system tray settings to these
+  // embedder clients. LDE has no browser process, so both are safe no-ops
+  // (settings open the native Lumen Settings window). The tray client belongs
+  // to the shell's model and both outlive ash::Shell.
+  std::unique_ptr<LumenNewWindowDelegate> new_window_delegate_;
+  std::unique_ptr<LumenSystemTrayClient> system_tray_client_;
+  // Holding space and login-screen embedder clients. The model is owned here
+  // and registered for the active user; all of it outlives ash::Shell.
+  std::unique_ptr<LumenHoldingSpaceClient> holding_space_client_;
+  std::unique_ptr<ash::HoldingSpaceModel> holding_space_model_;
+  std::unique_ptr<LumenLoginScreenClient> login_screen_client_;
   std::unique_ptr<aura::Env> env_;
   std::unique_ptr<aura::ScreenOzone> screen_;
   std::unique_ptr<LumenAXPlatform> ax_platform_;

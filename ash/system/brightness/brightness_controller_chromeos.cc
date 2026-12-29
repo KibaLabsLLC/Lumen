@@ -445,8 +445,8 @@ void BrightnessControllerChromeos::OnGetBrightnessAfterLogin(
   }
 
   if (!brightness_percent.has_value()) {
-    LOG(ERROR) << "BrightnessControllerChromeos: brightness_percent has no "
-                  "value, so cannot set prefs.";
+    LOG(WARNING) << "BrightnessControllerChromeos: brightness_percent has no "
+                    "value, so cannot set prefs.";
     return;
   }
 

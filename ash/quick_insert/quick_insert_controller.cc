@@ -306,6 +306,11 @@ void QuickInsertController::SetClient(QuickInsertClient* client) {
 
 void QuickInsertController::ToggleWidget(
     const base::TimeTicks trigger_event_timestamp) {
+  // LDE has no browser embedder, so there may be no client to talk to.
+  if (!client_) {
+    return;
+  }
+
   // Show the feature tour if it's the first time this feature is used.
   if (PrefService* prefs = GetPrefs();
       g_feature_tour_enabled && prefs &&
@@ -335,7 +340,10 @@ QuickInsertController::GetAvailableCategories() {
 
 void QuickInsertController::GetZeroStateSuggestedResults(
     SuggestedResultsCallback callback) {
-  CHECK(client_);
+  if (!client_) {
+    callback.Run(std::vector<QuickInsertSearchResult>());
+    return;
+  }
   suggestions_controller_.GetSuggestions(*client_, session_->model,
                                          std::move(callback));
 }
@@ -343,7 +351,10 @@ void QuickInsertController::GetZeroStateSuggestedResults(
 void QuickInsertController::GetResultsForCategory(
     QuickInsertCategory category,
     SearchResultsCallback callback) {
-  CHECK(client_);
+  if (!client_) {
+    callback.Run(std::vector<QuickInsertSearchResultsSection>());
+    return;
+  }
   suggestions_controller_.GetSuggestionsForCategory(
       *client_, category,
       base::BindRepeating(CreateSingleSectionForCategoryResults,
@@ -356,7 +367,10 @@ void QuickInsertController::StartSearch(
     std::optional<QuickInsertCategory> category,
     SearchResultsCallback callback) {
   CHECK(session_);
-  CHECK(client_);
+  if (!client_) {
+    callback.Run(std::vector<QuickInsertSearchResultsSection>());
+    return;
+  }
   search_controller_.StartSearch(
       client_, query, std::move(category), GetAvailableCategories(),
       !session_->model.is_caps_lock_enabled(),
@@ -378,8 +392,10 @@ void QuickInsertController::CloseWidgetThenInsertResultOnNextFocus(
     const QuickInsertSearchResult& result) {
   InsertResultOnNextFocus(result);
 
-  client_->Announce(
-      l10n_util::GetStringUTF16(IDS_PICKER_INSERTION_ANNOUNCEMENT_TEXT));
+  if (client_) {
+    client_->Announce(
+        l10n_util::GetStringUTF16(IDS_PICKER_INSERTION_ANNOUNCEMENT_TEXT));
+  }
 
   if (Shell::Get()->accessibility_controller()->spoken_feedback().enabled()) {
     close_widget_delay_timer_.Start(
@@ -581,13 +597,18 @@ void QuickInsertController::OnViewIsDeleting(views::View* view) {
 
 scoped_refptr<network::SharedURLLoaderFactory>
 QuickInsertController::GetSharedURLLoaderFactory() {
-  return client_->GetSharedURLLoaderFactory();
+  return client_ ? client_->GetSharedURLLoaderFactory() : nullptr;
 }
 
 void QuickInsertController::FetchFileThumbnail(
     const base::FilePath& path,
     const gfx::Size& size,
     FetchFileThumbnailCallback callback) {
+  if (!client_) {
+    std::move(callback).Run(/*bitmap=*/nullptr,
+                            base::File::FILE_ERROR_FAILED);
+    return;
+  }
   client_->FetchFileThumbnail(path, size, std::move(callback));
 }
 
@@ -618,6 +639,10 @@ QuickInsertController::Session::~Session() {
 
 void QuickInsertController::ShowWidget(base::TimeTicks trigger_event_timestamp,
                                        WidgetTriggerSource trigger_source) {
+  if (!client_) {
+    return;
+  }
+
   ui::TextInputClient* focused_text_input_client = GetFocusedTextInputClient();
   show_editor_callback_ = client_->CacheEditorContext();
   show_lobster_callback_ =
