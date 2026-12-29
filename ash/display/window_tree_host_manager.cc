@@ -1045,7 +1045,7 @@ AshWindowTreeHost* WindowTreeHostManager::AddWindowTreeHostForDisplay(
   host->AddObserver(this);
   InitRootWindowSettings(host->window())->display_id = display.id();
   host->InitHost();
-  host->window()->Show();
+  host->Show();
 
   window_tree_hosts_[display.id()] = ash_host;
 

@@ -16,10 +16,12 @@
 #include <vector>
 
 #include "ash/constants/ash_switches.h"
+#include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/shell_init_params.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
 #include "ash/system/kibaos/kiba_remote_windows.h"
+#include "ash/wallpaper/wallpaper_controller_impl.h"
 #include "ash/wm/desks/desks_util.h"
 #include "base/base_paths.h"
 #include "base/check.h"
@@ -58,6 +60,7 @@
 #include "chromeos/ash/services/bluetooth_config/in_process_instance.h"
 #include "chromeos/dbus/power/power_manager_client.h"
 #include "chromeos/dbus/power/power_policy_controller.h"
+#include "components/account_id/account_id.h"
 #include "components/prefs/pref_service.h"
 #include "dbus/bus.h"
 #include "device/bluetooth/bluetooth_adapter_factory.h"
@@ -769,6 +772,17 @@ bool AshShellInit::Init(ShellGlue* glue) {
       user_prefs_.get());
   session_controller_client_->Initialize();
   LOG(INFO) << "LDE session active.";
+
+  // LDE has no login flow that sets the wallpaper, so load the bundled default
+  // once the user session is active. The wallpaper controller reads the
+  // --default-wallpaper-large path set by UseBundledWallpaperIfUnset().
+  if (ash::WallpaperControllerImpl* wallpaper_controller =
+          ash::Shell::Get()->wallpaper_controller()) {
+    const AccountId account_id =
+        ash::Shell::Get()->session_controller()->GetActiveAccountId();
+    wallpaper_controller->SetDefaultWallpaper(
+        account_id, /*show_wallpaper=*/true, base::DoNothing());
+  }
 
   // The Settings tile, desktop menu and launcher open Lumen's native Settings
   // window before falling back to an installed external settings app.

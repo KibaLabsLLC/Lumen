@@ -3420,3 +3420,41 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no `gn`, `ninja` or clang exist in this workspace, so the
   file was not recompiled here. Not observed: the next KibaOS build result
   for this file and for any later file in the same build.
+
+- KibaOS LDE runtime fix: the compositor showed only the gray DRM clear color
+  because the primary root window host was not shown at the platform-window
+  level. `WindowTreeHostManager::AddWindowTreeHostForDisplay()` called
+  `host->window()->Show()` (Aura root window only) instead of `host->Show()`.
+  On Ozone Wayland, `WaylandToplevelWindow::Show()` is the only place that
+  creates the xdg surface/toplevel. Without it, the shell never gets a mapped
+  Wayland surface, so the LDE server only displays its background pixel. The
+  code now calls `host->Show()`, which invokes `ShowImpl()` and then shows the
+  Aura root window.
+
+  **Checked:** read `ui/aura/window_tree_host.cc` (`Show()` calls `ShowImpl()`
+  then `window()->Show()`), `ui/ozone/platform/wayland/host/wayland_toplevel_window.cc`
+  (`CreateXdgToplevel()` is called from `Show()`), `ui/aura/window_tree_host_platform.cc`
+  (`ShowImpl()` calls `platform_window_->Show()`) and
+  `lumen/wayland/lde_wayland_server.cc` (gray `kBackgroundPixel` clear color);
+  `git diff --check`.
+
+  **Not checked:** no build tools or display/DRM runtime exist in this
+  workspace, so the change was not compiled or run. Not observed: the shell
+  appearing on the LDE DRM output.
+
+- KibaOS LDE wallpaper fix: LDE never called `ShowSigninWallpaper()` or
+  `SetDefaultWallpaper()`, so the desktop background stayed black. After
+  `LumenSessionControllerClient::Initialize()` activates the user session,
+  `AshShellInit::Init()` now calls `WallpaperControllerImpl::SetDefaultWallpaper`
+  for the active account with `show_wallpaper=true`. This loads the bundled
+  `default-wallpaper.png` selected by `UseBundledWallpaperIfUnset()` through
+  `--default-wallpaper-large`.
+
+  **Checked:** read `lumen/ash_shell_init.cc`, `lumen/lumen_session_controller_client.cc`,
+  `ash/wallpaper/wallpaper_controller_impl.cc` (`SetDefaultWallpaper`,
+  `GetDefaultWallpaperPath`, `OnSessionStateChanged`) and
+  `lumen/kibaos_desktop_menu.cc` for the same API use; `git diff --check`.
+
+  **Not checked:** no build tools or display runtime exist in this workspace,
+  so the change was not compiled or run. Not observed: the bundled wallpaper
+  appearing on the desktop.
