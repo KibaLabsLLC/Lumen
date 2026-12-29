@@ -18,6 +18,7 @@
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 #include "components/prefs/pref_service_factory.h"
+#include "components/user_manager/known_user.h"
 
 namespace kibaos {
 namespace {
@@ -50,6 +51,7 @@ void RegisterLdeProfilePrefs(PrefRegistrySimple* registry) {
 std::unique_ptr<PrefService> CreateLocalState() {
   auto registry = base::MakeRefCounted<PrefRegistrySimple>();
   ash::RegisterLocalStatePrefs(registry.get());
+  user_manager::KnownUser::RegisterPrefs(registry.get());
   // ash::RegisterLocalStatePrefs() does not cover the audio device prefs;
   // Chrome registers them from its browser prefs, and the shell now owns the
   // handler that reads them.
