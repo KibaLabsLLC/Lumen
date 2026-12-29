@@ -13,23 +13,23 @@ LumenNewWindowDelegate::~LumenNewWindowDelegate() = default;
 // LDE has no browser process, so browser-window actions do nothing.
 void LumenNewWindowDelegate::NewTab() {}
 
-void LumenNewWindowDelegate::NewWindow(bool incognito,
-                                       bool should_trigger_session_restore) {}
+void LumenNewWindowDelegate::NewWindow(bool, bool) {}
 
 void LumenNewWindowDelegate::NewWindowForDetachingTab(
-    aura::Window* source_window,
-    const ui::OSExchangeData& drop_data,
-    NewWindowForDetachingTabCallback closure) {}
+    aura::Window*,
+    const ui::OSExchangeData&,
+    ash::NewWindowDelegate::NewWindowForDetachingTabCallback) {}
 
-void LumenNewWindowDelegate::OpenUrl(const GURL& url,
-                                     OpenUrlFrom from,
-                                     Disposition disposition) {}
+void LumenNewWindowDelegate::OpenUrl(
+    const GURL&,
+    ash::NewWindowDelegate::OpenUrlFrom,
+    ash::NewWindowDelegate::Disposition) {}
 
 void LumenNewWindowDelegate::OpenCalculator() {}
 
 void LumenNewWindowDelegate::OpenFileManager() {}
 
-void LumenNewWindowDelegate::OpenDownloadsFolder(const AccountId& account_id) {}
+void LumenNewWindowDelegate::OpenDownloadsFolder(const AccountId&) {}
 
 void LumenNewWindowDelegate::OpenCrosh() {}
 
@@ -37,20 +37,20 @@ void LumenNewWindowDelegate::OpenDiagnostics() {}
 
 void LumenNewWindowDelegate::OpenGetHelp() {}
 
-void LumenNewWindowDelegate::RestoreTab(const AccountId& account_id) {}
+void LumenNewWindowDelegate::RestoreTab(const AccountId&) {}
 
 void LumenNewWindowDelegate::ShowShortcutCustomizationApp() {}
 
-void LumenNewWindowDelegate::ShowTaskManager(bool from_context_menu) {}
+void LumenNewWindowDelegate::ShowTaskManager(bool) {}
 
 void LumenNewWindowDelegate::OpenFeedbackPage(
-    FeedbackSource source,
-    const std::string& description_template) {}
+    ash::NewWindowDelegate::FeedbackSource,
+    const std::string&) {}
 
 void LumenNewWindowDelegate::OpenPersonalizationHub() {}
 
-void LumenNewWindowDelegate::OpenCaptivePortalSignin(const GURL& url) {}
+void LumenNewWindowDelegate::OpenCaptivePortalSignin(const GURL&) {}
 
-void LumenNewWindowDelegate::OpenFile(const base::FilePath& file_path) {}
+void LumenNewWindowDelegate::OpenFile(const base::FilePath&) {}
 
 }  // namespace kibaos

@@ -3525,3 +3525,22 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no `gn`, `ninja`, `clang`, built binary, or LDE startup log
   exists in this workspace, so the log could not be read and nothing was
   compiled or run. Not observed: the next startup log.
+
+- KibaOS LDE build fix: the next build stopped in
+  `services/data_decoder/image_decoder_impl.cc` because
+  `mojom::AnimationFrame::bitmap` is already mapped to `SkBitmap` by the
+  skia Mojo traits. The animation loop now moves the decoded `SkBitmap`
+  directly into the frame instead of assigning `image_info` and `pixel_data`
+  members that do not exist on `SkBitmap`. The new-window delegate now names
+  the base class's nested types explicitly and leaves no unused parameter
+  names. The build log cut off before the new-window compiler error, so that
+  part was a precaution and its actual error was not seen.
+
+  **Checked:** read the failing lines, the skia bitmap traits and
+  `ash/public/cpp/new_window_delegate.h`; ran a standalone syntax check of
+  `lumen/lumen_new_window_delegate.cc` against the delegate interface with
+  `-Wall -Wextra -Werror`; `git diff --check`.
+
+  **Not checked:** no build toolchain or output exists here, so neither
+  translation unit was compiled in the real build. The new-window failure
+  cause is unconfirmed because its compiler error lines were not visible.

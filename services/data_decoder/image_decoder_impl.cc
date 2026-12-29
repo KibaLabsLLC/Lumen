@@ -132,10 +132,7 @@ void ImageDecoderImpl::DecodeAnimation(mojo_base::BigBuffer encoded_data,
     }
 
     auto image_frame = mojom::AnimationFrame::New();
-    image_frame->bitmap.image_info = frame_bitmap.info();
-    const size_t pixel_bytes = frame_bitmap.computeByteSize();
-    auto* pixels = static_cast<const uint8_t*>(frame_bitmap.getPixels());
-    image_frame->bitmap.pixel_data.assign(pixels, pixels + pixel_bytes);
+    image_frame->bitmap = std::move(frame_bitmap);
     image_frame->duration = frame.duration;
 
     decoded_images.push_back(std::move(image_frame));

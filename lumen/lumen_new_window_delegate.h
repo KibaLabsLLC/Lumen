@@ -46,10 +46,10 @@ class LumenNewWindowDelegate : public ash::NewWindowDelegate {
   void NewWindowForDetachingTab(
       aura::Window* source_window,
       const ui::OSExchangeData& drop_data,
-      NewWindowForDetachingTabCallback closure) override;
+      ash::NewWindowDelegate::NewWindowForDetachingTabCallback closure) override;
   void OpenUrl(const GURL& url,
-               OpenUrlFrom from,
-               Disposition disposition) override;
+               ash::NewWindowDelegate::OpenUrlFrom from,
+               ash::NewWindowDelegate::Disposition disposition) override;
   void OpenCalculator() override;
   void OpenFileManager() override;
   void OpenDownloadsFolder(const AccountId& account_id) override;
@@ -60,7 +60,8 @@ class LumenNewWindowDelegate : public ash::NewWindowDelegate {
   void ShowShortcutCustomizationApp() override;
   void ShowTaskManager(bool from_context_menu = false) override;
   void OpenFeedbackPage(
-      FeedbackSource source = kFeedbackSourceAsh,
+      ash::NewWindowDelegate::FeedbackSource source =
+          ash::NewWindowDelegate::kFeedbackSourceAsh,
       const std::string& description_template = std::string()) override;
   void OpenPersonalizationHub() override;
   void OpenCaptivePortalSignin(const GURL& url) override;
