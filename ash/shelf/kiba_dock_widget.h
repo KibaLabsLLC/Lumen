@@ -6,6 +6,7 @@
 #define ASH_SHELF_KIBA_DOCK_WIDGET_H_
 
 #include <cstddef>
+#include <memory>
 #include <set>
 #include <vector>
 
@@ -29,6 +30,8 @@ class View;
 }  // namespace views
 
 namespace ash {
+
+class KibaAppDrawerWidget;
 
 // The KibaOS floating dock: a blue glass pill at the bottom centre of the
 // desktop. It replaces the stock shelf surface while the Liquid Shell is on.
@@ -83,6 +86,8 @@ class ASH_EXPORT KibaDockWidget
   void UpdateForSessionState();
   void PlaceDock();
   void OpenAppList(base::TimeTicks event_time_stamp);
+  void CloseAppDrawer();
+  void OnDrawerAppClicked(size_t app_index);
   int DockWidth() const;
 
   // Receives the installed desktop apps from the worker-thread scan.
@@ -107,6 +112,9 @@ class ASH_EXPORT KibaDockWidget
   raw_ptr<aura::Window> container_ = nullptr;
   raw_ptr<aura::Window> root_window_ = nullptr;
   raw_ptr<views::View> dock_view_ = nullptr;
+
+  // The KibaOS app drawer, created on first use and hidden when closed.
+  std::unique_ptr<KibaAppDrawerWidget> app_drawer_;
 
   // The installed desktop apps, sorted by name.
   std::vector<kibaos::DesktopApp> apps_;

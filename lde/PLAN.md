@@ -3629,3 +3629,51 @@ LDE its own product and give a Wayland path to test on.
   absolute-pointer classification is a source-level fix for a VM/tablet
   pointer; a relative mouse follows the existing path. MPRIS is tested only by
   reading the protocol and parser code, not against a live player.
+
+- KibaOS input, app drawer, charging alert and Settings fixes:
+  - Multi-touch touchscreens: `lumen/wayland/lde_input.{h,cc}` now recognises
+    protocol-A touchscreens (`ABS_MT_POSITION_X/Y` without
+    `ABS_MT_TRACKING_ID`). `SYN_MT_REPORT` ends each contact, `SYN_REPORT`
+    publishes the frame, slots not reported in a frame lift, and legacy
+    `ABS_X/ABS_Y` and `BTN_TOUCH` no longer overwrite slot 0 of such a device.
+    The existing `wl_touch` forwarding already carries every active slot.
+  - Pointer speed: `LdeWaylandServer::Server::OnPointerMotion` scales relative
+    motion by 0.5 before clamping, so mice and touchpads move at half speed.
+    Absolute pointers, touchscreens and scrolling are unchanged.
+  - App drawer: `ash/shelf/kiba_dock_widget.{h,cc}` replaces the stock app list
+    toggle with a KibaOS `KibaAppDrawerWidget` (frameless translucent child of
+    `kShellWindowId_AppListContainer`). It draws a dark scrim and a rounded
+    panel of tiles from the discovered apps (`apps_`, real icons and names),
+    a tile click closes the drawer and launches the app, a click on the scrim
+    closes it, and the launcher button toggles it. It updates when apps are
+    discovered and hides when the session is blocked or the parent window goes
+    away.
+  - Charging notification: `ash/system/top_bar/top_bar_widget.cc` tracks
+    `PowerStatus::IsBatteryCharging()`. On unplugged-to-charging it posts
+    system notification `kibaos.charging` ("Charging" / "Battery is charging
+    at N%.") with the charging icon and the battery catalog; on charging-to-
+    unplugged it removes that notification.
+  - Settings crash fix: `lumen/lumen_settings_window.cc` no longer creates a
+    framed `TYPE_WINDOW` (the only one in Lumen, which went through Ash's
+    Views frame path). It now builds the same frameless KibaOS panel as the
+    other Lumen windows: parented to the primary root's
+    `kShellWindowId_DefaultContainer`, translucent with the KibaOS surface
+    style, centred on the display, with a draggable title row and a Close
+    button, and the Dark Mode toggle returns early when the active pref
+    service is not ready.
+
+  **Checked:** read all edited sources against the real tree declarations
+  (`CreateSystemNotificationPtr`, `NotifierId`, `HandleNotificationClickDelegate`,
+  `MessageCenter::AddNotification/RemoveNotification`, `PowerStatus`,
+  `Widget::InitParams`/`SetContentsView`/`Close`, `SurfaceStyleForLayer/ApplySurfaceStyle`,
+  `LabelButton`, `kShellWindowId_DefaultContainer`, `wl_touch` frame
+  handling, `SYN_MT_REPORT` and `kMaxTouchSlots`); `git diff --check`.
+
+  **Not checked:** no build toolchain or display exists here, so none of the
+  changed files were compiled, linked or run. Multi-touch was not tried on a
+  real protocol-A or protocol-B touchscreen, mouse speed was not felt, the
+  app drawer and its tile hit areas were not rendered, the charging
+  notification was not seen in the message center, and the Settings window
+  crash was not reproduced or observed fixed. The frameless Settings rewrite
+  is the best match to the window pattern that already works in Lumen, but it
+  needs a real run to confirm the crash is gone.

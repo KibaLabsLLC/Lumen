@@ -5398,9 +5398,12 @@ void LdeWaylandServer::Server::ApplyPointerPosition() {
 }
 
 void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
-  pointer_x_ = std::clamp(pointer_x_ + dx, 0.0,
+  // Relative mice and touchpads report device units that feel too fast on a
+  // desktop; half speed keeps fine positioning and still crosses the screen.
+  constexpr double kPointerSpeed = 0.5;
+  pointer_x_ = std::clamp(pointer_x_ + dx * kPointerSpeed, 0.0,
                           std::max(0.0, desktop_size_.width() - 1.0));
-  pointer_y_ = std::clamp(pointer_y_ + dy, 0.0,
+  pointer_y_ = std::clamp(pointer_y_ + dy * kPointerSpeed, 0.0,
                           std::max(0.0, desktop_size_.height() - 1.0));
   ApplyPointerPosition();
 }

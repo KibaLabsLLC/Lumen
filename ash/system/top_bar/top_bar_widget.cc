@@ -5,11 +5,16 @@
 #include "ash/system/top_bar/top_bar_widget.h"
 
 #include <algorithm>
+#include <cmath>
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 
+#include "ash/constants/notifier_catalogs.h"
 #include "ash/focus/focus_cycler.h"
+#include "ash/public/cpp/notification_utils.h"
+#include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/kibaos_theme.h"
@@ -22,6 +27,7 @@
 #include "base/i18n/time_formatting.h"
 #include "base/location.h"
 #include "base/memory/raw_ptr.h"
+#include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "cc/paint/paint_flags.h"
@@ -38,6 +44,9 @@
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_f.h"
+#include "ui/message_center/message_center.h"
+#include "ui/message_center/public/cpp/notification.h"
+#include "ui/message_center/public/cpp/notification_delegate.h"
 #include "ui/views/accessible_pane_view.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget_delegate.h"
@@ -50,6 +59,11 @@ constexpr int kIslandWidth = 212;
 constexpr int kIslandHeight = 32;
 constexpr int kIslandTopMargin = 6;
 constexpr int kIslandCornerRadius = 16;
+
+// One notification shows while the battery charges and goes away when the
+// charger is unplugged.
+constexpr char kChargingNotificationId[] = "kibaos.charging";
+constexpr char kChargingNotifierId[] = "kibaos-charging";
 
 // Time left in the current minute, so the clock changes when the minute rolls
 // over instead of up to a second late.
@@ -158,6 +172,7 @@ class TopBarView : public views::AccessiblePaneView,
     if (PowerStatus::IsInitialized()) {
       PowerStatus::Get()->AddObserver(this);
     }
+    charging_ = IsCharging();
     UpdateClock();
     ScheduleClockUpdate();
   }
@@ -250,13 +265,54 @@ class TopBarView : public views::AccessiblePaneView,
         0.0f, 1.0f);
   }
 
+  static bool IsCharging() {
+    return PowerStatus::IsInitialized() && PowerStatus::Get()->IsBatteryPresent() &&
+           PowerStatus::Get()->IsBatteryCharging();
+  }
+
   void OnPowerStatusChanged() override {
     const float next_percent = GetBatteryPercent();
-    if (next_percent == battery_percent_) {
+    if (next_percent != battery_percent_) {
+      battery_percent_ = next_percent;
+    }
+    const bool charging = IsCharging();
+    if (charging != charging_) {
+      charging_ = charging;
+      UpdateChargingNotification();
+    }
+    SchedulePaint();
+  }
+
+  void UpdateChargingNotification() {
+    message_center::MessageCenter* message_center =
+        message_center::MessageCenter::Get();
+    if (!message_center) {
       return;
     }
-    battery_percent_ = next_percent;
-    SchedulePaint();
+    if (!charging_) {
+      message_center->RemoveNotification(kChargingNotificationId,
+                                         /*by_user=*/false);
+      return;
+    }
+    const int percent = static_cast<int>(
+        std::lround(std::clamp(GetBatteryPercent(), 0.0f, 1.0f) * 100.0f));
+    message_center::RichNotificationData rich_notification_data;
+    rich_notification_data.fullscreen_visibility =
+        message_center::FullscreenVisibility::OVER_USER;
+    auto notification = CreateSystemNotificationPtr(
+        message_center::NOTIFICATION_TYPE_SIMPLE, kChargingNotificationId,
+        u"Charging",
+        u"Battery is charging at " + base::NumberToString16(percent) + u"%.",
+        /*display_source=*/std::u16string(),
+        message_center::NotifierId(message_center::NotifierType::SYSTEM_COMPONENT,
+                                   kChargingNotifierId,
+                                   NotificationCatalogName::kBatteryNotifier),
+        rich_notification_data,
+        base::MakeRefCounted<message_center::HandleNotificationClickDelegate>(
+            base::BindRepeating([](std::optional<int>) {})),
+        kNotificationLowPowerChargerIcon,
+        message_center::SystemNotificationWarningLevel::NORMAL);
+    message_center->AddNotification(std::move(notification));
   }
 
   void UpdateClock() {
@@ -278,6 +334,7 @@ class TopBarView : public views::AccessiblePaneView,
   base::RepeatingClosure on_click_;
   std::u16string clock_;
   float battery_percent_ = 0.0f;
+  bool charging_ = false;
   bool pressed_ = false;
   base::OneShotTimer clock_timer_;
 };

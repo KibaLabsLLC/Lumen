@@ -465,7 +465,214 @@ class KibaDockView : public views::View {
   std::vector<bool> active_;
 };
 
+// The app drawer: a dark scrim over the desktop with a rounded panel of app
+// tiles. It is a KibaOS surface like the dock and the top bar, so opening it
+// does not depend on the browser-process app list views.
+constexpr int kDrawerColumns = 5;
+constexpr int kDrawerTileWidth = 112;
+constexpr int kDrawerTileHeight = 112;
+constexpr int kDrawerTileGap = 6;
+constexpr int kDrawerPadding = 28;
+constexpr int kDrawerHeaderHeight = 44;
+constexpr int kDrawerIconSize = 56;
+constexpr int kDrawerCornerRadius = 26;
+
+class KibaAppDrawerView : public views::View {
+ public:
+  using AppCallback = base::RepeatingCallback<void(size_t)>;
+  using CloseCallback = base::RepeatingClosure;
+
+  KibaAppDrawerView(AppCallback on_app, CloseCallback on_close)
+      : on_app_(std::move(on_app)), on_close_(std::move(on_close)) {}
+
+  void SetApps(const std::vector<kibaos::DesktopApp>& apps) {
+    apps_ = apps;
+    SchedulePaint();
+  }
+
+  gfx::Rect PanelRect() const {
+    const int count = static_cast<int>(apps_.size());
+    const int rows =
+        std::max(1, (count + kDrawerColumns - 1) / kDrawerColumns);
+    const int columns = std::min(kDrawerColumns, std::max(1, count));
+    const int panel_width =
+        columns * kDrawerTileWidth + (columns - 1) * kDrawerTileGap +
+        2 * kDrawerPadding;
+    const int panel_height = rows * kDrawerTileHeight +
+                             (rows - 1) * kDrawerTileGap +
+                             kDrawerHeaderHeight + 2 * kDrawerPadding;
+    const gfx::Rect bounds = GetLocalBounds();
+    const int width = std::min(panel_width, std::max(260, bounds.width() - 48));
+    const int height =
+        std::min(panel_height, std::max(200, bounds.height() - 96));
+    return gfx::Rect((bounds.width() - width) / 2,
+                     std::max(48, (bounds.height() - height) / 2 - 12), width,
+                     height);
+  }
+
+  gfx::Rect TileRect(size_t index) const {
+    const gfx::Rect panel = PanelRect();
+    const int col = static_cast<int>(index) % kDrawerColumns;
+    const int row = static_cast<int>(index) / kDrawerColumns;
+    return gfx::Rect(panel.x() + kDrawerPadding +
+                         col * (kDrawerTileWidth + kDrawerTileGap),
+                     panel.y() + kDrawerPadding + kDrawerHeaderHeight +
+                         row * (kDrawerTileHeight + kDrawerTileGap),
+                     kDrawerTileWidth, kDrawerTileHeight);
+  }
+
+  void OnPaint(gfx::Canvas* canvas) override {
+    const gfx::Rect bounds = GetLocalBounds();
+    cc::PaintFlags scrim;
+    scrim.setAntiAlias(true);
+    scrim.setColor(SkColorSetARGB(0x99, 0x03, 0x0A, 0x1C));
+    canvas->DrawRect(gfx::RectF(bounds), scrim);
+
+    const gfx::Rect panel = PanelRect();
+    PaintRoundedRect(canvas, gfx::RectF(panel), kDrawerCornerRadius,
+                     kibaos::kMockupGlass);
+    PaintStrokeRect(canvas, gfx::RectF(panel.x() + 0.75f, panel.y() + 0.75f,
+                                      panel.width() - 1.5f,
+                                      panel.height() - 1.5f),
+                    kDrawerCornerRadius, kibaos::kMockupGlassBorder, 1.5f);
+
+    const gfx::FontList heading_font =
+        gfx::FontList().DeriveWithSizeDelta(4);
+    canvas->DrawStringRectWithFlags(
+        u"Apps", heading_font, kibaos::kMockupText,
+        gfx::Rect(panel.x() + kDrawerPadding, panel.y() + kDrawerPadding - 4,
+                  panel.width() - 2 * kDrawerPadding, kDrawerHeaderHeight),
+        gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+
+    if (apps_.empty()) {
+      const gfx::FontList empty_font = gfx::FontList().DeriveWithSizeDelta(1);
+      canvas->DrawStringRectWithFlags(
+          u"No installed apps found", empty_font, kibaos::kMockupTextMuted,
+          gfx::Rect(panel.x() + kDrawerPadding,
+                    panel.y() + kDrawerPadding + kDrawerHeaderHeight,
+                    panel.width() - 2 * kDrawerPadding,
+                    panel.height() - kDrawerPadding - kDrawerHeaderHeight),
+          gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+      return;
+    }
+
+    const gfx::FontList name_font = gfx::FontList().DeriveWithSizeDelta(-1);
+    for (size_t i = 0; i < apps_.size(); ++i) {
+      const gfx::Rect tile = TileRect(i);
+      if (tile.bottom() > panel.bottom() - kDrawerPadding / 2) {
+        break;
+      }
+      PaintRoundedRect(canvas, gfx::RectF(tile), 18.0f,
+                       SkColorSetARGB(0x26, 0xFF, 0xFF, 0xFF));
+      PaintStrokeRect(canvas, gfx::RectF(tile), 18.0f,
+                      SkColorSetARGB(0x2E, 0xFF, 0xFF, 0xFF), 1.0f);
+      const gfx::Point icon_center(
+          tile.CenterPoint().x(),
+          tile.y() + 12 + kDrawerIconSize / 2);
+      const kibaos::DesktopApp& app = apps_[i];
+      if (!app.icon.isNull()) {
+        canvas->DrawImageInt(app.icon, 0, 0, app.icon.width(),
+                             app.icon.height(),
+                             icon_center.x() - kDrawerIconSize / 2,
+                             icon_center.y() - kDrawerIconSize / 2,
+                             kDrawerIconSize, kDrawerIconSize,
+                             /*filter=*/true);
+      } else {
+        PaintRoundedRect(canvas, gfx::RectF(TileAt(icon_center, 52)),
+                         14.0f, SkColorSetARGB(0x40, 0xFF, 0xFF, 0xFF));
+        if (!app.name.empty()) {
+          canvas->DrawStringRectWithFlags(
+              base::UTF8ToUTF16(
+                  base::ToUpperASCII(app.name.substr(0, 1))),
+              gfx::FontList().DeriveWithSizeDelta(8), kibaos::kMockupText,
+              gfx::Rect(icon_center.x() - 26, icon_center.y() - 26, 52, 52),
+              gfx::Canvas::TEXT_ALIGN_CENTER |
+                  gfx::Canvas::NO_SUBPIXEL_RENDERING);
+        }
+      }
+      canvas->DrawStringRectWithFlags(
+          base::UTF8ToUTF16(app.name), name_font, kibaos::kMockupText,
+          gfx::Rect(tile.x() + 4, tile.y() + 76, tile.width() - 8, 28),
+          gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+    }
+  }
+
+  bool OnMousePressed(const ui::MouseEvent& event) override {
+    const gfx::Point location = event.location();
+    const gfx::Rect panel = PanelRect();
+    if (!panel.Contains(location)) {
+      if (on_close_) {
+        on_close_.Run();
+      }
+      return true;
+    }
+    for (size_t i = 0; i < apps_.size(); ++i) {
+      const gfx::Rect tile = TileRect(i);
+      if (tile.bottom() > panel.bottom() - kDrawerPadding / 2) {
+        break;
+      }
+      if (tile.Contains(location)) {
+        if (on_app_) {
+          on_app_.Run(i);
+        }
+        return true;
+      }
+    }
+    return true;
+  }
+
+ private:
+  AppCallback on_app_;
+  CloseCallback on_close_;
+  std::vector<kibaos::DesktopApp> apps_;
+};
+
 }  // namespace
+
+class KibaAppDrawerWidget : public views::Widget {
+ public:
+  KibaAppDrawerWidget(aura::Window* container,
+                      KibaAppDrawerView::AppCallback on_app,
+                      base::RepeatingClosure on_close) {
+    views::Widget::InitParams params(
+        views::Widget::InitParams::WIDGET_OWNS_NATIVE_WIDGET,
+        views::Widget::InitParams::TYPE_WINDOW_FRAMELESS);
+    params.parent = container;
+    params.name = "KibaAppDrawer";
+    params.opacity = views::Widget::InitParams::WindowOpacity::kTranslucent;
+    params.shadow_type = views::Widget::InitParams::ShadowType::kNone;
+    params.activatable = views::Widget::InitParams::Activatable::kNo;
+    Init(std::move(params));
+    set_focus_on_creation(false);
+    auto view = std::make_unique<KibaAppDrawerView>(std::move(on_app),
+                                                    std::move(on_close));
+    view_ = view.get();
+    SetContentsView(std::move(view));
+  }
+
+  void ShowApps(const std::vector<kibaos::DesktopApp>& apps,
+                const gfx::Rect& bounds) {
+    view_->SetApps(apps);
+    SetBounds(bounds);
+    ShowInactive();
+    StackAtTop();
+  }
+
+  void UpdateApps(const std::vector<kibaos::DesktopApp>& apps) {
+    view_->SetApps(apps);
+  }
+
+  void HideDrawer() {
+    if (GetNativeWindow()) {
+      Hide();
+    }
+  }
+
+  bool IsOpen() const { return GetNativeWindow() && IsVisible(); }
+
+ private:
+  raw_ptr<KibaAppDrawerView> view_ = nullptr;
+};
 
 KibaDockWidget::KibaDockWidget(aura::Window* container) {
   DCHECK(container);
@@ -514,6 +721,7 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
 }
 
 KibaDockWidget::~KibaDockWidget() {
+  app_drawer_.reset();
   kibaos::RemoveKibaRemoteWindowsObserver(this);
   if (Shell::HasInstance() && Shell::Get()->activation_client()) {
     Shell::Get()->activation_client()->RemoveObserver(this);
@@ -542,6 +750,9 @@ void KibaDockWidget::OnAppsDiscovered(std::vector<kibaos::DesktopApp> apps) {
   apps_ = std::move(apps);
   if (dock_view_) {
     static_cast<KibaDockView*>(dock_view_.get())->SetApps(apps_);
+  }
+  if (app_drawer_ && app_drawer_->IsOpen()) {
+    app_drawer_->UpdateApps(apps_);
   }
   RefreshAppStates();
   PlaceDock();
@@ -613,6 +824,11 @@ void KibaDockWidget::OnWindowDestroying(aura::Window* window) {
                                   weak_ptr_factory_.GetWeakPtr()));
   }
   observed_containers_.erase(window);
+  if (window == container_ || window == root_window_) {
+    // The drawer is parented into the shell window tree; drop it before the
+    // tree that owns its native window goes away.
+    app_drawer_.reset();
+  }
   if (window == container_) {
     container_ = nullptr;
   }
@@ -851,6 +1067,7 @@ void KibaDockWidget::UpdateForSessionState() {
     PlaceDock();
     ShowInactive();
   } else {
+    CloseAppDrawer();
     Hide();
   }
 }
@@ -873,18 +1090,43 @@ int KibaDockWidget::DockWidth() const {
   return DockWidthForAppCount(apps_.size());
 }
 
-void KibaDockWidget::OpenAppList(base::TimeTicks event_time_stamp) {
-  if (!Shell::HasInstance() || !GetNativeWindow()) {
+void KibaDockWidget::OpenAppList(base::TimeTicks /*event_time_stamp*/) {
+  if (!Shell::HasInstance() || !GetNativeWindow() || !root_window_) {
     return;
   }
-  AppListControllerImpl* controller = Shell::Get()->app_list_controller();
-  if (!controller) {
+  if (app_drawer_ && app_drawer_->IsOpen()) {
+    CloseAppDrawer();
     return;
   }
-  const int64_t display_id =
-      display::Screen::Get()->GetDisplayNearestWindow(GetNativeWindow()).id();
-  controller->ToggleAppList(display_id, AppListShowSource::kShelfButton,
-                            event_time_stamp);
+  if (!app_drawer_) {
+    aura::Window* drawer_container =
+        Shell::GetContainer(root_window_, kShellWindowId_AppListContainer);
+    if (!drawer_container) {
+      drawer_container = container_;
+    }
+    if (!drawer_container) {
+      return;
+    }
+    app_drawer_ = std::make_unique<KibaAppDrawerWidget>(
+        drawer_container,
+        base::BindRepeating(&KibaDockWidget::OnDrawerAppClicked,
+                            base::Unretained(this)),
+        base::BindRepeating(&KibaDockWidget::CloseAppDrawer,
+                            base::Unretained(this)));
+  }
+  app_drawer_->ShowApps(apps_,
+                        gfx::Rect(root_window_->GetBoundsInRootWindow().size()));
+}
+
+void KibaDockWidget::CloseAppDrawer() {
+  if (app_drawer_) {
+    app_drawer_->HideDrawer();
+  }
+}
+
+void KibaDockWidget::OnDrawerAppClicked(size_t app_index) {
+  CloseAppDrawer();
+  OnAppClicked(app_index);
 }
 
 }  // namespace ash

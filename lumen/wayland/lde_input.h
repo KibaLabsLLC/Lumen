@@ -170,6 +170,13 @@ class LdeInput {
     // tracking ids; otherwise BTN_TOUCH and the absolute X/Y (or MT slot 0)
     // position are used.
     bool has_mt = false;
+    // A protocol-A touchscreen reports ABS_MT_POSITION_X/Y without tracking
+    // ids; contacts are delimited by SYN_MT_REPORT inside one SYN_REPORT.
+    bool mt_protocol_a = false;
+    int32_t mt_pending_x = 0;
+    int32_t mt_pending_y = 0;
+    bool mt_has_pending = false;
+    int mt_report_count = 0;
     // True when the kernel also reports REL_WHEEL_HI_RES / REL_HWHEEL_HI_RES.
     // The low-resolution REL_WHEEL / REL_HWHEEL events then duplicate the
     // high-resolution ones and are skipped.
@@ -201,6 +208,7 @@ class LdeInput {
   void ProcessTouchFrame(Device* device);
   void ProcessTouchscreenFrame(Device* device);
   void HandleTouchAbs(Device* device, uint32_t code, int32_t value);
+  void ProcessMtReport(Device* device);
   double NormalizeTouchX(const Device& device, int32_t value) const;
   double NormalizeTouchY(const Device& device, int32_t value) const;
   void FlushPointerMotion();

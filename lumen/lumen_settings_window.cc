@@ -13,7 +13,9 @@
 #include <utility>
 
 #include "ash/public/cpp/night_light_controller.h"
+#include "ash/public/cpp/shell_window_ids.h"
 #include "ash/public/cpp/style/color_mode_observer.h"
+#include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
@@ -36,19 +38,24 @@
 #include "chromeos/ash/components/network/technology_state_controller.h"
 #include "components/version_info/version_info.h"
 #include "third_party/skia/include/core/SkColor.h"
+#include "ui/aura/kibaos_window_effects.h"
+#include "ui/aura/window.h"
 #include "ui/display/display.h"
 #include "ui/display/manager/display_manager.h"
 #include "ui/display/manager/display_manager_observer.h"
 #include "ui/display/manager/util/display_manager_util.h"
 #include "ui/display/screen.h"
+#include "ui/events/event.h"
 #include "ui/gfx/font_list.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/gfx/geometry/vector2d.h"
 #include "ui/message_center/message_center.h"
 #include "ui/message_center/message_center_observer.h"
 #include "ui/views/background.h"
 #include "ui/views/controls/button/button.h"
+#include "ui/views/controls/button/label_button.h"
 #include "ui/views/controls/button/toggle_button.h"
 #include "ui/views/controls/label.h"
 #include "ui/views/controls/slider.h"
@@ -104,6 +111,39 @@ std::u16string NetworkName(const ash::NetworkState* network) {
 class LumenSettingsWindow;
 LumenSettingsWindow* g_settings_window = nullptr;
 
+// The title row of the frameless Settings window. Dragging it moves the
+// window; the Close button is a child and handles its own clicks.
+class SettingsTitleBar : public views::BoxLayoutView {
+ public:
+  SettingsTitleBar() {
+    SetOrientation(views::BoxLayout::Orientation::kHorizontal);
+    SetCrossAxisAlignment(views::LayoutAlignment::kCenter);
+    SetBetweenChildSpacing(kRowSpacing);
+  }
+
+  bool OnMousePressed(const ui::MouseEvent& event) override {
+    if (event.IsOnlyLeftMouseButton() && GetWidget()) {
+      drag_offset_ = GetWidget()->GetWindowBoundsInScreen().origin() -
+                     event.root_location();
+      return true;
+    }
+    return views::BoxLayoutView::OnMousePressed(event);
+  }
+
+  bool OnMouseDragged(const ui::MouseEvent& event) override {
+    if (event.IsLeftMouseButton() && GetWidget()) {
+      gfx::Rect bounds = GetWidget()->GetWindowBoundsInScreen();
+      bounds.set_origin(event.root_location() + drag_offset_);
+      GetWidget()->SetBounds(bounds);
+      return true;
+    }
+    return views::BoxLayoutView::OnMouseDragged(event);
+  }
+
+ private:
+  gfx::Vector2d drag_offset_;
+};
+
 // The single Settings window. It is created on demand and deleted when the
 // user closes the window or when CloseLumenSettingsWindow() is called.
 class LumenSettingsWindow : public views::WidgetDelegate,
@@ -119,9 +159,11 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     set_internal_name("KibaoSettings");
     SetTitle(u"Settings");
     SetAccessibleTitle(u"Settings");
-    SetCanMinimize(true);
-    SetCanMaximize(true);
-    SetCanResize(true);
+    // The window is a KibaOS frameless panel with its own Close button, so
+    // Ash does not add system window controls or a Views frame.
+    SetCanMinimize(false);
+    SetCanMaximize(false);
+    SetCanResize(false);
 
     BuildUi();
     InitWidget();
@@ -151,7 +193,24 @@ class LumenSettingsWindow : public views::WidgetDelegate,
       return;
     }
     if (!widget_->IsVisible()) {
-      widget_->CenterWindow(gfx::Size(kWindowWidth, kWindowHeight));
+      // Centre the window on the primary display in root coordinates.
+      gfx::Rect screen;
+      if (ash::Shell::HasInstance()) {
+        if (aura::Window* root = ash::Shell::GetPrimaryRootWindow()) {
+          screen = root->GetBoundsInRootWindow();
+        }
+      }
+      if (screen.IsEmpty()) {
+        screen = gfx::Rect(kWindowWidth, kWindowHeight);
+      }
+      const int width =
+          std::min(kWindowWidth, std::max(360, screen.width() - 48));
+      const int height =
+          std::min(kWindowHeight, std::max(300, screen.height() - 96));
+      widget_->SetBounds(
+          gfx::Rect(screen.x() + (screen.width() - width) / 2,
+                    screen.y() + std::max(48, (screen.height() - height) / 2),
+                    width, height));
     }
     widget_->Show();
     if (!widget_->IsClosed()) {
@@ -244,18 +303,38 @@ class LumenSettingsWindow : public views::WidgetDelegate,
 
  private:
   void InitWidget() {
+    // Use the same frameless panel recipe as the other KibaOS surfaces: the
+    // window is a child of the shell desktop container, has no Views frame,
+    // and paints its own rounded navy panel.
     views::Widget::InitParams params(
         views::Widget::InitParams::CLIENT_OWNS_WIDGET,
-        views::Widget::InitParams::TYPE_WINDOW);
+        views::Widget::InitParams::TYPE_WINDOW_FRAMELESS);
     params.delegate = this;
     params.name = "KibaoSettings";
     params.bounds = gfx::Rect(0, 0, kWindowWidth, kWindowHeight);
-    params.opacity = views::Widget::InitParams::WindowOpacity::kOpaque;
+    params.opacity = views::Widget::InitParams::WindowOpacity::kTranslucent;
+    params.shadow_type = views::Widget::InitParams::ShadowType::kNone;
     if (ash::Shell::HasInstance()) {
-      params.context = ash::Shell::GetPrimaryRootWindow();
+      aura::Window* root = ash::Shell::GetPrimaryRootWindow();
+      params.context = root;
+      if (root) {
+        if (aura::Window* parent = ash::Shell::GetContainer(
+                root, ash::kShellWindowId_DefaultContainer)) {
+          params.parent = parent;
+        }
+      }
     }
     widget_ = std::make_unique<views::Widget>();
     widget_->Init(std::move(params));
+    if (widget_->GetNativeWindow()) {
+      aura::kibaos::SurfaceStyle style =
+          aura::kibaos::SurfaceStyleForLayer(
+              aura::kibaos::SurfaceLayer::kOverlay);
+      style.corner_radius = kWindowRadius;
+      style.backdrop_blur_sigma = 24.0f;
+      style.surface_alpha = 0.92f;
+      aura::kibaos::ApplySurfaceStyle(widget_->GetNativeWindow(), style);
+    }
   }
 
   views::BoxLayoutView* AddCard(views::BoxLayoutView* column,
@@ -323,10 +402,24 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     root->SetBackground(
         views::CreateRoundedRectBackground(kSurfaceColor, kWindowRadius));
 
-    auto* heading = root->AddChildView(std::make_unique<views::Label>(u"Settings"));
+    auto* header_row = root->AddChildView(std::make_unique<SettingsTitleBar>());
+
+    auto* heading = header_row->AddChildView(std::make_unique<views::Label>(u"Settings"));
     heading->SetFontList(gfx::FontList().DeriveWithSizeDelta(10));
     heading->SetEnabledColor(kTextColor);
     heading->SetAutoColorReadabilityEnabled(false);
+    header_row->SetFlexForView(heading, 1);
+
+    auto* close_button =
+        header_row->AddChildView(std::make_unique<views::LabelButton>(
+            base::BindRepeating(&LumenSettingsWindow::OnClosePressed,
+                                weak_factory_.GetWeakPtr()),
+            u"Close"));
+    close_button->SetEnabledTextColors(kTextColor);
+    close_button->SetBackground(
+        views::CreateRoundedRectBackground(kToggleOffColor, 12));
+    close_button->SetMinSize(gfx::Size(72, 32));
+    close_button->SetAccessibleName(u"Close Settings");
 
     auto* subtitle = root->AddChildView(std::make_unique<views::Label>(
         u"LumenDE system settings"));
@@ -711,8 +804,19 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     }
   }
 
+  void OnClosePressed() {
+    if (widget_) {
+      widget_->Close();
+    }
+  }
+
   void OnDarkModeToggle() {
-    if (!dark_light_controller_) {
+    // Toggling requires the active user's prefs; without them the controller
+    // would dereference a null pref service. Leave the switch in its old
+    // state when prefs are not ready yet.
+    if (!dark_light_controller_ || !ash::Shell::HasInstance() ||
+        !ash::Shell::Get()->session_controller() ||
+        !ash::Shell::Get()->session_controller()->GetActivePrefService()) {
       RefreshAppearance();
       return;
     }

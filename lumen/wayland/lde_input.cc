@@ -249,6 +249,9 @@ bool LdeInput::Start(Callbacks callbacks) {
     // Multitouch slot tracking needs the position axes and tracking ids. A
     // touchpad or touchscreen without them falls back to BTN_TOUCH and slot 0.
     device.has_mt = has_mt_xy && TestBit(abs_bits, ABS_MT_TRACKING_ID);
+    // A touchscreen with MT position axes but no tracking ids speaks protocol
+    // A: each contact ends with SYN_MT_REPORT and the frame with SYN_REPORT.
+    device.mt_protocol_a = touchscreen && has_mt_xy && !device.has_mt;
     if (touchscreen || absolute_pointer) {
       if (touchscreen) {
         device.output_name = ReadUdevOutputName(fd);
@@ -372,6 +375,10 @@ void LdeInput::ResetTouchState(Device* device) {
     slot.reported_y = 0;
   }
   device->current_slot = 0;
+  device->mt_pending_x = 0;
+  device->mt_pending_y = 0;
+  device->mt_has_pending = false;
+  device->mt_report_count = 0;
   device->btn_touch = false;
   device->touch_state_valid = false;
   device->last_touch_count = 0;
@@ -415,6 +422,15 @@ void LdeInput::HandleTouchAbs(Device* device, uint32_t code, int32_t value) {
       break;
     case ABS_MT_POSITION_X:
     case ABS_MT_POSITION_Y: {
+      if (device->mt_protocol_a) {
+        if (code == ABS_MT_POSITION_X) {
+          device->mt_pending_x = value;
+        } else {
+          device->mt_pending_y = value;
+        }
+        device->mt_has_pending = true;
+        break;
+      }
       const int slot_index = device->has_mt ? device->current_slot : 0;
       TouchSlot& slot = device->slots[slot_index];
       if (code == ABS_MT_POSITION_X) {
@@ -434,7 +450,7 @@ void LdeInput::HandleTouchAbs(Device* device, uint32_t code, int32_t value) {
     case ABS_Y: {
       // With multitouch slots the MT events are authoritative; the legacy
       // single-touch axes duplicate the first finger.
-      if (device->has_mt) {
+      if (device->has_mt || device->mt_protocol_a) {
         break;
       }
       TouchSlot& slot = device->slots[0];
@@ -474,6 +490,21 @@ double LdeInput::NormalizeTouchY(const Device& device, int32_t value) const {
       static_cast<double>(value - device.abs_min_y) /
       static_cast<double>(device.abs_max_y - device.abs_min_y);
   return std::clamp(normalized, 0.0, 1.0);
+}
+
+void LdeInput::ProcessMtReport(Device* device) {
+  if (!device || !device->mt_protocol_a || !device->mt_has_pending) {
+    return;
+  }
+  if (device->mt_report_count < kMaxTouchSlots) {
+    TouchSlot& slot = device->slots[device->mt_report_count];
+    slot.x = device->mt_pending_x;
+    slot.y = device->mt_pending_y;
+    slot.tracking_id = device->mt_report_count;
+    slot.active = true;
+    ++device->mt_report_count;
+  }
+  device->mt_has_pending = false;
 }
 
 void LdeInput::ProcessTouchscreenFrame(Device* device) {
@@ -532,6 +563,14 @@ void LdeInput::ProcessTouchFrame(Device* device) {
     return;
   }
   if (device->touchscreen) {
+    if (device->mt_protocol_a) {
+      // Contacts not seen in this frame lifted. Their ids are the slot index.
+      for (int i = device->mt_report_count; i < kMaxTouchSlots; ++i) {
+        device->slots[i].active = false;
+      }
+      device->mt_report_count = 0;
+      device->mt_has_pending = false;
+    }
     ProcessTouchscreenFrame(device);
     return;
   }
@@ -671,6 +710,10 @@ void LdeInput::ReadEvents(int fd) {
             } else if (device->touchscreen) {
               CancelTouch(device);
             }
+          } else if (event.code == SYN_MT_REPORT) {
+            if (!dropped) {
+              ProcessMtReport(device);
+            }
           } else if (event.code == SYN_REPORT) {
             if (!dropped) {
               if (device->touchpad || device->touchscreen) {
@@ -760,7 +803,7 @@ void LdeInput::ReadEvents(int fd) {
             // before this runs or keep it inactive after.
             if (event.value != 0) {
               device->btn_touch = true;
-              if (!device->has_mt) {
+              if (!device->has_mt && !device->mt_protocol_a) {
                 device->slots[0].active = true;
                 device->slots[0].tracking_id = 0;
               }
