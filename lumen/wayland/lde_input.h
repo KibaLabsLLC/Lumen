@@ -19,7 +19,11 @@ namespace kibaos {
 // kernel events into pointer and keyboard callbacks.
 //
 // The reader is deliberately small: keyboards, relative pointers (mice),
-// touchpads and touchscreens. A touchpad is read from its evdev absolute
+// absolute pointers (VM tablets and drawing tablets) and touchpads and
+// touchscreens. An absolute pointer reports ABS_X/ABS_Y without touchpad or
+// touchscreen markers; its normalized position goes to on_pointer_absolute so
+// the pointer follows a tablet or a virtual machine's absolute mouse. A
+// touchpad is read from its evdev absolute
 // multitouch events: one finger moves the pointer one-to-one in device units,
 // two fingers scroll in wheel steps, and clickpad buttons (BTN_LEFT,
 // BTN_RIGHT, ...) are pointer buttons. A device with absolute or multitouch
@@ -52,6 +56,10 @@ class LdeInput {
   struct Callbacks {
     // One SYN_REPORT worth of relative motion, in pixels.
     base::RepeatingCallback<void(double dx, double dy)> on_pointer_motion;
+    // Absolute pointer position, normalized to [0, 1] on the device's active
+    // area, with (0, 0) at its top-left. Sent for absolute pointers such as a
+    // VM tablet instead of on_pointer_motion.
+    base::RepeatingCallback<void(double x, double y)> on_pointer_absolute;
     // Linux evdev button code (BTN_LEFT, BTN_RIGHT, ...).
     base::RepeatingCallback<void(uint32_t button, bool pressed)>
         on_pointer_button;
@@ -141,6 +149,17 @@ class LdeInput {
     // A touchscreen: absolute or multitouch axes without touchpad markers. Its
     // contacts go to on_touch_* and it does not count as a relative pointer.
     bool touchscreen = false;
+    // An absolute pointer: ABS_X/ABS_Y with no touch markers (a VM tablet or
+    // a drawing tablet without a screen). It counts as a pointer and sends
+    // normalized positions to on_pointer_absolute.
+    bool absolute_pointer = false;
+    // Last ABS_X/ABS_Y value of an absolute pointer and the state needed to
+    // report it once per SYN_REPORT.
+    int32_t abs_pointer_x = 0;
+    int32_t abs_pointer_y = 0;
+    bool has_abs_pointer_x = false;
+    bool has_abs_pointer_y = false;
+    bool abs_pointer_dirty = false;
     // Active-area range of the touchscreen's primary X and Y axes. Values are
     // normalized to [0, 1] with these bounds before they leave the reader.
     int32_t abs_min_x = 0;
@@ -185,6 +204,7 @@ class LdeInput {
   double NormalizeTouchX(const Device& device, int32_t value) const;
   double NormalizeTouchY(const Device& device, int32_t value) const;
   void FlushPointerMotion();
+  void FlushAbsolutePointer(Device* device);
 
   Callbacks callbacks_;
   std::vector<Device> devices_;

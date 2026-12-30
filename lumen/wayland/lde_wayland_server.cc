@@ -230,6 +230,7 @@ class LdeWaylandServer::Server {
 
   // Input callbacks, run on the server thread when /dev/input has events.
   void OnPointerMotion(double dx, double dy);
+  void OnPointerAbsolute(double x, double y);
   void OnPointerButton(uint32_t button, bool pressed);
   void OnPointerAxis(uint32_t axis, double value);
   void OnKey(uint32_t key, bool pressed);
@@ -2376,6 +2377,8 @@ bool LdeWaylandServer::Server::Start(
     LdeInput::Callbacks callbacks;
     callbacks.on_pointer_motion =
         base::BindRepeating(&Server::OnPointerMotion, base::Unretained(this));
+    callbacks.on_pointer_absolute =
+        base::BindRepeating(&Server::OnPointerAbsolute, base::Unretained(this));
     callbacks.on_pointer_button =
         base::BindRepeating(&Server::OnPointerButton, base::Unretained(this));
     callbacks.on_pointer_axis =
@@ -5399,6 +5402,17 @@ void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
                           std::max(0.0, desktop_size_.width() - 1.0));
   pointer_y_ = std::clamp(pointer_y_ + dy, 0.0,
                           std::max(0.0, desktop_size_.height() - 1.0));
+  ApplyPointerPosition();
+}
+
+void LdeWaylandServer::Server::OnPointerAbsolute(double x, double y) {
+  // An absolute pointer (a VM tablet or a drawing tablet) reports its
+  // position as [0, 1] over its active area. Map it onto the whole desktop so
+  // the pointer and cursor follow the device.
+  const double width = std::max(1, desktop_size_.width());
+  const double height = std::max(1, desktop_size_.height());
+  pointer_x_ = std::clamp(x, 0.0, 1.0) * (width - 1.0);
+  pointer_y_ = std::clamp(y, 0.0, 1.0) * (height - 1.0);
   ApplyPointerPosition();
 }
 

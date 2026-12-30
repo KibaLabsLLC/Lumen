@@ -189,9 +189,13 @@ bool LdeInput::Start(Callbacks callbacks) {
     // device with absolute or multitouch axes is a touchscreen when it is not
     // a touchpad: INPUT_PROP_DIRECT marks it, or it has touch markers (BTN_TOUCH
     // or MT axes) and none of the touchpad markers (INPUT_PROP_POINTER,
-    // INPUT_PROP_BUTTONPAD or touchpad tool keys). Otherwise the absolute axes
-    // are a touchpad. A touchpad counts as a pointer, so its clickpad buttons
-    // and one-finger motion reach the seat as pointer events.
+    // INPUT_PROP_BUTTONPAD or touchpad tool keys). It is a touchpad when it
+    // has touchpad markers or touch markers. Absolute X/Y with none of those
+    // markers is an absolute pointer (a VM tablet, a drawing tablet): it gets
+    // no touch state and moves the pointer to the reported position. A
+    // joystick with ABS_X/ABS_Y is not a pointer. A touchpad and an absolute
+    // pointer count as pointers, so their buttons and motion reach the seat as
+    // pointer events.
     const bool keyboard = has_keys && TestBit(key_bits, KEY_A) &&
                           TestBit(key_bits, KEY_Z) && TestBit(key_bits, KEY_SPACE);
     const bool has_touch_axes = has_abs_xy || has_mt_xy;
@@ -201,8 +205,18 @@ bool LdeInput::Start(Callbacks callbacks) {
     const bool touchscreen =
         touch_axes_for_pointer &&
         (prop_direct || ((has_btn_touch || has_mt_xy) && !marked_touchpad));
-    const bool touchpad = touch_axes_for_pointer && !touchscreen;
-    const bool pointer = has_rel_xy || touchpad;
+    // A touchpad always reports touch markers (BTN_TOUCH, MT axes or the
+    // touchpad tool keys). INPUT_PROP_POINTER alone is not enough: HID mice and
+    // VM tablets set it too, and those are absolute pointers without touches.
+    const bool touchpad = touch_axes_for_pointer && !touchscreen &&
+                          (has_btn_touch || has_mt_xy || has_touchpad_tools);
+    const bool has_joystick_buttons =
+        has_keys &&
+        (TestBit(key_bits, BTN_TRIGGER) || TestBit(key_bits, BTN_GAMEPAD));
+    const bool absolute_pointer = has_abs_xy && !has_rel_xy &&
+                                  !touchscreen && !touchpad &&
+                                  !has_joystick_buttons;
+    const bool pointer = has_rel_xy || touchpad || absolute_pointer;
 
     char name[256] = {};
     ioctl(fd, EVIOCGNAME(sizeof(name) - 1), name);
@@ -231,13 +245,18 @@ bool LdeInput::Start(Callbacks callbacks) {
     device.pointer = pointer;
     device.touchpad = touchpad;
     device.touchscreen = touchscreen;
+    device.absolute_pointer = absolute_pointer;
     // Multitouch slot tracking needs the position axes and tracking ids. A
     // touchpad or touchscreen without them falls back to BTN_TOUCH and slot 0.
     device.has_mt = has_mt_xy && TestBit(abs_bits, ABS_MT_TRACKING_ID);
-    if (touchscreen) {
-      device.output_name = ReadUdevOutputName(fd);
-      const int x_code = has_mt_xy ? ABS_MT_POSITION_X : ABS_X;
-      const int y_code = has_mt_xy ? ABS_MT_POSITION_Y : ABS_Y;
+    if (touchscreen || absolute_pointer) {
+      if (touchscreen) {
+        device.output_name = ReadUdevOutputName(fd);
+      }
+      const int x_code =
+          touchscreen && has_mt_xy ? ABS_MT_POSITION_X : ABS_X;
+      const int y_code =
+          touchscreen && has_mt_xy ? ABS_MT_POSITION_Y : ABS_Y;
       auto read_range = [&](int code, int32_t* minimum, int32_t* maximum) {
         struct input_absinfo info {};
         if (ioctl(fd, EVIOCGABS(code), &info) != 0 ||
@@ -254,8 +273,9 @@ bool LdeInput::Start(Callbacks callbacks) {
         device.abs_max_x = 1;
         device.abs_min_y = 0;
         device.abs_max_y = 1;
-        LOG(WARNING) << "Touchscreen " << device_name
-                     << " has no usable axis range; touch coordinates are "
+        LOG(WARNING) << (touchscreen ? "Touchscreen " : "Absolute pointer ")
+                     << device_name
+                     << " has no usable axis range; coordinates are "
                         "clamped to the reported values.";
       }
     }
@@ -279,8 +299,10 @@ bool LdeInput::Start(Callbacks callbacks) {
     UpdateCapabilities();
     LOG(INFO) << "Input device: " << device_name
               << (keyboard ? " (keyboard)" : "")
-              << (pointer && !touchpad ? " (pointer)" : "")
+              << (pointer && !touchpad && !absolute_pointer ? " (pointer)"
+                                                           : "")
               << (touchpad ? " (touchpad)" : "")
+              << (absolute_pointer ? " (absolute pointer)" : "")
               << (touchscreen ? " (touchscreen)" : "")
               << (touchscreen && !touchscreens_.back().output_name.empty()
                       ? " on output " + touchscreens_.back().output_name
@@ -643,6 +665,7 @@ void LdeInput::ReadEvents(int fd) {
             dropped = true;
             pending_dx_ = 0;
             pending_dy_ = 0;
+            device->abs_pointer_dirty = false;
             if (device->touchpad) {
               ResetTouchState(device);
             } else if (device->touchscreen) {
@@ -652,6 +675,9 @@ void LdeInput::ReadEvents(int fd) {
             if (!dropped) {
               if (device->touchpad || device->touchscreen) {
                 ProcessTouchFrame(device);
+              }
+              if (device->absolute_pointer) {
+                FlushAbsolutePointer(device);
               }
               FlushPointerMotion();
             }
@@ -702,7 +728,22 @@ void LdeInput::ReadEvents(int fd) {
           break;
         }
         case EV_ABS:
-          if (dropped || (!device->touchpad && !device->touchscreen)) {
+          if (dropped) {
+            break;
+          }
+          if (device->absolute_pointer) {
+            if (event.code == ABS_X) {
+              device->abs_pointer_x = event.value;
+              device->has_abs_pointer_x = true;
+              device->abs_pointer_dirty = true;
+            } else if (event.code == ABS_Y) {
+              device->abs_pointer_y = event.value;
+              device->has_abs_pointer_y = true;
+              device->abs_pointer_dirty = true;
+            }
+            break;
+          }
+          if (!device->touchpad && !device->touchscreen) {
             break;
           }
           HandleTouchAbs(device, static_cast<uint32_t>(event.code),
@@ -768,6 +809,22 @@ void LdeInput::ReadEvents(int fd) {
       }
     }
   }
+}
+
+void LdeInput::FlushAbsolutePointer(Device* device) {
+  if (!device || !device->abs_pointer_dirty) {
+    return;
+  }
+  device->abs_pointer_dirty = false;
+  if (!device->has_abs_pointer_x || !device->has_abs_pointer_y) {
+    return;
+  }
+  if (callbacks_.on_pointer_absolute.is_null()) {
+    return;
+  }
+  const double x = NormalizeTouchX(*device, device->abs_pointer_x);
+  const double y = NormalizeTouchY(*device, device->abs_pointer_y);
+  callbacks_.on_pointer_absolute.Run(x, y);
 }
 
 void LdeInput::FlushPointerMotion() {

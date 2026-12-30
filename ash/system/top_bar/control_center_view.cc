@@ -32,7 +32,6 @@
 #include "chromeos/ash/services/bluetooth_config/public/cpp/cros_bluetooth_config_util.h"
 #include "third_party/skia/include/core/SkPath.h"
 #include "third_party/skia/include/core/SkPathBuilder.h"
-#include "third_party/skia/include/core/SkRRect.h"
 #include "third_party/skia/include/core/SkRect.h"
 #include "ui/events/event.h"
 #include "ui/gfx/canvas.h"
@@ -84,11 +83,6 @@ constexpr double kSliderEpsilon = 1e-4;
 
 constexpr SkColor kTrackColor = SkColorSetARGB(0xAA, 0x17, 0x35, 0x72);
 constexpr SkColor kFooterLine = SkColorSetARGB(0x38, 0xFF, 0xFF, 0xFF);
-
-SkPath RoundedPath(float x, float y, float w, float h, float radius) {
-  return SkPath::RRect(SkRRect::MakeRectXY(SkRect::MakeXYWH(x, y, w, h),
-                                           radius, radius));
-}
 
 void DrawCircle(gfx::Canvas* canvas, const gfx::PointF& c, float r,
                 SkColor color) {
@@ -291,69 +285,23 @@ void DrawSkipGlyph(gfx::Canvas* canvas, const gfx::PointF& c, bool forward,
       flags);
 }
 
-void DrawMediaArtwork(gfx::Canvas* canvas, const gfx::RectF& rect) {
-  canvas->Save();
-  canvas->ClipPath(RoundedPath(rect.x(), rect.y(), rect.width(), rect.height(),
-                               14.0f),
-                   true);
-  DrawRoundRect(canvas, rect, 0.0f, SkColorSetRGB(0x3B, 0x2D, 0x8C));
-
-  // Dusk sky bands.
-  cc::PaintFlags sky;
-  sky.setAntiAlias(true);
-  sky.setColor(SkColorSetRGB(0x6A, 0x5B, 0xD8));
-  SkPathBuilder sky_path;
-  sky_path.moveTo(rect.x(), rect.y());
-  sky_path.lineTo(rect.right(), rect.y());
-  sky_path.lineTo(rect.right(), rect.y() + 27.0f);
-  sky_path.lineTo(rect.x(), rect.y() + 38.0f);
-  sky_path.close();
-  canvas->DrawPath(sky_path.detach(), sky);
-
-  // Far mountains.
-  SkPathBuilder far;
-  far.moveTo(rect.x(), rect.bottom());
-  far.lineTo(rect.x(), rect.y() + 42.0f);
-  far.lineTo(rect.x() + 18.0f, rect.y() + 26.0f);
-  far.lineTo(rect.x() + 34.0f, rect.y() + 38.0f);
-  far.lineTo(rect.x() + 49.0f, rect.y() + 22.0f);
-  far.lineTo(rect.right(), rect.y() + 45.0f);
-  far.lineTo(rect.right(), rect.bottom());
-  far.close();
-  cc::PaintFlags far_flags;
-  far_flags.setAntiAlias(true);
-  far_flags.setColor(SkColorSetRGB(0x8E, 0x7C, 0xEB));
-  canvas->DrawPath(far.detach(), far_flags);
-
-  // Near dark ridge with pink snow.
-  SkPathBuilder near;
-  near.moveTo(rect.x(), rect.bottom());
-  near.lineTo(rect.x(), rect.y() + 52.0f);
-  near.lineTo(rect.x() + 24.0f, rect.y() + 36.0f);
-  near.lineTo(rect.x() + 45.0f, rect.y() + 52.0f);
-  near.lineTo(rect.right(), rect.y() + 34.0f);
-  near.lineTo(rect.right(), rect.bottom());
-  near.close();
-  cc::PaintFlags near_flags;
-  near_flags.setAntiAlias(true);
-  near_flags.setColor(SkColorSetRGB(0x2D, 0x30, 0x91));
-  canvas->DrawPath(near.detach(), near_flags);
-
-  SkPathBuilder snow;
-  snow.moveTo(rect.x() + 8.0f, rect.y() + 46.0f);
-  snow.lineTo(rect.x() + 24.0f, rect.y() + 33.0f);
-  snow.lineTo(rect.x() + 39.0f, rect.y() + 46.0f);
-  snow.lineTo(rect.x() + 28.0f, rect.y() + 41.0f);
-  snow.lineTo(rect.x() + 20.0f, rect.y() + 47.0f);
-  snow.close();
-  cc::PaintFlags snow_flags;
-  snow_flags.setAntiAlias(true);
-  snow_flags.setColor(SkColorSetRGB(0xE6, 0x9B, 0xD8));
-  canvas->DrawPath(snow.detach(), snow_flags);
-  canvas->Restore();
-
+// A neutral album tile with a music note. Used for the media row; real cover
+// art is not fetched here, so every track gets the same tile.
+void DrawMediaTile(gfx::Canvas* canvas, const gfx::RectF& rect) {
+  DrawRoundRect(canvas, rect, 14.0f, SkColorSetARGB(0xD0, 0x17, 0x35, 0x72));
   DrawRoundRectStroke(canvas, rect, 14.0f, 1.0f,
                       SkColorSetARGB(0x50, 0xFF, 0xFF, 0xFF));
+
+  const gfx::PointF c = rect.CenterPoint();
+  const SkColor color = kibaos::kMockupText;
+  DrawCircle(canvas, gfx::PointF(c.x() - 6.0f, c.y() + 8.0f), 4.6f, color);
+  DrawCircle(canvas, gfx::PointF(c.x() + 6.0f, c.y() + 5.0f), 4.6f, color);
+  DrawLine(canvas, gfx::PointF(c.x() - 2.0f, c.y() + 8.0f),
+           gfx::PointF(c.x() - 2.0f, c.y() - 11.0f), 2.4f, color);
+  DrawLine(canvas, gfx::PointF(c.x() + 10.0f, c.y() + 5.0f),
+           gfx::PointF(c.x() + 10.0f, c.y() - 14.0f), 2.4f, color);
+  DrawLine(canvas, gfx::PointF(c.x() - 2.0f, c.y() - 11.0f),
+           gfx::PointF(c.x() + 10.0f, c.y() - 14.0f), 2.6f, color);
 }
 
 void DrawBatteryGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
@@ -409,11 +357,13 @@ ControlCenterView::ControlCenterView() {
       bluetooth_properties_observer_.BindNewPipeAndPassRemote());
 
   RefreshPlatformState();
+  media_controller_.Start(this);
   minute_timer_.Start(FROM_HERE, base::Seconds(1), this,
                       &ControlCenterView::OnMinuteTimer);
 }
 
 ControlCenterView::~ControlCenterView() {
+  media_controller_.Stop();
   if (PowerStatus::IsInitialized()) {
     PowerStatus::Get()->RemoveObserver(this);
   }
@@ -687,6 +637,10 @@ void ControlCenterView::OnPropertiesUpdated(
   }
 }
 
+void ControlCenterView::OnKibaMediaChanged() {
+  SchedulePaint();
+}
+
 void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   const gfx::RectF bounds(0.0f, 0.0f, kPanelWidth, kPanelHeight);
 
@@ -786,26 +740,34 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
                SK_ColorWHITE);
   }
 
-  // Media row.
-  const gfx::RectF art(kMediaArtLeft, kMediaTop, kMediaArtSize,
-                       kMediaArtSize);
-  DrawMediaArtwork(canvas, art);
+  // Media row: the active MPRIS player, or an idle label.
+  const KibaMediaController::Track& media = media_controller_.track();
+  if (media.available) {
+    const gfx::RectF art(kMediaArtLeft, kMediaTop, kMediaArtSize,
+                         kMediaArtSize);
+    DrawMediaTile(canvas, art);
 
-  canvas->DrawStringRectWithFlags(
-      u"Dreamscape", title_font, kibaos::kMockupText,
-      gfx::Rect(99, kMediaTop + 5, 150, 22),
-      gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
-  canvas->DrawStringRectWithFlags(
-      u"KibaOS Music", footer_font, kibaos::kMockupTextMuted,
-      gfx::Rect(99, kMediaTop + 28, 150, 18),
-      gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+    canvas->DrawStringRectWithFlags(
+        media.title, title_font, kibaos::kMockupText,
+        gfx::Rect(99, kMediaTop + 5, 170, 22),
+        gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+    canvas->DrawStringRectWithFlags(
+        media.artist, footer_font, kibaos::kMockupTextMuted,
+        gfx::Rect(99, kMediaTop + 28, 170, 18),
+        gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
-  DrawSkipGlyph(canvas, gfx::PointF(kPrevButtonX, kMediaCenterY), false,
-                kibaos::kMockupText);
-  DrawPlayPauseGlyph(canvas, gfx::PointF(kPlayButtonX, kMediaCenterY),
-                     playing_, kibaos::kMockupText);
-  DrawSkipGlyph(canvas, gfx::PointF(kNextButtonX, kMediaCenterY), true,
-                kibaos::kMockupText);
+    DrawSkipGlyph(canvas, gfx::PointF(kPrevButtonX, kMediaCenterY), false,
+                  kibaos::kMockupText);
+    DrawPlayPauseGlyph(canvas, gfx::PointF(kPlayButtonX, kMediaCenterY),
+                       media.playing, kibaos::kMockupText);
+    DrawSkipGlyph(canvas, gfx::PointF(kNextButtonX, kMediaCenterY), true,
+                  kibaos::kMockupText);
+  } else {
+    canvas->DrawStringRectWithFlags(
+        u"No media playing", footer_font, kibaos::kMockupTextMuted,
+        gfx::Rect(99, kMediaTop + 22, 240, 18),
+        gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+  }
 
   // Footer.
   DrawRoundRect(canvas,
@@ -967,21 +929,20 @@ bool ControlCenterView::OnMousePressed(const ui::MouseEvent& event) {
     }
   }
 
-  // Media transport buttons.
-  if (gfx::Rect(kPrevButtonX - 18, kMediaCenterY - 18, 36, 36).Contains(p)) {
-    playing_ = false;
-    SchedulePaint();
-    return true;
-  }
-  if (gfx::Rect(kPlayButtonX - 18, kMediaCenterY - 18, 36, 36).Contains(p)) {
-    playing_ = !playing_;
-    SchedulePaint();
-    return true;
-  }
-  if (gfx::Rect(kNextButtonX - 18, kMediaCenterY - 18, 36, 36).Contains(p)) {
-    playing_ = true;
-    SchedulePaint();
-    return true;
+  // Media transport buttons, active only when a player is shown.
+  if (media_controller_.track().available) {
+    if (gfx::Rect(kPrevButtonX - 18, kMediaCenterY - 18, 36, 36).Contains(p)) {
+      media_controller_.Previous();
+      return true;
+    }
+    if (gfx::Rect(kPlayButtonX - 18, kMediaCenterY - 18, 36, 36).Contains(p)) {
+      media_controller_.PlayPause();
+      return true;
+    }
+    if (gfx::Rect(kNextButtonX - 18, kMediaCenterY - 18, 36, 36).Contains(p)) {
+      media_controller_.Next();
+      return true;
+    }
   }
 
   // Slider tracks, with a generous vertical hit region.

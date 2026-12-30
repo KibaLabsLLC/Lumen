@@ -2319,6 +2319,8 @@ component("ash") {
     "system/top_bar/control_center_bubble.h",
     "system/top_bar/control_center_view.cc",
     "system/top_bar/control_center_view.h",
+    "system/top_bar/kiba_media_controller.cc",
+    "system/top_bar/kiba_media_controller.h",
     "system/top_bar/top_bar_widget.cc",
     "system/top_bar/top_bar_widget.h",
     "system/tracing_notification_controller.cc",

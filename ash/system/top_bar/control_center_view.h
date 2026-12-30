@@ -11,6 +11,7 @@
 
 #include "ash/ash_export.h"
 #include "ash/system/power/power_status.h"
+#include "ash/system/top_bar/kiba_media_controller.h"
 #include "base/memory/weak_ptr.h"
 #include "base/timer/timer.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
@@ -37,7 +38,8 @@ namespace ash {
 //   - five rounded quick-setting tiles (Wi-Fi, Bluetooth, Do Not Disturb,
 //     Dark Mode, Settings),
 //   - brightness and volume sliders,
-//   - a media row with artwork, title and transport buttons,
+//   - a media row for the active MPRIS media player (live title, artist and
+//     working transport buttons), or "No media playing" when there is none,
 //   - a footer with battery, network and date/time.
 // The panel is drawn in one custom-painted view so the geometry, blue glass
 // and white line icons stay exactly on the mockup grid.
@@ -48,7 +50,8 @@ class ASH_EXPORT ControlCenterView
       public chromeos::PowerManagerClient::Observer,
       public message_center::MessageCenterObserver,
       public NetworkStateHandlerObserver,
-      public bluetooth_config::mojom::SystemPropertiesObserver {
+      public bluetooth_config::mojom::SystemPropertiesObserver,
+      public KibaMediaController::Observer {
  public:
   ControlCenterView();
   ControlCenterView(const ControlCenterView&) = delete;
@@ -117,12 +120,14 @@ class ASH_EXPORT ControlCenterView
   void OnPropertiesUpdated(
       bluetooth_config::mojom::BluetoothSystemPropertiesPtr properties) override;
 
+  // KibaMediaController::Observer:
+  void OnKibaMediaChanged() override;
+
   bool wifi_on_ = false;
   bool bluetooth_on_ = false;
   bool bluetooth_modifiable_ = false;
   bool dnd_on_ = false;
   bool dark_mode_on_ = false;
-  bool playing_ = false;
   bool observing_network_ = false;
   bool observing_power_manager_ = false;
   bool observing_audio_ = false;
@@ -143,6 +148,7 @@ class ASH_EXPORT ControlCenterView
   mojo::Receiver<bluetooth_config::mojom::SystemPropertiesObserver>
       bluetooth_properties_observer_{this};
   base::RepeatingTimer minute_timer_;
+  KibaMediaController media_controller_;
   base::WeakPtrFactory<ControlCenterView> weak_factory_{this};
 };
 

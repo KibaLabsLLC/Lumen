@@ -3593,3 +3593,39 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no build toolchain exists here, so none of the changed
   translation units were compiled and neither the dock nor the launcher was
   run. Icon lookup covers PNG files only; SVG-only themes get the letter tile.
+
+- KibaOS pointer input and real control center media: mouse cursor freeze in
+  the DRM session and the fake music row.
+  - `lumen/wayland/lde_input.{h,cc}` now tells absolute pointers (VM tablets
+    and drawing tablets: ABS_X/ABS_Y without touchpad/touchscreen markers and
+    without joystick buttons) apart from touchpads. They were classified as
+    touchpads before and never produced motion because they have no BTN_TOUCH
+    or MT slots. They count as pointers, read their ABS_X/ABS_Y range, and send
+    the normalized position on `on_pointer_absolute`. Joysticks with ABS_X/
+    ABS_Y and BTN_TRIGGER/BTN_GAMEPAD are skipped. Relative mice, touchpads and
+    touchscreens keep their old paths.
+  - `lumen/wayland/lde_wayland_server.cc` maps `on_pointer_absolute` onto the
+    desktop size, then runs the normal pointer-focus and output-dirty path, so
+    the composited software cursor and the client wl_pointer motion both move.
+  - `ash/system/top_bar/control_center_view.{h,cc}` removes the painted
+    "Dreamscape / KibaOS Music" artwork, title and fake transport buttons
+    (`playing_`). The media row now draws the active track from
+    `KibaMediaController` (title, artist, play/pause glyph from the real
+    PlaybackStatus) with working Previous, PlayPause and Next clicks, or the
+    muted label "No media playing" when there is no player.
+  - New `ash/system/top_bar/kiba_media_controller.{h,cc}` connects to the
+    D-Bus session bus, lists `org.mpris.MediaPlayer2.*` names, reads
+    PlaybackStatus and Metadata with Properties.GetAll, follows
+    NameOwnerChanged and PropertiesChanged, and calls PlayPause/Next/Previous
+    on the active player. No session bus leaves the row idle. Added the files
+    to the `ash` target in `ash/BUILD.gn` (which already depends on `//dbus`).
+
+  **Checked:** read the evdev classification, pointer focus/cursor composition,
+  D-Bus reader/writer and object proxy headers, and the control center view;
+  `git diff --check`.
+
+  **Not checked:** no build toolchain or display exists here, so none of the
+  changed files were compiled and the cursor and media row were not run. The
+  absolute-pointer classification is a source-level fix for a VM/tablet
+  pointer; a relative mouse follows the existing path. MPRIS is tested only by
+  reading the protocol and parser code, not against a live player.
