@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "ash/public/cpp/bluetooth_config_service.h"
+#include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
@@ -83,6 +84,16 @@ constexpr double kSliderEpsilon = 1e-4;
 
 constexpr SkColor kTrackColor = SkColorSetARGB(0xAA, 0x17, 0x35, 0x72);
 constexpr SkColor kFooterLine = SkColorSetARGB(0x38, 0xFF, 0xFF, 0xFF);
+
+// Time left in the current minute, so the footer clock and the state refresh
+// run once a minute instead of waking up every second.
+base::TimeDelta DelayToNextClockMinute(base::Time now) {
+  base::Time::Exploded exploded = {};
+  now.LocalExplode(&exploded);
+  const base::TimeDelta into_second = base::Milliseconds(
+      (now - base::Time::UnixEpoch()).InMilliseconds() % 1000);
+  return base::Seconds(60 - exploded.second) - into_second;
+}
 
 void DrawCircle(gfx::Canvas* canvas, const gfx::PointF& c, float r,
                 SkColor color) {
@@ -358,11 +369,11 @@ ControlCenterView::ControlCenterView() {
 
   RefreshPlatformState();
   media_controller_.Start(this);
-  minute_timer_.Start(FROM_HERE, base::Seconds(1), this,
-                      &ControlCenterView::OnMinuteTimer);
+  ScheduleMinuteUpdate();
 }
 
 ControlCenterView::~ControlCenterView() {
+  minute_timer_.Stop();
   media_controller_.Stop();
   if (PowerStatus::IsInitialized()) {
     PowerStatus::Get()->RemoveObserver(this);
@@ -404,6 +415,12 @@ void ControlCenterView::OnMinuteTimer() {
     SchedulePaint();
   }
   RefreshPlatformState();
+  ScheduleMinuteUpdate();
+}
+
+void ControlCenterView::ScheduleMinuteUpdate() {
+  minute_timer_.Start(FROM_HERE, DelayToNextClockMinute(base::Time::Now()),
+                      this, &ControlCenterView::OnMinuteTimer);
 }
 
 void ControlCenterView::UpdateFooterClock() {
@@ -470,9 +487,12 @@ void ControlCenterView::UpdateDndState() {
 
 void ControlCenterView::UpdateDarkModeState() {
   dark_mode_on_ = false;
+  // IsDarkModeEnabled() reads the Shell session, so skip it during shutdown.
   if (DarkLightModeControllerImpl* controller =
           DarkLightModeControllerImpl::Get()) {
-    dark_mode_on_ = controller->IsDarkModeEnabled();
+    if (Shell::HasInstance() && Shell::Get()->session_controller()) {
+      dark_mode_on_ = controller->IsDarkModeEnabled();
+    }
   }
 }
 
@@ -625,6 +645,9 @@ void ControlCenterView::OnShuttingDown() {
 
 void ControlCenterView::OnPropertiesUpdated(
     bluetooth_config::mojom::BluetoothSystemPropertiesPtr properties) {
+  if (!properties) {
+    return;
+  }
   const bool old_on = bluetooth_on_;
   bluetooth_state_ = properties->system_state;
   bluetooth_modifiable_ =
@@ -898,9 +921,15 @@ void ControlCenterView::ToggleTile(int index) {
       RefreshPlatformState();
       break;
     case 3:
-      if (DarkLightModeControllerImpl* controller =
-              DarkLightModeControllerImpl::Get()) {
-        controller->ToggleColorMode();
+      // ToggleColorMode() writes to the active user pref service, so only
+      // call it when the session has one. Toggling without one dereferences
+      // a null pref service.
+      if (Shell::HasInstance() && Shell::Get()->session_controller() &&
+          Shell::Get()->session_controller()->GetActivePrefService()) {
+        if (DarkLightModeControllerImpl* controller =
+                DarkLightModeControllerImpl::Get()) {
+          controller->ToggleColorMode();
+        }
       }
       RefreshPlatformState();
       break;
@@ -970,10 +999,20 @@ bool ControlCenterView::OnMouseDragged(const ui::MouseEvent& event) {
 
 void ControlCenterView::OnMouseReleased(const ui::MouseEvent& event) {
   if (dragging_ != DragTarget::kNone) {
+    // Use the release position as the final value in case the last drag event
+    // was dropped at the widget edge.
+    SetSliderFromX(dragging_, event.location().x(), /*notify_platform=*/true);
     dragging_ = DragTarget::kNone;
     return;
   }
   views::View::OnMouseReleased(event);
+}
+
+void ControlCenterView::OnMouseCaptureLost() {
+  // A lost capture ends the drag. Without this the view would keep ignoring
+  // platform slider updates because dragging_ would stay set.
+  dragging_ = DragTarget::kNone;
+  views::View::OnMouseCaptureLost();
 }
 
 }  // namespace ash

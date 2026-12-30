@@ -34,13 +34,15 @@ ControlCenterBubble::ControlCenterBubble(views::View* anchor_view,
     : anchor_view_(anchor_view) {}
 
 ControlCenterBubble::~ControlCenterBubble() {
-  if (bubble_widget_) {
-    bubble_widget_->CloseNow();
-    bubble_widget_.reset();
-  }
+  Close();
 }
 
 void ControlCenterBubble::Show() {
+  // A closed widget can still sit in bubble_widget_ if something else closed
+  // it; drop it so the panel can be shown again.
+  if (bubble_widget_ && bubble_widget_->IsClosed()) {
+    bubble_widget_.reset();
+  }
   if (bubble_widget_ || !anchor_view_ || !anchor_view_->GetWidget()) {
     return;
   }

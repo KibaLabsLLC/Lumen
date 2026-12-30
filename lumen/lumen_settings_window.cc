@@ -123,25 +123,54 @@ class SettingsTitleBar : public views::BoxLayoutView {
 
   bool OnMousePressed(const ui::MouseEvent& event) override {
     if (event.IsOnlyLeftMouseButton() && GetWidget()) {
+      // Both values are in screen coordinates.
       drag_offset_ = GetWidget()->GetWindowBoundsInScreen().origin() -
                      event.root_location();
+      dragging_ = true;
       return true;
     }
     return views::BoxLayoutView::OnMousePressed(event);
   }
 
   bool OnMouseDragged(const ui::MouseEvent& event) override {
-    if (event.IsLeftMouseButton() && GetWidget()) {
-      gfx::Rect bounds = GetWidget()->GetWindowBoundsInScreen();
-      bounds.set_origin(event.root_location() + drag_offset_);
-      GetWidget()->SetBounds(bounds);
-      return true;
+    if (dragging_ && event.IsLeftMouseButton() && GetWidget()) {
+      views::Widget* widget = GetWidget();
+      aura::Window* window = widget->GetNativeWindow();
+      aura::Window* parent = window ? window->parent() : nullptr;
+      if (window && parent) {
+        const gfx::Rect bounds = widget->GetWindowBoundsInScreen();
+        gfx::Point origin = event.root_location() + drag_offset_;
+
+        // Keep the whole window on its display, so the title row can never be
+        // dragged off screen.
+        const gfx::Rect display = window->GetRootWindow()->GetBoundsInScreen();
+        const int max_x =
+            std::max(display.x(), display.right() - bounds.width());
+        const int max_y =
+            std::max(display.y(), display.bottom() - bounds.height());
+        origin.set_x(std::clamp(origin.x(), display.x(), max_x));
+        origin.set_y(std::clamp(origin.y(), display.y(), max_y));
+
+        // Widget::SetBounds takes parent coordinates, while the pointer and
+        // the window bounds above are in screen coordinates.
+        const gfx::Rect parent_screen = parent->GetBoundsInScreen();
+        widget->SetBounds(gfx::Rect(origin.x() - parent_screen.x(),
+                                    origin.y() - parent_screen.y(),
+                                    bounds.width(), bounds.height()));
+        return true;
+      }
     }
     return views::BoxLayoutView::OnMouseDragged(event);
   }
 
+  void OnMouseCaptureLost() override {
+    dragging_ = false;
+    views::BoxLayoutView::OnMouseCaptureLost();
+  }
+
  private:
   gfx::Vector2d drag_offset_;
+  bool dragging_ = false;
 };
 
 // The single Settings window. It is created on demand and deleted when the
@@ -177,11 +206,13 @@ class LumenSettingsWindow : public views::WidgetDelegate,
   ~LumenSettingsWindow() override {
     weak_factory_.InvalidateWeakPtrs();
     RemoveObservers();
+    CloseWidget();
     widget_.reset();
     contents_ = nullptr;
   }
 
   views::Widget* widget() const { return widget_.get(); }
+  bool IsOpen() const { return widget_ && !widget_->IsClosed(); }
 
   // views::WidgetDelegate:
   std::u16string GetWindowTitle() const override { return u"Settings"; }
@@ -189,7 +220,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
   views::View* GetContentsView() override { return contents_; }
 
   void Show() {
-    if (!widget_) {
+    if (!IsOpen()) {
       return;
     }
     if (!widget_->IsVisible()) {
@@ -207,13 +238,22 @@ class LumenSettingsWindow : public views::WidgetDelegate,
           std::min(kWindowWidth, std::max(360, screen.width() - 48));
       const int height =
           std::min(kWindowHeight, std::max(300, screen.height() - 96));
-      widget_->SetBounds(
-          gfx::Rect(screen.x() + (screen.width() - width) / 2,
-                    screen.y() + std::max(48, (screen.height() - height) / 2),
-                    width, height));
+      gfx::Rect bounds(
+          screen.x() + (screen.width() - width) / 2,
+          screen.y() + std::max(48, (screen.height() - height) / 2), width,
+          height);
+      // Widget::SetBounds takes the parent container's coordinates, not the
+      // root window's.
+      aura::Window* window = widget_->GetNativeWindow();
+      aura::Window* parent = window ? window->parent() : nullptr;
+      if (parent) {
+        const gfx::Rect parent_in_root = parent->GetBoundsInRootWindow();
+        bounds.Offset(-parent_in_root.x(), -parent_in_root.y());
+      }
+      widget_->SetBounds(bounds);
     }
     widget_->Show();
-    if (!widget_->IsClosed()) {
+    if (IsOpen()) {
       widget_->Activate();
     }
   }
@@ -234,13 +274,14 @@ class LumenSettingsWindow : public views::WidgetDelegate,
                           float value,
                           float /*old_value*/,
                           views::SliderChangeReason reason) override {
+    ash::CrasAudioHandler* audio_handler = GetAudioHandler();
     if (reason != views::SliderChangeReason::kByUser || updating_volume_ ||
-        !audio_handler_) {
+        !audio_handler) {
       return;
     }
     const int percent = static_cast<int>(
         std::lround(std::clamp(value, 0.0f, 1.0f) * 100.0f));
-    audio_handler_->SetOutputVolumePercent(percent);
+    audio_handler->SetOutputVolumePercent(percent);
     if (volume_status_) {
       volume_status_->SetText(u"Output volume: " +
                               base::NumberToString16(percent) + u"%");
@@ -302,6 +343,40 @@ class LumenSettingsWindow : public views::WidgetDelegate,
   void OnDidApplyDisplayChanges() override { RefreshDisplays(); }
 
  private:
+  // Returns the audio handler only while it is the live instance, so a stale
+  // pointer after an audio restart is never dereferenced.
+  ash::CrasAudioHandler* GetAudioHandler() const {
+    ash::CrasAudioHandler* handler = ash::CrasAudioHandler::Get();
+    return handler && handler == audio_handler_ ? handler : nullptr;
+  }
+
+  // Returns the live network state handler, or null when the network stack is
+  // gone or was rebuilt.
+  ash::NetworkStateHandler* GetNetworkStateHandler() const {
+    if (!network_handler_ || !ash::NetworkHandler::IsInitialized() ||
+        ash::NetworkHandler::Get() != network_handler_) {
+      return nullptr;
+    }
+    return network_handler_->network_state_handler();
+  }
+
+  // Returns the Night Light controller only while the shell still owns it.
+  ash::NightLightControllerImpl* GetNightLight() const {
+    if (!night_light_ || !ash::Shell::HasInstance() ||
+        ash::Shell::Get()->night_light_controller() != night_light_) {
+      return nullptr;
+    }
+    return night_light_;
+  }
+
+  // Closes the native window now, if it is still open. The Widget itself is
+  // destroyed by the owner right after this call.
+  void CloseWidget() {
+    if (widget_ && !widget_->IsClosed()) {
+      widget_->CloseNow();
+    }
+  }
+
   void InitWidget() {
     // Use the same frameless panel recipe as the other KibaOS surfaces: the
     // window is a child of the shell desktop container, has no Views frame,
@@ -632,7 +707,11 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     if (!dark_mode_toggle_) {
       return;
     }
-    const bool available = dark_light_controller_ != nullptr;
+    // IsDarkModeEnabled() reads the session controller from Shell, so the
+    // controller is only usable while the shell and its session exist.
+    const bool available = dark_light_controller_ != nullptr &&
+                           ash::Shell::HasInstance() &&
+                           ash::Shell::Get()->session_controller() != nullptr;
     dark_mode_toggle_->SetEnabled(available);
     dark_mode_toggle_->SetIsOn(available &&
                                dark_light_controller_->IsDarkModeEnabled());
@@ -651,10 +730,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     if (!wifi_toggle_ || !network_status_) {
       return;
     }
-    ash::NetworkStateHandler* handler =
-        (ash::NetworkHandler::IsInitialized() && network_handler_)
-            ? network_handler_->network_state_handler()
-            : nullptr;
+    ash::NetworkStateHandler* handler = GetNetworkStateHandler();
     if (!handler) {
       wifi_toggle_->SetEnabled(false);
       wifi_toggle_->SetIsOn(false);
@@ -721,20 +797,21 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     if (!volume_slider_ || !mute_toggle_ || !volume_status_) {
       return;
     }
-    if (!audio_handler_) {
+    ash::CrasAudioHandler* audio_handler = GetAudioHandler();
+    if (!audio_handler) {
       volume_slider_->SetEnabled(false);
       mute_toggle_->SetEnabled(false);
       volume_status_->SetText(u"Audio output is not available.");
       return;
     }
 
-    const int volume = std::clamp(audio_handler_->GetOutputVolumePercent(), 0, 100);
+    const int volume = std::clamp(audio_handler->GetOutputVolumePercent(), 0, 100);
     updating_volume_ = true;
     volume_slider_->SetValue(volume / 100.0f);
     updating_volume_ = false;
     volume_status_->SetText(u"Output volume: " + base::NumberToString16(volume) +
                             u"%");
-    mute_toggle_->SetIsOn(audio_handler_->IsOutputMuted());
+    mute_toggle_->SetIsOn(audio_handler->IsOutputMuted());
     mute_toggle_->SetEnabled(true);
     volume_slider_->SetEnabled(true);
   }
@@ -792,10 +869,11 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     }
     display_status_->SetText(status);
 
-    const bool night_light_available = night_light_ != nullptr;
+    ash::NightLightControllerImpl* night_light = GetNightLight();
+    const bool night_light_available = night_light != nullptr;
     night_light_toggle_->SetEnabled(night_light_available);
     night_light_toggle_->SetIsOn(night_light_available &&
-                                 night_light_->IsNightLightEnabled());
+                                 night_light->IsNightLightEnabled());
 
     const bool can_mirror = display_manager->num_connected_displays() > 1;
     mirror_row_->SetVisible(can_mirror);
@@ -838,10 +916,10 @@ class LumenSettingsWindow : public views::WidgetDelegate,
       RefreshNetwork();
       return;
     }
-    ash::NetworkStateHandler* state_handler =
-        network_handler_->network_state_handler();
+    ash::NetworkStateHandler* state_handler = GetNetworkStateHandler();
     ash::TechnologyStateController* technology_controller =
-        network_handler_->technology_state_controller();
+        state_handler ? network_handler_->technology_state_controller()
+                      : nullptr;
     if (!state_handler || !technology_controller) {
       RefreshNetwork();
       return;
@@ -864,20 +942,22 @@ class LumenSettingsWindow : public views::WidgetDelegate,
   }
 
   void OnMuteToggle() {
-    if (!audio_handler_) {
+    ash::CrasAudioHandler* audio_handler = GetAudioHandler();
+    if (!audio_handler) {
       RefreshSound();
       return;
     }
-    audio_handler_->SetOutputMute(!audio_handler_->IsOutputMuted());
+    audio_handler->SetOutputMute(!audio_handler->IsOutputMuted());
     RefreshSound();
   }
 
   void OnNightLightToggle() {
-    if (!night_light_ || !ash::Shell::HasInstance()) {
+    ash::NightLightControllerImpl* night_light = GetNightLight();
+    if (!night_light) {
       RefreshDisplays();
       return;
     }
-    night_light_->Toggle();
+    night_light->Toggle();
     RefreshDisplays();
   }
 
@@ -946,21 +1026,23 @@ void ShowLumenSettingsWindow() {
     return;
   }
   if (g_settings_window) {
-    if (g_settings_window->widget() &&
-        !g_settings_window->widget()->IsClosed()) {
+    if (g_settings_window->IsOpen()) {
       g_settings_window->Show();
       return;
     }
-    delete g_settings_window;
+    // The window was closed; drop the stale instance before making a new one.
+    LumenSettingsWindow* stale = g_settings_window;
     g_settings_window = nullptr;
+    delete stale;
   }
   g_settings_window = new LumenSettingsWindow();
   g_settings_window->Show();
 }
 
 void CloseLumenSettingsWindow() {
-  delete g_settings_window;
+  LumenSettingsWindow* window = g_settings_window;
   g_settings_window = nullptr;
+  delete window;
 }
 
 }  // namespace kibaos

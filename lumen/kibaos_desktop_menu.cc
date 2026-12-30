@@ -101,19 +101,23 @@ void DesktopContextMenu::OnMouseEvent(ui::MouseEvent* event) {
   }
   ash::SessionControllerImpl* session =
       ash::Shell::Get()->session_controller();
-  if (session && (session->IsScreenLocked() ||
-                  session->IsRunningInAppMode())) {
+  if (!session || session->IsUserSessionBlocked() ||
+      session->IsScreenLocked() || session->IsRunningInAppMode()) {
+    return;
+  }
+
+  // A running menu handles the next press itself (dismiss or pick an item), so
+  // let the event through instead of swallowing it here.
+  if (menu_runner_ && menu_runner_->IsRunning()) {
     return;
   }
 
   // Consume the press so the wallpaper view does not open a second menu.
   event->SetHandled();
-  if (!menu_runner_ || !menu_runner_->IsRunning()) {
-    const gfx::Point screen_location =
-        event->target() ? event->target()->GetScreenLocation(*event)
-                        : event->root_location();
-    ShowMenu(screen_location);
-  }
+  const gfx::Point screen_location =
+      event->target() ? event->target()->GetScreenLocation(*event)
+                      : event->root_location();
+  ShowMenu(screen_location);
 }
 
 views::Widget* DesktopContextMenu::MenuParent() const {

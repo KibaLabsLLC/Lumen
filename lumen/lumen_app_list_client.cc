@@ -5,6 +5,7 @@
 #include "lumen/lumen_app_list_client.h"
 
 #include <memory>
+#include <set>
 #include <utility>
 
 #include "ash/app_list/model/app_list_item.h"
@@ -22,6 +23,10 @@ LumenAppListClient::LumenAppListClient(ash::AppListModel* model)
 LumenAppListClient::~LumenAppListClient() = default;
 
 void LumenAppListClient::Start() {
+  if (!model_ || started_) {
+    return;
+  }
+  started_ = true;
   ash::kibaos::DiscoverDesktopApps(base::BindOnce(
       &LumenAppListClient::OnAppsDiscovered, weak_factory_.GetWeakPtr()));
 }
@@ -33,9 +38,26 @@ void LumenAppListClient::OnAppsDiscovered(
   if (!model_) {
     return;
   }
+  std::set<std::string> discovered_ids;
   for (const ash::kibaos::DesktopApp& app : apps) {
+    discovered_ids.insert(app.id);
     desktop_files_[app.id] = app.desktop_file;
-    if (model_->FindItem(app.id)) {
+    if (ash::AppListItem* existing = model_->FindItem(app.id)) {
+      // A later scan can change a name or supply an icon that was missing
+      // before. Update the item in place only when something changed.
+      const bool name_changed = existing->name() != app.name;
+      const bool icon_changed =
+          existing->GetMetadata()->is_placeholder_icon != app.icon.isNull() ||
+          existing->GetDefaultIcon().size() != app.icon.size();
+      if (name_changed || icon_changed) {
+        std::unique_ptr<ash::AppListItemMetadata> metadata =
+            existing->CloneMetadata();
+        metadata->name = app.name;
+        metadata->accessible_name = app.name;
+        metadata->icon = app.icon;
+        metadata->is_placeholder_icon = app.icon.isNull();
+        model_->SetItemMetadata(app.id, std::move(metadata));
+      }
       continue;
     }
     auto item = std::make_unique<ash::AppListItem>(app.id);
@@ -48,9 +70,26 @@ void LumenAppListClient::OnAppsDiscovered(
     item->SetMetadata(std::move(metadata));
     model_->AddItem(std::move(item));
   }
+
+  // Remove items whose desktop entry went away since the last scan, so the
+  // launcher does not keep a dead tile.
+  for (auto it = desktop_files_.begin(); it != desktop_files_.end();) {
+    if (discovered_ids.count(it->first) == 0) {
+      model_->DeleteItem(it->first);
+      it = desktop_files_.erase(it);
+    } else {
+      ++it;
+    }
+  }
 }
 
-void LumenAppListClient::OnAppListControllerDestroyed() {}
+void LumenAppListClient::OnAppListControllerDestroyed() {
+  // The app list model goes away with the controller or shortly after. Drop
+  // the scan callback and the model pointer so a late result cannot touch it.
+  weak_factory_.InvalidateWeakPtrs();
+  model_ = nullptr;
+  desktop_files_.clear();
+}
 
 std::vector<ash::AppListSearchControlCategory>
 LumenAppListClient::GetToggleableCategories() const {

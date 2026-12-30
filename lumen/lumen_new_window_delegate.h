@@ -30,7 +30,10 @@ class OSExchangeData;
 namespace kibaos {
 
 // Ash's NewWindowDelegate asks the embedder to open browser windows and pages.
-// LDE has no browser process, so every request is a safe no-op. Constructing
+// LDE has no browser process, so tab and window requests are safe no-ops.
+// Requests that have a desktop equivalent are handled: the file manager,
+// terminal, settings and personalization open the KibaOS apps or the native
+// Settings window, and files, downloads and URLs go to xdg-open. Constructing
 // this class registers it as Ash's global NewWindowDelegate.
 class LumenNewWindowDelegate : public ash::NewWindowDelegate {
  public:

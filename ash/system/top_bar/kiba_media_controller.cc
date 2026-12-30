@@ -110,6 +110,9 @@ void KibaMediaController::Start(Observer* observer) {
   bus_ = base::MakeRefCounted<dbus::Bus>(std::move(options));
   if (!bus_->Connect()) {
     LOG(INFO) << "No session bus; the control center media row is idle.";
+    // A failed CUSTOM_ADDRESS registration can leave a live connection, and
+    // ~Bus() requires the connection to be shut down first.
+    bus_->ShutdownAndBlock();
     bus_ = nullptr;
     observer_ = nullptr;
     return;

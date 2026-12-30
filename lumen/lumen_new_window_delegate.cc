@@ -4,15 +4,66 @@
 
 #include "lumen/lumen_new_window_delegate.h"
 
-#include "base/functional/callback.h"
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "ash/system/kibaos/kiba_app_launcher.h"
+#include "base/files/file_path.h"
+#include "base/files/file_util.h"
+#include "base/functional/bind.h"
+#include "base/location.h"
+#include "base/process/launch.h"
+#include "base/process/process.h"
+#include "base/task/task_traits.h"
+#include "base/task/thread_pool.h"
+#include "lumen/kibaos_paths.h"
+#include "url/gurl.h"
 
 namespace kibaos {
+
+namespace {
+
+// Hands |target| (a file path or an http/https URL) to the session's default
+// handler. The short-lived shell starts it in the background so the handler
+// outlives Lumen and can never become a zombie.
+void OpenWithDefaultHandler(const std::string& target) {
+  if (target.empty()) {
+    return;
+  }
+  std::vector<std::string> command = {
+      "/bin/sh", "-c", "exec xdg-open \"$1\" >/dev/null 2>&1 &",
+      "kibaos-open", target};
+  base::LaunchOptions options;
+  // Desktop apps need their normal privileges, including setuid helpers and
+  // sandbox setup, which PR_SET_NO_NEW_PRIVS would block.
+  options.allow_new_privs = true;
+  options.new_process_group = true;
+  base::Process process = base::LaunchProcess(command, options);
+  if (!process.IsValid()) {
+    return;
+  }
+  base::ThreadPool::PostTask(
+      FROM_HERE,
+      {base::MayBlock(), base::TaskPriority::BEST_EFFORT,
+       base::TaskShutdownBehavior::CONTINUE_ON_SHUTDOWN},
+      base::BindOnce(
+          [](base::Process launched) { launched.WaitForExit(nullptr); },
+          std::move(process)));
+}
+
+bool IsOpenableScheme(const std::string& scheme) {
+  return scheme == "http" || scheme == "https" || scheme == "ftp" ||
+         scheme == "file";
+}
+
+}  // namespace
 
 LumenNewWindowDelegate::LumenNewWindowDelegate() = default;
 
 LumenNewWindowDelegate::~LumenNewWindowDelegate() = default;
 
-// LDE has no browser process, so browser-window actions do nothing.
+// LDE has no browser process, so tab and window requests do nothing.
 void LumenNewWindowDelegate::NewTab() {}
 
 void LumenNewWindowDelegate::NewWindow(bool, bool) {}
@@ -23,17 +74,34 @@ void LumenNewWindowDelegate::NewWindowForDetachingTab(
     ash::NewWindowDelegate::NewWindowForDetachingTabCallback) {}
 
 void LumenNewWindowDelegate::OpenUrl(
-    const GURL&,
+    const GURL& url,
     ash::NewWindowDelegate::OpenUrlFrom,
-    ash::NewWindowDelegate::Disposition) {}
+    ash::NewWindowDelegate::Disposition) {
+  if (!url.is_valid() || !IsOpenableScheme(std::string(url.scheme()))) {
+    return;
+  }
+  OpenWithDefaultHandler(url.spec());
+}
 
 void LumenNewWindowDelegate::OpenCalculator() {}
 
-void LumenNewWindowDelegate::OpenFileManager() {}
+void LumenNewWindowDelegate::OpenFileManager() {
+  ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kFiles);
+}
 
-void LumenNewWindowDelegate::OpenDownloadsFolder(const AccountId&) {}
+void LumenNewWindowDelegate::OpenDownloadsFolder(const AccountId&) {
+  const base::FilePath downloads = GetPrimaryUserDownloadsPath();
+  if (!downloads.empty() && base::DirectoryExists(downloads)) {
+    OpenWithDefaultHandler(downloads.value());
+    return;
+  }
+  ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kFiles);
+}
 
-void LumenNewWindowDelegate::OpenCrosh() {}
+void LumenNewWindowDelegate::OpenCrosh() {
+  // LDE's terminal takes the place of Crosh for a local shell.
+  ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kTerminal);
+}
 
 void LumenNewWindowDelegate::OpenDiagnostics() {}
 
@@ -41,7 +109,11 @@ void LumenNewWindowDelegate::OpenGetHelp() {}
 
 void LumenNewWindowDelegate::RestoreTab(const AccountId&) {}
 
-void LumenNewWindowDelegate::ShowShortcutCustomizationApp() {}
+void LumenNewWindowDelegate::ShowShortcutCustomizationApp() {
+  // LDE has no separate shortcut app; Settings is where its desktop controls
+  // live.
+  ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kSettings);
+}
 
 void LumenNewWindowDelegate::ShowTaskManager(bool) {}
 
@@ -49,10 +121,20 @@ void LumenNewWindowDelegate::OpenFeedbackPage(
     ash::NewWindowDelegate::FeedbackSource,
     const std::string&) {}
 
-void LumenNewWindowDelegate::OpenPersonalizationHub() {}
+void LumenNewWindowDelegate::OpenPersonalizationHub() {
+  ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kSettings);
+}
 
-void LumenNewWindowDelegate::OpenCaptivePortalSignin(const GURL&) {}
+void LumenNewWindowDelegate::OpenCaptivePortalSignin(const GURL& url) {
+  OpenUrl(url, ash::NewWindowDelegate::OpenUrlFrom::kUserInteraction,
+          ash::NewWindowDelegate::Disposition::kNewWindow);
+}
 
-void LumenNewWindowDelegate::OpenFile(const base::FilePath&) {}
+void LumenNewWindowDelegate::OpenFile(const base::FilePath& file_path) {
+  if (file_path.empty() || !base::PathExists(file_path)) {
+    return;
+  }
+  OpenWithDefaultHandler(file_path.value());
+}
 
 }  // namespace kibaos

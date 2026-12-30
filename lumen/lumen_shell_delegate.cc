@@ -27,6 +27,7 @@
 #include "ash/public/cpp/tab_strip_delegate.h"
 #include "ash/system/focus_mode/focus_mode_delegate.h"
 #include "ash/system/focus_mode/sounds/youtube_music/youtube_music_client.h"
+#include "ash/system/kibaos/kiba_app_launcher.h"
 #include "ash/system/media/media_notification_provider.h"
 #include "ash/system/video_conference/video_conference_common.h"
 #include "ash/user_education/user_education_delegate.h"
@@ -65,7 +66,7 @@ class LumenCaptureModeDelegate : public CaptureModeDelegate {
   ~LumenCaptureModeDelegate() override = default;
 
   base::FilePath GetUserDefaultDownloadsFolder() const override {
-    return base::FilePath();
+    return kibaos::GetPrimaryUserDownloadsPath();
   }
   void OpenScreenCaptureItem(const base::FilePath& file_path) override {}
   void OpenScreenshotInImageEditor(const base::FilePath& file_path) override {}
@@ -417,6 +418,9 @@ class LumenSavedDeskDelegate : public SavedDeskDelegate {
       const std::string& app_id,
       int desired_icon_size,
       base::OnceCallback<void(const gfx::ImageSkia&)> callback) const override {
+    // LDE has no browser app registry. Callers wait on this callback, so always
+    // answer with a null icon instead of leaving them pending forever.
+    std::move(callback).Run(gfx::ImageSkia());
   }
   void LaunchAppsFromSavedDesk(
       std::unique_ptr<DeskTemplate> saved_desk) override {}
@@ -717,6 +721,10 @@ std::string LumenShellDelegate::GetVersionString() {
   return kibaos::GetVersionString();
 }
 
-void LumenShellDelegate::OpenMultitaskingSettings() {}
+void LumenShellDelegate::OpenMultitaskingSettings() {
+  // LDE has one Settings window; it owns the desktop settings that replace the
+  // browser-backed multitasking page.
+  ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kSettings);
+}
 
 }  // namespace ash

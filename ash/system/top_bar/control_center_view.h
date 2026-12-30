@@ -65,11 +65,14 @@ class ASH_EXPORT ControlCenterView
   bool OnMousePressed(const ui::MouseEvent& event) override;
   bool OnMouseDragged(const ui::MouseEvent& event) override;
   void OnMouseReleased(const ui::MouseEvent& event) override;
+  void OnMouseCaptureLost() override;
 
  private:
   enum class DragTarget { kNone, kBrightness, kVolume };
 
   void OnMinuteTimer();
+  // Arms the timer for the next minute boundary, not a fixed one-second tick.
+  void ScheduleMinuteUpdate();
   void UpdateFooterClock();
   void UpdateFooterBattery();
   void UpdateFooterNetwork();
@@ -147,7 +150,7 @@ class ASH_EXPORT ControlCenterView
       bluetooth_config_remote_;
   mojo::Receiver<bluetooth_config::mojom::SystemPropertiesObserver>
       bluetooth_properties_observer_{this};
-  base::RepeatingTimer minute_timer_;
+  base::OneShotTimer minute_timer_;
   KibaMediaController media_controller_;
   base::WeakPtrFactory<ControlCenterView> weak_factory_{this};
 };

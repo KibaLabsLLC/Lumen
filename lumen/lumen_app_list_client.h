@@ -80,9 +80,12 @@ class LumenAppListClient : public ash::AppListClient {
   void OnAppsDiscovered(
       std::vector<ash::kibaos::DesktopApp> apps);
 
+  // Null after the app list controller is destroyed.
   raw_ptr<ash::AppListModel> model_ = nullptr;
   // Desktop file path keyed by desktop-file id.
   std::map<std::string, std::string> desktop_files_;
+  // True after the first Start(), so a second call does not scan again.
+  bool started_ = false;
 
   base::WeakPtrFactory<LumenAppListClient> weak_factory_{this};
 };

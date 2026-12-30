@@ -345,6 +345,9 @@ class LdeWaylandServer::Server {
   void DismissPopupGrab();
   bool PointerInPopup(const Surface& popup) const;
   void MarkOutputDirty();
+  // Marks the outputs under the old and the new pointer position for a
+  // cursor-only update, so a pointer move does not recompose the scene.
+  void MarkCursorMoved(double old_x, double old_y);
   void PresentOutputIfReady();
   bool HandleStartDrag(wl_client* client,
                        wl_resource* origin,
@@ -356,7 +359,14 @@ class LdeWaylandServer::Server {
                      wl_resource** surface,
                      double* local_x,
                      double* local_y) const;
-  void ComposeOutput(size_t output_index);
+  // Rebuilds the cached scene of an output, copies it to the draw buffer and
+  // draws the cursor. Returns false when the buffer is not usable.
+  bool ComposeOutput(size_t output_index);
+  // Copies an already valid scene cache to the draw buffer and redraws only
+  // the cursor. Used when nothing but the pointer moved.
+  bool ComposeCursorOnly(size_t output_index);
+  // Copies the cached scene of an output into its DRM draw buffer.
+  bool BlitSceneToDrawBuffer(size_t output_index);
   void DrawSurfaceRecursive(uint8_t* dst,
                             const LdeOutput& output,
                             int stride,
@@ -477,6 +487,15 @@ class LdeWaylandServer::Server {
   xkb_state* xkb_state_ = nullptr;
   double pointer_x_ = 0;
   double pointer_y_ = 0;
+  // Pointer position of the last presented frame, so a cursor-only update
+  // knows which output still shows the old cursor.
+  double cursor_presented_x_ = -1.0;
+  double cursor_presented_y_ = -1.0;
+  // Title bar double-click detection (toggle maximize).
+  uint32_t last_titlebar_surface_id_ = 0;
+  base::TimeTicks last_titlebar_press_time_;
+  double last_titlebar_press_x_ = 0.0;
+  double last_titlebar_press_y_ = 0.0;
   Surface* pointer_surface_ = nullptr;
   Surface* keyboard_surface_ = nullptr;
   std::set<uint32_t> pressed_keys_;
@@ -502,6 +521,13 @@ struct LdeOutput {
   wl_global* global = nullptr;
   // True when this output needs a new frame composed and presented.
   bool dirty = true;
+  // True when only the software cursor moved since the last presented frame.
+  bool cursor_dirty = false;
+  // The scene (background, windows, title bars, drag icon) without the cursor,
+  // tightly packed XRGB8888 rows. A cursor-only update copies this instead of
+  // recomposing every surface.
+  std::vector<uint8_t> scene_pixels;
+  bool scene_valid = false;
 };
 
 // One client's binding of a wl_output global. Owned by
@@ -2492,6 +2518,12 @@ void LdeWaylandServer::Server::Shutdown() {
   touches_.clear();
   pointer_surface_ = nullptr;
   keyboard_surface_ = nullptr;
+  cursor_presented_x_ = -1.0;
+  cursor_presented_y_ = -1.0;
+  last_titlebar_surface_id_ = 0;
+  last_titlebar_press_time_ = base::TimeTicks();
+  last_titlebar_press_x_ = 0.0;
+  last_titlebar_press_y_ = 0.0;
   drag_icon_surface_ = nullptr;
   cursor_set_ = false;
   cursor_hidden_ = false;
@@ -2582,6 +2614,9 @@ void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
   // Detach the surface from its parent and dismiss popups parented to it, so
   // no surface keeps a pointer to the one that is going away.
   const uint32_t id = surface->id;
+  // The Surface object is freed when surfaces_ erases it below; keep the
+  // client pointer, which the cleanup after erasing still needs.
+  wl_client* surface_client = surface->client;
   if (surface->subsurface) {
     // Destroy the wl_subsurface resource too: its user_data points at the
     // Subsurface object, which must not be left dangling for later requests.
@@ -2655,9 +2690,13 @@ void LdeWaylandServer::Server::DestroySurface(Surface* surface) {
     surface->xdg_decoration = nullptr;
   }
   surfaces_.erase(id);
+  if (last_titlebar_surface_id_ == id) {
+    last_titlebar_surface_id_ = 0;
+    last_titlebar_press_time_ = base::TimeTicks();
+  }
   if (was_pointer_focus) {
     pointer_surface_ = nullptr;
-    if (cursor_client_ && cursor_client_ == surface->client) {
+    if (cursor_client_ && cursor_client_ == surface_client) {
       ResetPointerCursor();
     }
   }
@@ -4435,6 +4474,14 @@ Surface* LdeWaylandServer::Server::SurfaceAt(double x, double y) const {
     if (surface->minimized) {
       continue;
     }
+    // A popup of a minimized window is not composed, so it must not catch
+    // pointer hits either.
+    if (surface->xdg_popup && surface->xdg_popup->parent_id != 0) {
+      Surface* parent = FindSurface(surface->xdg_popup->parent_id);
+      if (parent && parent->minimized) {
+        continue;
+      }
+    }
     // A server-side title bar is not client surface: the pointer over it does
     // not enter the client.
     const gfx::Rect rect = OutputRectOf(*surface);
@@ -5119,13 +5166,15 @@ void LdeWaylandServer::Server::OnTouchDown(int device,
     // there behaves like a left click even if the app below bound wl_touch.
     bool titlebar_touch = false;
     if (drm_) {
-      Surface* window = WindowAt(x, y);
+      Surface* top = SurfaceAt(x, y);
+      Surface* window = top && top->xdg_popup ? nullptr : WindowAt(x, y);
       if (window && DecorHeight(*window) > 0) {
         const gfx::Rect frame = WindowRectOf(*window);
+        // Hit-test the title bar only (its own height), not the whole window.
         titlebar_touch =
             titlebar::HitTest(static_cast<int>(x), static_cast<int>(y),
                               frame.x(), frame.y(), frame.width(),
-                              frame.height()) != titlebar::Button::kNone;
+                              DecorHeight(*window)) != titlebar::Button::kNone;
       }
     }
     Surface* target = SurfaceAt(x, y);
@@ -5394,17 +5443,30 @@ void LdeWaylandServer::Server::ApplyPointerPosition() {
   if (clipboard_) {
     clipboard_->UpdateDragPosition(pointer_x_, pointer_y_);
   }
-  MarkOutputDirty();
+  if (clipboard_ && clipboard_->IsDragActive()) {
+    // The drag icon is part of the scene and moves with the pointer.
+    MarkOutputDirty();
+  } else {
+    // Only the software cursor changed: reuse the cached scene instead of
+    // recomposing every surface.
+    MarkCursorMoved(cursor_presented_x_, cursor_presented_y_);
+  }
 }
 
 void LdeWaylandServer::Server::OnPointerMotion(double dx, double dy) {
   // Relative mice and touchpads report device units that feel too fast on a
   // desktop; half speed keeps fine positioning and still crosses the screen.
   constexpr double kPointerSpeed = 0.5;
-  pointer_x_ = std::clamp(pointer_x_ + dx * kPointerSpeed, 0.0,
-                          std::max(0.0, desktop_size_.width() - 1.0));
-  pointer_y_ = std::clamp(pointer_y_ + dy * kPointerSpeed, 0.0,
-                          std::max(0.0, desktop_size_.height() - 1.0));
+  const double next_x = std::clamp(pointer_x_ + dx * kPointerSpeed, 0.0,
+                                  std::max(0.0, desktop_size_.width() - 1.0));
+  const double next_y = std::clamp(pointer_y_ + dy * kPointerSpeed, 0.0,
+                                  std::max(0.0, desktop_size_.height() - 1.0));
+  if (next_x == pointer_x_ && next_y == pointer_y_) {
+    // Clamped at the desktop edge: nothing moved, so nothing to redraw.
+    return;
+  }
+  pointer_x_ = next_x;
+  pointer_y_ = next_y;
   ApplyPointerPosition();
 }
 
@@ -5414,8 +5476,13 @@ void LdeWaylandServer::Server::OnPointerAbsolute(double x, double y) {
   // the pointer and cursor follow the device.
   const double width = std::max(1, desktop_size_.width());
   const double height = std::max(1, desktop_size_.height());
-  pointer_x_ = std::clamp(x, 0.0, 1.0) * (width - 1.0);
-  pointer_y_ = std::clamp(y, 0.0, 1.0) * (height - 1.0);
+  const double next_x = std::clamp(x, 0.0, 1.0) * (width - 1.0);
+  const double next_y = std::clamp(y, 0.0, 1.0) * (height - 1.0);
+  if (next_x == pointer_x_ && next_y == pointer_y_) {
+    return;
+  }
+  pointer_x_ = next_x;
+  pointer_y_ = next_y;
   ApplyPointerPosition();
 }
 
@@ -5464,13 +5531,25 @@ void LdeWaylandServer::Server::OnPointerButton(uint32_t button, bool pressed) {
   Surface* bar_window = nullptr;
   titlebar::Button bar_hit = titlebar::Button::kNone;
   if (pressed && drm_) {
-    bar_window = WindowAt(pointer_x_, pointer_y_);
-    if (bar_window && DecorHeight(*bar_window) > 0) {
-      const gfx::Rect frame = WindowRectOf(*bar_window);
-      bar_hit = titlebar::HitTest(
-          static_cast<int>(pointer_x_), static_cast<int>(pointer_y_), frame.x(),
-          frame.y(), frame.width(), frame.height());
+    // A popup above the bar owns the click; do not act on the window below it.
+    Surface* top = SurfaceAt(pointer_x_, pointer_y_);
+    if (!top || top->xdg_popup == nullptr) {
+      bar_window = WindowAt(pointer_x_, pointer_y_);
+      if (bar_window && DecorHeight(*bar_window) > 0) {
+        const gfx::Rect frame = WindowRectOf(*bar_window);
+        // The bar is its own height at the top of the window; the buttons are
+        // centered in the bar, not in the whole window.
+        bar_hit = titlebar::HitTest(
+            static_cast<int>(pointer_x_), static_cast<int>(pointer_y_),
+            frame.x(), frame.y(), frame.width(), DecorHeight(*bar_window));
+      }
     }
+  }
+  const bool bar_click =
+      pressed && bar_window && bar_hit != titlebar::Button::kNone;
+  if (pressed && !bar_click) {
+    last_titlebar_surface_id_ = 0;
+    last_titlebar_press_time_ = base::TimeTicks();
   }
 
   if (pressed && popup_grab_id_ != 0) {
@@ -5481,7 +5560,7 @@ void LdeWaylandServer::Server::OnPointerButton(uint32_t button, bool pressed) {
   }
   UpdatePointerFocus();
 
-  if (pressed && bar_window && bar_hit != titlebar::Button::kNone) {
+  if (bar_click) {
     SetKeyboardFocus(bar_window);
     RaiseWindow(bar_window);
     if (button == BTN_LEFT) {
@@ -5492,12 +5571,32 @@ void LdeWaylandServer::Server::OnPointerButton(uint32_t button, bool pressed) {
       } else if (bar_hit == titlebar::Button::kMaximize) {
         ToggleMaximized(bar_window);
       } else {
-        BeginGrab(bar_window, /*resize=*/false, 0, BTN_LEFT,
-                  /*client_initiated=*/false);
+        // A double-click on the title bar toggles maximize; a single press
+        // starts a move drag.
+        const base::TimeTicks now = base::TimeTicks::Now();
+        const bool double_click =
+            last_titlebar_surface_id_ == bar_window->id &&
+            !last_titlebar_press_time_.is_null() &&
+            now - last_titlebar_press_time_ <= base::Milliseconds(400) &&
+            std::abs(pointer_x_ - last_titlebar_press_x_) <= 6.0 &&
+            std::abs(pointer_y_ - last_titlebar_press_y_) <= 6.0;
+        if (double_click) {
+          last_titlebar_surface_id_ = 0;
+          last_titlebar_press_time_ = base::TimeTicks();
+          ToggleMaximized(bar_window);
+        } else {
+          last_titlebar_surface_id_ = bar_window->id;
+          last_titlebar_press_time_ = now;
+          last_titlebar_press_x_ = pointer_x_;
+          last_titlebar_press_y_ = pointer_y_;
+          BeginGrab(bar_window, /*resize=*/false, 0, BTN_LEFT,
+                    /*client_initiated=*/false);
+        }
       }
-      MarkOutputDirty();
-      return;
     }
+    // A button on the bar belongs to the compositor, even a non-left one.
+    MarkOutputDirty();
+    return;
   }
 
   if (pressed) {
@@ -5734,8 +5833,33 @@ void LdeWaylandServer::Server::MarkOutputDirty() {
   for (auto& output : outputs_) {
     if (output) {
       output->dirty = true;
+      output->cursor_dirty = false;
     }
   }
+  PresentOutputIfReady();
+}
+
+void LdeWaylandServer::Server::MarkCursorMoved(double old_x, double old_y) {
+  if (!drm_ || shutting_down_ || outputs_.empty()) {
+    return;
+  }
+  if (old_x == pointer_x_ && old_y == pointer_y_) {
+    // The last presented frame already has the cursor here.
+    return;
+  }
+  auto mark_at = [this](double x, double y) {
+    if (x < 0.0 || y < 0.0) {
+      return;
+    }
+    const size_t index = FindOutputAt(x, y);
+    if (index < outputs_.size() && outputs_[index]) {
+      outputs_[index]->cursor_dirty = true;
+    }
+  };
+  // The output that showed the old cursor must flip once to erase it, and the
+  // output under the new position must flip to draw it there.
+  mark_at(old_x, old_y);
+  mark_at(pointer_x_, pointer_y_);
   PresentOutputIfReady();
 }
 
@@ -5744,29 +5868,57 @@ void LdeWaylandServer::Server::PresentOutputIfReady() {
     return;
   }
   bool any_presented = false;
+  bool any_full_presented = false;
   for (size_t i = 0; i < outputs_.size(); ++i) {
     LdeOutput* output = outputs_[i].get();
-    if (!output || !output->dirty) {
+    if (!output || (!output->dirty && !output->cursor_dirty)) {
       continue;
     }
     if (i >= drm_->output_count() || drm_->flip_pending(i)) {
       // Another DRM output has no server slot (should not happen): drop the
-      // dirty flag rather than retry forever. A pending flip clears its flag
-      // when the kernel reports completion.
+      // flags rather than retry forever. A pending flip clears its flags when
+      // the kernel reports completion.
       if (i >= drm_->output_count()) {
         output->dirty = false;
+        output->cursor_dirty = false;
       }
       continue;
     }
+    // A scene change, or a missing scene cache, rebuilds the scene. Otherwise
+    // only the software cursor moved and the cached scene is reused.
+    const bool full = output->dirty || !output->scene_valid;
     output->dirty = false;
-    ComposeOutput(i);
+    output->cursor_dirty = false;
+    const bool composed = full ? ComposeOutput(i) : ComposeCursorOnly(i);
+    if (!composed) {
+      if (full) {
+        output->dirty = true;
+      } else {
+        output->cursor_dirty = true;
+      }
+      continue;
+    }
     if (!drm_->Present(i)) {
-      output->dirty = true;
+      if (full) {
+        output->dirty = true;
+      } else {
+        output->cursor_dirty = true;
+      }
       continue;
     }
     any_presented = true;
+    any_full_presented = any_full_presented || full;
   }
   if (!any_presented) {
+    return;
+  }
+  // Remember where the cursor was drawn in the last presented frame, so the
+  // next cursor-only update knows which output has to erase it.
+  cursor_presented_x_ = pointer_x_;
+  cursor_presented_y_ = pointer_y_;
+  if (!any_full_presented) {
+    // A cursor-only flip carries no client content, so it does not complete
+    // frame callbacks.
     return;
   }
   // This flip carries every frame callback that is pending now. A commit that
@@ -5800,21 +5952,69 @@ void LdeWaylandServer::Server::DrawSurfaceRecursive(uint8_t* dst,
   }
 }
 
-void LdeWaylandServer::Server::ComposeOutput(size_t output_index) {
+bool LdeWaylandServer::Server::BlitSceneToDrawBuffer(size_t output_index) {
   if (!drm_ || output_index >= outputs_.size()) {
-    return;
+    return false;
   }
   const LdeOutput& output = *outputs_[output_index];
   const int width = output.rect.width();
   const int height = output.rect.height();
-  if (width <= 0 || height <= 0) {
-    return;
-  }
-  const int stride = drm_->stride(output_index);
+  const int draw_stride = drm_->stride(output_index);
   uint8_t* draw = drm_->draw_buffer(output_index);
-  if (!draw || stride <= 0) {
-    return;
+  if (width <= 0 || height <= 0 || !output.scene_valid || !draw ||
+      draw_stride <= 0 || draw_stride < width * 4) {
+    return false;
   }
+  const size_t row_bytes = static_cast<size_t>(width) * 4;
+  if (output.scene_pixels.size() <
+      row_bytes * static_cast<size_t>(height)) {
+    return false;
+  }
+  for (int y = 0; y < height; ++y) {
+    memcpy(draw + static_cast<size_t>(y) * static_cast<size_t>(draw_stride),
+           output.scene_pixels.data() +
+               static_cast<size_t>(y) * row_bytes,
+           row_bytes);
+  }
+  return true;
+}
+
+bool LdeWaylandServer::Server::ComposeCursorOnly(size_t output_index) {
+  if (!drm_ || output_index >= outputs_.size()) {
+    return false;
+  }
+  const LdeOutput& output = *outputs_[output_index];
+  const int width = output.rect.width();
+  const int height = output.rect.height();
+  if (width <= 0 || height <= 0 || !BlitSceneToDrawBuffer(output_index)) {
+    return false;
+  }
+  if (input_) {
+    DrawCursor(drm_->draw_buffer(output_index), width, height,
+               drm_->stride(output_index), pointer_x_ - output.rect.x(),
+               pointer_y_ - output.rect.y());
+  }
+  return true;
+}
+
+bool LdeWaylandServer::Server::ComposeOutput(size_t output_index) {
+  if (!drm_ || output_index >= outputs_.size()) {
+    return false;
+  }
+  LdeOutput& output = *outputs_[output_index];
+  const int width = output.rect.width();
+  const int height = output.rect.height();
+  if (width <= 0 || height <= 0 || drm_->stride(output_index) <= 0 ||
+      !drm_->draw_buffer(output_index)) {
+    return false;
+  }
+  // Compose the scene without the cursor into the output's cache, tightly
+  // packed, then copy it to the DRM buffer. A later cursor-only update can
+  // reuse the cache instead of recomposing every surface.
+  const int stride = width * 4;
+  output.scene_pixels.resize(static_cast<size_t>(width) *
+                             static_cast<size_t>(height) * 4);
+  uint8_t* draw = output.scene_pixels.data();
   for (int y = 0; y < height; ++y) {
     auto* row =
         reinterpret_cast<uint32_t*>(draw + static_cast<size_t>(y) * stride);
@@ -5869,10 +6069,16 @@ void LdeWaylandServer::Server::ComposeOutput(size_t output_index) {
   }
 
   DrawDragIcon(draw, width, height, stride, output);
+  output.scene_valid = true;
+  if (!BlitSceneToDrawBuffer(output_index)) {
+    return false;
+  }
   if (input_) {
-    DrawCursor(draw, width, height, stride, pointer_x_ - output.rect.x(),
+    DrawCursor(drm_->draw_buffer(output_index), width, height,
+               drm_->stride(output_index), pointer_x_ - output.rect.x(),
                pointer_y_ - output.rect.y());
   }
+  return true;
 }
 
 void LdeWaylandServer::Server::DrawDragIcon(uint8_t* dst,

@@ -32,8 +32,8 @@ inline constexpr int kTopBarHeight = 48;
 // reserves no work-area inset, so windows and the wallpaper run behind it.
 //
 // The widget lives in the shelf container, above the desktop and below the
-// bubbles. Clicking the island toggles the control center panel, which opens by
-// default in a user session to match the KibaOS desktop.
+// bubbles. Clicking the island toggles the control center panel. The panel
+// starts closed.
 class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
  public:
   explicit TopBarWidget(aura::Window* container);
@@ -46,9 +46,6 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
 
   // SessionObserver:
   void OnSessionStateChanged(session_manager::SessionState state) override;
-
-  // views::Widget:
-  bool OnNativeWidgetActivationChanged(bool active) override;
 
  private:
   // Shows the island in a user session, hides it outside one, and keeps the

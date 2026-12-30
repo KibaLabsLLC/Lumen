@@ -47,7 +47,6 @@
 #include "ui/message_center/message_center.h"
 #include "ui/message_center/public/cpp/notification.h"
 #include "ui/message_center/public/cpp/notification_delegate.h"
-#include "ui/views/accessible_pane_view.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget_delegate.h"
 
@@ -159,7 +158,11 @@ void DrawBatteryIcon(gfx::Canvas* canvas,
 
 // The island contents. One custom-painted view keeps the pill, the blue dot,
 // the clock and the status icons aligned on the pixel grid.
-class TopBarView : public views::AccessiblePaneView,
+//
+// It is a plain views::View, not an AccessiblePaneView: the island has no
+// child views to focus, and an AccessiblePaneView crashes in FocusSearch on a
+// click when its child list is empty.
+class TopBarView : public views::View,
                    public views::WidgetDelegate,
                    public PowerStatus::Observer {
  public:
@@ -396,10 +399,6 @@ void TopBarWidget::UpdateForSessionState() {
   if (visible) {
     PlaceIsland();
     ShowInactive();
-    // The KibaOS desktop keeps the control center open below the island.
-    if (!control_center_) {
-      ShowControlCenter();
-    }
   } else {
     Hide();
     HideControlCenter();
@@ -416,16 +415,6 @@ void TopBarWidget::UpdateForSessionState() {
 
 void TopBarWidget::OnSessionStateChanged(session_manager::SessionState) {
   UpdateForSessionState();
-}
-
-bool TopBarWidget::OnNativeWidgetActivationChanged(bool active) {
-  if (!Widget::OnNativeWidgetActivationChanged(active)) {
-    return false;
-  }
-  if (active) {
-    view_->SetPaneFocusAndFocusDefault();
-  }
-  return true;
 }
 
 void TopBarWidget::SetInFocusCycle(bool in_focus_cycle) {

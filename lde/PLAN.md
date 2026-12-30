@@ -3677,3 +3677,75 @@ LDE its own product and give a Wayland path to test on.
   crash was not reproduced or observed fixed. The frameless Settings rewrite
   is the best match to the window pattern that already works in Lumen, but it
   needs a real run to confirm the crash is gone.
+
+- KibaOS dynamic island click crash and desktop polish pass:
+  - Dynamic island: `ash/system/top_bar/top_bar_widget.{h,cc}` now makes
+    `TopBarView` a plain `views::View` instead of an `AccessiblePaneView` and
+    removes the `OnNativeWidgetActivationChanged` focus call. A click activated
+    the island widget and called `SetPaneFocusAndFocusDefault()`; the island
+    has no child views, so `FocusSearch::FindNextFocusableView` hit
+    `CHECK(!root_->children().empty())` and crashed. The control center no
+    longer opens at session start: `UpdateForSessionState` only shows the
+    island, and the panel opens on an island click.
+  - Dock and app drawer (`ash/shelf/kiba_dock_widget.cc`): Escape closes the
+    drawer through a root pre-target handler that is removed on hide and
+    destroy; an open drawer resizes with its display; the drawer panel is
+    clamped inside the window and tiles that cross its right edge are skipped
+    in both paint and hit-test; a drawer whose native window is gone is rebuilt;
+    the dock position includes the root bounds origin for multi-display layouts.
+  - Control center and media (`ash/system/top_bar/control_center_view.{h,cc}`,
+    `control_center_bubble.cc`, `kiba_media_controller.cc`): the minute timer
+    is a one-shot timer aligned to the minute and is stopped on destroy; the
+    Dark Mode tile and state read guard the shell session and active pref
+    service; a null Bluetooth properties reply is ignored; lost mouse capture
+    clears the slider drag and release applies the final value; a closed widget
+    is dropped before showing again; a failed D-Bus connect shuts the bus down.
+  - Settings (`lumen/lumen_settings_window.cc`): closing now closes the native
+    widget before the owner is destroyed, the singleton is cleared before
+    deletion so no posted delete can double-free, dark mode and appearance
+    reads require a live shell session, cached audio/network/Night Light
+    pointers are validated against the live singleton, and the title-bar drag
+    clamps the window to its display and converts screen points to parent
+    coordinates; window centring uses the same parent-coordinate conversion.
+  - Wayland compositor (`lumen/wayland/lde_wayland_server.cc`): title-bar
+    hit-tests use the title-bar height instead of the window height; the
+    `DestroySurface` cursor cleanup no longer reads the freed surface; popups
+    own clicks above a bar and popups of minimized windows are not hit-tested;
+    any title-bar button is consumed and a title-bar double-click toggles
+    maximize; pointer moves reuse a cached scene without the cursor and flip
+    only the cursor (with scene-cache fallback on failure), edge-clamped moves
+    do nothing, and cursor-only flips do not complete client frame callbacks.
+  - App launcher and app list (`ash/system/kibaos/kiba_app_launcher.cc`,
+    `kiba_remote_windows.cc`, `lumen/lumen_app_list_client.{h,cc}`): XDG
+    OnlyShowIn/NotShowIn, localized Name, Hidden masking, TryExec lookup,
+    icon-name fallback, more icon roots, a thread-safe decoded-icon cache,
+    `%` field-code expansion and `Path=` for the Exec fallback; observer
+    de-duplication and snapshot/callback copies; app list updates existing
+    items, deletes removed entries, ignores a second Start and drops its model
+    and pending scan when destroyed.
+  - Desktop shell (`lumen/kibaos_desktop_menu.cc`, `lumen_shell_delegate.cc`,
+    `lumen_new_window_delegate.{h,cc}`): the desktop menu requires an active
+    user session and lets a running menu handle the next press; the saved-desk
+    icon callback is always answered; the downloads folder is real; Settings,
+    Files, Terminal and `OpenPersonalizationHub`/`OpenShortcutCustomizationApp`
+    open KibaOS apps; `OpenUrl`, `OpenFile` and captive-portal sign-in open
+    `http`/`https`/`ftp`/`file` or existing files with `xdg-open`.
+
+  **Checked:** read all edited sources against the real tree declarations
+  (`FocusSearch::FindNextFocusableView`, `AccessiblePaneView`, `Widget::IsClosed`,
+  `OneShotTimer`, `SessionControllerImpl::GetActivePrefService`,
+  `DarkLightModeControllerImpl`, `CrasAudioHandler`, `NetworkHandler`,
+  `NightLightControllerImpl`, `aura::Window::GetBoundsInScreen`,
+  `aura::Window::AddPreTargetHandler`, `AppListItem`/`AppListItemMetadata`,
+  `AppListModel`, `SavedDeskDelegate`, `MenuRunner::IsRunning`, `base::Lock`,
+  `base::ToLowerASCII`, `base::LaunchOptions`, `dbus::Bus`, Wayland
+  `SurfaceAt`/`ComposeOutput`/`PresentOutputIfReady` and the DRM scene cache);
+  `git diff --check` passes.
+
+  **Not checked:** no `gn`, `ninja`, clang, display, touchscreen, Wayland
+  client or DRM hardware exists in this workspace, so nothing was compiled,
+  linked or run. Not observed: the island opening or closing the control center
+  without a crash, the closed-by-default start, drawer Escape/resize/hit-test,
+  control center tiles and sliders, the Settings window, title-bar
+  buttons/double-click, cursor-only presentation, real app discovery and
+  launching, or the desktop menu and new-window actions.

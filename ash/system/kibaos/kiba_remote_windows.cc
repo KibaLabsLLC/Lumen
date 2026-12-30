@@ -33,7 +33,7 @@ KibaRemoteWindowCommand& Command() {
 }  // namespace
 
 void AddKibaRemoteWindowsObserver(KibaRemoteWindowsObserver* observer) {
-  if (!observer) {
+  if (!observer || Observers().HasObserver(observer)) {
     return;
   }
   Observers().AddObserver(observer);
@@ -48,9 +48,13 @@ void RemoveKibaRemoteWindowsObserver(KibaRemoteWindowsObserver* observer) {
 }
 
 void SetKibaRemoteWindows(std::vector<KibaRemoteWindow> windows) {
+  // Copy the list into the observers' view of it before notifying, so an
+  // observer that changes the list from its callback cannot invalidate the
+  // snapshot another observer is reading.
   RemoteWindows() = std::move(windows);
+  const std::vector<KibaRemoteWindow> snapshot = RemoteWindows();
   for (KibaRemoteWindowsObserver& observer : Observers()) {
-    observer.OnRemoteWindowsChanged(RemoteWindows());
+    observer.OnRemoteWindowsChanged(snapshot);
   }
 }
 
@@ -59,10 +63,13 @@ void SetKibaRemoteWindowCommand(KibaRemoteWindowCommand command) {
 }
 
 bool RunKibaRemoteWindowCommand(uint32_t id, bool minimize) {
-  if (Command().is_null()) {
+  // Copy first: the command callback may reset the installed command while it
+  // runs (for example on shutdown), which would overwrite the object mid-run.
+  const KibaRemoteWindowCommand command = Command();
+  if (command.is_null()) {
     return false;
   }
-  Command().Run(id, minimize);
+  command.Run(id, minimize);
   return true;
 }
 

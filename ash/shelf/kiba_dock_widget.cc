@@ -39,6 +39,8 @@
 #include "ui/aura/window.h"
 #include "ui/display/screen.h"
 #include "ui/events/event.h"
+#include "ui/events/event_handler.h"
+#include "ui/events/keycodes/keyboard_codes_posix.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/font_list.h"
 #include "ui/gfx/geometry/point.h"
@@ -502,12 +504,22 @@ class KibaAppDrawerView : public views::View {
                              (rows - 1) * kDrawerTileGap +
                              kDrawerHeaderHeight + 2 * kDrawerPadding;
     const gfx::Rect bounds = GetLocalBounds();
-    const int width = std::min(panel_width, std::max(260, bounds.width() - 48));
-    const int height =
-        std::min(panel_height, std::max(200, bounds.height() - 96));
-    return gfx::Rect((bounds.width() - width) / 2,
-                     std::max(48, (bounds.height() - height) / 2 - 12), width,
-                     height);
+    int width = std::min(panel_width, std::max(260, bounds.width() - 48));
+    int height = std::min(panel_height, std::max(200, bounds.height() - 96));
+    // Keep the panel inside the window even on a display smaller than the
+    // normal minimum, so no tile is drawn outside the window or the screen.
+    width = std::max(0, std::min(width, bounds.width()));
+    height = std::max(0, std::min(height, bounds.height()));
+    int y = std::max(48, (bounds.height() - height) / 2 - 12);
+    if (y + height > bounds.height()) {
+      y = std::max(0, (bounds.height() - height) / 2);
+    }
+    return gfx::Rect((bounds.width() - width) / 2, y, width, height);
+  }
+
+  // views::View:
+  void OnBoundsChanged(const gfx::Rect& /*previous_bounds*/) override {
+    SchedulePaint();
   }
 
   gfx::Rect TileRect(size_t index) const {
@@ -562,6 +574,9 @@ class KibaAppDrawerView : public views::View {
       if (tile.bottom() > panel.bottom() - kDrawerPadding / 2) {
         break;
       }
+      if (tile.right() > panel.right() - kDrawerPadding / 2) {
+        continue;
+      }
       PaintRoundedRect(canvas, gfx::RectF(tile), 18.0f,
                        SkColorSetARGB(0x26, 0xFF, 0xFF, 0xFF));
       PaintStrokeRect(canvas, gfx::RectF(tile), 18.0f,
@@ -611,6 +626,9 @@ class KibaAppDrawerView : public views::View {
       if (tile.bottom() > panel.bottom() - kDrawerPadding / 2) {
         break;
       }
+      if (tile.right() > panel.right() - kDrawerPadding / 2) {
+        continue;
+      }
       if (tile.Contains(location)) {
         if (on_app_) {
           on_app_.Run(i);
@@ -629,11 +647,12 @@ class KibaAppDrawerView : public views::View {
 
 }  // namespace
 
-class KibaAppDrawerWidget : public views::Widget {
+class KibaAppDrawerWidget : public views::Widget, public ui::EventHandler {
  public:
   KibaAppDrawerWidget(aura::Window* container,
                       KibaAppDrawerView::AppCallback on_app,
-                      base::RepeatingClosure on_close) {
+                      base::RepeatingClosure on_close)
+      : on_close_(std::move(on_close)) {
     views::Widget::InitParams params(
         views::Widget::InitParams::WIDGET_OWNS_NATIVE_WIDGET,
         views::Widget::InitParams::TYPE_WINDOW_FRAMELESS);
@@ -644,11 +663,13 @@ class KibaAppDrawerWidget : public views::Widget {
     params.activatable = views::Widget::InitParams::Activatable::kNo;
     Init(std::move(params));
     set_focus_on_creation(false);
-    auto view = std::make_unique<KibaAppDrawerView>(std::move(on_app),
-                                                    std::move(on_close));
+    auto view =
+        std::make_unique<KibaAppDrawerView>(std::move(on_app), on_close_);
     view_ = view.get();
     SetContentsView(std::move(view));
   }
+
+  ~KibaAppDrawerWidget() override { RemoveFromRoot(); }
 
   void ShowApps(const std::vector<kibaos::DesktopApp>& apps,
                 const gfx::Rect& bounds) {
@@ -656,22 +677,71 @@ class KibaAppDrawerWidget : public views::Widget {
     SetBounds(bounds);
     ShowInactive();
     StackAtTop();
+    AddToRoot();
   }
 
   void UpdateApps(const std::vector<kibaos::DesktopApp>& apps) {
     view_->SetApps(apps);
   }
 
+  void UpdateBounds(const gfx::Rect& bounds) {
+    if (!GetNativeWindow()) {
+      return;
+    }
+    if (GetNativeWindow()->bounds() != bounds) {
+      SetBounds(bounds);
+    }
+  }
+
   void HideDrawer() {
+    RemoveFromRoot();
     if (GetNativeWindow()) {
       Hide();
     }
   }
 
-  bool IsOpen() const { return GetNativeWindow() && IsVisible(); }
+  bool HasNativeWindow() const { return GetNativeWindow() != nullptr; }
+  bool IsOpen() const { return HasNativeWindow() && IsVisible(); }
+
+  // ui::EventHandler:
+  void OnKeyEvent(ui::KeyEvent* event) override {
+    if (event->type() == ui::EventType::kKeyPressed &&
+        event->key_code() == ui::VKEY_ESCAPE && !event->handled()) {
+      event->SetHandled();
+      // The callback hides the drawer, which also removes this handler.
+      if (on_close_) {
+        on_close_.Run();
+      }
+    }
+  }
 
  private:
+  // Escape is delivered to the focused window, not to the non-activatable
+  // drawer. Watch the root window while the drawer is open so Escape closes
+  // it, and never leave the handler behind when the drawer is hidden.
+  void AddToRoot() {
+    if (handler_root_ || !GetNativeWindow()) {
+      return;
+    }
+    aura::Window* root = GetNativeWindow()->GetRootWindow();
+    if (!root) {
+      return;
+    }
+    root->AddPreTargetHandler(this);
+    handler_root_ = root;
+  }
+
+  void RemoveFromRoot() {
+    if (!handler_root_) {
+      return;
+    }
+    handler_root_->RemovePreTargetHandler(this);
+    handler_root_ = nullptr;
+  }
+
   raw_ptr<KibaAppDrawerView> view_ = nullptr;
+  raw_ptr<aura::Window> handler_root_ = nullptr;
+  base::RepeatingClosure on_close_;
 };
 
 KibaDockWidget::KibaDockWidget(aura::Window* container) {
@@ -812,6 +882,11 @@ void KibaDockWidget::OnWindowBoundsChanged(aura::Window* window,
                                            ui::PropertyChangeReason) {
   if (window == container_ || window == root_window_) {
     PlaceDock();
+    // A display resize or scale change moves the drawer with its display.
+    if (app_drawer_ && app_drawer_->IsOpen() && root_window_) {
+      app_drawer_->UpdateBounds(
+          gfx::Rect(root_window_->GetBoundsInRootWindow().size()));
+    }
   }
 }
 
@@ -1076,13 +1151,14 @@ void KibaDockWidget::PlaceDock() {
   if (!root_window_ || !GetNativeWindow()) {
     return;
   }
-  const gfx::Size display_size = root_window_->GetBoundsInRootWindow().size();
-  if (display_size.IsEmpty()) {
+  const gfx::Rect screen = root_window_->GetBoundsInRootWindow();
+  if (screen.size().IsEmpty()) {
     return;
   }
   const int width = DockWidth();
-  const int x = (display_size.width() - width) / 2;
-  const int y = display_size.height() - kDockHeight - kDockBottomMargin;
+  const int x = screen.x() + (screen.width() - width) / 2;
+  const int y =
+      screen.y() + screen.height() - kDockHeight - kDockBottomMargin;
   SetBounds(gfx::Rect(x, y, width, kDockHeight));
 }
 
@@ -1097,6 +1173,10 @@ void KibaDockWidget::OpenAppList(base::TimeTicks /*event_time_stamp*/) {
   if (app_drawer_ && app_drawer_->IsOpen()) {
     CloseAppDrawer();
     return;
+  }
+  if (app_drawer_ && !app_drawer_->HasNativeWindow()) {
+    // The app list container that held the drawer went away; build a new one.
+    app_drawer_.reset();
   }
   if (!app_drawer_) {
     aura::Window* drawer_container =

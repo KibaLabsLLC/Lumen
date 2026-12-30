@@ -7,6 +7,7 @@
 #include <unistd.h>
 
 #include <algorithm>
+#include <map>
 #include <memory>
 #include <optional>
 #include <set>
@@ -23,10 +24,12 @@
 #include "base/functional/bind.h"
 #include "base/location.h"
 #include "base/logging.h"
+#include "base/no_destructor.h"
 #include "base/process/launch.h"
 #include "base/process/process.h"
 #include "base/strings/string_split.h"
 #include "base/strings/string_util.h"
+#include "base/synchronization/lock.h"
 #include "base/task/task_traits.h"
 #include "base/task/thread_pool.h"
 #include "skia/ext/image_operations.h"
@@ -71,9 +74,29 @@ const char* AppName(KibaApp app) {
   return "app";
 }
 
+// The PATH entries of this process. Callers that resolve several programs (a
+// whole desktop scan, for example) read the environment once and pass the list
+// to FindExecutableInDirs().
+std::vector<std::string> PathDirs() {
+  std::vector<std::string> dirs;
+  std::unique_ptr<base::Environment> environment = base::Environment::Create();
+  const std::optional<std::string> path_env = environment->GetVar("PATH");
+  if (!path_env || path_env->empty()) {
+    return dirs;
+  }
+  for (const std::string_view directory :
+       base::SplitStringPiece(*path_env, ":", base::TRIM_WHITESPACE,
+                              base::SPLIT_WANT_NONEMPTY)) {
+    dirs.emplace_back(directory);
+  }
+  return dirs;
+}
+
 // Resolves |program| the way execvp does: an absolute or relative path is
-// used as is, and a bare name is searched in PATH.
-std::optional<base::FilePath> FindExecutable(const std::string& program) {
+// used as is, and a bare name is searched in |path_dirs|.
+std::optional<base::FilePath> FindExecutableInDirs(
+    const std::string& program,
+    const std::vector<std::string>& path_dirs) {
   if (program.empty()) {
     return std::nullopt;
   }
@@ -84,17 +107,8 @@ std::optional<base::FilePath> FindExecutable(const std::string& program) {
     }
     return std::nullopt;
   }
-
-  std::unique_ptr<base::Environment> environment = base::Environment::Create();
-  const std::optional<std::string> path_env = environment->GetVar("PATH");
-  if (!path_env || path_env->empty()) {
-    return std::nullopt;
-  }
-  for (const std::string_view directory :
-       base::SplitStringPiece(*path_env, ":", base::TRIM_WHITESPACE,
-                              base::SPLIT_WANT_NONEMPTY)) {
-    base::FilePath candidate =
-        base::FilePath(std::string(directory)).Append(program);
+  for (const std::string& directory : path_dirs) {
+    base::FilePath candidate = base::FilePath(directory).Append(program);
     if (access(candidate.value().c_str(), X_OK) == 0) {
       return candidate;
     }
@@ -102,12 +116,24 @@ std::optional<base::FilePath> FindExecutable(const std::string& program) {
   return std::nullopt;
 }
 
+std::optional<base::FilePath> FindExecutable(const std::string& program) {
+  if (program.empty()) {
+    return std::nullopt;
+  }
+  if (program.find('/') != std::string::npos) {
+    return FindExecutableInDirs(program, {});
+  }
+  return FindExecutableInDirs(program, PathDirs());
+}
+
 // Starts the executable stopped by |executable| without keeping it tied to
 // Lumen: the short-lived shell forks the app into the background and exits, so
 // the app is reparented and Lumen can shut down without waiting for it. The
 // outer shell is reaped on the thread pool so it cannot become a zombie.
+// |working_dir| is the desktop entry's Path= directory, or empty.
 bool LaunchDetached(const base::FilePath& executable,
-                    const std::vector<std::string>& args) {
+                    const std::vector<std::string>& args,
+                    const base::FilePath& working_dir = base::FilePath()) {
   std::vector<std::string> command = {
       "/bin/sh", "-c", "exec \"$@\" >/dev/null 2>&1 &",
       "kibaos-app-launcher"};
@@ -119,6 +145,9 @@ bool LaunchDetached(const base::FilePath& executable,
   // sandbox setup, which PR_SET_NO_NEW_PRIVS would block.
   options.allow_new_privs = true;
   options.new_process_group = true;
+  if (!working_dir.empty()) {
+    options.current_directory = working_dir;
+  }
   base::Process process = base::LaunchProcess(command, options);
   if (!process.IsValid()) {
     return false;
@@ -393,19 +422,65 @@ bool IsDesktopTruthy(std::string_view value) {
   return lower == "true" || lower == "1";
 }
 
+// The search roots for themed icons, in priority order: hicolor first at every
+// size, then the common fallback themes, then the flat pixmap and icon dirs.
+// Built once per scan so a scan does not rebuild the list and read the
+// environment for every entry.
+std::vector<std::string> BuildIconRoots() {
+  static constexpr const char* kSizes[] = {
+      "512x512", "256x256", "192x192", "128x128", "96x96", "64x64",
+      "48x48",   "32x32",   "24x24",   "22x22",   "16x16"};
+  static constexpr const char* kThemes[] = {"hicolor", "Adwaita", "breeze"};
+  std::vector<std::string> roots;
+  const auto add_theme_roots = [&roots](const base::FilePath& icons_dir) {
+    for (const char* theme : kThemes) {
+      const base::FilePath theme_dir = icons_dir.Append(theme);
+      for (const char* size : kSizes) {
+        roots.push_back(theme_dir.Append(size).Append("apps").value());
+      }
+    }
+  };
+  for (const std::string& share : DataShareDirs()) {
+    const base::FilePath share_path(share);
+    add_theme_roots(share_path.Append("icons"));
+    roots.push_back(share_path.Append("pixmaps").value());
+    roots.push_back(share_path.Append("icons").value());
+  }
+  const std::string home = base::GetHomeDir().value();
+  if (!home.empty()) {
+    const base::FilePath icon_root = base::FilePath(home).Append(".icons");
+    add_theme_roots(icon_root);
+    roots.push_back(icon_root.value());
+  }
+  return roots;
+}
+
 // Finds the PNG file for the Icon= value. |icon_name| may be an absolute path
-// or a theme icon name without its extension.
-std::optional<base::FilePath> FindIconFile(const std::string& icon_name) {
+// or a theme icon name, with or without a known image extension.
+std::optional<base::FilePath> FindIconFile(
+    const std::string& icon_name,
+    const std::vector<std::string>& icon_roots) {
   if (icon_name.empty()) {
     return std::nullopt;
   }
-  std::vector<std::string> names;
-  names.push_back(icon_name);
-  if (icon_name.size() < 4 ||
-      icon_name.compare(icon_name.size() - 4, 4, ".png") != 0) {
-    names.push_back(icon_name + ".png");
+  std::string base_name = icon_name;
+  const size_t slash = base_name.find_last_of('/');
+  const size_t dot = base_name.find_last_of('.');
+  if (dot != std::string::npos &&
+      (slash == std::string::npos || dot > slash)) {
+    const std::string_view ext(base_name.data() + dot, base_name.size() - dot);
+    if (ext == ".png" || ext == ".svg" || ext == ".xpm" || ext == ".ico") {
+      base_name.resize(dot);
+    }
   }
-  if (icon_name.front() == '/') {
+  if (base_name.empty()) {
+    return std::nullopt;
+  }
+  std::vector<std::string> names;
+  names.push_back(base_name);
+  names.push_back(base_name + ".png");
+
+  if (base_name.front() == '/') {
     for (const std::string& name : names) {
       if (access(name.c_str(), R_OK) == 0) {
         return base::FilePath(name);
@@ -414,29 +489,7 @@ std::optional<base::FilePath> FindIconFile(const std::string& icon_name) {
     return std::nullopt;
   }
 
-  std::vector<std::string> roots;
-  constexpr const char* kSizes[] = {"256x256", "128x128", "64x64", "48x48",
-                                    "32x32"};
-  for (const std::string& share : DataShareDirs()) {
-    const base::FilePath share_path(share);
-    for (const char* size : kSizes) {
-      roots.push_back(
-          share_path.Append("icons/hicolor").Append(size).Append("apps").value());
-    }
-    roots.push_back(share_path.Append("pixmaps").value());
-    roots.push_back(share_path.Append("icons").value());
-  }
-  const std::string home = base::GetHomeDir().value();
-  if (!home.empty()) {
-    const base::FilePath icon_root = base::FilePath(home).Append(".icons");
-    for (const char* size : kSizes) {
-      roots.push_back(
-          icon_root.Append("hicolor").Append(size).Append("apps").value());
-    }
-    roots.push_back(icon_root.value());
-  }
-
-  for (const std::string& root : roots) {
+  for (const std::string& root : icon_roots) {
     for (const std::string& name : names) {
       const std::string path = base::FilePath(root).Append(name).value();
       if (access(path.c_str(), R_OK) == 0) {
@@ -447,29 +500,152 @@ std::optional<base::FilePath> FindIconFile(const std::string& icon_name) {
   return std::nullopt;
 }
 
+// The decoded, 64 px icons, keyed by file path. The dock and the app list both
+// scan, and several entries can share an icon; the cache keeps the second scan
+// from reading, decoding and resizing the same PNG again. A failed decode is
+// cached as a null bitmap too.
+std::map<std::string, SkBitmap>& DecodedIconCache() {
+  static base::NoDestructor<std::map<std::string, SkBitmap>> cache;
+  return *cache;
+}
+
+base::Lock& DecodedIconCacheLock() {
+  static base::NoDestructor<base::Lock> lock;
+  return *lock;
+}
+
 // Decodes a PNG icon and scales it to the 64 px dock and launcher size.
 gfx::ImageSkia DecodeIcon(const base::FilePath& path) {
-  std::string data;
-  if (!base::ReadFileToString(path, &data) || data.empty()) {
-    return gfx::ImageSkia();
-  }
-  SkBitmap bitmap = gfx::PNGCodec::Decode(base::as_byte_span(data));
-  if (bitmap.isNull() || bitmap.empty()) {
-    return gfx::ImageSkia();
-  }
-  constexpr int kIconPixels = 64;
-  if (bitmap.width() != kIconPixels || bitmap.height() != kIconPixels) {
-    SkBitmap resized = skia::ImageOperations::Resize(
-        bitmap, skia::ImageOperations::RESIZE_BEST, kIconPixels, kIconPixels);
-    if (!resized.isNull()) {
-      bitmap = resized;
+  const std::string cache_key = path.value();
+  {
+    base::AutoLock lock(DecodedIconCacheLock());
+    const auto it = DecodedIconCache().find(cache_key);
+    if (it != DecodedIconCache().end()) {
+      return it->second.isNull()
+                 ? gfx::ImageSkia()
+                 : gfx::ImageSkia::CreateFrom1xBitmap(it->second);
     }
   }
-  return gfx::ImageSkia::CreateFrom1xBitmap(bitmap);
+
+  SkBitmap bitmap;
+  std::string data;
+  if (base::ReadFileToString(path, &data) && !data.empty()) {
+    bitmap = gfx::PNGCodec::Decode(base::as_byte_span(data));
+    if (!bitmap.isNull() && !bitmap.empty()) {
+      constexpr int kIconPixels = 64;
+      if (bitmap.width() != kIconPixels || bitmap.height() != kIconPixels) {
+        SkBitmap resized = skia::ImageOperations::Resize(
+            bitmap, skia::ImageOperations::RESIZE_BEST, kIconPixels,
+            kIconPixels);
+        if (!resized.isNull()) {
+          bitmap = resized;
+        }
+      }
+    }
+  }
+  if (bitmap.empty()) {
+    bitmap = SkBitmap();
+  }
+
+  {
+    base::AutoLock lock(DecodedIconCacheLock());
+    DecodedIconCache()[cache_key] = bitmap;
+  }
+  return bitmap.isNull() ? gfx::ImageSkia()
+                         : gfx::ImageSkia::CreateFrom1xBitmap(bitmap);
+}
+
+// True when |list| (a ;-separated desktop list such as OnlyShowIn=) names one
+// of |desktops|, which are lower-cased.
+bool DesktopListMatches(std::string_view list,
+                        const std::vector<std::string>& desktops) {
+  if (desktops.empty()) {
+    return false;
+  }
+  for (const std::string_view entry :
+       base::SplitStringPiece(list, ";", base::TRIM_WHITESPACE,
+                              base::SPLIT_WANT_NONEMPTY)) {
+    const std::string lower = base::ToLowerASCII(entry);
+    for (const std::string& desktop : desktops) {
+      if (lower == desktop) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+// The current desktop names from XDG_CURRENT_DESKTOP, lower-cased. Empty when
+// the session does not name its desktop.
+std::vector<std::string> CurrentDesktops() {
+  std::vector<std::string> desktops;
+  std::unique_ptr<base::Environment> environment = base::Environment::Create();
+  const std::optional<std::string> env =
+      environment->GetVar("XDG_CURRENT_DESKTOP");
+  if (!env || env->empty()) {
+    return desktops;
+  }
+  for (const std::string_view entry :
+       base::SplitStringPiece(*env, ":", base::TRIM_WHITESPACE,
+                              base::SPLIT_WANT_NONEMPTY)) {
+    desktops.push_back(base::ToLowerASCII(entry));
+  }
+  return desktops;
+}
+
+// The best localized Name[xx] value for the current locale, or an empty string.
+std::string LocalizedDesktopName(
+    const std::map<std::string, std::string>& localized_names) {
+  if (localized_names.empty()) {
+    return std::string();
+  }
+  std::unique_ptr<base::Environment> environment = base::Environment::Create();
+  std::optional<std::string> locale;
+  for (const char* var : {"LC_ALL", "LC_MESSAGES", "LANG"}) {
+    locale = environment->GetVar(var);
+    if (locale && !locale->empty()) {
+      break;
+    }
+  }
+  if (!locale || locale->empty()) {
+    return std::string();
+  }
+  std::vector<std::string> candidates;
+  const auto add_candidate = [&candidates](std::string value) {
+    if (!value.empty() && std::ranges::find(candidates, value) ==
+                              candidates.end()) {
+      candidates.push_back(std::move(value));
+    }
+  };
+  std::string name = *locale;
+  add_candidate(name);
+  if (const size_t at = name.find('@'); at != std::string::npos) {
+    name.resize(at);
+    add_candidate(name);
+  }
+  if (const size_t dot = name.find('.'); dot != std::string::npos) {
+    name.resize(dot);
+    add_candidate(name);
+  }
+  if (const size_t underscore = name.find('_');
+      underscore != std::string::npos) {
+    name.resize(underscore);
+    add_candidate(name);
+  }
+  for (const std::string& candidate : candidates) {
+    const auto it = localized_names.find(candidate);
+    if (it != localized_names.end() && !it->second.empty()) {
+      return it->second;
+    }
+  }
+  return std::string();
 }
 
 std::vector<DesktopApp> DiscoverDesktopAppsOnWorker() {
   std::vector<DesktopApp> apps;
+  const std::vector<std::string> path_dirs = PathDirs();
+  const std::vector<std::string> icon_roots = BuildIconRoots();
+  const std::vector<std::string> desktops = CurrentDesktops();
   std::set<std::string> seen_ids;
   for (const std::string& dir : DesktopApplicationDirs()) {
     if (!base::DirectoryExists(base::FilePath(dir))) {
@@ -481,7 +657,8 @@ std::vector<DesktopApp> DiscoverDesktopAppsOnWorker() {
     for (base::FilePath path = enumerator.Next(); !path.empty();
          path = enumerator.Next()) {
       const std::string id = path.BaseName().value();
-      // The first directory in the XDG search path wins.
+      // The first directory in the XDG search path wins, including a Hidden=true
+      // entry that hides a lower-priority one.
       if (!seen_ids.insert(id).second) {
         continue;
       }
@@ -496,6 +673,9 @@ std::vector<DesktopApp> DiscoverDesktopAppsOnWorker() {
       std::string exec;
       std::string type;
       std::string try_exec;
+      std::string only_show_in;
+      std::string not_show_in;
+      std::map<std::string, std::string> localized_names;
       bool hidden = false;
       bool no_display = false;
       bool has_entry = false;
@@ -529,12 +709,19 @@ std::vector<DesktopApp> DiscoverDesktopAppsOnWorker() {
           type = value;
         } else if (key == "Name") {
           app.name = value;
+        } else if (key.size() > 6 && key.substr(0, 5) == "Name[" &&
+                   key.back() == ']') {
+          localized_names[std::string(key.substr(5, key.size() - 6))] = value;
         } else if (key == "Icon") {
           app.icon_name = value;
         } else if (key == "Exec") {
           exec = value;
         } else if (key == "TryExec") {
           try_exec = value;
+        } else if (key == "OnlyShowIn") {
+          only_show_in = value;
+        } else if (key == "NotShowIn") {
+          not_show_in = value;
         } else if (key == "Hidden") {
           hidden = IsDesktopTruthy(value);
         } else if (key == "NoDisplay") {
@@ -547,13 +734,39 @@ std::vector<DesktopApp> DiscoverDesktopAppsOnWorker() {
       if (type != "Application" || exec.empty()) {
         continue;
       }
-      if (!try_exec.empty() && !FindExecutable(try_exec)) {
+      // OnlyShowIn and NotShowIn filter by desktop. When the session does not
+      // set XDG_CURRENT_DESKTOP, keep every entry rather than hiding apps that
+      // name a desktop this launcher does not know.
+      if (!desktops.empty()) {
+        if (DesktopListMatches(not_show_in, desktops)) {
+          continue;
+        }
+        if (!only_show_in.empty() &&
+            !DesktopListMatches(only_show_in, desktops)) {
+          continue;
+        }
+      }
+      if (!try_exec.empty() && !FindExecutableInDirs(try_exec, path_dirs)) {
         continue;
+      }
+      if (app.name.empty()) {
+        app.name = LocalizedDesktopName(localized_names);
       }
       if (app.name.empty()) {
         app.name = id;
       }
-      if (const auto icon_file = FindIconFile(app.icon_name)) {
+      if (app.icon_name.empty()) {
+        // Desktop-entry fallback: the desktop file id without ".desktop" is
+        // the icon name when Icon= is missing.
+        std::string fallback = id;
+        constexpr std::string_view kDesktopSuffix = ".desktop";
+        if (fallback.size() > kDesktopSuffix.size() &&
+            fallback.ends_with(kDesktopSuffix)) {
+          fallback.resize(fallback.size() - kDesktopSuffix.size());
+        }
+        app.icon_name = fallback;
+      }
+      if (const auto icon_file = FindIconFile(app.icon_name, icon_roots)) {
         app.icon = DecodeIcon(*icon_file);
       }
       apps.push_back(std::move(app));
@@ -570,19 +783,35 @@ std::vector<DesktopApp> DiscoverDesktopAppsOnWorker() {
   return apps;
 }
 
-// Splits an Exec= value into argv, honoring simple quoting and dropping the
-// desktop-entry field codes such as %U and %f.
-std::vector<std::string> ParseExecCommand(std::string_view exec) {
+// Splits an Exec= value into argv, honoring simple quoting and expanding the
+// desktop-entry field codes. |icon_name|, |name| and |desktop_file| feed %i,
+// %c and %k. %f, %F, %u, %U and the deprecated %d %D %n %N %v %m expand to
+// nothing because the launcher opens no file, and an argument that holds only
+// such a code is dropped. %% is a literal percent sign.
+std::vector<std::string> ParseExecCommand(std::string_view exec,
+                                          const std::string& icon_name,
+                                          const std::string& name,
+                                          const std::string& desktop_file) {
   std::vector<std::string> tokens;
   std::string current;
-  bool has_token = false;
+  bool has_token = false;    // A token started (a quote or an escape seen).
+  bool has_content = false;  // The token expands to a non-empty argument.
   bool in_quote = false;
   char quote_char = 0;
+  const auto flush = [&]() {
+    if (has_token && has_content) {
+      tokens.push_back(current);
+    }
+    current.clear();
+    has_token = false;
+    has_content = false;
+  };
   for (size_t i = 0; i < exec.size(); ++i) {
     const char c = exec[i];
     if (c == '\\' && i + 1 < exec.size()) {
       current.push_back(exec[++i]);
       has_token = true;
+      has_content = true;
       continue;
     }
     if (in_quote) {
@@ -590,6 +819,8 @@ std::vector<std::string> ParseExecCommand(std::string_view exec) {
         in_quote = false;
       } else {
         current.push_back(c);
+        has_token = true;
+        has_content = true;
       }
       continue;
     }
@@ -600,22 +831,69 @@ std::vector<std::string> ParseExecCommand(std::string_view exec) {
       continue;
     }
     if (c == ' ' || c == '\t') {
-      if (has_token) {
-        tokens.push_back(current);
-        current.clear();
-        has_token = false;
+      flush();
+      continue;
+    }
+    if (c == '%' && i + 1 < exec.size()) {
+      const char code = exec[++i];
+      switch (code) {
+        case '%':
+          current.push_back('%');
+          has_token = true;
+          has_content = true;
+          break;
+        case 'i':
+          // %i expands to the two arguments --icon <icon>. It is only valid
+          // as an argument of its own; an embedded one adds nothing.
+          if (current.empty() && !has_content) {
+            if (!icon_name.empty()) {
+              tokens.push_back("--icon");
+              tokens.push_back(icon_name);
+            }
+          }
+          break;
+        case 'c':
+          if (!name.empty()) {
+            current += name;
+            has_content = true;
+          }
+          has_token = true;
+          break;
+        case 'k':
+          if (!desktop_file.empty()) {
+            current += desktop_file;
+            has_content = true;
+          }
+          has_token = true;
+          break;
+        case 'f':
+        case 'F':
+        case 'u':
+        case 'U':
+        case 'd':
+        case 'D':
+        case 'n':
+        case 'N':
+        case 'v':
+        case 'm':
+          // No file or URL is passed; the code expands to nothing.
+          has_token = true;
+          break;
+        default:
+          // Not a field code. Keep the percent and the character as written.
+          current.push_back('%');
+          current.push_back(code);
+          has_token = true;
+          has_content = true;
+          break;
       }
       continue;
     }
     current.push_back(c);
     has_token = true;
+    has_content = true;
   }
-  if (has_token) {
-    tokens.push_back(current);
-  }
-  std::erase_if(tokens, [](const std::string& token) {
-    return token.size() >= 2 && token.front() == '%';
-  });
+  flush();
   return tokens;
 }
 
@@ -626,6 +904,9 @@ void SetKibaSettingsLauncher(KibaSettingsLauncher launcher) {
 }
 
 void DiscoverDesktopApps(DesktopAppsCallback callback) {
+  if (callback.is_null()) {
+    return;
+  }
   base::ThreadPool::PostTaskAndReplyWithResult(
       FROM_HERE,
       {base::MayBlock(), base::TaskPriority::USER_VISIBLE,
@@ -662,12 +943,17 @@ bool LaunchDesktopApp(const DesktopApp& app) {
   }
 
   // Fall back to the entry's own Exec= command when no desktop launcher is
-  // installed.
+  // installed. Path= sets the working directory and the %i, %c and %k field
+  // codes are expanded. Terminal=true is honored by gio and gtk-launch above;
+  // the plain Exec= fallback cannot wrap the command in a terminal portably.
   std::string contents;
   if (!base::ReadFileToString(base::FilePath(app.desktop_file), &contents)) {
     return false;
   }
   std::string exec;
+  std::string name = app.name;
+  std::string icon_name = app.icon_name;
+  std::string working_dir;
   bool in_desktop_entry = false;
   for (std::string_view raw_line :
        base::SplitStringPiece(contents, "\n", base::TRIM_WHITESPACE,
@@ -690,12 +976,21 @@ bool LaunchDesktopApp(const DesktopApp& app) {
     if (equals == std::string_view::npos) {
       continue;
     }
-    if (line.substr(0, equals) == "Exec") {
-      exec = std::string(base::TrimWhitespaceASCII(line.substr(equals + 1),
-                                                    base::TRIM_ALL));
+    const std::string_view key = line.substr(0, equals);
+    const std::string value = std::string(base::TrimWhitespaceASCII(
+        line.substr(equals + 1), base::TRIM_ALL));
+    if (key == "Exec") {
+      exec = value;
+    } else if (key == "Path") {
+      working_dir = value;
+    } else if (key == "Name") {
+      name = value;
+    } else if (key == "Icon") {
+      icon_name = value;
     }
   }
-  std::vector<std::string> tokens = ParseExecCommand(exec);
+  std::vector<std::string> tokens =
+      ParseExecCommand(exec, icon_name, name, app.desktop_file);
   if (tokens.empty()) {
     return false;
   }
@@ -705,7 +1000,15 @@ bool LaunchDesktopApp(const DesktopApp& app) {
     return false;
   }
   const std::vector<std::string> args(tokens.begin() + 1, tokens.end());
-  return LaunchDetached(*executable, args);
+  // A stale Path= must not fail the launch; fall back to Lumen's directory.
+  base::FilePath cwd;
+  if (!working_dir.empty()) {
+    base::FilePath candidate(working_dir);
+    if (base::DirectoryExists(candidate)) {
+      cwd = std::move(candidate);
+    }
+  }
+  return LaunchDetached(*executable, args, cwd);
 }
 
 bool OpenKibaApp(KibaApp app) {
