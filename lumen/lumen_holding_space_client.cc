@@ -6,6 +6,8 @@
 
 #include <utility>
 
+#include "base/functional/callback.h"
+
 namespace kibaos {
 
 LumenHoldingSpaceClient::LumenHoldingSpaceClient() = default;

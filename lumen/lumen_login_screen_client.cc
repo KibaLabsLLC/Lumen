@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "ash/public/cpp/child_accounts/parent_access_controller.h"
+#include "base/functional/callback.h"
 
 namespace kibaos {
 

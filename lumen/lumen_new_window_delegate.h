@@ -9,6 +9,7 @@
 
 #include "ash/public/cpp/new_window_delegate.h"
 #include "base/functional/bind.h"
+#include "base/functional/callback.h"
 #include "ui/display/types/display_constants.h"
 
 class AccountId;

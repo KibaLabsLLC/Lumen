@@ -3544,3 +3544,17 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no build toolchain or output exists here, so neither
   translation unit was compiled in the real build. The new-window failure
   cause is unconfirmed because its compiler error lines were not visible.
+
+- KibaOS LDE build fix, callback completeness: the KibaOS Actions run
+  52627960233 failed in `lumen/lumen_new_window_delegate.cc:21` because
+  `base::OnceCallback<void(aura::Window*)>` was only forward declared. The
+  new-window delegate header includes `base/functional/callback.h` now and the
+  new login-screen and holding-space client sources include it too, since they
+  call `OnceCallback::Run()`. `ash_shell_init.cc` includes
+  `base/functional/callback_helpers.h` for `base::DoNothing()`.
+
+  **Checked:** read the failing line and the callback headers; `git diff --check`.
+
+  **Not checked:** no build toolchain exists here, so the file was not compiled
+  in the real build. The ash_shell_init.o compiler error was cut off in the
+  build log and is not fixed with certainty.

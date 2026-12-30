@@ -4,6 +4,8 @@
 
 #include "lumen/lumen_new_window_delegate.h"
 
+#include "base/functional/callback.h"
+
 namespace kibaos {
 
 LumenNewWindowDelegate::LumenNewWindowDelegate() = default;
