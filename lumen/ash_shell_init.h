@@ -40,8 +40,11 @@ class Thread;
 }
 
 namespace ash {
+class AppListModel;
 class HoldingSpaceModel;
-}
+class QuickAppAccessModel;
+class SearchModel;
+}  // namespace ash
 
 namespace keyboard {
 class KeyboardUIFactory;
@@ -58,6 +61,7 @@ class KibaWidgets;
 class LdeWaylandServer;
 class LdeWaylandWindows;
 class LumenAXPlatform;
+class LumenAppListClient;
 class LumenContextFactory;
 class LumenDataDecoderProvider;
 class LumenHoldingSpaceClient;
@@ -170,6 +174,13 @@ class AshShellInit {
   std::unique_ptr<LumenHoldingSpaceClient> holding_space_client_;
   std::unique_ptr<ash::HoldingSpaceModel> holding_space_model_;
   std::unique_ptr<LumenLoginScreenClient> login_screen_client_;
+  // App list models and the embedder client. LDE has no browser process, so
+  // the client fills the model with installed XDG desktop apps and launches
+  // them from their desktop entries.
+  std::unique_ptr<ash::AppListModel> app_list_model_;
+  std::unique_ptr<ash::SearchModel> app_list_search_model_;
+  std::unique_ptr<ash::QuickAppAccessModel> quick_app_access_model_;
+  std::unique_ptr<LumenAppListClient> app_list_client_;
   std::unique_ptr<aura::Env> env_;
   std::unique_ptr<aura::ScreenOzone> screen_;
   std::unique_ptr<LumenAXPlatform> ax_platform_;

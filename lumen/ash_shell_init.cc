@@ -15,7 +15,12 @@
 #include <utility>
 #include <vector>
 
+#include "ash/app_list/app_list_controller_impl.h"
+#include "ash/app_list/model/app_list_model.h"
+#include "ash/app_list/model/search/search_model.h"
+#include "ash/app_list/quick_app_access_model.h"
 #include "ash/constants/ash_switches.h"
+#include "ash/public/cpp/app_list/app_list_types.h"
 #include "ash/login/login_screen_controller.h"
 #include "ash/public/cpp/holding_space/holding_space_controller.h"
 #include "ash/public/cpp/holding_space/holding_space_model.h"
@@ -77,6 +82,7 @@
 #include "lumen/kibaos_prefs.h"
 #include "lumen/kibaos_shell_glue.h"
 #include "lumen/kibaos_widgets.h"
+#include "lumen/lumen_app_list_client.h"
 #include "lumen/lumen_ax_platform.h"
 #include "lumen/lumen_context_factory.h"
 #include "lumen/lumen_data_decoder_provider.h"
@@ -805,6 +811,22 @@ bool AshShellInit::Init(ShellGlue* glue) {
   session_controller_client_->Initialize();
   LOG(INFO) << "LDE session active.";
 
+  // The launcher needs an active app list model and a client that launches
+  // the discovered desktop apps. LDE has no browser process to provide them.
+  if (ash::AppListControllerImpl* app_list_controller =
+          ash::Shell::Get()->app_list_controller()) {
+    app_list_model_ = std::make_unique<ash::AppListModel>(nullptr);
+    app_list_search_model_ = std::make_unique<ash::SearchModel>();
+    quick_app_access_model_ = std::make_unique<ash::QuickAppAccessModel>();
+    app_list_client_ =
+        std::make_unique<LumenAppListClient>(app_list_model_.get());
+    app_list_controller->SetClient(app_list_client_.get());
+    app_list_controller->SetActiveModel(
+        ash::kAppListProfileIdStartFrom, app_list_model_.get(),
+        app_list_search_model_.get(), quick_app_access_model_.get());
+    app_list_client_->Start();
+  }
+
   const AccountId active_account_id =
       ash::Shell::Get()->session_controller()->GetActiveAccountId();
   // Ash calls these embedder clients from login/lock and holding-space paths.
@@ -1103,6 +1125,8 @@ void AshShellInit::Shutdown() {
       session_controller_client_ || wallpaper_controller_client_ ||
       data_decoder_provider_ || new_window_delegate_ || system_tray_client_ ||
       holding_space_client_ || holding_space_model_ || login_screen_client_ ||
+      app_list_client_ || app_list_model_ ||
+      app_list_search_model_ || quick_app_access_model_ ||
       context_factory_ || keyboard_ui_factory_ ||
       wayland_server_ || wayland_windows_ || widgets_ || assistant_ ||
       dbus_clients_initialised_ || dbus_bus_ || input_method_initialised_ ||
@@ -1154,6 +1178,18 @@ void AshShellInit::Shutdown() {
     CloseLumenSettingsWindow();
     ash::kibaos::SetKibaSettingsLauncher({});
 
+    // The app list controller calls its client when the shell destroys it, so
+    // clear the client and the active models first.
+    if (ash::AppListControllerImpl* app_list_controller =
+            ash::Shell::Get()->app_list_controller()) {
+      app_list_controller->ClearActiveModel();
+      app_list_controller->SetClient(nullptr);
+    }
+    app_list_client_.reset();
+    app_list_model_.reset();
+    app_list_search_model_.reset();
+    quick_app_access_model_.reset();
+
     // Stop event dispatch before tearing the shell down, as Chrome's browser
     // process did; Ash asserts on this in debug builds.
     ash::Shell::Get()->ShutdownEventDispatch();
@@ -1195,6 +1231,10 @@ void AshShellInit::Shutdown() {
   login_screen_client_.reset();
   holding_space_client_.reset();
   holding_space_model_.reset();
+  app_list_client_.reset();
+  app_list_model_.reset();
+  app_list_search_model_.reset();
+  quick_app_access_model_.reset();
 
   if (input_method_manager_initialised_) {
     ash::input_method::InputMethodManager::Shutdown();

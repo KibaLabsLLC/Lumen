@@ -3569,3 +3569,27 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no build toolchain exists here, so the file was not compiled
   in the real build. The new-window callback error in the same log was already
   fixed in the previous commit.
+
+- KibaOS dock and launcher app discovery with real icons: the dock no longer
+  paints the fixed hand-drawn app icons for Files, Firefox, Discord, Terminal,
+  Spotify and Steam. `ash/system/kibaos/kiba_app_launcher.{h,cc}` now scans the
+  XDG application directories for `.desktop` entries on a worker thread, skips
+  hidden/non-application entries and missing `TryExec` commands, reads the
+  `Name` and `Icon` values and decodes PNG icons from the hicolor and pixmaps
+  icon directories (scaled to 64 px). The dock shows the discovered apps with
+  their real icons (a neutral letter tile when no PNG icon exists), sizes
+  itself to the app count (up to 8), matches windows to apps by id or title for
+  the running dots, and launches an app through `gio launch`, `gtk-launch` or
+  its `Exec` line. Trash and the launcher button stay.
+  `lumen/lumen_app_list_client.{h,cc}` adds an Ash `AppListClient` and
+  `lumen/ash_shell_init.cc` sets an active `AppListModel`, `SearchModel` and
+  `QuickAppAccessModel`; the discovered apps and icons are added as app list
+  items, and clicking one launches its desktop entry. The client is cleared
+  before the shell is destroyed.
+
+  **Checked:** read the `.desktop`, app list model/item, PNG codec, ImageSkia
+  and canvas headers; `git diff --check`.
+
+  **Not checked:** no build toolchain exists here, so none of the changed
+  translation units were compiled and neither the dock nor the launcher was
+  run. Icon lookup covers PNG files only; SVG-only themes get the letter tile.

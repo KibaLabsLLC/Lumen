@@ -282,6 +282,8 @@ source_set("ash_shell_init") {
   sources = [
     "ash_shell_init.cc",
     "ash_shell_init.h",
+    "lumen_app_list_client.cc",
+    "lumen_app_list_client.h",
     "lumen_ax_platform.h",
     "lumen_context_factory.cc",
     "lumen_context_factory.h",

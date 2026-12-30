@@ -5,8 +5,6 @@
 #include "ash/shelf/kiba_dock_widget.h"
 
 #include <algorithm>
-#include <array>
-#include <initializer_list>
 #include <memory>
 #include <optional>
 #include <ranges>
@@ -32,6 +30,7 @@
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
 #include "base/location.h"
+#include "base/logging.h"
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/sequenced_task_runner.h"
@@ -41,11 +40,13 @@
 #include "ui/display/screen.h"
 #include "ui/events/event.h"
 #include "ui/gfx/canvas.h"
+#include "ui/gfx/font_list.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/gfx/image/image_skia.h"
 #include "ui/views/view.h"
 #include "ui/wm/core/window_util.h"
 #include "ui/wm/public/activation_client.h"
@@ -58,7 +59,6 @@ namespace ash {
 
 namespace {
 
-constexpr int kDockWidth = 714;
 constexpr int kDockHeight = 87;
 constexpr int kDockBottomMargin = 6;
 constexpr float kDockCornerRadius = 28.0f;
@@ -67,172 +67,137 @@ constexpr int kTileSize = 64;
 constexpr float kTileRadius = 16.0f;
 constexpr int kFirstSlotCenterX = 50;
 constexpr int kSlotSpacing = 84;
-constexpr int kSlotCount = 7;
-constexpr int kSeparatorX = 600;
-constexpr int kTrashCenterX = 640;
+// The dock shows at most this many discovered apps.
+constexpr size_t kMaxDockApps = 8;
+constexpr int kSeparatorGap = 46;
+constexpr int kTrashGap = 40;
+constexpr int kRightMargin = 74;
+constexpr int kIconDrawSize = 52;
 
-bool MatchesAlias(std::string_view id,
-                  std::initializer_list<std::string_view> aliases) {
-  return std::ranges::any_of(aliases, [id](std::string_view alias) {
-    return id == alias;
-  });
+int VisibleAppCount(size_t app_count) {
+  return static_cast<int>(std::min(app_count, kMaxDockApps));
 }
 
-// Maps a Wayland app_id, a shelf app id, or a desktop-file id to a dock app.
-std::optional<ash::kibaos::KibaApp> AppFromId(std::string_view raw_id) {
+int FirstSlotCenterX(int slot) {
+  return kFirstSlotCenterX + slot * kSlotSpacing;
+}
+
+int DockWidthForAppCount(size_t app_count) {
+  const int last_center =
+      kFirstSlotCenterX + VisibleAppCount(app_count) * kSlotSpacing;
+  const int separator_x = last_center + kSeparatorGap;
+  const int trash_center_x = separator_x + kTrashGap;
+  return trash_center_x + kRightMargin;
+}
+
+int SeparatorXForAppCount(size_t app_count) {
+  return kFirstSlotCenterX + VisibleAppCount(app_count) * kSlotSpacing +
+         kSeparatorGap;
+}
+
+int TrashCenterXForAppCount(size_t app_count) {
+  return SeparatorXForAppCount(app_count) + kTrashGap;
+}
+
+// Normalizes an app id: lower case and without the .desktop suffix.
+std::string NormalizeAppId(std::string_view raw_id) {
   std::string id = base::ToLowerASCII(
       base::TrimWhitespaceASCII(raw_id, base::TRIM_ALL));
-  if (id.empty()) {
-    return std::nullopt;
-  }
-  // Some clients report the desktop file name instead of the app id.
   constexpr std::string_view kDesktopSuffix = ".desktop";
   if (id.size() > kDesktopSuffix.size() &&
       id.compare(id.size() - kDesktopSuffix.size(), kDesktopSuffix.size(),
                  kDesktopSuffix) == 0) {
     id.resize(id.size() - kDesktopSuffix.size());
   }
-
-  if (MatchesAlias(id, {"kibaos-files", "kibaos-files-app",
-                       "kibaos-open-folder", "org.gnome.nautilus", "nautilus",
-                       "nemo", "dolphin",
-                       "org.kde.dolphin", "thunar", "caja", "pcmanfm",
-                       "pcmanfm-qt", "io.elementary.files", "files"})) {
-    return ash::kibaos::KibaApp::kFiles;
-  }
-  if (MatchesAlias(id, {"kibaos-firefox", "firefox", "firefox-esr",
-                       "org.mozilla.firefox", "firefoxdeveloperedition",
-                       "firefox-developer-edition", "helium",
-                       "helium-browser", "chromium", "chromium-browser",
-                       "org.chromium.chromium", "google-chrome",
-                       "google-chrome-stable", "brave-browser", "brave"})) {
-    return ash::kibaos::KibaApp::kFirefox;
-  }
-  if (MatchesAlias(id, {"discord", "kibaos-discord", "discord-canary",
-                       "com.discordapp.discord"})) {
-    return ash::kibaos::KibaApp::kDiscord;
-  }
-  if (MatchesAlias(id, {"kibaos-terminal", "org.gnome.console",
-                       "org.gnome.terminal", "gnome-terminal",
-                       "gnome-terminal-server", "kgx", "konsole",
-                       "org.kde.konsole", "alacritty", "kitty", "foot",
-                       "org.codeberg.dnkl.foot", "wezterm",
-                       "org.wezfurlong.wezterm", "xfce4-terminal",
-                       "lxterminal", "qterminal", "mate-terminal", "tilix",
-                       "terminator", "xterm"})) {
-    return ash::kibaos::KibaApp::kTerminal;
-  }
-  if (MatchesAlias(id, {"kibaos-spotify", "spotify", "spotify-client",
-                       "spotify-launcher", "com.spotify.client"})) {
-    return ash::kibaos::KibaApp::kSpotify;
-  }
-  if (MatchesAlias(id, {"kibaos-steam", "steam", "steam-runtime",
-                       "com.valve.steam"})) {
-    return ash::kibaos::KibaApp::kSteam;
-  }
-  return std::nullopt;
+  return id;
 }
 
-bool TitleContains(std::string_view title,
-                   std::initializer_list<std::string_view> needles) {
-  return std::ranges::any_of(needles, [title](std::string_view needle) {
-    return title.find(needle) != std::string_view::npos;
-  });
+// Returns true when |window_id| names |app|'s desktop entry.
+bool IdMatchesApp(const kibaos::DesktopApp& app, std::string_view window_id) {
+  const std::string win_id = NormalizeAppId(window_id);
+  if (win_id.empty()) {
+    return false;
+  }
+  const std::string app_id = NormalizeAppId(app.id);
+  if (win_id == app_id) {
+    return true;
+  }
+  // Match a bare name against a reverse-DNS desktop id and the other way
+  // around, for example "firefox" against "org.mozilla.firefox".
+  const auto matches_suffix = [](const std::string& full,
+                                 const std::string& tail) {
+    return full.size() > tail.size() + 1 &&
+           full.compare(full.size() - tail.size(), tail.size(), tail) == 0 &&
+           full[full.size() - tail.size() - 1] == '.';
+  };
+  return matches_suffix(app_id, win_id) || matches_suffix(win_id, app_id);
 }
 
-// Fallback for windows that do not expose an app id: match the visible title.
-// Browser markers come first, so a web page title that names another dock app
-// still belongs to the browser window.
-std::optional<ash::kibaos::KibaApp> AppFromTitle(std::string_view raw_title) {
-  const std::string title =
-      base::ToLowerASCII(base::TrimWhitespaceASCII(raw_title, base::TRIM_ALL));
-  if (title.empty()) {
-    return std::nullopt;
+bool TitleMatchesApp(const kibaos::DesktopApp& app, std::string_view title) {
+  const std::string lower_title =
+      base::ToLowerASCII(base::TrimWhitespaceASCII(title, base::TRIM_ALL));
+  const std::string lower_name =
+      base::ToLowerASCII(base::TrimWhitespaceASCII(app.name, base::TRIM_ALL));
+  if (lower_title.empty() || lower_name.size() < 3) {
+    return false;
   }
-  if (TitleContains(title, {"firefox", "mozilla", "helium", "chromium",
-                           "google chrome", "brave"})) {
-    return ash::kibaos::KibaApp::kFirefox;
-  }
-  if (TitleContains(title, {"terminal", "konsole", "alacritty", "kitty",
-                           "wezterm", "xterm", "tilix", "terminator",
-                           "gnome console"})) {
-    return ash::kibaos::KibaApp::kTerminal;
-  }
-  if (TitleContains(title, {"discord"})) {
-    return ash::kibaos::KibaApp::kDiscord;
-  }
-  if (TitleContains(title, {"spotify"})) {
-    return ash::kibaos::KibaApp::kSpotify;
-  }
-  if (TitleContains(title, {"steam"})) {
-    return ash::kibaos::KibaApp::kSteam;
-  }
-  if (TitleContains(title, {"files", "nautilus", "nemo", "dolphin",
-                           "thunar", "caja", "pcmanfm", "trash"})) {
-    return ash::kibaos::KibaApp::kFiles;
-  }
-  return std::nullopt;
+  return lower_title.find(lower_name) != std::string::npos;
 }
 
-std::optional<ash::kibaos::KibaApp> AppForRemoteWindow(
-    const ash::kibaos::KibaRemoteWindow& window) {
-  if (std::optional<ash::kibaos::KibaApp> app = AppFromId(window.app_id)) {
-    return app;
-  }
-  return AppFromTitle(window.title);
-}
-
-std::optional<ash::kibaos::KibaApp> AppForWindow(aura::Window* window) {
-  if (!window) {
+// Returns the index of the discovered app for |window| or nullopt.
+std::optional<size_t> AppIndexForWindow(
+    const std::vector<kibaos::DesktopApp>& apps,
+    aura::Window* window) {
+  if (!window || apps.empty()) {
     return std::nullopt;
   }
   if (const std::string* app_id = window->GetProperty(kAppIDKey)) {
-    if (std::optional<ash::kibaos::KibaApp> app = AppFromId(*app_id)) {
-      return app;
+    for (size_t i = 0; i < apps.size(); ++i) {
+      if (IdMatchesApp(apps[i], *app_id)) {
+        return i;
+      }
     }
   }
   if (const std::string* shelf_id = window->GetProperty(kShelfIDKey)) {
-    if (std::optional<ash::kibaos::KibaApp> app =
-            AppFromId(ShelfID::Deserialize(shelf_id).app_id)) {
-      return app;
+    const std::string shelf_app_id = ShelfID::Deserialize(shelf_id).app_id;
+    for (size_t i = 0; i < apps.size(); ++i) {
+      if (IdMatchesApp(apps[i], shelf_app_id)) {
+        return i;
+      }
     }
   }
   if (!window->GetTitle().empty()) {
-    if (std::optional<ash::kibaos::KibaApp> app =
-            AppFromTitle(base::UTF16ToUTF8(window->GetTitle()))) {
-      return app;
+    const std::string title = base::UTF16ToUTF8(window->GetTitle());
+    for (size_t i = 0; i < apps.size(); ++i) {
+      if (TitleMatchesApp(apps[i], title)) {
+        return i;
+      }
     }
   }
   // Widgets that set their internal name to an app id or app name.
   const std::string_view name = window->GetName();
   if (!name.empty()) {
-    if (std::optional<ash::kibaos::KibaApp> app = AppFromId(name)) {
-      return app;
-    }
-    if (std::optional<ash::kibaos::KibaApp> app = AppFromTitle(name)) {
-      return app;
+    for (size_t i = 0; i < apps.size(); ++i) {
+      if (IdMatchesApp(apps[i], name) || TitleMatchesApp(apps[i], name)) {
+        return i;
+      }
     }
   }
   return std::nullopt;
 }
 
-std::optional<int> SlotForApp(ash::kibaos::KibaApp app) {
-  switch (app) {
-    case ash::kibaos::KibaApp::kFiles:
-      return 1;
-    case ash::kibaos::KibaApp::kFirefox:
-      return 2;
-    case ash::kibaos::KibaApp::kDiscord:
-      return 3;
-    case ash::kibaos::KibaApp::kTerminal:
-      return 4;
-    case ash::kibaos::KibaApp::kSpotify:
-      return 5;
-    case ash::kibaos::KibaApp::kSteam:
-      return 6;
-    case ash::kibaos::KibaApp::kSettings:
-    case ash::kibaos::KibaApp::kTrash:
-      return std::nullopt;
+std::optional<size_t> AppIndexForRemoteWindow(
+    const std::vector<kibaos::DesktopApp>& apps,
+    const kibaos::KibaRemoteWindow& window) {
+  for (size_t i = 0; i < apps.size(); ++i) {
+    if (IdMatchesApp(apps[i], window.app_id)) {
+      return i;
+    }
+  }
+  for (size_t i = 0; i < apps.size(); ++i) {
+    if (TitleMatchesApp(apps[i], window.title)) {
+      return i;
+    }
   }
   return std::nullopt;
 }
@@ -308,130 +273,6 @@ void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center) {
   }
 }
 
-void PaintFiles(gfx::Canvas* canvas, const gfx::Point& center) {
-  PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                   SkColorSetRGB(0x3C, 0x8C, 0xF4));
-  // Folder tab and body.
-  PaintRoundedRect(canvas,
-                   gfx::RectF(center.x() - 19, center.y() - 14, 20, 10), 3.0f,
-                   SkColorSetRGB(0xFF, 0xFF, 0xFF));
-  PaintRoundedRect(canvas,
-                   gfx::RectF(center.x() - 21, center.y() - 9, 42, 27), 5.0f,
-                   ash::kibaos::kMockupText);
-  // Subtle folder crease.
-  PaintLine(canvas, gfx::PointF(center.x() - 15, center.y() - 3),
-            gfx::PointF(center.x() + 15, center.y() - 3),
-            SkColorSetARGB(0x33, 0x3C, 0x8C, 0xF4), 1.5f);
-}
-
-void PaintFirefox(gfx::Canvas* canvas, const gfx::Point& center) {
-  PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                   SkColorSetRGB(0x2D, 0x3F, 0x9A));
-  const gfx::PointF c(center.x(), center.y());
-  // Orange fox body and flame tail.
-  PaintCircle(canvas, gfx::PointF(c.x() - 2, c.y() + 1), 20.0f,
-              SkColorSetRGB(0xFF, 0x8A, 0x1E));
-  PaintCircle(canvas, gfx::PointF(c.x() + 8, c.y() - 8), 14.0f,
-              SkColorSetRGB(0xFF, 0xB3, 0x2E));
-  PaintCircle(canvas, gfx::PointF(c.x() - 6, c.y() + 4), 13.0f,
-              SkColorSetRGB(0x6A, 0x2D, 0xB8));
-  PaintCircle(canvas, gfx::PointF(c.x() + 2, c.y() + 6), 9.0f,
-              SkColorSetRGB(0x3A, 0x1E, 0x8A));
-  // The bright flame crest.
-  SkPathBuilder flame;
-  flame.moveTo(c.x() - 22, c.y() - 6);
-  flame.quadTo(c.x() - 10, c.y() - 27, c.x() + 8, c.y() - 18);
-  flame.quadTo(c.x() - 3, c.y() - 13, c.x() + 1, c.y() - 2);
-  flame.close();
-  cc::PaintFlags flags;
-  flags.setAntiAlias(true);
-  flags.setColor(SkColorSetRGB(0xFF, 0xD1, 0x3D));
-  canvas->DrawPath(flame.detach(), flags);
-}
-
-void PaintDiscord(gfx::Canvas* canvas, const gfx::Point& center) {
-  PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                   SkColorSetRGB(0x58, 0x65, 0xF2));
-  const gfx::RectF face(center.x() - 20, center.y() - 14, 40, 28);
-  PaintRoundedRect(canvas, face, 12.0f, ash::kibaos::kMockupText);
-  // Eyes and mouth.
-  PaintCircle(canvas, gfx::PointF(center.x() - 8, center.y() - 2), 3.0f,
-              SkColorSetRGB(0x58, 0x65, 0xF2));
-  PaintCircle(canvas, gfx::PointF(center.x() + 8, center.y() - 2), 3.0f,
-              SkColorSetRGB(0x58, 0x65, 0xF2));
-  PaintLine(canvas, gfx::PointF(center.x() - 7, center.y() + 7),
-            gfx::PointF(center.x() + 7, center.y() + 7),
-            SkColorSetRGB(0x58, 0x65, 0xF2), 2.5f);
-  // Side tabs.
-  PaintCircle(canvas, gfx::PointF(center.x() - 20, center.y() + 5), 4.0f,
-              ash::kibaos::kMockupText);
-  PaintCircle(canvas, gfx::PointF(center.x() + 20, center.y() + 5), 4.0f,
-              ash::kibaos::kMockupText);
-}
-
-void PaintTerminal(gfx::Canvas* canvas, const gfx::Point& center) {
-  PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                   SkColorSetRGB(0x1D, 0x23, 0x2B));
-  // The prompt chevron.
-  PaintLine(canvas, gfx::PointF(center.x() - 17, center.y() - 9),
-            gfx::PointF(center.x() - 5, center.y()), ash::kibaos::kMockupText,
-            3.2f);
-  PaintLine(canvas, gfx::PointF(center.x() - 5, center.y()),
-            gfx::PointF(center.x() - 17, center.y() + 9),
-            ash::kibaos::kMockupText, 3.2f);
-  // The cursor underscore.
-  PaintLine(canvas, gfx::PointF(center.x() + 1, center.y() + 9),
-            gfx::PointF(center.x() + 17, center.y() + 9),
-            ash::kibaos::kMockupText, 3.2f);
-}
-
-void PaintSpotify(gfx::Canvas* canvas, const gfx::Point& center) {
-  PaintCircle(canvas, gfx::PointF(center.x(), center.y()), 29.0f,
-              SkColorSetRGB(0x1D, 0xB9, 0x54));
-  cc::PaintFlags flags;
-  flags.setAntiAlias(true);
-  flags.setStyle(cc::PaintFlags::kStroke_Style);
-  flags.setStrokeWidth(3.5f);
-  flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
-  flags.setColor(SkColorSetRGB(0x10, 0x20, 0x18));
-  const SkColor wave_color = SkColorSetRGB(0x10, 0x20, 0x18);
-  // Three sound waves, drawn as arches.
-  constexpr float kOffsets[] = {-12.0f, -2.0f, 8.0f};
-  constexpr float kWidths[] = {28.0f, 23.0f, 17.0f};
-  constexpr float kHeights[] = {8.0f, 7.0f, 5.0f};
-  for (int i = 0; i < 3; ++i) {
-    SkPathBuilder wave;
-    const float y = center.y() + kOffsets[i];
-    wave.moveTo(center.x() - kWidths[i] / 2, y + 4);
-    wave.quadTo(center.x(), y - kHeights[i], center.x() + kWidths[i] / 2,
-                y + 1);
-    cc::PaintFlags wave_flags = flags;
-    wave_flags.setColor(wave_color);
-    canvas->DrawPath(wave.detach(), wave_flags);
-  }
-}
-
-void PaintSteam(gfx::Canvas* canvas, const gfx::Point& center) {
-  PaintCircle(canvas, gfx::PointF(center.x(), center.y()), 29.0f,
-              SkColorSetRGB(0x1B, 0x66, 0xB8));
-  const gfx::PointF c(center.x(), center.y());
-  // Piston arm and the two wheels.
-  PaintLine(canvas, gfx::PointF(c.x() - 5, c.y() + 8),
-            gfx::PointF(c.x() + 12, c.y() - 12), ash::kibaos::kMockupText,
-            4.0f);
-  PaintCircle(canvas, gfx::PointF(c.x() + 14, c.y() - 13), 7.0f,
-              ash::kibaos::kMockupText);
-  PaintCircle(canvas, gfx::PointF(c.x() + 14, c.y() - 13), 3.0f,
-              SkColorSetRGB(0x1B, 0x66, 0xB8));
-  PaintCircle(canvas, gfx::PointF(c.x() - 8, c.y() + 11), 10.0f,
-              ash::kibaos::kMockupText);
-  PaintCircle(canvas, gfx::PointF(c.x() - 8, c.y() + 11), 4.0f,
-              SkColorSetRGB(0x1B, 0x66, 0xB8));
-  PaintLine(canvas, gfx::PointF(c.x() - 8, c.y() + 11),
-            gfx::PointF(c.x() + 2, c.y() + 2), ash::kibaos::kMockupText,
-            3.0f);
-}
-
 void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
   const SkColor body = SkColorSetARGB(0xE6, 0xC7, 0xE3, 0xFF);
   // Lid and handle.
@@ -461,75 +302,71 @@ void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
             SkColorSetARGB(0x99, 0x4A, 0x6F, 0xB5), 2.0f);
 }
 
-void PaintSlotIcon(gfx::Canvas* canvas, int slot, const gfx::Point& center) {
-  switch (slot) {
-    case 0:
-      PaintLauncher(canvas, center);
-      break;
-    case 1:
-      PaintFiles(canvas, center);
-      break;
-    case 2:
-      PaintFirefox(canvas, center);
-      break;
-    case 3:
-      PaintDiscord(canvas, center);
-      break;
-    case 4:
-      PaintTerminal(canvas, center);
-      break;
-    case 5:
-      PaintSpotify(canvas, center);
-      break;
-    case 6:
-      PaintSteam(canvas, center);
-      break;
-    default:
-      break;
+// Paints a discovered app's icon. Apps without a PNG icon get a neutral tile
+// with the first letter of their name.
+void PaintAppIcon(gfx::Canvas* canvas,
+                  const kibaos::DesktopApp& app,
+                  const gfx::Point& center) {
+  if (!app.icon.isNull()) {
+    const int draw_size = kIconDrawSize;
+    canvas->DrawImageInt(app.icon, 0, 0, app.icon.width(), app.icon.height(),
+                         center.x() - draw_size / 2,
+                         center.y() - draw_size / 2, draw_size, draw_size,
+                         /*filter=*/true);
+    return;
   }
-}
-
-ash::kibaos::KibaApp AppForSlot(int slot) {
-  switch (slot) {
-    case 1:
-      return ash::kibaos::KibaApp::kFiles;
-    case 2:
-      return ash::kibaos::KibaApp::kFirefox;
-    case 3:
-      return ash::kibaos::KibaApp::kDiscord;
-    case 4:
-      return ash::kibaos::KibaApp::kTerminal;
-    case 5:
-      return ash::kibaos::KibaApp::kSpotify;
-    case 6:
-      return ash::kibaos::KibaApp::kSteam;
-    default:
-      return ash::kibaos::KibaApp::kFiles;
+  PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
+                   SkColorSetARGB(0x40, 0xFF, 0xFF, 0xFF));
+  PaintStrokeRect(canvas, TileAt(center, kTileSize), kTileRadius,
+                  SkColorSetARGB(0x40, 0xFF, 0xFF, 0xFF), 1.0f);
+  if (!app.name.empty()) {
+    const std::u16string initial = base::UTF8ToUTF16(
+        base::ToUpperASCII(app.name.substr(0, 1)));
+    const gfx::FontList font = gfx::FontList().DeriveWithSizeDelta(8);
+    const gfx::Rect text_rect = gfx::Rect(center.x() - kTileSize / 2,
+                                          center.y() - kTileSize / 2, kTileSize,
+                                          kTileSize);
+    canvas->DrawStringRectWithFlags(initial, font, ash::kibaos::kMockupText,
+                                    text_rect, gfx::Canvas::TEXT_ALIGN_CENTER);
   }
 }
 
 class KibaDockView : public views::View {
  public:
   using LauncherCallback = base::RepeatingCallback<void(base::TimeTicks)>;
-  using AppCallback =
-      base::RepeatingCallback<void(ash::kibaos::KibaApp)>;
+  using AppCallback = base::RepeatingCallback<void(size_t)>;
+  using TrashCallback = base::RepeatingCallback<void()>;
 
-  KibaDockView(LauncherCallback on_launcher, AppCallback on_app)
-      : on_launcher_(std::move(on_launcher)), on_app_(std::move(on_app)) {}
+  KibaDockView(LauncherCallback on_launcher,
+               AppCallback on_app,
+               TrashCallback on_trash)
+      : on_launcher_(std::move(on_launcher)),
+        on_app_(std::move(on_app)),
+        on_trash_(std::move(on_trash)) {}
 
   KibaDockView(const KibaDockView&) = delete;
   KibaDockView& operator=(const KibaDockView&) = delete;
   ~KibaDockView() override = default;
 
-  // Updates the running and active indicators for the app slots. Slots 1..6
-  // map to Files, Firefox, Discord, Terminal, Spotify and Steam.
-  void SetAppState(const std::array<bool, kSlotCount>& running,
-                   const std::array<bool, kSlotCount>& active) {
+  void SetApps(std::vector<kibaos::DesktopApp> apps) {
+    apps_ = std::move(apps);
+    if (apps_.size() > kMaxDockApps) {
+      apps_.resize(kMaxDockApps);
+    }
+    running_.assign(apps_.size(), false);
+    active_.assign(apps_.size(), false);
+    SchedulePaint();
+  }
+
+  // Updates the running and active indicators for the app slots.
+  void SetAppState(std::vector<bool> running, std::vector<bool> active) {
+    running.resize(apps_.size(), false);
+    active.resize(apps_.size(), false);
     if (running_ == running && active_ == active) {
       return;
     }
-    running_ = running;
-    active_ = active;
+    running_ = std::move(running);
+    active_ = std::move(active);
     SchedulePaint();
   }
 
@@ -556,30 +393,33 @@ class KibaDockView : public views::View {
                     kDockCornerRadius, ash::kibaos::kMockupGlassBorder, 1.5f);
 
     const int center_y = bounds.height() / 2 - 2;
-    for (int slot = 0; slot < kSlotCount; ++slot) {
-      const gfx::Point center(kFirstSlotCenterX + slot * kSlotSpacing,
-                              center_y);
-      PaintSlotIcon(canvas, slot, center);
+    PaintLauncher(canvas, gfx::Point(FirstSlotCenterX(0), center_y));
+    for (size_t i = 0; i < apps_.size(); ++i) {
+      PaintAppIcon(canvas, apps_[i],
+                   gfx::Point(FirstSlotCenterX(static_cast<int>(i) + 1),
+                              center_y));
     }
 
     // Vertical separator before Trash.
-    PaintLine(canvas, gfx::PointF(kSeparatorX, 22),
-              gfx::PointF(kSeparatorX, bounds.height() - 22),
+    const int separator_x = SeparatorXForAppCount(apps_.size());
+    PaintLine(canvas, gfx::PointF(separator_x, 22),
+              gfx::PointF(separator_x, bounds.height() - 22),
               SkColorSetARGB(0x66, 0xC7, 0xE3, 0xFF), 1.2f);
 
-    PaintTrash(canvas, gfx::Point(kTrashCenterX, center_y));
+    PaintTrash(canvas,
+               gfx::Point(TrashCenterXForAppCount(apps_.size()), center_y));
 
     // A blue dot under each app that has an open window. The active app keeps
     // the original 4 px mockup dot; a running background app has a smaller
     // 3 px dot in the same colour and position.
-    for (int slot = 1; slot < kSlotCount; ++slot) {
-      if (!running_[slot] && !active_[slot]) {
+    for (size_t i = 0; i < apps_.size(); ++i) {
+      if (!running_[i] && !active_[i]) {
         continue;
       }
       PaintCircle(canvas,
-                  gfx::PointF(kFirstSlotCenterX + slot * kSlotSpacing,
+                  gfx::PointF(FirstSlotCenterX(static_cast<int>(i) + 1),
                               bounds.height() - 5),
-                  active_[slot] ? 4.0f : 3.0f, ash::kibaos::kMockupActive);
+                  active_[i] ? 4.0f : 3.0f, ash::kibaos::kMockupActive);
     }
   }
 
@@ -591,22 +431,27 @@ class KibaDockView : public views::View {
     if (!GetLocalBounds().Contains(location)) {
       return false;
     }
-    for (int slot = 0; slot < kSlotCount; ++slot) {
-      const int center_x = kFirstSlotCenterX + slot * kSlotSpacing;
-      if (location.x() >= center_x - kSlotSpacing / 2 &&
-          location.x() < center_x + kSlotSpacing / 2) {
-        if (slot == 0) {
-          if (on_launcher_) {
-            on_launcher_.Run(event.time_stamp());
-          }
-        } else if (on_app_) {
-          on_app_.Run(AppForSlot(slot));
+    constexpr int kHalfSlot = kSlotSpacing / 2;
+    const int launcher_x = FirstSlotCenterX(0);
+    if (location.x() >= launcher_x - kHalfSlot &&
+        location.x() < launcher_x + kHalfSlot) {
+      if (on_launcher_) {
+        on_launcher_.Run(event.time_stamp());
+      }
+      return true;
+    }
+    for (size_t i = 0; i < apps_.size(); ++i) {
+      const int center_x = FirstSlotCenterX(static_cast<int>(i) + 1);
+      if (location.x() >= center_x - kHalfSlot &&
+          location.x() < center_x + kHalfSlot) {
+        if (on_app_) {
+          on_app_.Run(i);
         }
         return true;
       }
     }
-    if (location.x() >= kSeparatorX && on_app_) {
-      on_app_.Run(ash::kibaos::KibaApp::kTrash);
+    if (location.x() >= SeparatorXForAppCount(apps_.size()) && on_trash_) {
+      on_trash_.Run();
     }
     return true;
   }
@@ -614,8 +459,10 @@ class KibaDockView : public views::View {
  private:
   LauncherCallback on_launcher_;
   AppCallback on_app_;
-  std::array<bool, kSlotCount> running_{};
-  std::array<bool, kSlotCount> active_{};
+  TrashCallback on_trash_;
+  std::vector<kibaos::DesktopApp> apps_;
+  std::vector<bool> running_;
+  std::vector<bool> active_;
 };
 
 }  // namespace
@@ -644,6 +491,8 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
       base::BindRepeating(&KibaDockWidget::OpenAppList,
                           base::Unretained(this)),
       base::BindRepeating(&KibaDockWidget::OnAppClicked,
+                          base::Unretained(this)),
+      base::BindRepeating(&KibaDockWidget::OnTrashClicked,
                           base::Unretained(this)));
   dock_view_ = dock_view.get();
   SetContentsView(std::move(dock_view));
@@ -658,6 +507,10 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
   PlaceDock();
   UpdateForSessionState();
   StackAtTop();
+
+  // Installed apps and their icons are read from disk on a worker thread.
+  kibaos::DiscoverDesktopApps(base::BindOnce(
+      &KibaDockWidget::OnAppsDiscovered, weak_ptr_factory_.GetWeakPtr()));
 }
 
 KibaDockWidget::~KibaDockWidget() {
@@ -683,6 +536,15 @@ KibaDockWidget::~KibaDockWidget() {
   if (root_window_ && root_window_ != container_) {
     root_window_->RemoveObserver(this);
   }
+}
+
+void KibaDockWidget::OnAppsDiscovered(std::vector<kibaos::DesktopApp> apps) {
+  apps_ = std::move(apps);
+  if (dock_view_) {
+    static_cast<KibaDockView*>(dock_view_.get())->SetApps(apps_);
+  }
+  RefreshAppStates();
+  PlaceDock();
 }
 
 void KibaDockWidget::OnSessionStateChanged(session_manager::SessionState) {
@@ -816,9 +678,10 @@ void KibaDockWidget::ObserveDesktopWindows() {
 }
 
 void KibaDockWidget::RefreshAppStates() {
-  std::array<bool, kSlotCount> running{};
-  std::array<bool, kSlotCount> aura_active{};
-  if (Shell::HasInstance() && Shell::Get()->mru_window_tracker()) {
+  const size_t count = apps_.size();
+  std::vector<bool> running(count, false);
+  std::vector<bool> aura_active(count, false);
+  if (Shell::HasInstance() && Shell::Get()->mru_window_tracker() && count > 0) {
     aura::Window* active_window = window_util::GetActiveWindow();
     const MruWindowTracker::WindowList windows =
         Shell::Get()->mru_window_tracker()->BuildMruWindowList(
@@ -827,52 +690,49 @@ void KibaDockWidget::RefreshAppStates() {
       if (!window || window == GetNativeWindow()) {
         continue;
       }
-      const std::optional<kibaos::KibaApp> app = AppForWindow(window);
-      if (!app) {
+      const std::optional<size_t> index = AppIndexForWindow(apps_, window);
+      if (!index) {
         continue;
       }
-      const std::optional<int> slot = SlotForApp(*app);
-      if (!slot) {
-        continue;
-      }
-      running[*slot] = true;
+      running[*index] = true;
       if (window == active_window) {
-        aura_active[*slot] = true;
+        aura_active[*index] = true;
       }
     }
   }
 
-  std::array<bool, kSlotCount> remote_active{};
+  std::vector<bool> remote_active(count, false);
   bool any_remote_active = false;
-  for (const kibaos::KibaRemoteWindow& window : remote_windows_) {
-    any_remote_active |= window.active;
-    const std::optional<kibaos::KibaApp> app = AppForRemoteWindow(window);
-    if (!app) {
-      continue;
-    }
-    const std::optional<int> slot = SlotForApp(*app);
-    if (!slot) {
-      continue;
-    }
-    // A minimized compositor window is still running.
-    running[*slot] = true;
-    if (window.active) {
-      remote_active[*slot] = true;
+  if (count > 0) {
+    for (const kibaos::KibaRemoteWindow& window : remote_windows_) {
+      any_remote_active |= window.active;
+      const std::optional<size_t> index =
+          AppIndexForRemoteWindow(apps_, window);
+      if (!index) {
+        continue;
+      }
+      // A minimized compositor window is still running.
+      running[*index] = true;
+      if (window.active) {
+        remote_active[*index] = true;
+      }
     }
   }
 
   // In --lde-drm mode an external window can hold the compositor keyboard
   // focus while Ash still remembers the last Aura window. The external active
   // window is the real focused app then, so it replaces the Aura active dot.
-  const std::array<bool, kSlotCount> active =
+  const std::vector<bool> active =
       any_remote_active ? remote_active : aura_active;
   if (dock_view_) {
-    static_cast<KibaDockView*>(dock_view_.get())->SetAppState(running, active);
+    static_cast<KibaDockView*>(dock_view_.get())
+        ->SetAppState(running, active);
   }
 }
 
-bool KibaDockWidget::ActivateOrMinimizeExistingWindow(kibaos::KibaApp app) {
-  if (!Shell::HasInstance() || !Shell::Get()->mru_window_tracker()) {
+bool KibaDockWidget::ActivateOrMinimizeExistingWindow(size_t app_index) {
+  if (!Shell::HasInstance() || !Shell::Get()->mru_window_tracker() ||
+      app_index >= apps_.size()) {
     return false;
   }
   std::vector<aura::Window*> matching;
@@ -883,8 +743,8 @@ bool KibaDockWidget::ActivateOrMinimizeExistingWindow(kibaos::KibaApp app) {
     if (!window || window == GetNativeWindow()) {
       continue;
     }
-    const std::optional<kibaos::KibaApp> window_app = AppForWindow(window);
-    if (window_app && *window_app == app) {
+    const std::optional<size_t> window_index = AppIndexForWindow(apps_, window);
+    if (window_index && *window_index == app_index) {
       matching.push_back(window);
     }
   }
@@ -920,13 +780,15 @@ bool KibaDockWidget::ActivateOrMinimizeExistingWindow(kibaos::KibaApp app) {
   return true;
 }
 
-bool KibaDockWidget::ActivateOrMinimizeExternalWindow(kibaos::KibaApp app) {
+bool KibaDockWidget::ActivateOrMinimizeExternalWindow(size_t app_index) {
   std::vector<const kibaos::KibaRemoteWindow*> matching;
-  for (const kibaos::KibaRemoteWindow& window : remote_windows_) {
-    const std::optional<kibaos::KibaApp> window_app =
-        AppForRemoteWindow(window);
-    if (window_app && *window_app == app) {
-      matching.push_back(&window);
+  if (app_index < apps_.size()) {
+    for (const kibaos::KibaRemoteWindow& window : remote_windows_) {
+      const std::optional<size_t> window_index =
+          AppIndexForRemoteWindow(apps_, window);
+      if (window_index && *window_index == app_index) {
+        matching.push_back(&window);
+      }
     }
   }
   if (matching.empty()) {
@@ -958,18 +820,23 @@ bool KibaDockWidget::ActivateOrMinimizeExternalWindow(kibaos::KibaApp app) {
   return true;
 }
 
-void KibaDockWidget::OnAppClicked(kibaos::KibaApp app) {
-  if (app == kibaos::KibaApp::kTrash || app == kibaos::KibaApp::kSettings) {
-    kibaos::OpenKibaApp(app);
+void KibaDockWidget::OnAppClicked(size_t app_index) {
+  if (app_index >= apps_.size()) {
     return;
   }
-  if (ActivateOrMinimizeExistingWindow(app)) {
+  if (ActivateOrMinimizeExistingWindow(app_index)) {
     return;
   }
-  if (ActivateOrMinimizeExternalWindow(app)) {
+  if (ActivateOrMinimizeExternalWindow(app_index)) {
     return;
   }
-  kibaos::OpenKibaApp(app);
+  if (!kibaos::LaunchDesktopApp(apps_[app_index])) {
+    LOG(WARNING) << "KibaOS dock: could not launch " << apps_[app_index].name;
+  }
+}
+
+void KibaDockWidget::OnTrashClicked() {
+  kibaos::OpenKibaApp(kibaos::KibaApp::kTrash);
 }
 
 void KibaDockWidget::UpdateForSessionState() {
@@ -996,9 +863,14 @@ void KibaDockWidget::PlaceDock() {
   if (display_size.IsEmpty()) {
     return;
   }
-  const int x = (display_size.width() - kDockWidth) / 2;
+  const int width = DockWidth();
+  const int x = (display_size.width() - width) / 2;
   const int y = display_size.height() - kDockHeight - kDockBottomMargin;
-  SetBounds(gfx::Rect(x, y, kDockWidth, kDockHeight));
+  SetBounds(gfx::Rect(x, y, width, kDockHeight));
+}
+
+int KibaDockWidget::DockWidth() const {
+  return DockWidthForAppCount(apps_.size());
 }
 
 void KibaDockWidget::OpenAppList(base::TimeTicks event_time_stamp) {

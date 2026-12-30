@@ -5,6 +5,7 @@
 #ifndef ASH_SHELF_KIBA_DOCK_WIDGET_H_
 #define ASH_SHELF_KIBA_DOCK_WIDGET_H_
 
+#include <cstddef>
 #include <set>
 #include <vector>
 
@@ -30,14 +31,15 @@ class View;
 namespace ash {
 
 // The KibaOS floating dock: a blue glass pill at the bottom centre of the
-// desktop. It replaces the stock shelf surface while the Liquid Shell is on:
-// launcher, Files, Firefox, Discord, Terminal, Spotify, Steam, a separator and
-// Trash. Each app slot shows a blue dot while that app has an open window;
-// the dot is larger when that app owns the active window. Clicking a slot
-// focuses or minimizes its existing window, and starts the app only when no
-// window exists. Open windows include Aura windows and, in --lde-drm mode,
-// the compositor's external client windows from KibaRemoteWindowsObserver.
-// The launcher opens the app list and Trash opens the trash folder in the Files
+// desktop. It replaces the stock shelf surface while the Liquid Shell is on.
+// The dock shows a launcher button, the installed desktop apps discovered from
+// the session's XDG application entries with their real icons, a separator and
+// Trash. Each app slot shows a blue dot while that app has an open window; the
+// dot is larger when that app owns the active window. Clicking a slot focuses
+// or minimizes its existing window, and starts the app only when no window
+// exists. Open windows include Aura windows and, in --lde-drm mode, the
+// compositor's external client windows from KibaRemoteWindowsObserver. The
+// launcher opens the app list and Trash opens the trash folder in the Files
 // app.
 class ASH_EXPORT KibaDockWidget
     : public views::Widget,
@@ -81,6 +83,10 @@ class ASH_EXPORT KibaDockWidget
   void UpdateForSessionState();
   void PlaceDock();
   void OpenAppList(base::TimeTicks event_time_stamp);
+  int DockWidth() const;
+
+  // Receives the installed desktop apps from the worker-thread scan.
+  void OnAppsDiscovered(std::vector<kibaos::DesktopApp> apps);
 
   // Starts observing the desktop containers and their windows, so the running
   // and active indicators update when windows open, close, move, or change
@@ -90,16 +96,20 @@ class ASH_EXPORT KibaDockWidget
   void RefreshAppStates();
   // Focuses, cycles, or minimizes a matching Aura window. Returns false when
   // no matching window exists.
-  bool ActivateOrMinimizeExistingWindow(kibaos::KibaApp app);
+  bool ActivateOrMinimizeExistingWindow(size_t app_index);
   // Focuses, cycles, or minimizes a matching compositor window in --lde-drm
   // mode. Returns false when no matching window exists.
-  bool ActivateOrMinimizeExternalWindow(kibaos::KibaApp app);
-  // Handles a click on an app slot and Trash.
-  void OnAppClicked(kibaos::KibaApp app);
+  bool ActivateOrMinimizeExternalWindow(size_t app_index);
+  // Handles a click on a discovered app slot and on Trash.
+  void OnAppClicked(size_t app_index);
+  void OnTrashClicked();
 
   raw_ptr<aura::Window> container_ = nullptr;
   raw_ptr<aura::Window> root_window_ = nullptr;
   raw_ptr<views::View> dock_view_ = nullptr;
+
+  // The installed desktop apps, sorted by name.
+  std::vector<kibaos::DesktopApp> apps_;
 
   // Containers whose child windows are tracked, and those child windows.
   std::set<raw_ptr<aura::Window>> observed_containers_;
