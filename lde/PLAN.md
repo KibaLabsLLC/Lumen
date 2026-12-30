@@ -3793,3 +3793,42 @@ LDE its own product and give a Wayland path to test on.
   rendered on screen, the blur-off behavior of real menus/bubbles/dialogs, the
   liquid slider animation (body lag, slosh, bridge, thumb squash and droplet
   arcs) on a display, or the static `desktop_render` page in a browser.
+
+- Liquid slider input check: keep slider clicks and drags working and crash-free.
+  - `ash/style/liquid_slider.{h,cc}`: `LiquidSlider` now tracks whether a drag
+    is open (`dragging_`) and ends it through one helper, `EndDrag()`, so
+    `OnSliderDragEnded()` always matches `OnSliderDragStarted()` and runs once.
+    It overrides `OnMouseCaptureLost()`: if capture moves to another window,
+    the press bubble closes, the press spring releases and the listener gets
+    the drag end. A mouse drag that arrives with no open press starts the drag
+    state instead of moving the handle forever. A cancelled touch tap
+    (`kGestureTapCancel`, which sends no `GestureEnd`) now ends the drag too.
+    `OnBoundsChanged()` calls the base class first.
+  - Click path checked for overlays and the empty-view focus crash. In the
+    KibaOS control center the bubble widget's contents view is
+    `ControlCenterView`, which itself handles the tile, media-button and
+    slider-track presses and drags (and clears the drag on capture loss). It
+    is the only child of the widget root and nothing is drawn on top of the
+    slider rows. The Kiba logo window is below it in the wallpaper container
+    and click-through (`EventTargetingPolicy::kNone`). `LiquidSlider` is a
+    focusable `QuickSettingsSlider` inside `UnifiedSliderView`; it does not
+    request focus on press, as in `views::Slider`. `TopBarView`,
+    `ControlCenterView` and `KibaLogoView` are plain `views::View`s with the
+    default `FocusBehavior::NEVER`, so no click reaches
+    `AccessiblePaneView::RequestFocus` -> `FocusSearch` with an empty child
+    list.
+
+  **Checked:** read the edited sources against the tree declarations
+  (`View::OnMouseCaptureLost`, `View::OnBoundsChanged`, `FocusBehavior`
+  default, `FocusSearch::FindNextFocusableView`, `views::Slider` private
+  virtuals and protected drag helpers, `ui::EventType::kGestureTapCancel`,
+  `Compositor::RemoveAnimationObserver` during `OnAnimationStep`,
+  `WindowTargeter::SubtreeCanAcceptEvent` for `EventTargetingPolicy::kNone`);
+  traced `RootView::OnMousePressed` -> view dispatch -> `ControlCenterView`
+  and `LiquidSlider` press/drag/release; `g++ -std=c++20 -fsyntax-only -I.
+  ash/style/liquid_physics.cc`; `git diff --check`.
+
+  **Not checked:** no `gn`, `ninja`, clang, Skia or Views build exists here, so
+  `liquid_slider.cc` was not compiled and nothing was run. Not observed:
+  clicking, dragging or losing capture on the liquid slider or the control
+  center sliders on a real display.

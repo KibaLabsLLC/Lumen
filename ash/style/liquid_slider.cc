@@ -87,10 +87,12 @@ void LiquidSlider::AddedToWidget() {
 
 void LiquidSlider::RemovedFromWidget() {
   StopTicking();
+  dragging_ = false;
   physics_.SetPressed(false);
 }
 
 void LiquidSlider::OnBoundsChanged(const gfx::Rect& previous_bounds) {
+  QuickSettingsSlider::OnBoundsChanged(previous_bounds);
   SyncTrack();
   SyncTargetFromValue(/*snap=*/false);
   StartTicking();
@@ -132,47 +134,77 @@ void LiquidSlider::UpdateFromPointer(const gfx::Point& location) {
 }
 
 void LiquidSlider::SetDragging(bool dragging) {
+  dragging_ = dragging;
   physics_.SetPressed(dragging);
   StartTicking();
+}
+
+void LiquidSlider::EndDrag() {
+  if (!dragging_) {
+    return;
+  }
+  SetDragging(false);
+  OnSliderDragEnded();
 }
 
 bool LiquidSlider::OnMousePressed(const ui::MouseEvent& event) {
   if (!event.IsOnlyLeftMouseButton()) {
     return false;
   }
-  SetDragging(true);
-  OnSliderDragStarted();
+  if (!dragging_) {
+    SetDragging(true);
+    OnSliderDragStarted();
+  }
   UpdateFromPointer(event.location());
   return true;
 }
 
 bool LiquidSlider::OnMouseDragged(const ui::MouseEvent& event) {
+  // A drag without a press (for example after a lost capture) restarts the
+  // drag state instead of moving the handle with no way to end it.
+  if (!dragging_) {
+    SetDragging(true);
+    OnSliderDragStarted();
+  }
   UpdateFromPointer(event.location());
   return true;
 }
 
-void LiquidSlider::OnMouseReleased(const ui::MouseEvent& event) {
-  SetDragging(false);
-  OnSliderDragEnded();
+void LiquidSlider::OnMouseReleased(const ui::MouseEvent& /*event*/) {
+  EndDrag();
+}
+
+void LiquidSlider::OnMouseCaptureLost() {
+  // The release goes to whoever took capture, so end the drag here. Without
+  // this the press bubble would stay up and the listener would never see the
+  // drag end.
+  EndDrag();
+  QuickSettingsSlider::OnMouseCaptureLost();
 }
 
 void LiquidSlider::OnGestureEvent(ui::GestureEvent* event) {
   switch (event->type()) {
     case ui::EventType::kGestureTapDown:
-      SetDragging(true);
-      OnSliderDragStarted();
+      if (!dragging_) {
+        SetDragging(true);
+        OnSliderDragStarted();
+      }
       [[fallthrough]];
     case ui::EventType::kGestureScrollBegin:
     case ui::EventType::kGestureScrollUpdate:
       UpdateFromPointer(event->location());
       event->SetHandled();
       break;
+    case ui::EventType::kGestureTapCancel:
+      // A cancelled tap sends no GestureEnd, so release the press here.
+      EndDrag();
+      event->SetHandled();
+      break;
     case ui::EventType::kGestureEnd:
       UpdateFromPointer(event->location());
       event->SetHandled();
       if (event->details().touch_points() <= 1) {
-        SetDragging(false);
-        OnSliderDragEnded();
+        EndDrag();
       }
       break;
     default:

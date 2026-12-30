@@ -63,6 +63,7 @@ class LiquidSlider : public QuickSettingsSlider,
   bool OnMousePressed(const ui::MouseEvent& event) override;
   bool OnMouseDragged(const ui::MouseEvent& event) override;
   void OnMouseReleased(const ui::MouseEvent& event) override;
+  void OnMouseCaptureLost() override;
   void OnGestureEvent(ui::GestureEvent* event) override;
   void AddedToWidget() override;
   void RemovedFromWidget() override;
@@ -76,9 +77,13 @@ class LiquidSlider : public QuickSettingsSlider,
   // Maps a pointer position in view coordinates to a liquid position and a
   // value.
   void UpdateFromPointer(const gfx::Point& location);
-  // Presses or releases the simulation. The thumb highlight is not set here:
-  // `OnSliderDragStarted()` and `OnSliderDragEnded()` own it, as in Slider.
+  // Presses or releases the simulation and remembers whether a drag is open,
+  // so a release or a lost capture ends it exactly once. The thumb highlight is
+  // not set here: `OnSliderDragStarted()` and `OnSliderDragEnded()` own it, as
+  // in Slider.
   void SetDragging(bool dragging);
+  // Ends an open drag, if any, and notifies the listener.
+  void EndDrag();
   // Starts and stops the frame observer. Reduced motion snaps instead.
   void StartTicking();
   void StopTicking();
@@ -87,6 +92,7 @@ class LiquidSlider : public QuickSettingsSlider,
 
   raw_ptr<ui::Compositor> compositor_ = nullptr;
   bool observing_compositor_ = false;
+  bool dragging_ = false;
   base::TimeTicks last_frame_;
 };
 
