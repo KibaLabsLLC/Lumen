@@ -15,30 +15,28 @@ namespace aura::kibaos {
 
 namespace {
 
-// At or above this alpha a KibaOS surface is fully opaque, so it does not pay
-// for a backdrop blur nobody can see.
+// At or above this alpha a KibaOS surface is fully opaque.
 constexpr float kOpaqueSurfaceAlpha = 0.995f;
 
-// Per-layer surface metrics. The alpha decides how much of the desktop shows
-// through a sheet and the blur how much of its detail: the layer a surface
-// belongs to is what makes a stack of sheets read as depth rather than as
-// several unrelated panels.
-constexpr float kBaseSurfaceAlpha = 0.78f;
-constexpr float kRaisedSurfaceAlpha = 0.72f;
-constexpr float kOverlaySurfaceAlpha = 0.62f;
+// Per-layer surface metrics. KibaOS surfaces are opaque white ChromeOS
+// Material 3 sheets, so every layer uses a full alpha and no blur. The layer a
+// surface belongs to only sets its corner radius.
+constexpr float kBaseSurfaceAlpha = 1.0f;
+constexpr float kRaisedSurfaceAlpha = 1.0f;
+constexpr float kOverlaySurfaceAlpha = 1.0f;
 
-constexpr float kBaseBackdropBlurSigma = 12.0f;
-constexpr float kRaisedBackdropBlurSigma = 18.0f;
-constexpr float kOverlayBackdropBlurSigma = 24.0f;
+constexpr float kBaseBackdropBlurSigma = 0.0f;
+constexpr float kRaisedBackdropBlurSigma = 0.0f;
+constexpr float kOverlayBackdropBlurSigma = 0.0f;
 
 // Cards and navigation controls sit inside a base surface, so they take the
-// card radius; dialogs and quick settings panels take the 28 px mockup radius.
+// card radius; dialogs and quick settings panels take the 28 px panel radius.
 constexpr float kRaisedCornerRadius = 20.0f;
 constexpr float kOverlayCornerRadius = 28.0f;
 
-// The compositor rejects blur qualities outside of this range.
-constexpr float kMinBackdropBlurQuality = 0.1f;
-constexpr float kMaxBackdropBlurQuality = 1.0f;
+// Backdrop blur stays off for every KibaOS surface. ApplySurfaceStyle clears
+// any blur a widget may have installed earlier, so a reused window cannot keep
+// a glass look.
 
 }  // namespace
 
@@ -80,14 +78,8 @@ void ApplySurfaceStyle(Window* window, const SurfaceStyle& style) {
   // makes the compositor blend the window over what is behind it.
   window->SetTransparent(translucent);
 
-  if (translucent && style.backdrop_blur_sigma > 0.0f) {
-    layer->SetBackgroundBlur(style.backdrop_blur_sigma);
-    layer->SetBackdropFilterQuality(std::clamp(
-        style.backdrop_blur_quality, kMinBackdropBlurQuality,
-        kMaxBackdropBlurQuality));
-  } else {
-    layer->SetBackgroundBlur(0.0f);
-  }
+  // KibaOS surfaces are opaque: never install a backdrop blur.
+  layer->SetBackgroundBlur(0.0f);
 }
 
 }  // namespace aura::kibaos

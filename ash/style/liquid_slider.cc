@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <string>
+#include <vector>
 
 #include "ash/style/kibaos_theme.h"
 #include "base/i18n/rtl.h"
@@ -47,10 +48,7 @@ constexpr double kTubeHeight = 14.0;
 // width, up to liquid::LiquidPhysics::kMaxHandleStretch.
 constexpr double kHandleRadius = 11.0;
 
-// Length of the tapered bridge that joins the liquid to the handle. The brief
-// allows this in place of a blur plus alpha-threshold pass: the neck costs one
-// path instead of an offscreen layer, and it does not need the water to be
-// calm before the pass can stop.
+// Longest waist of the tapered meniscus that joins the liquid to the handle.
 constexpr double kNeckLength = 12.0;
 
 // The value bubble.
@@ -315,41 +313,78 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
 
   flags.setColor(kibaos::kMockupAccent);
   if (drawn_length > 0.0) {
+    // Sample the surface and join the samples with quadratic curves through
+    // their midpoints, so the wave is a smooth liquid curve instead of a
+    // polyline with visible corners.
+    std::vector<gfx::PointF> surface;
+    surface.reserve(static_cast<size_t>(drawn_length / 3.0) + 2);
+    for (double x = 0.0; x < drawn_length; x += 3.0) {
+      surface.emplace_back(content.x() + x, tube_top - lift_at(x));
+    }
+    surface.emplace_back(liquid_end, tube_top - lift_at(drawn_length));
+
     SkPathBuilder liquid;
     liquid.moveTo(content.x(), tube_bottom);
-    liquid.lineTo(content.x(), tube_top - lift_at(0.0));
-    // Sample the surface across the drawn water, so a slosh shows as a wave
-    // along the top edge.
-    constexpr double kStep = 4.0;
-    for (double x = kStep; x < drawn_length; x += kStep) {
-      liquid.lineTo(content.x() + x, tube_top - lift_at(x));
+    liquid.lineTo(surface.front().x(), surface.front().y());
+    for (size_t i = 1; i + 1 < surface.size(); ++i) {
+      const gfx::PointF mid((surface[i].x() + surface[i + 1].x()) / 2.0f,
+                            (surface[i].y() + surface[i + 1].y()) / 2.0f);
+      liquid.quadTo(surface[i].x(), surface[i].y(), mid.x(), mid.y());
     }
-    liquid.lineTo(liquid_end, tube_top - lift_at(drawn_length));
+    liquid.lineTo(surface.back().x(), surface.back().y());
     liquid.lineTo(liquid_end, tube_bottom);
     liquid.close();
     canvas->DrawPath(liquid.detach(), flags);
+
+    // A soft highlight follows just below the surface. It reads as the wet top
+    // of the liquid and keeps the wave readable without any blur.
+    if (surface.size() >= 3) {
+      SkPathBuilder glint;
+      glint.moveTo(surface.front().x() + 2.0f, surface.front().y() + 2.5f);
+      for (size_t i = 1; i + 1 < surface.size(); ++i) {
+        const gfx::PointF mid((surface[i].x() + surface[i + 1].x()) / 2.0f,
+                              (surface[i].y() + surface[i + 1].y()) / 2.0f);
+        glint.quadTo(surface[i].x(), surface[i].y() + 2.5f, mid.x(),
+                     mid.y() + 2.5f);
+      }
+      glint.lineTo(surface.back().x() - 2.0f, surface.back().y() + 2.5f);
+      cc::PaintFlags glint_flags;
+      glint_flags.setAntiAlias(true);
+      glint_flags.setStyle(cc::PaintFlags::kStroke_Style);
+      glint_flags.setStrokeWidth(2.0f);
+      glint_flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
+      glint_flags.setColor(SkColorSetARGB(0x66, 0xFF, 0xFF, 0xFF));
+      canvas->DrawPath(glint.detach(), glint_flags);
+    }
   }
   canvas->Restore();
 
-  // The neck: a tapered bridge from the water to the handle. At zero volume
-  // there is no water to join, so the tube stays empty.
+  // The meniscus bridge: a smooth tapered neck that joins the water surface to
+  // the handle. The waist pinches when the liquid trails the handle and widens
+  // as the two meet, like surface tension drawing a drop back into a body.
   if (drawn_length > 0.0) {
-    const double neck_start = std::min(handle_x, liquid_end);
-    const double neck_half = kTubeHeight * 0.35;
+    flags.setColor(kibaos::kMockupAccent);
+    const double start_x = std::max(content.x() + 1.0, liquid_end - 4.0);
+    const double start_y = tube_top - lift_at(drawn_length);
+    const double gap = std::max(0.0, handle_x - liquid_end);
+    const double waist = std::clamp(gap * 0.24, 3.0, kNeckLength);
+    const double neck_half = kTubeHeight * 0.36 + std::min(3.0, gap * 0.05);
     SkPathBuilder neck;
-    neck.moveTo(neck_start - kNeckLength, center_y - neck_half);
-    neck.quadTo(neck_start - kNeckLength / 2.0, center_y, handle_x,
-                center_y - kHandleRadius);
-    neck.lineTo(handle_x, center_y + kHandleRadius);
-    neck.quadTo(neck_start - kNeckLength / 2.0, center_y,
-                neck_start - kNeckLength, center_y + neck_half);
+    neck.moveTo(start_x, start_y);
+    neck.cubicTo(start_x + waist, center_y - neck_half,
+                 handle_x - waist, center_y - neck_half,
+                 handle_x, center_y - kHandleRadius * 0.9);
+    neck.lineTo(handle_x, center_y + kHandleRadius * 0.9);
+    neck.cubicTo(handle_x - waist, center_y + neck_half,
+                 start_x + waist, center_y + neck_half,
+                 start_x, tube_bottom);
     neck.close();
     canvas->DrawPath(neck.detach(), flags);
   }
 
   // The droplets thrown by the splash. The physics bounces them off a ceiling
-  // 14 DIP above the centre line, which is taller than the room above the tube
-  // in this view, so the painter also holds every drop inside the content box.
+  // above the centre line, which is taller than the room above the tube in this
+  // view, so the painter also holds every drop inside the content box.
   constexpr double kDropletRadius = liquid::LiquidPhysics::kDropletRadius;
   const double drop_x_offset = content.x() + pad;
   const double drop_top = content.y() + kDropletRadius;
@@ -359,21 +394,34 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
     if (!droplet.active) {
       continue;
     }
+    const gfx::PointF drop_center(
+        drop_x_offset + droplet.x,
+        std::clamp(center_y - droplet.y, drop_top, drop_bottom));
+    flags.setColor(kibaos::kMockupAccent);
+    canvas->DrawCircle(drop_center, static_cast<float>(kDropletRadius), flags);
+    flags.setColor(SkColorSetARGB(0x80, 0xFF, 0xFF, 0xFF));
     canvas->DrawCircle(
-        gfx::PointF(drop_x_offset + droplet.x,
-                    std::clamp(center_y - droplet.y, drop_top, drop_bottom)),
-        static_cast<float>(kDropletRadius), flags);
+        gfx::PointF(drop_center.x() - 1.2f, drop_center.y() - 1.2f),
+        static_cast<float>(kDropletRadius) * 0.35f, flags);
   }
 
-  // The handle, stretched along the track by its speed. The mockup uses a
-  // white round thumb over the cyan water.
+  // The handle: a white thumb over the blue water. It stretches along the track
+  // with speed and squashes across it to keep its volume, then joins the water
+  // through the meniscus above.
   const float stretch = static_cast<float>(physics_.handle_stretch());
-  flags.setColor(kibaos::kMockupText);
+  const float handle_ry = static_cast<float>(
+      std::max(8.5, kHandleRadius - physics_.handle_stretch() * 0.22));
+  const float handle_rx = static_cast<float>(kHandleRadius) + stretch;
+  flags.setColor(SkColorSetARGB(0x26, 0x1F, 0x1F, 0x1F));
   canvas->DrawRoundRect(
-      gfx::RectF(handle_x - kHandleRadius - stretch,
-                 center_y - kHandleRadius,
-                 2.0 * (kHandleRadius + stretch), 2.0 * kHandleRadius),
-      kHandleRadius, flags);
+      gfx::RectF(handle_x - handle_rx, center_y - handle_ry + 1.5,
+                 2.0 * handle_rx, 2.0 * handle_ry),
+      handle_ry, flags);
+  flags.setColor(SK_ColorWHITE);
+  canvas->DrawRoundRect(
+      gfx::RectF(handle_x - handle_rx, center_y - handle_ry,
+                 2.0 * handle_rx, 2.0 * handle_ry),
+      handle_ry, flags);
 
   // The value bubble, scaled by the press spring.
   const double press = physics_.press_amount();
@@ -401,10 +449,10 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
         static_cast<int>((1.0 - scale) * bubble_center.y())));
     canvas->Scale(static_cast<float>(scale), static_cast<float>(scale));
 
-    flags.setColor(kibaos::kMockupGlass);
+    flags.setColor(kibaos::kMockupAccent);
     canvas->DrawRoundRect(bubble, kBubbleHeight / 2.0, flags);
     canvas->DrawStringRectWithFlags(
-        text, font, kibaos::kMockupText,
+        text, font, SK_ColorWHITE,
         gfx::ToEnclosingRect(bubble),
         gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
     canvas->Restore();

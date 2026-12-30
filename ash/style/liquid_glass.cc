@@ -4,10 +4,7 @@
 
 #include "ash/style/liquid_glass.h"
 
-#include "ash/constants/ash_features.h"
-#include "ash/style/kibaos_theme.h"
 #include "ash/style/liquid_corners.h"
-#include "base/feature_list.h"
 #include "cc/paint/paint_flags.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/canvas.h"
@@ -27,31 +24,16 @@ LiquidGlassBackground::~LiquidGlassBackground() = default;
 
 void LiquidGlassBackground::Paint(gfx::Canvas* canvas,
                                   views::View* view) const {
-  const bool liquid_shell =
-      base::FeatureList::IsEnabled(features::kLiquidShell);
+  // Flat opaque ChromeOS Material 3 surface: a solid white sheet in the
+  // default light theme, with no translucency and no rim. The class name is
+  // kept because existing callers use CreateLiquidGlassBackground().
   const SkColor resolved = color().ResolveToSkColor(view->GetColorProvider());
-  // Liquid Shell paints every glass sheet with the mockup's royal-blue glass.
-  // Non-liquid Ash keeps the resolved logical color unchanged.
-  const SkColor base = liquid_shell ? kibaos::kMockupGlass : resolved;
   const gfx::RectF bounds(view->GetLocalBounds());
 
   cc::PaintFlags flags;
   flags.setAntiAlias(true);
-  flags.setColor(ApplyGlassSettings(base, settings_));
+  flags.setColor(ApplyGlassSettings(resolved, settings_));
   canvas->DrawPath(OrganicRoundedRectPath(bounds, corners_), flags);
-
-  if (liquid_shell) {
-    // A light inner rim along the outer edge makes the blue sheet read as
-    // glass against the landscape, matching the mockup panel and dock.
-    gfx::RectF rim = bounds;
-    rim.Inset(0.5f);
-    cc::PaintFlags rim_flags;
-    rim_flags.setAntiAlias(true);
-    rim_flags.setStyle(cc::PaintFlags::kStroke_Style);
-    rim_flags.setStrokeWidth(1.0f);
-    rim_flags.setColor(kibaos::kMockupGlassBorder);
-    canvas->DrawPath(OrganicRoundedRectPath(rim, corners_), rim_flags);
-  }
 }
 
 std::optional<gfx::RoundedCornersF>
@@ -61,7 +43,7 @@ LiquidGlassBackground::GetRoundedCornerRadii() const {
 
 void LiquidGlassBackground::OnViewThemeChanged(views::View* view) {
   // A logical color resolves from the color provider, so a theme change moves
-  // the glass; a literal tint does not.
+  // the surface; a literal tint does not.
   if (color().IsLogical()) {
     view->SchedulePaint();
   }

@@ -18,28 +18,26 @@ inline constexpr float kWindowCornerRadius = 24.0f;
 
 // The KibaOS window surface model.
 //
-// KibaOS surfaces are layered glass: the compositor rounds the window's layer,
-// the UI paints a translucent fill and the compositor blurs the desktop behind
-// it. Which layer a surface belongs to decides the alpha, the blur and the
-// radius, so one plane on the desktop and one dialog on top of it read as two
-// sheets of the same material. This is the compositor-level counterpart of
-// ash::kibaos (ash/style/kibaos_theme.h), which owns the colors.
+// KibaOS surfaces are opaque ChromeOS Material 3 sheets: the compositor rounds
+// the window's layer, and the UI paints a solid fill (white by default). The
+// layer a surface belongs to decides its radius, so one plane on the desktop
+// and one dialog on top of it read as one material. There is no backdrop blur
+// and no translucency. This is the compositor-level counterpart of ash::kibaos
+// (ash/style/kibaos_theme.h), which owns the colors.
 struct SurfaceStyle {
   // The radius applied to all four corners of the window layer, in DIP.
   float corner_radius = kWindowCornerRadius;
-  // The sigma of the backdrop blur, in DIP. Zero disables the backdrop filter.
+  // Always zero: KibaOS surfaces do not blur the backdrop. Kept so callers
+  // that still set the field keep compiling.
   float backdrop_blur_sigma = 0.0f;
-  // The backdrop blur quality in (0, 1]. Lower values are cheaper to draw.
+  // Unused while blur is off; kept for the same reason.
   float backdrop_blur_quality = 0.33f;
-  // The alpha of the window surface. Values below 1.0 make the window
-  // translucent and enable the backdrop blur; the surface color itself is
-  // painted by the UI layer (see ash/style/kibaos_theme.h).
+  // Always 1.0: KibaOS surfaces are opaque. Kept for the same reason.
   float surface_alpha = 1.0f;
 };
 
-// The layers of the KibaOS surface stack. Every layer is a translucent sheet;
-// a surface on a higher layer is painted over the ones below it and blurs more
-// of what is behind it.
+// The layers of the KibaOS surface stack. Every layer is an opaque sheet; a
+// surface on a higher layer sits above the ones below it.
 enum class SurfaceLayer {
   // Window frames, the taskbar and other surfaces that meet the desktop.
   kBase,
@@ -50,16 +48,16 @@ enum class SurfaceLayer {
   kOverlay,
 };
 
-// The KibaOS style for `layer`: corner radius, surface alpha and backdrop blur.
+// The KibaOS style for `layer`: corner radius. The alpha and blur are always
+// off; a surface is opaque.
 AURA_EXPORT SurfaceStyle SurfaceStyleForLayer(SurfaceLayer layer);
 
 // Applies the KibaOS surface model to `window`'s compositor layer: the layer
-// is rounded to `style.corner_radius`, the window is made translucent so the
-// compositor blends it over the desktop, and the backdrop behind the window is
-// blurred when the surface is translucent.
+// is rounded to `style.corner_radius` and kept opaque, with any backdrop blur
+// turned off.
 //
 // The Ash system dialogs call this for their window (see
-// ash/style/system_dialog_delegate_view.cc), so dialogs are rendered as glass
+// ash/style/system_dialog_delegate_view.cc), so dialogs are rounded opaque
 // panels.
 AURA_EXPORT void ApplySurfaceStyle(Window* window, const SurfaceStyle& style);
 

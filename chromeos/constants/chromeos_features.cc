@@ -136,8 +136,9 @@ bool IsRoundedWindowsEnabled() {
 }
 
 bool IsSystemBlurEnabled() {
-  constexpr base::ByteSize kMinimumMemoryThreshold = base::GiB(4);  // 4GB
-  return base::SysInfo::AmountOfTotalPhysicalMemory() > kMinimumMemoryThreshold;
+  // KibaOS surfaces are flat and opaque: system blur is off so menus, bubbles,
+  // dialogs and the app list never blur what is behind them.
+  return false;
 }
 
 }  // namespace chromeos::features

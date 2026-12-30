@@ -2,7 +2,7 @@
 <!-- KibaOS Liquid Shell desktop render.
      A static 1:1 reconstruction of the KibaOS desktop from the design mockup:
      the blue landscape wallpaper, top-centre dynamic island, open Quick
-     Settings glass panel, centre KibaOS logo and bottom floating dock. The
+     Settings white panel, centre KibaOS logo and bottom floating dock. The
      real shell paints the same pieces in ash/system/top_bar, ash/shelf and
      lumen/kibaos_widgets. -->
 <html lang="en">
@@ -34,8 +34,8 @@
       </div>
 
       <!-- Dynamic island (ash/system/top_bar/top_bar_widget.cc): a compact
-           navy pill at the top centre with status dot, clock, Wi-Fi and
-           battery. -->
+           white rounded pill at the top centre with status dot, clock, Wi-Fi
+           and battery. -->
       <header class="island" role="banner" aria-label="KibaOS status">
         <span class="island__dot" aria-hidden="true"></span>
         <span class="island__time js-clock">5:17 PM</span>
@@ -76,8 +76,8 @@
       </header>
 
       <!-- Quick Settings panel (ash/system/top_bar/control_center_view.cc).
-           Blue glass with five toggle tiles, brightness and volume sliders,
-           a media card and the status footer. -->
+           White rounded panel with five toggle tiles, brightness and volume
+           sliders, a media card and the status footer. -->
       <section class="quick-settings" aria-label="Quick Settings">
         <div class="tiles" role="group" aria-label="Quick settings toggles">
           <button class="tile tile--active" type="button" aria-pressed="true">
@@ -359,10 +359,10 @@
         <span class="dock__divider" aria-hidden="true"></span>
         <button class="dock__item dock__item--trash" type="button" aria-label="Trash">
           <svg viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M23 20h18" stroke="#dfefff" stroke-width="3" stroke-linecap="round" />
-            <path d="M27 17h10" stroke="#dfefff" stroke-width="3" stroke-linecap="round" />
-            <path d="M22 23h20l-1.5 22a4 4 0 0 1-4 3.5H27.5a4 4 0 0 1-4-3.5L22 23Z" fill="rgba(223,239,255,.55)" stroke="#dfefff" stroke-width="2.4" stroke-linejoin="round" />
-            <path d="M28 28v14M32 28v14M36 28v14" stroke="#2b5fb5" stroke-width="2" stroke-linecap="round" opacity=".8" />
+            <path d="M23 20h18" stroke="#5f6368" stroke-width="3" stroke-linecap="round" />
+            <path d="M27 17h10" stroke="#5f6368" stroke-width="3" stroke-linecap="round" />
+            <path d="M22 23h20l-1.5 22a4 4 0 0 1-4 3.5H27.5a4 4 0 0 1-4-3.5L22 23Z" fill="rgba(95,99,104,.18)" stroke="#5f6368" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M28 28v14M32 28v14M36 28v14" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9" />
           </svg>
         </button>
         <span class="dock__active-dot" aria-hidden="true"></span>

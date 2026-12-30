@@ -33,8 +33,9 @@ namespace ash {
 
 class KibaAppDrawerWidget;
 
-// The KibaOS floating dock: a blue glass pill at the bottom centre of the
-// desktop. It replaces the stock shelf surface while the Liquid Shell is on.
+// The KibaOS floating dock: an opaque white rounded pill at the bottom centre
+// of the desktop. It replaces the stock shelf surface while the Liquid Shell
+// is on.
 // The dock shows a launcher button, the installed desktop apps discovered from
 // the session's XDG application entries with their real icons, a separator and
 // Trash. Each app slot shows a blue dot while that app has an open window; the

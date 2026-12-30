@@ -18,22 +18,23 @@ class ColorProvider;
 
 namespace ash::kibaos {
 
-// The KibaOS design system: a single royal-blue seed ("Kiba Blue"), cool
-// navy-tinted neutrals, a corporate-flat surface language and one radius
-// scale: 24 px panels and windows, 20 px cards and menus, 16 px controls and
-// a 12 px soft-square taskbar.
+// The KibaOS design system, modeled on ChromeOS Material 3: white default
+// surfaces, neutral grey containers and one blue accent, with large rounded
+// corners: 28 px panels, 24 px windows, 20 px cards, 16 px controls and a
+// 12 px soft-square taskbar.
 //
 // The colors here mirror ui/chromeos/styles/cros_ref_colors.json5 and
-// cros_palette.json5. Code that paints its own layers should prefer the color
-// provider; these constants exist for the compositor-level surfaces (window
-// frames, shields, artwork) that cannot resolve a color id.
+// cros_palette.json5 and the Material 3 baseline palette. Code that paints its
+// own layers should prefer the color provider; these constants exist for the
+// compositor-level surfaces (window frames, shields, artwork) that cannot
+// resolve a color id.
 
-// Brand colors.
-ASH_EXPORT inline constexpr SkColor kPrimary = SkColorSetRGB(0x0B, 0x5B, 0xE6);
+// Brand colors: Material 3 primary blue (ChromeOS default blue).
+ASH_EXPORT inline constexpr SkColor kPrimary = SkColorSetRGB(0x0B, 0x57, 0xD0);
 ASH_EXPORT inline constexpr SkColor kPrimaryHover =
-    SkColorSetRGB(0x1E, 0x6B, 0xF2);
+    SkColorSetRGB(0x1A, 0x65, 0xD1);
 ASH_EXPORT inline constexpr SkColor kPrimaryPressed =
-    SkColorSetRGB(0x08, 0x47, 0xB8);
+    SkColorSetRGB(0x08, 0x42, 0xA0);
 ASH_EXPORT inline constexpr SkColor kOnPrimary = SK_ColorWHITE;
 
 // The navy swatches of the KibaOS color palette.
@@ -54,35 +55,36 @@ ASH_EXPORT inline constexpr SkColor kCanvasTop = SkColorSetRGB(0x8F, 0xBA, 0xFF)
 ASH_EXPORT inline constexpr SkColor kCanvasBottom =
     SkColorSetRGB(0x1E, 0x4C, 0x9E);
 
-// Text on KibaOS surfaces.
-ASH_EXPORT inline constexpr SkColor kTextPrimary = SkColorSetRGB(0x0F, 0x1B, 0x33);
+// Text on KibaOS surfaces: Material 3 on-surface and on-surface-variant.
+ASH_EXPORT inline constexpr SkColor kTextPrimary = SkColorSetRGB(0x1F, 0x1F, 0x1F);
 ASH_EXPORT inline constexpr SkColor kTextSecondary =
-    SkColorSetRGB(0x5B, 0x6B, 0x85);
+    SkColorSetRGB(0x44, 0x47, 0x46);
 
 // One-pixel hairline used for window and card outlines.
 ASH_EXPORT inline constexpr SkColor kHairline =
-    SkColorSetARGB(0x1F, 0x0F, 0x1B, 0x33);
+    SkColorSetARGB(0x1F, 0x1F, 0x1F, 0x1F);
 
-// Liquid Shell mockup palette: the blue glass surfaces of the KibaOS desktop.
-// Every widget paints these same colors so the island, control center, logo
-// and dock read as one glass family over the blue landscape wallpaper.
-ASH_EXPORT inline constexpr SkColor kMockupIsland = SkColorSetARGB(0xF2, 0x10, 0x26, 0x5C);
-ASH_EXPORT inline constexpr SkColor kMockupPanel = SkColorSetARGB(0x8C, 0x2B, 0x59, 0xB5);
-ASH_EXPORT inline constexpr SkColor kMockupGlass = SkColorSetARGB(0xB0, 0x2A, 0x58, 0xAE);
+// Liquid Shell palette: ChromeOS Material 3 surfaces in the default white
+// scheme. Every desktop widget paints the same opaque white family over the
+// wallpaper: white panels, soft grey containers, a single blue accent and dark
+// text. No surface is translucent and no surface blurs what is behind it.
+// The kMockup prefix is kept because the widget code already uses these names.
+ASH_EXPORT inline constexpr SkColor kMockupIsland = SK_ColorWHITE;
+ASH_EXPORT inline constexpr SkColor kMockupPanel = SK_ColorWHITE;
+ASH_EXPORT inline constexpr SkColor kMockupGlass = SK_ColorWHITE;
 ASH_EXPORT inline constexpr SkColor kMockupGlassBorder =
-    SkColorSetARGB(0x66, 0xC7, 0xE3, 0xFF);
-ASH_EXPORT inline constexpr SkColor kMockupTile = SkColorSetARGB(0x99, 0x1B, 0x3D, 0x82);
-ASH_EXPORT inline constexpr SkColor kMockupActive = SkColorSetRGB(0x3B, 0xA7, 0xFF);
-ASH_EXPORT inline constexpr SkColor kMockupAccent = SkColorSetRGB(0x44, 0xB8, 0xFF);
-ASH_EXPORT inline constexpr SkColor kMockupText = SK_ColorWHITE;
+    SkColorSetRGB(0xC4, 0xC7, 0xC5);
+ASH_EXPORT inline constexpr SkColor kMockupTile = SkColorSetRGB(0xE9, 0xEE, 0xF6);
+ASH_EXPORT inline constexpr SkColor kMockupActive = kPrimary;
+ASH_EXPORT inline constexpr SkColor kMockupAccent = kPrimary;
+ASH_EXPORT inline constexpr SkColor kMockupText = kTextPrimary;
 ASH_EXPORT inline constexpr SkColor kMockupTextMuted =
-    SkColorSetRGB(0xCF, 0xE2, 0xFF);
-ASH_EXPORT inline constexpr SkColor kMockupLogoCircle =
-    SkColorSetARGB(0xE6, 0xCB, 0xDF, 0xFF);
+    SkColorSetRGB(0x5F, 0x63, 0x68);
+ASH_EXPORT inline constexpr SkColor kMockupLogoCircle = SK_ColorWHITE;
 
-// Metrics. KibaOS uses one radius scale: 24 px for windows, 28 px for glass
-// panels, 20 px for cards and menus, 16 px for controls, and a soft-square
-// 12 px taskbar that stretches border to border.
+// Metrics. KibaOS uses one rounded ChromeOS radius scale: 24 px for windows,
+// 28 px for panels, 20 px for cards and menus, 16 px for controls, and a
+// soft-square 12 px taskbar that stretches border to border.
 ASH_EXPORT inline constexpr int kWindowCornerRadius = 24;
 ASH_EXPORT inline constexpr int kPanelCornerRadius = 28;
 ASH_EXPORT inline constexpr int kCardCornerRadius = 20;
@@ -94,20 +96,19 @@ ASH_EXPORT inline constexpr int kWindowHeaderHeight = 48;
 ASH_EXPORT inline constexpr int kWindowControlSize = 32;
 ASH_EXPORT inline constexpr int kWindowHeaderInset = 12;
 
-// The surface model: KibaOS is layered glass. Every surface is a translucent
-// sheet over what is behind it, and the layer it belongs to decides how much
-// shows through: the base layer carries windows and the taskbar, the raised
-// layer carries cards, menus and the shelf navigation controls, and the overlay
-// layer carries dialogs and trays.
+// The surface model: KibaOS is flat opaque surfaces. Every surface paints its
+// own solid fill, and the layer it belongs to decides its radius and elevation:
+// the base layer carries windows and the taskbar, the raised layer carries
+// cards, menus and the shelf navigation controls, and the overlay layer carries
+// dialogs and trays.
 //
-// The alpha, blur and radius of a layer live in ui/aura/kibaos_window_effects.h
-// so the compositor and the UI cannot drift apart; these helpers expose them to
+// The radius and opacity of a layer live in ui/aura/kibaos_window_effects.h so
+// the compositor and the UI cannot drift apart; these helpers expose them to
 // Ash code that paints its own surface color or applies its own window style.
 ASH_EXPORT aura::kibaos::SurfaceStyle SurfaceStyleFor(
     aura::kibaos::SurfaceLayer layer);
 
-// The surface color painted for `layer` with the layer's alpha baked in, so a
-// view filled with it lets the blurred backdrop through.
+// The opaque surface color painted for `layer`.
 ASH_EXPORT SkColor SurfaceColor(aura::kibaos::SurfaceLayer layer, bool dark);
 
 ASH_EXPORT inline constexpr float kBackdropBlurQuality = 0.33f;

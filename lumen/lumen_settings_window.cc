@@ -76,18 +76,17 @@ constexpr int kColumnSpacing = 18;
 constexpr int kCardPadding = 14;
 constexpr int kCardSpacing = 8;
 constexpr int kRowSpacing = 12;
-constexpr float kWindowRadius = 20.0f;
+constexpr float kWindowRadius = 28.0f;
 constexpr float kCardRadius = 16.0f;
 
-// Opaque KibaOS navy and blue surfaces. The window is opaque, so the blue
-// glass family is painted as solid colours with the same palette as the
-// desktop widgets.
-constexpr SkColor kSurfaceColor = ash::kibaos::kNavyDeep;
-constexpr SkColor kCardColor = SkColorSetRGB(0x20, 0x42, 0x8A);
+// Opaque white ChromeOS Material 3 surfaces: a white window, soft grey cards,
+// dark text and one blue accent. No surface is glass.
+constexpr SkColor kSurfaceColor = SkColorSetRGB(0xFF, 0xFF, 0xFF);
+constexpr SkColor kCardColor = SkColorSetRGB(0xF1, 0xF4, 0xF9);
 constexpr SkColor kTextColor = ash::kibaos::kMockupText;
 constexpr SkColor kMutedTextColor = ash::kibaos::kMockupTextMuted;
 constexpr SkColor kAccentColor = ash::kibaos::kMockupActive;
-constexpr SkColor kToggleOffColor = SkColorSetRGB(0x1B, 0x3D, 0x82);
+constexpr SkColor kToggleOffColor = SkColorSetRGB(0xE1, 0xE5, 0xEA);
 
 std::u16string DisplayName(const display::Display& display, size_t index) {
   std::u16string name = base::UTF8ToUTF16(display.label());
@@ -380,7 +379,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
   void InitWidget() {
     // Use the same frameless panel recipe as the other KibaOS surfaces: the
     // window is a child of the shell desktop container, has no Views frame,
-    // and paints its own rounded navy panel.
+    // and paints its own opaque white rounded panel.
     views::Widget::InitParams params(
         views::Widget::InitParams::CLIENT_OWNS_WIDGET,
         views::Widget::InitParams::TYPE_WINDOW_FRAMELESS);
@@ -406,8 +405,8 @@ class LumenSettingsWindow : public views::WidgetDelegate,
           aura::kibaos::SurfaceStyleForLayer(
               aura::kibaos::SurfaceLayer::kOverlay);
       style.corner_radius = kWindowRadius;
-      style.backdrop_blur_sigma = 24.0f;
-      style.surface_alpha = 0.92f;
+      style.backdrop_blur_sigma = 0.0f;
+      style.surface_alpha = 1.0f;
       aura::kibaos::ApplySurfaceStyle(widget_->GetNativeWindow(), style);
     }
   }
@@ -459,8 +458,8 @@ class LumenSettingsWindow : public views::WidgetDelegate,
                          views::Button::PressedCallback callback) {
     auto* toggle = row->AddChildView(
         std::make_unique<ash::Switch>(std::move(callback)));
-    toggle->SetThumbOnColor(kTextColor);
-    toggle->SetThumbOffColor(kMutedTextColor);
+    toggle->SetThumbOnColor(SK_ColorWHITE);
+    toggle->SetThumbOffColor(SK_ColorWHITE);
     toggle->SetTrackOnColor(kAccentColor);
     toggle->SetTrackOffColor(kToggleOffColor);
     toggle->SetAccessibleName(accessible_name);

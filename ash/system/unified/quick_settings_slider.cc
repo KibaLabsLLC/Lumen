@@ -158,7 +158,7 @@ void QuickSettingsSlider::SetIsToggleableVolumeSlider(
 SkColor QuickSettingsSlider::GetThumbColor() const {
   if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
       slider_style_ == Style::kDefault) {
-    return kibaos::kMockupText;
+    return SK_ColorWHITE;
   }
   switch (slider_style_) {
     case Style::kDefault:
@@ -208,9 +208,9 @@ void QuickSettingsSlider::OnPaint(gfx::Canvas* canvas) {
   if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
       (slider_style_ == Style::kDefault ||
        slider_style_ == Style::kDefaultMuted)) {
-    // The Liquid Shell mockup track: a 14 DIP pill with a cyan fill and a
-    // round white thumb. The divider keeps the icon on the left and the track
-    // on the right of the row.
+    // The Liquid Shell track: a 14 DIP pill with a material primary-blue fill
+    // and a round white thumb. The divider keeps the icon on the left and the
+    // track on the right of the row.
     constexpr float kTrackHeight = 14.f;
     constexpr float kThumbRadius = 10.f;
     const float track_top = content.CenterPoint().y() - kTrackHeight / 2.f;
@@ -223,7 +223,7 @@ void QuickSettingsSlider::OnPaint(gfx::Canvas* canvas) {
 
     cc::PaintFlags flags;
     flags.setAntiAlias(true);
-    flags.setColor(muted ? SkColorSetARGB(0x66, 0x1B, 0x3D, 0x82)
+    flags.setColor(muted ? SkColorSetRGB(0xED, 0xF1, 0xF6)
                           : kibaos::kMockupTile);
     canvas->DrawRoundRect(
         gfx::RectF(track_left, track_top, track_width, kTrackHeight),
@@ -231,13 +231,14 @@ void QuickSettingsSlider::OnPaint(gfx::Canvas* canvas) {
 
     const float fill_width = std::max(0.f, thumb_x - track_left);
     if (fill_width > 0.f) {
-      flags.setColor(muted ? kibaos::kMockupGlass : kibaos::kMockupAccent);
+      flags.setColor(muted ? SkColorSetRGB(0x9A, 0xA0, 0xA6)
+                             : kibaos::kMockupAccent);
       canvas->DrawRoundRect(
           gfx::RectF(track_left, track_top, fill_width, kTrackHeight),
           kTrackHeight / 2.f, flags);
     }
 
-    flags.setColor(muted ? kibaos::kMockupTextMuted : kibaos::kMockupText);
+    flags.setColor(SK_ColorWHITE);
     canvas->DrawCircle(gfx::PointF(thumb_x, content.CenterPoint().y()),
                        kThumbRadius, flags);
 

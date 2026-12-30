@@ -28,36 +28,33 @@ constexpr double kAccelLowPassRate = 40.0;
 
 // The surface is soft-clamped with tanh so a violent drag cannot throw the
 // water out of the tube.
-constexpr double kSurfaceSoftClamp = 9.0;
+constexpr double kSurfaceSoftClamp = 8.5;
 
 // A liquid shorter than this has no room to slosh; without the floor the mode
 // wavelength collapses at the left end and the simulation goes stiff.
-constexpr double kMinLiquidLength = 40.0;
+constexpr double kMinLiquidLength = 36.0;
 
-// Mode damping. The brief takes 0.04 from lab-tank measurements, which is
-// physically right but gives a time constant of about 3.5 s: the visible tail of
-// a slosh would last tens of seconds and the widget would keep ticking long
-// after nothing moves. The brief's acceptance criterion is the behaviour that
-// matters (one visible slosh that decays in about a second), so mode 1 is tuned
-// to about 1 / (0.3 * 6.6) = 0.5 s. Higher modes damp faster, as in reality.
-constexpr double kModeDamping = 0.3;
+// Mode damping. A slightly lower ratio than before lets the surface keep a
+// visible wobble for about a second before it settles; higher modes damp
+// faster, as a real liquid does, so the high-frequency ripples fade first.
+constexpr double kModeDamping = 0.22;
 
 // The largest tilt a constant acceleration may hold the water at, in DIP. A
 // spring that is 250 DIP from its target accelerates at 12.5 g, which would put
 // the static tilt at over a thousand DIP; clamping the forcing, not only the
 // drawn surface, keeps the simulation bounded and the slosh short. A click
 // across the track still slams the water to the cap.
-constexpr double kMaxStaticTilt = 18.0;
+constexpr double kMaxStaticTilt = 16.0;
 // The surface can never hold more than this, so a resonance cannot grow it
 // without bound.
-constexpr double kMaxModeDisplacement = 18.0;
+constexpr double kMaxModeDisplacement = 16.0;
 
 constexpr double kSplashCooldownSeconds = 0.35;
-constexpr double kDropletGravity = 2600.0;
+constexpr double kDropletGravity = 2200.0;
 // Ceiling of the tube, measured from the centre line. Droplets bounce off it
 // instead of leaving the widget.
-constexpr double kDropletCeiling = 14.0;
-constexpr double kDropletRestitution = 0.2;
+constexpr double kDropletCeiling = 18.0;
+constexpr double kDropletRestitution = 0.25;
 
 // Below this, a spring is at rest: a hundredth of a DIP, or a hundredth of a
 // DIP per second.
@@ -72,9 +69,9 @@ constexpr double kModeRestVelocity = 1.0;
 
 constexpr double kPi = 3.14159265358979323846;
 
-// The mode number of mode |index|: the odd modes 1, 3, 5.
+// The mode number of mode |index|: modes 1, 2, 3 and 4.
 double ModeNumber(size_t index) {
-  return 2.0 * static_cast<double>(index) + 1.0;
+  return static_cast<double>(index) + 1.0;
 }
 
 }  // namespace
@@ -158,6 +155,8 @@ void LiquidPhysics::SetTrack(double track_width, double pad) {
   pad_ = std::max(0.0, pad);
   handle_.set_target(std::clamp(handle_.target(), TargetMin(), TargetMax()));
   handle_.ClampPosition(TargetMin(), TargetMax());
+  body_.set_target(handle_.target());
+  body_.ClampPosition(TargetMin(), TargetMax());
 }
 
 void LiquidPhysics::SetTargetFromPointer(double x) {
@@ -182,6 +181,8 @@ void LiquidPhysics::Step(double dt) {
 
 void LiquidPhysics::SnapToTarget() {
   handle_.SnapTo(handle_.target());
+  body_.set_target(handle_.target());
+  body_.SnapTo(handle_.target());
   press_ = press_target_;
   press_velocity_ = 0.0;
   accel_low_pass_ = 0.0;
@@ -198,7 +199,7 @@ double LiquidPhysics::handle_stretch() const {
 }
 
 double LiquidPhysics::liquid_length() const {
-  return std::max(kMinLiquidLength, handle_.position() - pad_);
+  return std::max(kMinLiquidLength, body_.position() - pad_);
 }
 
 double LiquidPhysics::surface_at(double x) const {
@@ -210,7 +211,7 @@ double LiquidPhysics::raw_surface_at_left_wall() const {
 }
 
 bool LiquidPhysics::IsCalm() const {
-  if (!handle_.IsAtRest()) {
+  if (!handle_.IsAtRest() || !body_.IsAtRest()) {
     return false;
   }
   if (std::abs(press_target_ - press_) > kRestEpsilon ||
@@ -243,11 +244,20 @@ void LiquidPhysics::StepSubstep(double h) {
   handle_.Step(h);
   handle_.ClampPosition(TargetMin(), TargetMax());
 
+  // The liquid body trails the handle on a softer spring: on a fast drag the
+  // water end lags behind and stretches into a bridge, then catches up.
+  body_.set_target(handle_.position());
+  body_.Step(h);
+  body_.ClampPosition(TargetMin(), TargetMax());
+
   const double length = liquid_length();
 
-  // The handle's acceleration tilts the water; a low pass keeps pointer jitter
-  // out of the surface.
-  accel_low_pass_ += (handle_.last_acceleration() - accel_low_pass_) *
+  // The handle acceleration tilts the water; the body's own acceleration adds
+  // the volume surge when the liquid length changes. A low pass keeps pointer
+  // jitter out of the surface.
+  const double source_accel =
+      handle_.last_acceleration() + 0.6 * body_.last_acceleration();
+  accel_low_pass_ += (source_accel - accel_low_pass_) *
                      std::min(1.0, h * kAccelLowPassRate);
 
   for (size_t i = 0; i < kModeCount; ++i) {
@@ -255,9 +265,14 @@ void LiquidPhysics::StepSubstep(double h) {
     const double k = n * kPi / length;
     const double omega_squared = kGravity * k * std::tanh(k * kLiquidDepth);
     const double zeta = kModeDamping * std::sqrt(n);
+    // Odd modes respond to the horizontal push of the handle. Even modes
+    // respond mainly to the liquid body surging as its length changes.
+    const double coupling =
+        (static_cast<int>(n) % 2 == 1) ? 1.0 : 0.75;
     // The static tilt a constant acceleration would hold this mode at.
     const double static_tilt = std::clamp(
-        (accel_low_pass_ / kGravity) * 4.0 * length / (n * n * kPi * kPi),
+        (coupling * accel_low_pass_ / kGravity) * 4.0 * length /
+            (n * n * kPi * kPi),
         -kMaxStaticTilt, kMaxStaticTilt);
 
     qd_[i] += (-2.0 * zeta * std::sqrt(omega_squared) * qd_[i] -
@@ -297,9 +312,13 @@ void LiquidPhysics::MaybeSpawnDroplet(double liquid_length) {
     droplet.active = true;
     droplet.x = from_left ? 0.0 : liquid_length;
     droplet.y = SurfaceAt(droplet.x, liquid_length);
-    droplet.vx = 0.5 * handle_.velocity();
+    // The drop leaves the crest moving up and slightly outward, and carries a
+    // little of the handle's sideways speed.
+    droplet.vx = 0.3 * handle_.velocity() +
+                 (from_left ? 1.0 : -1.0) *
+                     (35.0 + std::min(45.0, (std::abs(raw) - kSplashThreshold) * 2.0));
     droplet.vy =
-        -(180.0 + std::min(200.0, (std::abs(raw) - kSplashThreshold) * 10.0));
+        190.0 + std::min(220.0, (std::abs(raw) - kSplashThreshold) * 11.0);
     splash_cooldown_ = kSplashCooldownSeconds;
     return;
   }
@@ -312,6 +331,8 @@ void LiquidPhysics::StepDroplets(double h) {
       continue;
     }
 
+    // y is positive up, so gravity pulls the drop down. The drop arcs up to a
+    // small ceiling, bounces slightly and falls back into the water.
     droplet.vy -= kDropletGravity * h;
     droplet.x += droplet.vx * h;
     droplet.y += droplet.vy * h;
@@ -327,9 +348,9 @@ void LiquidPhysics::StepDroplets(double h) {
       continue;
     }
 
-    // The drop is gone once it falls back into the liquid (positive vy is
-    // downward).
-    if (droplet.vy > 0.0 && droplet.y <= SurfaceAt(droplet.x, liquid_length)) {
+    // The drop is gone once it falls back into the liquid.
+    if (droplet.vy < 0.0 &&
+        droplet.y <= SurfaceAt(droplet.x, liquid_length)) {
       droplet = Droplet();
     }
   }

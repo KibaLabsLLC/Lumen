@@ -62,9 +62,8 @@ void AddPolygon(SkPathBuilder* path,
   path->close();
 }
 
-// The desktop logo: a light blue-white circle with a pale rim and the KibaOS K
-// mark in its center. It has no background or surface layer of its own, so the
-// wallpaper shows through the translucent fill.
+// The desktop logo: an opaque white circle with a grey hairline rim and the
+// KibaOS K mark in its center.
 class KibaLogoView : public views::View {
  public:
   KibaLogoView() {
@@ -97,7 +96,7 @@ class KibaLogoView : public views::View {
     rim_flags.setAntiAlias(true);
     rim_flags.setStyle(cc::PaintFlags::kStroke_Style);
     rim_flags.setStrokeWidth(1.5f);
-    rim_flags.setColor(SkColorSetARGB(0x80, 0xFF, 0xFF, 0xFF));
+    rim_flags.setColor(ash::kibaos::kMockupGlassBorder);
     canvas->DrawCircle(center, radius - 0.75f, rim_flags);
 
     cc::PaintFlags mark_flags;

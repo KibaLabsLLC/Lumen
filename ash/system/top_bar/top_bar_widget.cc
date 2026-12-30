@@ -224,10 +224,11 @@ class TopBarView : public views::View,
 
   void OnPaint(gfx::Canvas* canvas) override {
     const gfx::RectF bounds(GetLocalBounds());
+    // Opaque white ChromeOS Material 3 pill. A press dims it to the soft grey
+    // container color; there is no glass, blur or translucent fill.
     cc::PaintFlags fill;
     fill.setAntiAlias(true);
-    fill.setColor(pressed_ ? SkColorSetA(kibaos::kMockupIsland, 0xFF)
-                           : kibaos::kMockupIsland);
+    fill.setColor(pressed_ ? kibaos::kMockupTile : kibaos::kMockupIsland);
     canvas->DrawRoundRect(bounds, kIslandCornerRadius, fill);
 
     cc::PaintFlags rim;
@@ -360,12 +361,12 @@ TopBarWidget::TopBarWidget(aura::Window* container) {
   set_focus_on_creation(false);
   SetContentsView(view_);
 
-  // The island is a small glass pill, so the compositor rounds and blurs just
-  // the pill rather than a bar across the screen.
+  // The island is a small opaque rounded pill: the compositor rounds just the
+  // pill rather than a bar across the screen, with no blur and no transparency.
   aura::kibaos::SurfaceStyle island_style;
   island_style.corner_radius = kIslandCornerRadius;
-  island_style.backdrop_blur_sigma = 16.0f;
-  island_style.surface_alpha = 0.9f;
+  island_style.backdrop_blur_sigma = 0.0f;
+  island_style.surface_alpha = 1.0f;
   aura::kibaos::ApplySurfaceStyle(GetNativeWindow(), island_style);
 
   PlaceIsland();

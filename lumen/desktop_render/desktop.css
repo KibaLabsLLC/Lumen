@@ -1,23 +1,24 @@
 /* KibaOS Liquid Shell desktop render.
  *
- * Reconstructs the 1600x900 KibaOS mockup: blue landscape wallpaper, top
- * dynamic island, open blue-glass Quick Settings panel, centre K logo and
+ * Reconstructs the 1600x900 KibaOS desktop: blue landscape wallpaper, top
+ * dynamic island, open white rounded Quick Settings panel, centre K logo and
  * bottom floating dock. Geometry matches the real Views widgets; source files
- * are named on each block.
+ * are named on each block. All surfaces are opaque ChromeOS Material 3 white
+ * surfaces with soft grey containers and one blue accent; no blur anywhere.
  */
 
 :root {
-  /* ash/style/kibaos_theme.h: KibaOS mockup blue-glass palette. */
-  --mockup-island: rgba(16, 38, 92, 0.95);
-  --mockup-panel: rgba(43, 89, 181, 0.55);
-  --mockup-glass: rgba(42, 88, 174, 0.69);
-  --mockup-glass-border: rgba(199, 227, 255, 0.42);
-  --mockup-tile: rgba(27, 61, 130, 0.62);
-  --mockup-active: #3ba7ff;
-  --mockup-accent: #44b8ff;
-  --mockup-text: #ffffff;
-  --mockup-text-muted: #cfe2ff;
-  --mockup-logo: rgba(203, 223, 255, 0.92);
+  /* ash/style/kibaos_theme.h: ChromeOS Material 3 white surface palette. */
+  --mockup-island: #ffffff;
+  --mockup-panel: #ffffff;
+  --mockup-glass: #ffffff;
+  --mockup-glass-border: #c4c7c5;
+  --mockup-tile: #e9eef6;
+  --mockup-active: #0b57d0;
+  --mockup-accent: #0b57d0;
+  --mockup-text: #1f1f1f;
+  --mockup-text-muted: #5f6368;
+  --mockup-logo: #ffffff;
 
   --font: "Kiba Sans Text", "Kiba Sans", "Noto Sans", Inter, Roboto, system-ui, sans-serif;
 }
@@ -58,12 +59,9 @@ body {
   margin-left: -95px;
   border-radius: 50%;
   z-index: 1;
-  background:
-    radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.98), rgba(226, 238, 255, 0.92) 48%, rgba(190, 215, 255, 0.88) 100%);
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  box-shadow:
-    0 16px 40px rgba(4, 26, 92, 0.22),
-    inset 0 2px 10px rgba(255, 255, 255, 0.75);
+  background: var(--mockup-logo);
+  border: 2px solid var(--mockup-glass-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   box-sizing: border-box;
   display: grid;
   place-items: center;
@@ -73,11 +71,11 @@ body {
   width: 150px;
   height: 150px;
   display: block;
-  filter: drop-shadow(0 5px 8px rgba(29, 84, 180, 0.25));
 }
 
 /* Dynamic island (ash/system/top_bar/top_bar_widget.cc): 212x32 at top 6,
- * horizontal centre, navy pill with dot, clock, Wi-Fi and battery. */
+ * horizontal centre, opaque white rounded pill with dot, clock, Wi-Fi and
+ * battery. */
 .island {
   position: absolute;
   top: 6px;
@@ -88,10 +86,8 @@ body {
   z-index: 3;
   border-radius: 16px;
   background: var(--mockup-island);
-  border: 1px solid rgba(150, 195, 255, 0.18);
-  box-shadow:
-    0 10px 26px rgba(3, 16, 56, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--mockup-glass-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -106,8 +102,7 @@ body {
   height: 12px;
   border-radius: 50%;
   flex: none;
-  background: radial-gradient(circle at 38% 35%, #7dd3ff, #2f9bff 62%, #1b78e6 100%);
-  box-shadow: 0 0 8px rgba(62, 166, 255, 0.75);
+  background: var(--mockup-active);
 }
 
 .island__time {
@@ -119,7 +114,7 @@ body {
 }
 
 .island__icon {
-  color: #ffffff;
+  color: var(--mockup-text);
   flex: none;
   display: block;
 }
@@ -135,7 +130,7 @@ body {
 }
 
 /* Quick Settings panel (ash/system/top_bar/control_center_view.cc): 444x338,
- * radius 28, top 45, blue glass with a light rim. */
+ * radius 28, top 45, opaque white with a hairline outline. */
 .quick-settings {
   position: absolute;
   top: 45px;
@@ -147,17 +142,9 @@ body {
   box-sizing: border-box;
   padding: 16px 18px 10px;
   border-radius: 28px;
-  background:
-    linear-gradient(180deg, rgba(126, 176, 248, 0.24), rgba(36, 78, 170, 0.08) 38%, rgba(30, 67, 152, 0.18)),
-    var(--mockup-panel);
-  border: 1.5px solid var(--mockup-glass-border);
-  box-shadow:
-    0 26px 60px rgba(0, 18, 76, 0.34),
-    0 4px 14px rgba(5, 28, 92, 0.18),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.3),
-    inset 0 0 0 1px rgba(62, 126, 224, 0.18);
-  -webkit-backdrop-filter: blur(22px) saturate(1.18);
-  backdrop-filter: blur(22px) saturate(1.18);
+  background: var(--mockup-panel);
+  border: 1px solid var(--mockup-glass-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
   display: flex;
   flex-direction: column;
 }
@@ -192,10 +179,7 @@ body {
   border-radius: 20px;
   box-sizing: border-box;
   background: var(--mockup-tile);
-  border: 1px solid rgba(177, 215, 255, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 6px 14px rgba(8, 28, 84, 0.2);
+  border: 1px solid var(--mockup-glass-border);
   display: grid;
   place-items: center;
 }
@@ -204,18 +188,21 @@ body {
   width: 32px;
   height: 32px;
   display: block;
-  color: #ffffff;
+  color: var(--mockup-text);
 }
 
 .tile--active .tile__surface {
-  background:
-    radial-gradient(circle at 35% 22%, rgba(170, 227, 255, 0.85), rgba(72, 169, 255, 0.25) 55%),
-    linear-gradient(150deg, #56b9ff, #2f8ff8 58%, #2676dc);
-  border-color: rgba(210, 239, 255, 0.68);
-  box-shadow:
-    0 0 24px rgba(78, 183, 255, 0.64),
-    0 0 8px rgba(126, 208, 255, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  background: var(--mockup-active);
+  border-color: var(--mockup-active);
+}
+
+.tile--active .tile__surface svg {
+  color: #ffffff;
+}
+
+.tile:last-child .tile__surface {
+  background: #d3e3fd;
+  color: var(--mockup-active);
 }
 
 .tile__label {
@@ -223,9 +210,8 @@ body {
   font-size: 11.5px;
   line-height: 1.15;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--mockup-text);
   white-space: nowrap;
-  text-shadow: 0 1px 3px rgba(6, 28, 84, 0.35);
 }
 
 /* Brightness and volume sliders: 360 px track, 14 px tall, cyan fill with a
@@ -246,10 +232,9 @@ body {
   height: 24px;
   flex: none;
   margin-right: 8px;
-  color: #ffffff;
+  color: var(--mockup-text);
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 1px 2px rgba(8, 28, 86, 0.3));
 }
 
 .slider-row__icon svg {
@@ -272,10 +257,7 @@ body {
   width: 100%;
   height: 14px;
   border-radius: 7px;
-  background: rgba(18, 48, 106, 0.76);
-  box-shadow:
-    inset 0 1px 2px rgba(4, 18, 58, 0.32),
-    inset 0 0 0 1px rgba(140, 190, 255, 0.12);
+  background: var(--mockup-tile);
 }
 
 .slider__fill {
@@ -285,10 +267,7 @@ body {
   bottom: 0;
   width: var(--value);
   border-radius: 7px;
-  background: linear-gradient(90deg, #3b9eff 0%, #4cc1ff 60%, #6ad0ff 100%);
-  box-shadow:
-    0 0 12px rgba(74, 183, 255, 0.55),
-    inset 0 1px 0 rgba(210, 242, 255, 0.45);
+  background: var(--mockup-accent);
 }
 
 .slider__thumb {
@@ -302,8 +281,8 @@ body {
   border-radius: 50%;
   background: #ffffff;
   box-shadow:
-    0 3px 8px rgba(4, 22, 72, 0.3),
-    0 0 0 1px rgba(220, 238, 255, 0.6);
+    0 1px 4px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(11, 87, 208, 0.25);
 }
 
 /* Media row: 62 px album art, title and subtitle, three white transport
@@ -322,10 +301,8 @@ body {
   border-radius: 14px;
   overflow: hidden;
   flex: none;
-  box-shadow:
-    0 6px 16px rgba(4, 20, 72, 0.32),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
-  background: #5a54c8;
+  box-shadow: inset 0 0 0 1px var(--mockup-glass-border);
+  background: var(--mockup-tile);
 }
 
 .media__art svg {
@@ -344,7 +321,7 @@ body {
   font-size: 16.5px;
   line-height: 1.15;
   font-weight: 650;
-  color: #ffffff;
+  color: var(--mockup-text);
   letter-spacing: 0.05px;
   white-space: nowrap;
 }
@@ -374,12 +351,11 @@ body {
   width: 30px;
   height: 30px;
   background: transparent;
-  color: #ffffff;
+  color: var(--mockup-text);
   display: grid;
   place-items: center;
   cursor: default;
   border-radius: 50%;
-  filter: drop-shadow(0 2px 3px rgba(4, 20, 72, 0.32));
 }
 
 .media__button svg {
@@ -397,14 +373,14 @@ body {
 .status-footer {
   margin-top: 22px;
   padding: 10px 4px 0;
-  border-top: 1px solid rgba(195, 224, 255, 0.17);
+  border-top: 1px solid var(--mockup-glass-border);
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 11.5px;
   line-height: 1;
   font-weight: 550;
-  color: #f1f7ff;
+  color: var(--mockup-text);
   white-space: nowrap;
 }
 
@@ -419,7 +395,7 @@ body {
   height: 12px;
   display: block;
   flex: none;
-  color: #ffffff;
+  color: var(--mockup-text);
 }
 
 .status-footer__item .status-footer__wifi {
@@ -431,13 +407,13 @@ body {
   width: 1px;
   height: 14px;
   flex: none;
-  background: rgba(202, 228, 255, 0.35);
+  background: var(--mockup-glass-border);
 }
 
 .status-footer__date {
   margin-left: auto;
   padding-right: 2px;
-  color: #f1f7ff;
+  color: var(--mockup-text);
 }
 
 /* Floating dock (ash/shelf/kiba_dock_widget.cc): 714x87, radius 28, bottom 6,
@@ -453,15 +429,9 @@ body {
   box-sizing: border-box;
   padding: 0 0 0 18px;
   border-radius: 28px;
-  background:
-    linear-gradient(180deg, rgba(132, 183, 250, 0.22), rgba(34, 77, 168, 0.12)),
-    var(--mockup-glass);
-  border: 1.5px solid var(--mockup-glass-border);
-  box-shadow:
-    0 22px 52px rgba(0, 18, 76, 0.34),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
-  -webkit-backdrop-filter: blur(22px) saturate(1.16);
-  backdrop-filter: blur(22px) saturate(1.16);
+  background: var(--mockup-glass);
+  border: 1px solid var(--mockup-glass-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
   display: flex;
   align-items: center;
   gap: 20px;
@@ -477,13 +447,10 @@ body {
   flex: none;
   border-radius: 18px;
   box-sizing: border-box;
-  color: #ffffff;
+  color: var(--mockup-text);
   display: grid;
   place-items: center;
   cursor: default;
-  box-shadow:
-    0 6px 14px rgba(3, 18, 66, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
   overflow: hidden;
 }
 
@@ -494,7 +461,8 @@ body {
 }
 
 .dock__item--launcher {
-  background: linear-gradient(150deg, #65c2ff 0%, #3596ff 55%, #2575e6 100%);
+  background: var(--mockup-tile);
+  border: 1px solid var(--mockup-glass-border);
 }
 
 .dock__grid {
@@ -509,8 +477,7 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(8, 44, 112, 0.15);
+  background: var(--mockup-text);
 }
 
 .dock__item--files {
@@ -538,10 +505,8 @@ body {
 }
 
 .dock__item--trash {
-  background: rgba(37, 74, 150, 0.35);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 5px 12px rgba(3, 18, 66, 0.18);
+  background: transparent;
+  color: var(--mockup-text-muted);
 }
 
 .dock__divider {
@@ -549,8 +514,7 @@ body {
   height: 44px;
   flex: none;
   margin: 0 2px;
-  background: rgba(218, 235, 255, 0.46);
-  box-shadow: 0 0 0 0.5px rgba(20, 52, 118, 0.12);
+  background: var(--mockup-glass-border);
 }
 
 .dock__active-dot {
@@ -561,6 +525,5 @@ body {
   height: 8px;
   margin-left: -4px;
   border-radius: 50%;
-  background: #45b8ff;
-  box-shadow: 0 0 8px rgba(69, 184, 255, 0.8);
+  background: var(--mockup-active);
 }

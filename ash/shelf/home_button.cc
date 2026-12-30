@@ -205,9 +205,8 @@ class HomeButton::ButtonImageView : public views::View {
 
   // Updates the button image view for the new shelf config.
   void UpdateForShelfConfigChange() {
-    layer()->SetBackgroundBlur(
-        ShelfConfig::Get()->GetShelfControlButtonBlurRadius());
-    layer()->SetBackdropFilterQuality(StyleUtil::kBackgroundBlurQuality);
+    // KibaOS surfaces are flat: never install a backdrop blur.
+    layer()->SetBackgroundBlur(0.0f);
     UpdateBackground();
     UpdateIconImageModel();
   }

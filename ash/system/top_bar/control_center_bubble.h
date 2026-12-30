@@ -20,9 +20,9 @@ namespace ash {
 
 class Shelf;
 
-// The KibaOS quick settings panel: a frameless translucent widget that sits
+// The KibaOS quick settings panel: a frameless rounded widget that sits
 // directly below the floating dynamic island, horizontally centred on the
-// display. It paints its own blue glass panel (ControlCenterView), so no tray
+// display. It paints its own opaque white panel (ControlCenterView), so no tray
 // bubble arrow or stock bubble chrome is added.
 //
 // The widget is owned by this object and closed when the control center is

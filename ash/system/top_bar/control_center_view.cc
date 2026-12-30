@@ -82,8 +82,11 @@ constexpr int kFooterCenterY = 314;
 // bit from the local drag value; that must not schedule extra paints.
 constexpr double kSliderEpsilon = 1e-4;
 
-constexpr SkColor kTrackColor = SkColorSetARGB(0xAA, 0x17, 0x35, 0x72);
-constexpr SkColor kFooterLine = SkColorSetARGB(0x38, 0xFF, 0xFF, 0xFF);
+// Material 3 light-theme slider track and divider hairlines.
+constexpr SkColor kTrackColor = SkColorSetRGB(0xE1, 0xE5, 0xEA);
+constexpr SkColor kFooterLine = SkColorSetRGB(0xE1, 0xE5, 0xEA);
+// Primary container fill of the Settings action tile.
+constexpr SkColor kSettingsTileFill = SkColorSetRGB(0xD3, 0xE3, 0xFD);
 
 // Time left in the current minute, so the footer clock and the state refresh
 // run once a minute instead of waking up every second.
@@ -299,9 +302,9 @@ void DrawSkipGlyph(gfx::Canvas* canvas, const gfx::PointF& c, bool forward,
 // A neutral album tile with a music note. Used for the media row; real cover
 // art is not fetched here, so every track gets the same tile.
 void DrawMediaTile(gfx::Canvas* canvas, const gfx::RectF& rect) {
-  DrawRoundRect(canvas, rect, 14.0f, SkColorSetARGB(0xD0, 0x17, 0x35, 0x72));
+  DrawRoundRect(canvas, rect, 14.0f, kibaos::kMockupTile);
   DrawRoundRectStroke(canvas, rect, 14.0f, 1.0f,
-                      SkColorSetARGB(0x50, 0xFF, 0xFF, 0xFF));
+                      kibaos::kMockupGlassBorder);
 
   const gfx::PointF c = rect.CenterPoint();
   const SkColor color = kibaos::kMockupText;
@@ -667,12 +670,12 @@ void ControlCenterView::OnKibaMediaChanged() {
 void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   const gfx::RectF bounds(0.0f, 0.0f, kPanelWidth, kPanelHeight);
 
-  // Blue glass panel and light rim.
+  // Opaque white ChromeOS Material 3 panel with a hairline outline.
   DrawRoundRect(canvas, bounds, kPanelRadius, kibaos::kMockupPanel);
   DrawRoundRectStroke(canvas,
-                      gfx::RectF(1.0f, 1.0f, bounds.width() - 2.0f,
-                                 bounds.height() - 2.0f),
-                      kPanelRadius - 1.0f, 1.5f, kibaos::kMockupGlassBorder);
+                      gfx::RectF(0.5f, 0.5f, bounds.width() - 1.0f,
+                                 bounds.height() - 1.0f),
+                      kPanelRadius - 0.5f, 1.0f, kibaos::kMockupGlassBorder);
 
   const gfx::FontList tile_font = gfx::FontList().DeriveWithSizeDelta(-1);
   const gfx::FontList title_font = gfx::FontList().DeriveWithSizeDelta(1);
@@ -690,38 +693,36 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
     const gfx::PointF center(x + kTileSize / 2.0f,
                              kTileTop + kTileSize / 2.0f);
 
+    // Material 3 tiles: solid primary blue with a white glyph when on, a soft
+    // grey container with a dark glyph when off, and a primary-container fill
+    // for the Settings action. No glow and no translucent fill.
+    SkColor glyph_color = kibaos::kMockupText;
     if (active[i]) {
-      // Glow around the active tile.
-      DrawRoundRect(canvas,
-                    gfx::RectF(tile.x() - 4.0f, tile.y() - 4.0f,
-                               tile.width() + 8.0f, tile.height() + 8.0f),
-                    kTileRadius + 3.0f,
-                    SkColorSetARGB(0x55, 0x4D, 0xB9, 0xFF));
       DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupActive);
-      DrawRoundRectStroke(canvas, tile, kTileRadius, 1.5f,
-                          SkColorSetARGB(0xB0, 0xBF, 0xE7, 0xFF));
+      glyph_color = SK_ColorWHITE;
+    } else if (i == 4) {
+      DrawRoundRect(canvas, tile, kTileRadius, kSettingsTileFill);
+      glyph_color = kibaos::kMockupActive;
     } else {
       DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupTile);
-      DrawRoundRectStroke(canvas, tile, kTileRadius, 1.2f,
-                          SkColorSetARGB(0x45, 0xC7, 0xE3, 0xFF));
     }
 
     switch (i) {
       case 0:
         DrawWifiGlyph(canvas, gfx::PointF(center.x(), center.y() - 2.0f), 1.55f,
-                      2.4f, kibaos::kMockupText);
+                      2.4f, glyph_color);
         break;
       case 1:
-        DrawBluetoothGlyph(canvas, center, kibaos::kMockupText);
+        DrawBluetoothGlyph(canvas, center, glyph_color);
         break;
       case 2:
-        DrawMoonGlyph(canvas, center, kibaos::kMockupText);
+        DrawMoonGlyph(canvas, center, glyph_color);
         break;
       case 3:
-        DrawContrastGlyph(canvas, center, kibaos::kMockupText);
+        DrawContrastGlyph(canvas, center, glyph_color);
         break;
       case 4:
-        DrawGearGlyph(canvas, center, kibaos::kMockupText);
+        DrawGearGlyph(canvas, center, glyph_color);
         break;
     }
 
@@ -757,8 +758,11 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
 
     const float thumb_x =
         kSliderLeft + static_cast<float>(values[i]) * kSliderWidth;
-    DrawCircle(canvas, gfx::PointF(thumb_x, cy), kThumbRadius + 2.0f,
-               SkColorSetARGB(0x40, 0x06, 0x1B, 0x48));
+    // A soft neutral shadow separates the white thumb from the blue fill.
+    DrawCircle(canvas, gfx::PointF(thumb_x, cy + 1.0f), kThumbRadius + 2.0f,
+               SkColorSetARGB(0x26, 0x1F, 0x1F, 0x1F));
+    DrawCircle(canvas, gfx::PointF(thumb_x, cy), kThumbRadius + 1.0f,
+               kibaos::kMockupAccent);
     DrawCircle(canvas, gfx::PointF(thumb_x, cy), kThumbRadius,
                SK_ColorWHITE);
   }

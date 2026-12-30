@@ -41,8 +41,8 @@ namespace ash {
 //   - a media row for the active MPRIS media player (live title, artist and
 //     working transport buttons), or "No media playing" when there is none,
 //   - a footer with battery, network and date/time.
-// The panel is drawn in one custom-painted view so the geometry, blue glass
-// and white line icons stay exactly on the mockup grid.
+// The panel is drawn in one custom-painted view so the geometry, white
+// Material 3 surfaces and dark line icons stay on the design grid.
 class ASH_EXPORT ControlCenterView
     : public views::View,
       public PowerStatus::Observer,

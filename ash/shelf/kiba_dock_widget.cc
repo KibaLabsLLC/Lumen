@@ -260,9 +260,9 @@ gfx::RectF TileAt(const gfx::Point& center, int size) {
 
 void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center) {
   PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                   SkColorSetARGB(0x4D, 0xFF, 0xFF, 0xFF));
+                   ash::kibaos::kMockupTile);
   PaintStrokeRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                  SkColorSetARGB(0x4D, 0xFF, 0xFF, 0xFF), 1.0f);
+                  ash::kibaos::kMockupGlassBorder, 1.0f);
   constexpr int kDotRadius = 3;
   constexpr int kDotGrid = 12;
   for (int row = -1; row <= 1; ++row) {
@@ -276,7 +276,7 @@ void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center) {
 }
 
 void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
-  const SkColor body = SkColorSetARGB(0xE6, 0xC7, 0xE3, 0xFF);
+  const SkColor body = ash::kibaos::kMockupTextMuted;
   // Lid and handle.
   PaintRoundedRect(canvas,
                    gfx::RectF(center.x() - 18, center.y() - 18, 36, 5), 2.5f,
@@ -298,10 +298,10 @@ void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
   // Two soft ribs.
   PaintLine(canvas, gfx::PointF(center.x() - 5, center.y() - 4),
             gfx::PointF(center.x() - 4, center.y() + 17),
-            SkColorSetARGB(0x99, 0x4A, 0x6F, 0xB5), 2.0f);
+            ash::kibaos::kMockupIsland, 2.0f);
   PaintLine(canvas, gfx::PointF(center.x() + 5, center.y() - 4),
             gfx::PointF(center.x() + 4, center.y() + 17),
-            SkColorSetARGB(0x99, 0x4A, 0x6F, 0xB5), 2.0f);
+            ash::kibaos::kMockupIsland, 2.0f);
 }
 
 // Paints a discovered app's icon. Apps without a PNG icon get a neutral tile
@@ -318,9 +318,9 @@ void PaintAppIcon(gfx::Canvas* canvas,
     return;
   }
   PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                   SkColorSetARGB(0x40, 0xFF, 0xFF, 0xFF));
+                   ash::kibaos::kMockupTile);
   PaintStrokeRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                  SkColorSetARGB(0x40, 0xFF, 0xFF, 0xFF), 1.0f);
+                  ash::kibaos::kMockupGlassBorder, 1.0f);
   if (!app.name.empty()) {
     const std::u16string initial = base::UTF8ToUTF16(
         base::ToUpperASCII(app.name.substr(0, 1)));
@@ -380,19 +380,12 @@ class KibaDockView : public views::View {
     }
 
     const gfx::RectF dock(bounds);
-    // The glass pill body.
+    // Opaque white ChromeOS Material 3 dock pill with a hairline outline.
     PaintRoundedRect(canvas, dock, kDockCornerRadius,
                      ash::kibaos::kMockupGlass);
-    // A soft highlight along the top half so the pill reads as glass.
-    cc::PaintFlags highlight;
-    highlight.setAntiAlias(true);
-    highlight.setColor(SkColorSetARGB(0x24, 0xFF, 0xFF, 0xFF));
-    canvas->DrawRoundRect(gfx::RectF(3, 2, bounds.width() - 6, 30), 26.0f,
-                          highlight);
-    // Light rim.
-    PaintStrokeRect(canvas, gfx::RectF(0.75f, 0.75f, bounds.width() - 1.5f,
-                                      bounds.height() - 1.5f),
-                    kDockCornerRadius, ash::kibaos::kMockupGlassBorder, 1.5f);
+    PaintStrokeRect(canvas, gfx::RectF(0.5f, 0.5f, bounds.width() - 1.0f,
+                                      bounds.height() - 1.0f),
+                    kDockCornerRadius, ash::kibaos::kMockupGlassBorder, 1.0f);
 
     const int center_y = bounds.height() / 2 - 2;
     PaintLauncher(canvas, gfx::Point(FirstSlotCenterX(0), center_y));
@@ -406,7 +399,7 @@ class KibaDockView : public views::View {
     const int separator_x = SeparatorXForAppCount(apps_.size());
     PaintLine(canvas, gfx::PointF(separator_x, 22),
               gfx::PointF(separator_x, bounds.height() - 22),
-              SkColorSetARGB(0x66, 0xC7, 0xE3, 0xFF), 1.2f);
+              ash::kibaos::kMockupGlassBorder, 1.2f);
 
     PaintTrash(canvas,
                gfx::Point(TrashCenterXForAppCount(apps_.size()), center_y));
@@ -535,18 +528,20 @@ class KibaAppDrawerView : public views::View {
 
   void OnPaint(gfx::Canvas* canvas) override {
     const gfx::Rect bounds = GetLocalBounds();
+    // The scrim is a plain dim overlay, not glass.
     cc::PaintFlags scrim;
     scrim.setAntiAlias(true);
-    scrim.setColor(SkColorSetARGB(0x99, 0x03, 0x0A, 0x1C));
+    scrim.setColor(SkColorSetARGB(0x66, 0x00, 0x00, 0x00));
     canvas->DrawRect(gfx::RectF(bounds), scrim);
 
+    // Opaque white ChromeOS Material 3 panel with a hairline outline.
     const gfx::Rect panel = PanelRect();
     PaintRoundedRect(canvas, gfx::RectF(panel), kDrawerCornerRadius,
                      kibaos::kMockupGlass);
-    PaintStrokeRect(canvas, gfx::RectF(panel.x() + 0.75f, panel.y() + 0.75f,
-                                      panel.width() - 1.5f,
-                                      panel.height() - 1.5f),
-                    kDrawerCornerRadius, kibaos::kMockupGlassBorder, 1.5f);
+    PaintStrokeRect(canvas, gfx::RectF(panel.x() + 0.5f, panel.y() + 0.5f,
+                                      panel.width() - 1.0f,
+                                      panel.height() - 1.0f),
+                    kDrawerCornerRadius, kibaos::kMockupGlassBorder, 1.0f);
 
     const gfx::FontList heading_font =
         gfx::FontList().DeriveWithSizeDelta(4);
@@ -577,10 +572,9 @@ class KibaAppDrawerView : public views::View {
       if (tile.right() > panel.right() - kDrawerPadding / 2) {
         continue;
       }
-      PaintRoundedRect(canvas, gfx::RectF(tile), 18.0f,
-                       SkColorSetARGB(0x26, 0xFF, 0xFF, 0xFF));
+      PaintRoundedRect(canvas, gfx::RectF(tile), 18.0f, kibaos::kMockupTile);
       PaintStrokeRect(canvas, gfx::RectF(tile), 18.0f,
-                      SkColorSetARGB(0x2E, 0xFF, 0xFF, 0xFF), 1.0f);
+                      kibaos::kMockupGlassBorder, 1.0f);
       const gfx::Point icon_center(
           tile.CenterPoint().x(),
           tile.y() + 12 + kDrawerIconSize / 2);
@@ -594,7 +588,7 @@ class KibaAppDrawerView : public views::View {
                              /*filter=*/true);
       } else {
         PaintRoundedRect(canvas, gfx::RectF(TileAt(icon_center, 52)),
-                         14.0f, SkColorSetARGB(0x40, 0xFF, 0xFF, 0xFF));
+                         14.0f, kibaos::kMockupTile);
         if (!app.name.empty()) {
           canvas->DrawStringRectWithFlags(
               base::UTF8ToUTF16(

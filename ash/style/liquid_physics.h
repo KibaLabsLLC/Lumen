@@ -78,13 +78,17 @@ struct Droplet {
 
 // The water in a slider's tube.
 //
-// The handle follows the pointer on a Material 3 standard spatial spring. The
-// handle's acceleration then drives the first three sloshing modes of the
-// liquid, so a fast drag produces one believable slosh and a slow drag almost
-// none. Mode n of a rectangular tank of length L and depth H obeys
+// The handle follows the pointer on a Material 3 standard spatial spring. A
+// second, softer spring carries the end of the liquid body, so the water trails
+// the handle on a fast drag, stretches into a bridge and catches up with a
+// small overshoot, as a real liquid surface does.
+//
+// The handle and body accelerations drive four sloshing modes of the liquid,
+// so a fast drag produces one believable slosh and a slow drag almost none.
+// Mode n of a rectangular tank of length L and depth H obeys
 // omega^2 = g * k * tanh(k * H) with k = n * pi / L, so a longer fill sloshes
-// more slowly. Uniform acceleration only excites the odd modes, so only 1, 3
-// and 5 are simulated.
+// more slowly. Modes 1, 2, 3 and 4 are simulated: odd modes respond to the
+// handle acceleration, even modes to the body length changing.
 //
 // Pure C++: no Views, Aura or compositor dependency, so it can be stepped with
 // a fixed time step in a test with no display, and a calm system can stop its
@@ -97,8 +101,11 @@ class LiquidPhysics {
   static constexpr double kHandleDampingRatio = 0.9;
   static constexpr double kPressStiffness = 1600.0;
   static constexpr double kPressDampingCoefficient = 80.0;
+  // Softer than the handle, so the liquid end trails it during a drag.
+  static constexpr double kBodyStiffness = 360.0;
+  static constexpr double kBodyDampingRatio = 0.72;
 
-  static constexpr size_t kModeCount = 3;
+  static constexpr size_t kModeCount = 4;
   static constexpr size_t kMaxDroplets = 3;
   static constexpr double kDropletRadius = 4.2;
   static constexpr double kMaxHandleStretch = 6.0;
@@ -164,6 +171,8 @@ class LiquidPhysics {
   double SurfaceAt(double x, double liquid_length) const;
 
   Spring handle_{kHandleStiffness, kHandleDampingRatio};
+  // Follows the handle position to give the liquid body its drag lag.
+  Spring body_{kBodyStiffness, kBodyDampingRatio};
   double press_ = 0.0;
   double press_target_ = 0.0;
   double press_velocity_ = 0.0;

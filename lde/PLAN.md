@@ -3749,3 +3749,47 @@ LDE its own product and give a Wayland path to test on.
   control center tiles and sliders, the Settings window, title-bar
   buttons/double-click, cursor-only presentation, real app discovery and
   launching, or the desktop menu and new-window actions.
+
+- Material 3 white surfaces and liquid sliders: remove the glass look from the
+  KibaOS UI and make the sliders read as liquid.
+  - No glass anywhere: `chromeos::features::IsSystemBlurEnabled()` returns
+    false, so no Ash surface installs a backdrop blur or translucent layer.
+    `ui/aura/kibaos_window_effects.{h,cc}` now keeps every window opaque and
+    clears any background blur; the per-layer alpha is 1.0 and the blur sigma
+    is 0. `ash/style/liquid_glass.{h,cc}` paints a flat opaque fill with no rim.
+  - ChromeOS Material 3 white default: `ash/style/kibaos_theme.{h,cc}` moves
+    the palette to the Material 3 baseline (primary `#0B57D0`, on-surface
+    `#1F1F1F`, white surfaces, soft grey containers `#E9EEF6`, outline
+    `#C4C7C5`). Dialogs, menus, frames and inactive frames are opaque white;
+    the blue Liquid Shell surface variants and glass rim are removed.
+  - Desktop widgets: the dynamic island, control center panel, dock, app
+    drawer, desktop logo, Settings window and quick-settings sliders use the
+    white opaque palette. Tiles are solid primary blue with a white glyph when
+    on, soft grey when off and primary container for Settings; the active tile
+    glow, glass highlight band and translucent fills are gone. Settings uses a
+    28 px window radius, white surface, grey cards and 16 px card radius.
+  - Liquid slider (`ash/style/liquid_physics.{h,cc}`, `liquid_slider.cc`): a
+    softer body spring trails the handle, so the liquid end lags on fast drags,
+    stretches, then catches up with a small overshoot. Four sloshing modes
+    (1-4) replace three, with even modes driven by the body surge and slightly
+    lower damping. The surface is drawn with quadratic curves through midpoint
+    samples, with a highlight line under the wave, a tapered cubic meniscus
+    bridge to the handle, a shadowed thumb that stretches along the track and
+    squashes across it, and fixed droplets that now arc up from the crest,
+    bounce off the ceiling and fall back into the water.
+  - `lumen/desktop_render/{index.html,desktop.css}`, `README.md` and the
+    top-bar/control-center/dock header comments match the white rounded look.
+
+  **Checked:** `g++ -std=c++20 -fsyntax-only -I. ash/style/liquid_physics.cc`;
+  a small `g++` harness stepped the physics for 600 frames (jump, press and
+  release): all values stayed finite, droplets spawned, the slider returned
+  calm and the body lagged the handle after a jump; `git diff --check`; read
+  all edited sources against the tree declarations (`SkPathBuilder::quadTo`,
+  `Spring`, `ApplySurfaceStyle`, `SurfaceStyleForLayer`, `IsSystemBlurEnabled`,
+  `ash::Switch`, `views::CreateRoundedRectBackground`). No `gn`, `ninja`,
+  clang or Skia headers exist here, so no other file was compiled.
+
+  **Not checked:** not built, linked or run. Not observed: the white desktop
+  rendered on screen, the blur-off behavior of real menus/bubbles/dialogs, the
+  liquid slider animation (body lag, slosh, bridge, thumb squash and droplet
+  arcs) on a display, or the static `desktop_render` page in a browser.

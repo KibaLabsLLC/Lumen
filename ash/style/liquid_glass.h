@@ -23,13 +23,13 @@ class View;
 
 namespace ash::liquid {
 
-// The glass fill of a KibaOS surface: the layer's translucent color, painted
-// inside an organic rounded rect (ash/style/liquid_corners.h), with the user's
-// tint seed and glass alpha applied on top (ash/style/liquid_prefs.h).
+// The flat opaque fill of a KibaOS surface: the layer's solid color painted
+// inside a rounded rect (ash/style/liquid_corners.h), with the optional user
+// tint applied on top (ash/style/liquid_prefs.h). There is no blur and no
+// translucency; white is the default color.
 //
-// The fill carries no blur of its own. The blur belongs to the window or widget
-// that hosts the surface (aura::kibaos::ApplySurfaceStyle), so a glass surface
-// stays a views background and costs no offscreen layer.
+// The class name is kept because existing callers use
+// CreateLiquidGlassBackground().
 class LiquidGlassBackground : public views::Background {
  public:
   LiquidGlassBackground(ui::ColorVariant color,
