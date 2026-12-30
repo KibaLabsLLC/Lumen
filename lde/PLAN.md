@@ -3832,3 +3832,33 @@ LDE its own product and give a Wayland path to test on.
   `liquid_slider.cc` was not compiled and nothing was run. Not observed:
   clicking, dragging or losing capture on the liquid slider or the control
   center sliders on a real display.
+
+- Build error fixes from the full LDE build log.
+  - `lumen/lumen_shell_delegate.cc`: the file is inside `namespace ash`, so
+    unqualified `kibaos::` resolved to `ash::kibaos` and the path/environment
+    functions were not found. The ten calls now use `::kibaos::` (the
+    `ash::kibaos::OpenKibaApp` call is unchanged).
+  - `lumen/lumen_settings_window.cc`: `ash::kShellWindowId_DefaultContainer`
+    does not exist in this tree; the window parent now uses
+    `ash::desks_util::GetActiveDeskContainerId()` (same as
+    `AshShellInit::StartWaylandServer`) and includes `ash/wm/desks/desks_util.h`.
+    `SettingsTitleBar` is added as a child view, so it now has
+    `METADATA_HEADER(SettingsTitleBar, views::BoxLayoutView)` and
+    `BEGIN_METADATA`/`END_METADATA` (metadata headers included).
+  - `lumen/wayland/lde_wayland_server.cc`: `Server::FindSurface()` is now
+    `const`, because the const `SurfaceAt()` calls it. The lookup returns
+    `Surface*` from `std::unique_ptr<Surface>::get()` and does not mutate the
+    map.
+
+  **Checked:** read the edited sources against the tree declarations
+  (`kibaos_paths.h`, `kibaos_environment.h`, `desks_util.h`,
+  `shell_window_ids.h`, `Shell::GetContainer` call in `ash_shell_init.cc`,
+  `unique_ptr::get() const`, the metadata pattern in
+  `ash/quick_insert/views/quick_insert_contents_view.cc`, and the earlier
+  `METADATA_HEADER`/`BEGIN_METADATA` pattern in this port); `git diff --check`
+  passes. Could not compile here: no `gn`, `ninja`, clang or Chromium build
+  tree exists in this workspace.
+
+  **Not checked:** not rebuilt or run in this workspace. Not observed: the
+  full build passing after these fixes, the Settings window opening in the
+  active desk container, or the slider and control center clicks on screen.

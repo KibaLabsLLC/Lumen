@@ -66,7 +66,7 @@ class LumenCaptureModeDelegate : public CaptureModeDelegate {
   ~LumenCaptureModeDelegate() override = default;
 
   base::FilePath GetUserDefaultDownloadsFolder() const override {
-    return kibaos::GetPrimaryUserDownloadsPath();
+    return ::kibaos::GetPrimaryUserDownloadsPath();
   }
   void OpenScreenCaptureItem(const base::FilePath& file_path) override {}
   void OpenScreenshotInImageEditor(const base::FilePath& file_path) override {}
@@ -109,14 +109,14 @@ class LumenCaptureModeDelegate : public CaptureModeDelegate {
   void OnServiceRemoteReset() override {}
 
   bool GetDriveFsMountPointPath(base::FilePath* path) const override {
-    return kibaos::GetDriveFsMountPoint(path);
+    return ::kibaos::GetDriveFsMountPoint(path);
   }
   base::FilePath GetAndroidFilesPath() const override {
-    return kibaos::GetAndroidFilesPath();
+    return ::kibaos::GetAndroidFilesPath();
   }
   base::FilePath GetLinuxFilesPath() const override {
     // Returns the KibaOS Linux container (Crostini) shared-files path.
-    return kibaos::GetLinuxContainerFilesPath();
+    return ::kibaos::GetLinuxContainerFilesPath();
   }
   base::FilePath GetOneDriveMountPointPath() const override {
     return base::FilePath();
@@ -678,20 +678,20 @@ bool LumenShellDelegate::IsSessionRestoreInProgress() const {
 
 void LumenShellDelegate::SetUpEnvironmentForLockedFullscreen(
     const WindowState& window_state) {
-  kibaos::SetUpLockedFullscreenEnvironment();
+  ::kibaos::SetUpLockedFullscreenEnvironment();
 }
 
 bool LumenShellDelegate::IsLoggingRedirectDisabled() const {
-  return kibaos::IsLoggingRedirectDisabled();
+  return ::kibaos::IsLoggingRedirectDisabled();
 }
 
 base::FilePath LumenShellDelegate::GetPrimaryUserDownloadsFolder() const {
-  return kibaos::GetPrimaryUserDownloadsPath();
+  return ::kibaos::GetPrimaryUserDownloadsPath();
 }
 
 base::FilePath LumenShellDelegate::CrackFileSystemUrl(
     const GURL& file_system_url) const {
-  return kibaos::CrackFileSystemUrl(file_system_url.spec());
+  return ::kibaos::CrackFileSystemUrl(file_system_url.spec());
 }
 
 void LumenShellDelegate::OpenFeedbackDialog(
@@ -711,14 +711,14 @@ bool LumenShellDelegate::SendSpecializedFeatureFeedback(
 void LumenShellDelegate::OpenProfileManager() {}
 
 version_info::Channel LumenShellDelegate::GetChannel() {
-  return kibaos::GetChannel();
+  return ::kibaos::GetChannel();
 }
 
 void LumenShellDelegate::ForceSkipWarningUserOnClose(
     const std::vector<raw_ptr<aura::Window, DanglingUntriaged>>& windows) {}
 
 std::string LumenShellDelegate::GetVersionString() {
-  return kibaos::GetVersionString();
+  return ::kibaos::GetVersionString();
 }
 
 void LumenShellDelegate::OpenMultitaskingSettings() {

@@ -21,6 +21,7 @@
 #include "ash/style/kibaos_theme.h"
 #include "ash/style/switch.h"
 #include "ash/system/night_light/night_light_controller_impl.h"
+#include "ash/wm/desks/desks_util.h"
 #include "base/functional/bind.h"
 #include "base/location.h"
 #include "base/memory/raw_ptr.h"
@@ -40,6 +41,8 @@
 #include "third_party/skia/include/core/SkColor.h"
 #include "ui/aura/kibaos_window_effects.h"
 #include "ui/aura/window.h"
+#include "ui/base/metadata/metadata_header_macros.h"
+#include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/display/display.h"
 #include "ui/display/manager/display_manager.h"
 #include "ui/display/manager/display_manager_observer.h"
@@ -113,6 +116,8 @@ LumenSettingsWindow* g_settings_window = nullptr;
 // The title row of the frameless Settings window. Dragging it moves the
 // window; the Close button is a child and handles its own clicks.
 class SettingsTitleBar : public views::BoxLayoutView {
+  METADATA_HEADER(SettingsTitleBar, views::BoxLayoutView)
+
  public:
   SettingsTitleBar() {
     SetOrientation(views::BoxLayout::Orientation::kHorizontal);
@@ -171,6 +176,9 @@ class SettingsTitleBar : public views::BoxLayoutView {
   gfx::Vector2d drag_offset_;
   bool dragging_ = false;
 };
+
+BEGIN_METADATA(SettingsTitleBar)
+END_METADATA
 
 // The single Settings window. It is created on demand and deleted when the
 // user closes the window or when CloseLumenSettingsWindow() is called.
@@ -393,7 +401,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
       params.context = root;
       if (root) {
         if (aura::Window* parent = ash::Shell::GetContainer(
-                root, ash::kShellWindowId_DefaultContainer)) {
+                root, ash::desks_util::GetActiveDeskContainerId())) {
           params.parent = parent;
         }
       }

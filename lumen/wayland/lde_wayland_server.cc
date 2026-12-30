@@ -156,7 +156,7 @@ class LdeWaylandServer::Server {
   void DestroySurface(Surface* surface);
   void CommitSurface(Surface* surface);
   void ForgetCallback(uint32_t surface_id, wl_resource* callback);
-  Surface* FindSurface(uint32_t id);
+  Surface* FindSurface(uint32_t id) const;
   void ForgetXdgSurface(uint32_t id);
   void ForgetXdgToplevel(uint32_t id);
   void ForgetXdgPopup(uint32_t id);
@@ -3613,7 +3613,7 @@ void LdeWaylandServer::Server::StartInteractiveResize(Surface* surface,
             client_initiated ? 0 : BTN_RIGHT, client_initiated);
 }
 
-Surface* LdeWaylandServer::Server::FindSurface(uint32_t id) {
+Surface* LdeWaylandServer::Server::FindSurface(uint32_t id) const {
   auto it = surfaces_.find(id);
   return it == surfaces_.end() ? nullptr : it->second.get();
 }
