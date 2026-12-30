@@ -26,7 +26,7 @@ class LumenWallpaperControllerClient
   LumenWallpaperControllerClient& operator=(
       const LumenWallpaperControllerClient&) = delete;
 
-  ~LumenWallpaperControllerClient() override;
+  ~LumenWallpaperControllerClient();
 
   // ash::WallpaperControllerClient:
   void OpenWallpaperPicker() override;

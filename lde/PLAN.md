@@ -3558,3 +3558,14 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** no build toolchain exists here, so the file was not compiled
   in the real build. The ash_shell_init.o compiler error was cut off in the
   build log and is not fixed with certainty.
+
+- KibaOS LDE build fix, wallpaper client destructor: the build failed in
+  `lumen/lumen_wallpaper_controller_client.h:29` because the destructor was
+  marked `override` but `ash::WallpaperControllerClient` has no virtual
+  destructor. Removed `override` from the destructor declaration.
+
+  **Checked:** read the wallpaper client interface and the build log; `git diff --check`.
+
+  **Not checked:** no build toolchain exists here, so the file was not compiled
+  in the real build. The new-window callback error in the same log was already
+  fixed in the previous commit.
