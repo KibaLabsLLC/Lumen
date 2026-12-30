@@ -3862,3 +3862,18 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** not rebuilt or run in this workspace. Not observed: the
   full build passing after these fixes, the Settings window opening in the
   active desk container, or the slider and control center clicks on screen.
+
+- Build fix: `ash/system/kibaos/kiba_app_launcher.cc` locale lookup.
+  - `base::Environment::GetVar()` now takes `base::cstring_view`, so passing
+    the loop variable `const char*` did not compile. The loop now walks a
+    `constexpr base::cstring_view kLocaleVars[]` array of the three literal
+    names and passes each view to `GetVar()`. `base/environment.h` already
+    includes `base/strings/cstring_view.h`.
+
+  **Checked:** read the edited function against `base/environment.h` and
+  `base/strings/cstring_view.h` (the literal array-reference constructor and
+  `GetVar(cstring_view)`); `git diff --check` passes. No `gn`, `ninja` or
+  Chromium build tree exists in this workspace, so I could not compile.
+
+  **Not checked:** not rebuilt or run. Not observed: `kiba_app_launcher.o`
+  compiling, or the launcher showing localized desktop app names.

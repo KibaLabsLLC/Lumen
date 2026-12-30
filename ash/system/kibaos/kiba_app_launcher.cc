@@ -601,7 +601,9 @@ std::string LocalizedDesktopName(
   }
   std::unique_ptr<base::Environment> environment = base::Environment::Create();
   std::optional<std::string> locale;
-  for (const char* var : {"LC_ALL", "LC_MESSAGES", "LANG"}) {
+  constexpr base::cstring_view kLocaleVars[] = {"LC_ALL", "LC_MESSAGES",
+                                                "LANG"};
+  for (const base::cstring_view var : kLocaleVars) {
     locale = environment->GetVar(var);
     if (locale && !locale->empty()) {
       break;
