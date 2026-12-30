@@ -22,6 +22,7 @@
 #include "ash/shell.h"
 #include "ash/style/kibaos_theme.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
+#include "ash/system/kibaos/kiba_icon_theme.h"
 #include "ash/wm/desks/desks_util.h"
 #include "ash/wm/mru_window_tracker.h"
 #include "ash/wm/window_state.h"
@@ -258,11 +259,30 @@ gfx::RectF TileAt(const gfx::Point& center, int size) {
   return gfx::RectF(center.x() - half, center.y() - half, size, size);
 }
 
+// Draws an icon from the installed icon packs (Colloid by default). Returns
+// false when the pack has no such icon, so the caller paints its default.
+bool PaintThemedIcon(gfx::Canvas* canvas,
+                     std::string_view name,
+                     const gfx::Point& center,
+                     int size) {
+  const gfx::ImageSkia icon = ash::kibaos::GetKibaThemedIcon(name);
+  if (icon.isNull()) {
+    return false;
+  }
+  canvas->DrawImageInt(icon, 0, 0, icon.width(), icon.height(),
+                       center.x() - size / 2, center.y() - size / 2, size,
+                       size, /*filter=*/true);
+  return true;
+}
+
 void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center) {
   PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
                    ash::kibaos::kMockupTile);
   PaintStrokeRect(canvas, TileAt(center, kTileSize), kTileRadius,
                   ash::kibaos::kMockupGlassBorder, 1.0f);
+  if (PaintThemedIcon(canvas, "start-here-symbolic", center, 34)) {
+    return;
+  }
   constexpr int kDotRadius = 3;
   constexpr int kDotGrid = 12;
   for (int row = -1; row <= 1; ++row) {
@@ -276,6 +296,10 @@ void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center) {
 }
 
 void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
+  // The Colloid trash can; the painted can below is the default fallback.
+  if (PaintThemedIcon(canvas, "user-trash", center, 44)) {
+    return;
+  }
   const SkColor body = ash::kibaos::kMockupTextMuted;
   // Lid and handle.
   PaintRoundedRect(canvas,

@@ -4,6 +4,8 @@
 
 #include "ash/system/kibaos/kiba_app_launcher.h"
 
+#include "ash/system/kibaos/kiba_icon_theme.h"
+
 #include <unistd.h>
 
 #include <algorithm>
@@ -422,139 +424,6 @@ bool IsDesktopTruthy(std::string_view value) {
   return lower == "true" || lower == "1";
 }
 
-// The search roots for themed icons, in priority order: hicolor first at every
-// size, then the common fallback themes, then the flat pixmap and icon dirs.
-// Built once per scan so a scan does not rebuild the list and read the
-// environment for every entry.
-std::vector<std::string> BuildIconRoots() {
-  static constexpr const char* kSizes[] = {
-      "512x512", "256x256", "192x192", "128x128", "96x96", "64x64",
-      "48x48",   "32x32",   "24x24",   "22x22",   "16x16"};
-  static constexpr const char* kThemes[] = {"hicolor", "Adwaita", "breeze"};
-  std::vector<std::string> roots;
-  const auto add_theme_roots = [&roots](const base::FilePath& icons_dir) {
-    for (const char* theme : kThemes) {
-      const base::FilePath theme_dir = icons_dir.Append(theme);
-      for (const char* size : kSizes) {
-        roots.push_back(theme_dir.Append(size).Append("apps").value());
-      }
-    }
-  };
-  for (const std::string& share : DataShareDirs()) {
-    const base::FilePath share_path(share);
-    add_theme_roots(share_path.Append("icons"));
-    roots.push_back(share_path.Append("pixmaps").value());
-    roots.push_back(share_path.Append("icons").value());
-  }
-  const std::string home = base::GetHomeDir().value();
-  if (!home.empty()) {
-    const base::FilePath icon_root = base::FilePath(home).Append(".icons");
-    add_theme_roots(icon_root);
-    roots.push_back(icon_root.value());
-  }
-  return roots;
-}
-
-// Finds the PNG file for the Icon= value. |icon_name| may be an absolute path
-// or a theme icon name, with or without a known image extension.
-std::optional<base::FilePath> FindIconFile(
-    const std::string& icon_name,
-    const std::vector<std::string>& icon_roots) {
-  if (icon_name.empty()) {
-    return std::nullopt;
-  }
-  std::string base_name = icon_name;
-  const size_t slash = base_name.find_last_of('/');
-  const size_t dot = base_name.find_last_of('.');
-  if (dot != std::string::npos &&
-      (slash == std::string::npos || dot > slash)) {
-    const std::string_view ext(base_name.data() + dot, base_name.size() - dot);
-    if (ext == ".png" || ext == ".svg" || ext == ".xpm" || ext == ".ico") {
-      base_name.resize(dot);
-    }
-  }
-  if (base_name.empty()) {
-    return std::nullopt;
-  }
-  std::vector<std::string> names;
-  names.push_back(base_name);
-  names.push_back(base_name + ".png");
-
-  if (base_name.front() == '/') {
-    for (const std::string& name : names) {
-      if (access(name.c_str(), R_OK) == 0) {
-        return base::FilePath(name);
-      }
-    }
-    return std::nullopt;
-  }
-
-  for (const std::string& root : icon_roots) {
-    for (const std::string& name : names) {
-      const std::string path = base::FilePath(root).Append(name).value();
-      if (access(path.c_str(), R_OK) == 0) {
-        return base::FilePath(path);
-      }
-    }
-  }
-  return std::nullopt;
-}
-
-// The decoded, 64 px icons, keyed by file path. The dock and the app list both
-// scan, and several entries can share an icon; the cache keeps the second scan
-// from reading, decoding and resizing the same PNG again. A failed decode is
-// cached as a null bitmap too.
-std::map<std::string, SkBitmap>& DecodedIconCache() {
-  static base::NoDestructor<std::map<std::string, SkBitmap>> cache;
-  return *cache;
-}
-
-base::Lock& DecodedIconCacheLock() {
-  static base::NoDestructor<base::Lock> lock;
-  return *lock;
-}
-
-// Decodes a PNG icon and scales it to the 64 px dock and launcher size.
-gfx::ImageSkia DecodeIcon(const base::FilePath& path) {
-  const std::string cache_key = path.value();
-  {
-    base::AutoLock lock(DecodedIconCacheLock());
-    const auto it = DecodedIconCache().find(cache_key);
-    if (it != DecodedIconCache().end()) {
-      return it->second.isNull()
-                 ? gfx::ImageSkia()
-                 : gfx::ImageSkia::CreateFrom1xBitmap(it->second);
-    }
-  }
-
-  SkBitmap bitmap;
-  std::string data;
-  if (base::ReadFileToString(path, &data) && !data.empty()) {
-    bitmap = gfx::PNGCodec::Decode(base::as_byte_span(data));
-    if (!bitmap.isNull() && !bitmap.empty()) {
-      constexpr int kIconPixels = 64;
-      if (bitmap.width() != kIconPixels || bitmap.height() != kIconPixels) {
-        SkBitmap resized = skia::ImageOperations::Resize(
-            bitmap, skia::ImageOperations::RESIZE_BEST, kIconPixels,
-            kIconPixels);
-        if (!resized.isNull()) {
-          bitmap = resized;
-        }
-      }
-    }
-  }
-  if (bitmap.empty()) {
-    bitmap = SkBitmap();
-  }
-
-  {
-    base::AutoLock lock(DecodedIconCacheLock());
-    DecodedIconCache()[cache_key] = bitmap;
-  }
-  return bitmap.isNull() ? gfx::ImageSkia()
-                         : gfx::ImageSkia::CreateFrom1xBitmap(bitmap);
-}
-
 // True when |list| (a ;-separated desktop list such as OnlyShowIn=) names one
 // of |desktops|, which are lower-cased.
 bool DesktopListMatches(std::string_view list,
@@ -646,7 +515,6 @@ std::string LocalizedDesktopName(
 std::vector<DesktopApp> DiscoverDesktopAppsOnWorker() {
   std::vector<DesktopApp> apps;
   const std::vector<std::string> path_dirs = PathDirs();
-  const std::vector<std::string> icon_roots = BuildIconRoots();
   const std::vector<std::string> desktops = CurrentDesktops();
   std::set<std::string> seen_ids;
   for (const std::string& dir : DesktopApplicationDirs()) {
@@ -768,9 +636,9 @@ std::vector<DesktopApp> DiscoverDesktopAppsOnWorker() {
         }
         app.icon_name = fallback;
       }
-      if (const auto icon_file = FindIconFile(app.icon_name, icon_roots)) {
-        app.icon = DecodeIcon(*icon_file);
-      }
+      // Resolve the Icon= value from the installed icon packs, with the
+      // bundled Colloid default pack as the fallback.
+      app.icon = GetKibaThemedIcon(app.icon_name);
       apps.push_back(std::move(app));
     }
   }

@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <cmath>
 #include <memory>
+#include <optional>
+#include <string_view>
 #include <utility>
 
 #include "ash/public/cpp/bluetooth_config_service.h"
@@ -17,11 +19,13 @@
 #include "ash/system/bluetooth/bluetooth_state_cache.h"
 #include "ash/system/brightness_control_delegate.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
+#include "ash/system/kibaos/kiba_icon_theme.h"
 #include "base/functional/bind.h"
 #include "base/i18n/time_formatting.h"
 #include "base/location.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
+#include "cc/paint/color_filter.h"
 #include "cc/paint/paint_flags.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "chromeos/ash/components/network/network_handler.h"
@@ -31,6 +35,7 @@
 #include "chromeos/ash/components/network/network_type_pattern.h"
 #include "chromeos/ash/components/network/technology_state_controller.h"
 #include "chromeos/ash/services/bluetooth_config/public/cpp/cros_bluetooth_config_util.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "third_party/skia/include/core/SkPath.h"
 #include "third_party/skia/include/core/SkPathBuilder.h"
 #include "third_party/skia/include/core/SkRect.h"
@@ -47,7 +52,7 @@ namespace ash {
 namespace {
 
 constexpr int kPanelWidth = 444;
-constexpr int kPanelHeight = 338;
+constexpr int kPanelHeight = 348;
 constexpr float kPanelRadius = 28.0f;
 
 constexpr int kTileSize = 72;
@@ -67,16 +72,21 @@ constexpr int kBrightnessRowY = 132;
 constexpr int kVolumeRowY = 180;
 constexpr float kThumbRadius = 11.0f;
 
-constexpr int kMediaTop = 207;
+constexpr int kMediaCardLeft = 20;
+constexpr int kMediaCardTop = 200;
+constexpr int kMediaCardWidth = 404;
+constexpr int kMediaCardHeight = 82;
+constexpr float kMediaCardRadius = 18.0f;
+constexpr int kMediaTop = 210;
 constexpr int kMediaArtSize = 62;
-constexpr int kMediaArtLeft = 22;
-constexpr int kMediaCenterY = 238;
-constexpr int kPrevButtonX = 292;
-constexpr int kPlayButtonX = 340;
-constexpr int kNextButtonX = 388;
+constexpr int kMediaArtLeft = 28;
+constexpr int kMediaCenterY = 241;
+constexpr int kPrevButtonX = 300;
+constexpr int kPlayButtonX = 346;
+constexpr int kNextButtonX = 392;
 
-constexpr int kFooterLineY = 286;
-constexpr int kFooterCenterY = 314;
+constexpr int kFooterLineY = 292;
+constexpr int kFooterCenterY = 320;
 
 // Smallest slider change that repaints. Platform values can differ in the last
 // bit from the local drag value; that must not schedule extra paints.
@@ -85,8 +95,37 @@ constexpr double kSliderEpsilon = 1e-4;
 // Material 3 light-theme slider track and divider hairlines.
 constexpr SkColor kTrackColor = SkColorSetRGB(0xE1, 0xE5, 0xEA);
 constexpr SkColor kFooterLine = SkColorSetRGB(0xE1, 0xE5, 0xEA);
-// Primary container fill of the Settings action tile.
-constexpr SkColor kSettingsTileFill = SkColorSetRGB(0xD3, 0xE3, 0xFD);
+// Soft container of the media card and the album artwork fills.
+constexpr SkColor kMediaCardFill = SkColorSetRGB(0xF2, 0xF5, 0xFB);
+constexpr SkColor kAlbumFill = SkColorSetRGB(0x6D, 0x5A, 0xD6);
+constexpr SkColor kAlbumHill = SkColorSetRGB(0xB9, 0xA8, 0xF5);
+constexpr SkColor kAlbumHillLow = SkColorSetRGB(0x9F, 0x8B, 0xEC);
+
+// Draws an icon from the installed icon packs (Colloid by default). Returns
+// false when the pack has no such icon, so the caller draws its default glyph.
+bool DrawThemedIcon(gfx::Canvas* canvas,
+                    std::string_view name,
+                    const gfx::PointF& center,
+                    int size,
+                    std::optional<SkColor> tint = std::nullopt) {
+  const gfx::ImageSkia icon = kibaos::GetKibaThemedIcon(name);
+  if (icon.isNull()) {
+    return false;
+  }
+  const int x = static_cast<int>(std::lround(center.x() - size / 2.0f));
+  const int y = static_cast<int>(std::lround(center.y() - size / 2.0f));
+  if (tint.has_value()) {
+    cc::PaintFlags flags;
+    flags.setColorFilter(cc::ColorFilter::MakeBlend(
+        SkColor4f::FromColor(*tint), SkBlendMode::kSrcIn));
+    canvas->DrawImageInt(icon, 0, 0, icon.width(), icon.height(), x, y, size,
+                         size, /*filter=*/true, flags);
+  } else {
+    canvas->DrawImageInt(icon, 0, 0, icon.width(), icon.height(), x, y, size,
+                         size, /*filter=*/true);
+  }
+  return true;
+}
 
 // Time left in the current minute, so the footer clock and the state refresh
 // run once a minute instead of waking up every second.
@@ -299,23 +338,43 @@ void DrawSkipGlyph(gfx::Canvas* canvas, const gfx::PointF& c, bool forward,
       flags);
 }
 
-// A neutral album tile with a music note. Used for the media row; real cover
-// art is not fetched here, so every track gets the same tile.
-void DrawMediaTile(gfx::Canvas* canvas, const gfx::RectF& rect) {
-  DrawRoundRect(canvas, rect, 14.0f, kibaos::kMockupTile);
-  DrawRoundRectStroke(canvas, rect, 14.0f, 1.0f,
-                      kibaos::kMockupGlassBorder);
+// The album tile of the media row: a rounded violet tile with two light
+// mountain shapes, like the KibaOS music artwork in the mockup.
+void DrawAlbumArt(gfx::Canvas* canvas, const gfx::RectF& rect) {
+  DrawRoundRect(canvas, rect, 14.0f, kAlbumFill);
+  const float inset = 5.0f;
+  SkPathBuilder back;
+  back.moveTo(rect.x() + inset, rect.bottom() - inset);
+  back.lineTo(rect.x() + rect.width() * 0.40f, rect.y() + rect.height() * 0.38f);
+  back.lineTo(rect.x() + rect.width() * 0.66f, rect.bottom() - inset);
+  back.close();
+  cc::PaintFlags back_flags;
+  back_flags.setAntiAlias(true);
+  back_flags.setColor(kAlbumHillLow);
+  canvas->DrawPath(back.detach(), back_flags);
 
-  const gfx::PointF c = rect.CenterPoint();
-  const SkColor color = kibaos::kMockupText;
-  DrawCircle(canvas, gfx::PointF(c.x() - 6.0f, c.y() + 8.0f), 4.6f, color);
-  DrawCircle(canvas, gfx::PointF(c.x() + 6.0f, c.y() + 5.0f), 4.6f, color);
-  DrawLine(canvas, gfx::PointF(c.x() - 2.0f, c.y() + 8.0f),
-           gfx::PointF(c.x() - 2.0f, c.y() - 11.0f), 2.4f, color);
-  DrawLine(canvas, gfx::PointF(c.x() + 10.0f, c.y() + 5.0f),
-           gfx::PointF(c.x() + 10.0f, c.y() - 14.0f), 2.4f, color);
-  DrawLine(canvas, gfx::PointF(c.x() - 2.0f, c.y() - 11.0f),
-           gfx::PointF(c.x() + 10.0f, c.y() - 14.0f), 2.6f, color);
+  SkPathBuilder front;
+  front.moveTo(rect.x() + rect.width() * 0.30f, rect.bottom() - inset);
+  front.lineTo(rect.x() + rect.width() * 0.66f, rect.y() + rect.height() * 0.50f);
+  front.lineTo(rect.right() - inset, rect.bottom() - inset);
+  front.close();
+  cc::PaintFlags front_flags;
+  front_flags.setAntiAlias(true);
+  front_flags.setColor(kAlbumHill);
+  canvas->DrawPath(front.detach(), front_flags);
+}
+
+void DrawMusicNoteGlyph(gfx::Canvas* canvas,
+                        const gfx::PointF& c,
+                        SkColor color) {
+  DrawCircle(canvas, gfx::PointF(c.x() - 5.0f, c.y() + 6.5f), 3.6f, color);
+  DrawCircle(canvas, gfx::PointF(c.x() + 5.0f, c.y() + 4.0f), 3.6f, color);
+  DrawLine(canvas, gfx::PointF(c.x() - 1.6f, c.y() + 6.5f),
+           gfx::PointF(c.x() - 1.6f, c.y() - 8.5f), 1.9f, color);
+  DrawLine(canvas, gfx::PointF(c.x() + 8.4f, c.y() + 4.0f),
+           gfx::PointF(c.x() + 8.4f, c.y() - 10.5f), 1.9f, color);
+  DrawLine(canvas, gfx::PointF(c.x() - 1.6f, c.y() - 8.5f),
+           gfx::PointF(c.x() + 8.4f, c.y() - 10.5f), 2.0f, color);
 }
 
 void DrawBatteryGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
@@ -693,37 +752,45 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
     const gfx::PointF center(x + kTileSize / 2.0f,
                              kTileTop + kTileSize / 2.0f);
 
-    // Material 3 tiles: solid primary blue with a white glyph when on, a soft
-    // grey container with a dark glyph when off, and a primary-container fill
-    // for the Settings action. No glow and no translucent fill.
+    // The mockup's light tiles: a soft grey container with a dark glyph. An
+    // active toggle switches to the primary blue fill with a white glyph.
     SkColor glyph_color = kibaos::kMockupText;
     if (active[i]) {
       DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupActive);
       glyph_color = SK_ColorWHITE;
-    } else if (i == 4) {
-      DrawRoundRect(canvas, tile, kTileRadius, kSettingsTileFill);
-      glyph_color = kibaos::kMockupActive;
     } else {
       DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupTile);
     }
 
-    switch (i) {
-      case 0:
-        DrawWifiGlyph(canvas, gfx::PointF(center.x(), center.y() - 2.0f), 1.55f,
-                      2.4f, glyph_color);
-        break;
-      case 1:
-        DrawBluetoothGlyph(canvas, center, glyph_color);
-        break;
-      case 2:
-        DrawMoonGlyph(canvas, center, glyph_color);
-        break;
-      case 3:
-        DrawContrastGlyph(canvas, center, glyph_color);
-        break;
-      case 4:
-        DrawGearGlyph(canvas, center, glyph_color);
-        break;
+    // The tile glyphs come from the icon pack (Colloid by default). The
+    // painted glyphs are the fallback when the pack has no such icon.
+    static constexpr const char* kTileIcons[] = {
+        "network-wireless-symbolic", "bluetooth-symbolic",
+        "notifications-disabled-symbolic", "dark-mode-symbolic",
+        "preferences-system-symbolic"};
+    const std::optional<SkColor> tint =
+        active[i] ? std::optional<SkColor>(SK_ColorWHITE) : std::nullopt;
+    if (DrawThemedIcon(canvas, kTileIcons[i], center, 38, tint)) {
+      // The icon pack supplied the glyph.
+    } else {
+      switch (i) {
+        case 0:
+          DrawWifiGlyph(canvas, gfx::PointF(center.x(), center.y() - 2.0f),
+                        1.55f, 2.4f, glyph_color);
+          break;
+        case 1:
+          DrawBluetoothGlyph(canvas, center, glyph_color);
+          break;
+        case 2:
+          DrawMoonGlyph(canvas, center, glyph_color);
+          break;
+        case 3:
+          DrawContrastGlyph(canvas, center, glyph_color);
+          break;
+        case 4:
+          DrawGearGlyph(canvas, center, glyph_color);
+          break;
+      }
     }
 
     canvas->DrawStringRectWithFlags(
@@ -737,11 +804,17 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   const int row_ys[] = {kBrightnessRowY, kVolumeRowY};
   for (int i = 0; i < 2; ++i) {
     const float cy = static_cast<float>(row_ys[i]);
-    if (i == 0) {
-      DrawSunGlyph(canvas, gfx::PointF(kSliderIconX, cy), kibaos::kMockupText);
-    } else {
-      DrawSpeakerGlyph(canvas, gfx::PointF(kSliderIconX, cy),
-                       kibaos::kMockupText);
+    const std::string_view slider_icon =
+        i == 0 ? "display-brightness-symbolic" : "audio-volume-high-symbolic";
+    if (!DrawThemedIcon(canvas, slider_icon,
+                        gfx::PointF(kSliderIconX, cy), 24)) {
+      if (i == 0) {
+        DrawSunGlyph(canvas, gfx::PointF(kSliderIconX, cy),
+                     kibaos::kMockupText);
+      } else {
+        DrawSpeakerGlyph(canvas, gfx::PointF(kSliderIconX, cy),
+                         kibaos::kMockupText);
+      }
     }
 
     const gfx::RectF track(kSliderLeft, cy - kTrackHeight / 2.0f, kSliderWidth,
@@ -767,32 +840,49 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
                SK_ColorWHITE);
   }
 
-  // Media row: the active MPRIS player, or an idle label.
+  // Media row: a soft rounded card holds the artwork, the active MPRIS player
+  // and the transport buttons. With no player it shows an idle label.
+  DrawRoundRect(canvas,
+                gfx::RectF(kMediaCardLeft, kMediaCardTop, kMediaCardWidth,
+                           kMediaCardHeight),
+                kMediaCardRadius, kMediaCardFill);
+  const gfx::RectF art(kMediaArtLeft, kMediaTop, kMediaArtSize,
+                       kMediaArtSize);
+  DrawAlbumArt(canvas, art);
+  DrawMusicNoteGlyph(canvas, art.CenterPoint(), SK_ColorWHITE);
+
   const KibaMediaController::Track& media = media_controller_.track();
   if (media.available) {
-    const gfx::RectF art(kMediaArtLeft, kMediaTop, kMediaArtSize,
-                         kMediaArtSize);
-    DrawMediaTile(canvas, art);
-
     canvas->DrawStringRectWithFlags(
         media.title, title_font, kibaos::kMockupText,
-        gfx::Rect(99, kMediaTop + 5, 170, 22),
+        gfx::Rect(102, kMediaTop + 6, 172, 22),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
     canvas->DrawStringRectWithFlags(
         media.artist, footer_font, kibaos::kMockupTextMuted,
-        gfx::Rect(99, kMediaTop + 28, 170, 18),
+        gfx::Rect(102, kMediaTop + 29, 172, 18),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
-    DrawSkipGlyph(canvas, gfx::PointF(kPrevButtonX, kMediaCenterY), false,
-                  kibaos::kMockupText);
-    DrawPlayPauseGlyph(canvas, gfx::PointF(kPlayButtonX, kMediaCenterY),
-                       media.playing, kibaos::kMockupText);
-    DrawSkipGlyph(canvas, gfx::PointF(kNextButtonX, kMediaCenterY), true,
-                  kibaos::kMockupText);
+    if (!DrawThemedIcon(canvas, "media-skip-backward-symbolic",
+                        gfx::PointF(kPrevButtonX, kMediaCenterY), 22)) {
+      DrawSkipGlyph(canvas, gfx::PointF(kPrevButtonX, kMediaCenterY), false,
+                    kibaos::kMockupText);
+    }
+    if (!DrawThemedIcon(canvas,
+                        media.playing ? "media-playback-pause-symbolic"
+                                      : "media-playback-start-symbolic",
+                        gfx::PointF(kPlayButtonX, kMediaCenterY), 24)) {
+      DrawPlayPauseGlyph(canvas, gfx::PointF(kPlayButtonX, kMediaCenterY),
+                         media.playing, kibaos::kMockupText);
+    }
+    if (!DrawThemedIcon(canvas, "media-skip-forward-symbolic",
+                        gfx::PointF(kNextButtonX, kMediaCenterY), 22)) {
+      DrawSkipGlyph(canvas, gfx::PointF(kNextButtonX, kMediaCenterY), true,
+                    kibaos::kMockupText);
+    }
   } else {
     canvas->DrawStringRectWithFlags(
         u"No media playing", footer_font, kibaos::kMockupTextMuted,
-        gfx::Rect(99, kMediaTop + 22, 240, 18),
+        gfx::Rect(102, kMediaTop + 22, 240, 18),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
   }
 
@@ -802,17 +892,23 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
                 0.5f, kFooterLine);
 
   const float fy = static_cast<float>(kFooterCenterY);
-  DrawBatteryGlyph(canvas, gfx::PointF(38.0f, fy), kibaos::kMockupText);
+  if (!DrawThemedIcon(canvas, "battery-good-symbolic",
+                      gfx::PointF(38.0f, fy), 20)) {
+    DrawBatteryGlyph(canvas, gfx::PointF(38.0f, fy), kibaos::kMockupText);
+  }
   canvas->DrawStringRectWithFlags(
       footer_battery_, footer_font, kibaos::kMockupText,
-      gfx::Rect(52, kFooterCenterY - 9, 38, 18),
+      gfx::Rect(52, kFooterCenterY - 9, 40, 18),
       gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
   DrawRoundRect(canvas, gfx::RectF(102.0f, fy - 9.0f, 1.0f, 18.0f), 0.5f,
                 kFooterLine);
 
-  DrawWifiGlyph(canvas, gfx::PointF(124.0f, fy - 1.0f), 1.05f, 1.8f,
-                kibaos::kMockupText);
+  if (!DrawThemedIcon(canvas, "network-wireless-symbolic",
+                      gfx::PointF(124.0f, fy - 1.0f), 18)) {
+    DrawWifiGlyph(canvas, gfx::PointF(124.0f, fy - 1.0f), 1.05f, 1.8f,
+                  kibaos::kMockupText);
+  }
   canvas->DrawStringRectWithFlags(
       footer_network_, footer_font, kibaos::kMockupText,
       gfx::Rect(137, kFooterCenterY - 9, 80, 18),
@@ -823,8 +919,8 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
 
   canvas->DrawStringRectWithFlags(
       footer_clock_, footer_font, kibaos::kMockupText,
-      gfx::Rect(238, kFooterCenterY - 9, 190, 18),
-      gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+      gfx::Rect(238, kFooterCenterY - 9, 188, 18),
+      gfx::Canvas::TEXT_ALIGN_RIGHT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 }
 
 void ControlCenterView::SetSliderFromX(DragTarget target, int x,

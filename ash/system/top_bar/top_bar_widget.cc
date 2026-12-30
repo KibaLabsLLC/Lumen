@@ -9,6 +9,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 
 #include "ash/constants/notifier_catalogs.h"
@@ -18,6 +19,7 @@
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/kibaos_theme.h"
+#include "ash/system/kibaos/kiba_icon_theme.h"
 #include "ash/system/power/power_status.h"
 #include "ash/system/top_bar/control_center_bubble.h"
 #include "ash/wm/work_area_insets.h"
@@ -44,6 +46,7 @@
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_f.h"
+#include "ui/gfx/image/image_skia.h"
 #include "ui/message_center/message_center.h"
 #include "ui/message_center/public/cpp/notification.h"
 #include "ui/message_center/public/cpp/notification_delegate.h"
@@ -154,6 +157,23 @@ void DrawBatteryIcon(gfx::Canvas* canvas,
       nub);
 }
 
+// Draws an island icon from the installed icon packs. Returns false when the
+// pack has no such icon.
+bool DrawIslandIcon(gfx::Canvas* canvas,
+                    std::string_view name,
+                    const gfx::PointF& center,
+                    int size) {
+  const gfx::ImageSkia icon = kibaos::GetKibaThemedIcon(name);
+  if (icon.isNull()) {
+    return false;
+  }
+  const int x = static_cast<int>(std::lround(center.x() - size / 2.0f));
+  const int y = static_cast<int>(std::lround(center.y() - size / 2.0f));
+  canvas->DrawImageInt(icon, 0, 0, icon.width(), icon.height(), x, y, size,
+                       size, /*filter=*/true);
+  return true;
+}
+
 }  // namespace
 
 // The island contents. One custom-painted view keeps the pill, the blue dot,
@@ -252,11 +272,20 @@ class TopBarView : public views::View,
         gfx::Rect(54, 0, 86, height()),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
-    // Wi-Fi and battery.
-    DrawWifiIcon(canvas, gfx::PointF(158.0f, height() / 2.0f - 1.0f), 1.0f,
-                 kibaos::kMockupText);
-    DrawBatteryIcon(canvas, gfx::PointF(188.0f, height() / 2.0f),
-                    battery_percent_, kibaos::kMockupText);
+    // Wi-Fi and battery: the installed icon pack (Colloid by default), with
+    // the painted glyphs as the fallback.
+    if (!DrawIslandIcon(canvas, "network-wireless-symbolic",
+                        gfx::PointF(158.0f, height() / 2.0f - 1.0f), 16)) {
+      DrawWifiIcon(canvas, gfx::PointF(158.0f, height() / 2.0f - 1.0f), 1.0f,
+                   kibaos::kMockupText);
+    }
+    if (!DrawIslandIcon(canvas,
+                        charging_ ? "battery-good-charging-symbolic"
+                                  : "battery-good-symbolic",
+                        gfx::PointF(188.0f, height() / 2.0f), 18)) {
+      DrawBatteryIcon(canvas, gfx::PointF(188.0f, height() / 2.0f),
+                      battery_percent_, kibaos::kMockupText);
+    }
   }
 
   static float GetBatteryPercent() {

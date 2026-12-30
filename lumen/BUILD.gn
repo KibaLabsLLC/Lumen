@@ -413,6 +413,7 @@ repack("lumen_resources_pak") {
     "$root_gen_dir/ash/system/mahi/resources/mahi_resources.pak",
     "$root_gen_dir/ash/system/video_conference/resources/vc_resources.pak",
     "$root_gen_dir/ash/wm/overview/birch/resources/coral_resources.pak",
+    "$root_gen_dir/ash/system/kibaos/kiba_icon_resources.pak",
     "$root_gen_dir/lumen/resources/files_page_slots.pak",
   ]
   output = "$root_out_dir/resources.pak"
@@ -422,6 +423,7 @@ repack("lumen_resources_pak") {
     "//ash/system/mahi/resources:mahi_resources",
     "//ash/system/video_conference/resources:vc_resources",
     "//ash/wm/overview/birch/resources:coral_resources",
+    "//ash/system/kibaos:icon_resources",
     "//lumen/resources:files_page_slots",
   ]
 }

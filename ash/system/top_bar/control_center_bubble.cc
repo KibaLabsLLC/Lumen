@@ -22,7 +22,7 @@ namespace {
 
 // The mockup panel geometry in DIP.
 constexpr int kPanelWidth = 444;
-constexpr int kPanelHeight = 338;
+constexpr int kPanelHeight = 348;
 constexpr int kPanelTop = 46;  // Below the 6 + 32 island, with an 8 DIP gap.
 constexpr int kPanelCornerRadius = 28;
 

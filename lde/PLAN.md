@@ -3877,3 +3877,63 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** not rebuilt or run. Not observed: `kiba_app_launcher.o`
   compiling, or the launcher showing localized desktop app names.
+
+- Icon packs, Colloid default pack and mockup-matched control center and dock:
+  - New `ash/system/kibaos/kiba_icon_theme.{h,cc}` resolves themed icons from
+    the installed icon packs with the freedesktop Icon Theme rules: the
+    selected theme (`$KIBAOS_ICON_THEME`, default `Colloid`), its `Inherits=`
+    chain, then `hicolor`, `Adwaita` and `breeze`. It reads each theme's
+    `index.theme` (`Directories=`, `Size=`, `Scale=`), prefers the directory
+    nearest 64 px, and falls back to the legacy `<theme>/<N>x<N>/<context>/`
+    layout. Roots are `$XDG_DATA_HOME/icons`, `~/.icons`, `$XDG_DATA_DIRS/icons`,
+    `/usr/local/share/icons`, `/usr/share/icons` and
+    `/run/current-system/sw/share/icons`. The first readable PNG wins; SVG-only
+    installed themes are skipped because the shell has no SVG decoder.
+  - Colloid default pack: `ash/system/kibaos/icons/colloid/` carries 27 64 px
+    PNGs rendered from the Colloid icon theme (GPL-3.0, README and LICENSE
+    included). `ash/system/kibaos/kiba_icon_resources.grd` and the
+    `icon_resources` grit target in `ash/system/kibaos/BUILD.gn` pack them into
+    `kiba_icon_resources.pak`; `lumen/BUILD.gn` adds that pak to
+    `resources.pak`, and `ash/BUILD.gn` adds the two new sources and depends on
+    `//ash/system/kibaos:icon_resources`. When no installed pack has a PNG for
+    the name, `GetKibaThemedIcon()` uses the bundled Colloid icon (with aliases
+    for common desktop-entry names such as `org.gnome.Nautilus`,
+    `org.gnome.Terminal`, `org.gnome.Settings` and SVG-only theme names such as
+    `network-wireless`). If nothing is found it returns a null image and the
+    caller draws its old painted glyph or letter tile.
+  - `ash/system/kibaos/kiba_app_launcher.cc` now resolves each desktop entry's
+    `Icon=` value through `GetKibaThemedIcon()` instead of its own hard-coded
+    hicolor/Adwaita/breeze scan, so dock and drawer icons come from the selected
+    icon pack. The old icon-file helpers and cache were removed from that file.
+  - Control center (`ash/system/top_bar/control_center_view.cc`,
+    `control_center_bubble.cc`): tiles always use the light container with dark
+    Colloid glyphs (Wi-Fi, Bluetooth, Do Not Disturb, Dark Mode, Settings); an
+    active toggle is primary blue with the glyph tinted white. The brightness
+    and volume icons come from the pack. The media row is now a soft rounded
+    card with violet album artwork and transport icons from the pack (real
+    MPRIS state, as before), and the footer battery and Wi-Fi icons also come
+    from the pack, with the clock right-aligned. Panel height is 348 px to fit
+    the card. Every icon has the previous painted glyph as fallback.
+  - Top bar (`ash/system/top_bar/top_bar_widget.cc`): the Wi-Fi and battery
+    (charging when plugged in) icons come from the icon pack, with the painted
+    icons as fallback.
+  - Dock (`ash/shelf/kiba_dock_widget.cc`): the launcher button shows
+    `start-here-symbolic` inside its rounded tile (3x3 dots as fallback) and
+    the Trash button shows the Colloid `user-trash` icon (painted can as
+    fallback).
+
+  **Checked:** read all edited sources against the tree declarations
+  (`ui/base/resource/resource_bundle.h` `HasSharedInstance`/`GetRawDataResource`,
+  `ui/gfx/canvas.h` `DrawImageInt(..., flags)`, `cc/paint/color_filter.h`
+  `MakeBlend`, `gfx::ImageSkia::CreateFrom1xBitmap`, `base/no_destructor.h`,
+  `base/containers/span.h` `as_byte_span`); validated with Python that the grd
+  ID list, the 27 `IDR_KIBAOS_ICON_*` names in `kiba_icon_theme.cc` and the 27
+  `inputs` in `ash/system/kibaos/BUILD.gn` all match, that every PNG is a valid
+  64x64 PNG, and that the grd parses as XML; `git diff --check` passes. Could
+  not compile: this workspace has no Chromium build tree or third-party
+  checkout (`gn`, `ninja`, clang, Skia and base buildflags headers are absent).
+
+  **Not checked:** not built, linked or run. Not observed: the icon theme
+  lookup against a real installed Colloid/Papirus/hicolor tree, the new panel
+  layout and dock icons on screen, the icon tint on active tiles, or the media
+  card with and without an MPRIS player.
