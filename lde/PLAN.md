@@ -4002,3 +4002,30 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** not built, linked or run. Not observed: the active tile
   glyphs on screen, and whether this removes the click crash.
+
+- Audit and guard the control center first paint against the icon-pack commit.
+  - New since `b1fa975a08`: `GetKibaThemedIcon()` ran inside `OnPaint` (disk
+    scan of installed icon themes, file read, PNG decode on first use), and
+    the untinted `DrawImageInt` scaled whatever size that theme supplied. All
+    12 icon names the panel uses exist in the bundled Colloid pack
+    (`kBundledIcons`).
+  - `ash/system/top_bar/control_center_view.{h,cc}`: the 13 panel icons are now
+    loaded once in the constructor (`LoadPanelIcons` into `PanelIcons icons_`),
+    not in `OnPaint`. `LoadPanelIcon()` rejects a null image, a non-positive
+    size, a size below 16 px, or a size above 512 px (`kMaxPanelIconPixels`);
+    a rejected icon stays null. `DrawPanelIcon()` re-checks the same limits and
+    `size > 0` before the scaled `DrawImageInt` call; otherwise it returns
+    false and the existing painted glyph is drawn.
+  - `DrawAlbumArt` and `DrawMusicNoteGlyph` only use `DrawRoundRect`,
+    `DrawCircle`, `DrawLine` and `DrawPath`, which the panel already used
+    before the icon commit. They now run only when the art rect is non-empty
+    and inside the panel bounds.
+
+  **Checked:** read `git show b1fa975a08 -- ash/system/top_bar/control_center_view.cc`;
+  read the current `OnPaint` and the helpers; confirmed all 12 icon names are
+  in `kBundledIcons` and `kiba_icon_resources.grd`; searched the file to
+  confirm no `DrawThemedIcon` call remains; `git diff --check` passes. Could
+  not compile here: no Chromium build tree in this workspace.
+
+  **Not checked:** not built, linked or run. Not observed: the panel on
+  screen, and whether the click crash is gone.

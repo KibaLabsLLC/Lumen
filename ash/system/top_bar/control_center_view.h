@@ -21,6 +21,7 @@
 #include "mojo/public/cpp/bindings/receiver.h"
 #include "mojo/public/cpp/bindings/remote.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/gfx/image/image_skia.h"
 #include "ui/message_center/message_center_observer.h"
 #include "ui/views/view.h"
 
@@ -80,6 +81,10 @@ class ASH_EXPORT ControlCenterView
   void UpdateDndState();
   void UpdateDarkModeState();
   void RefreshPlatformState();
+  // Loads the pack icons once in the constructor, so OnPaint never reads an
+  // icon theme from disk or decodes a PNG. A missing or invalid icon stays
+  // null and OnPaint draws its painted glyph instead.
+  void LoadPanelIcons();
 
   // Reads the current slider values from the platform. Returns true when the
   // value changed and a repaint is needed.
@@ -150,6 +155,22 @@ class ASH_EXPORT ControlCenterView
       bluetooth_config_remote_;
   mojo::Receiver<bluetooth_config::mojom::SystemPropertiesObserver>
       bluetooth_properties_observer_{this};
+  struct PanelIcons {
+    gfx::ImageSkia wifi;
+    gfx::ImageSkia bluetooth;
+    gfx::ImageSkia dnd;
+    gfx::ImageSkia dark_mode;
+    gfx::ImageSkia settings;
+    gfx::ImageSkia brightness;
+    gfx::ImageSkia volume;
+    gfx::ImageSkia media_previous;
+    gfx::ImageSkia media_play;
+    gfx::ImageSkia media_pause;
+    gfx::ImageSkia media_next;
+    gfx::ImageSkia battery;
+    gfx::ImageSkia network;
+  };
+  PanelIcons icons_;
   base::OneShotTimer minute_timer_;
   KibaMediaController media_controller_;
   base::WeakPtrFactory<ControlCenterView> weak_factory_{this};

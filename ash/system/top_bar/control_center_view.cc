@@ -100,15 +100,35 @@ constexpr SkColor kAlbumFill = SkColorSetRGB(0x6D, 0x5A, 0xD6);
 constexpr SkColor kAlbumHill = SkColorSetRGB(0xB9, 0xA8, 0xF5);
 constexpr SkColor kAlbumHillLow = SkColorSetRGB(0x9F, 0x8B, 0xEC);
 
-// Draws an icon from the installed icon packs (Colloid by default) untinted.
-// Returns false when the pack has no such icon, so the caller draws its default
-// glyph.
-bool DrawThemedIcon(gfx::Canvas* canvas,
-                    std::string_view name,
-                    const gfx::PointF& center,
-                    int size) {
-  const gfx::ImageSkia icon = kibaos::GetKibaThemedIcon(name);
-  if (icon.isNull()) {
+// Bundled pack icons are 64 px; an installed theme can offer up to 512 px.
+// Anything larger is rejected so OnPaint never scales a huge image.
+constexpr int kMaxPanelIconPixels = 512;
+
+// Returns true when |icon| is safe to draw scaled to |size| pixels.
+bool IsUsablePanelIcon(const gfx::ImageSkia& icon, int size) {
+  return !icon.isNull() && icon.width() > 0 && icon.height() > 0 &&
+         icon.width() <= kMaxPanelIconPixels &&
+         icon.height() <= kMaxPanelIconPixels && size > 0;
+}
+
+// Resolves one panel icon from the installed icon packs (Colloid by default).
+// Returns a null image when the pack has no usable icon for |name|. Runs in
+// the constructor, not in OnPaint.
+gfx::ImageSkia LoadPanelIcon(std::string_view name) {
+  gfx::ImageSkia icon = kibaos::GetKibaThemedIcon(name);
+  if (!IsUsablePanelIcon(icon, 1) || icon.width() < 16 || icon.height() < 16) {
+    return gfx::ImageSkia();
+  }
+  return icon;
+}
+
+// Draws a preloaded panel icon untinted. Returns false when the icon is not
+// usable, so the caller draws its painted glyph instead.
+bool DrawPanelIcon(gfx::Canvas* canvas,
+                   const gfx::ImageSkia& icon,
+                   const gfx::PointF& center,
+                   int size) {
+  if (!IsUsablePanelIcon(icon, size)) {
     return false;
   }
   const int x = static_cast<int>(std::lround(center.x() - size / 2.0f));
@@ -384,6 +404,7 @@ ControlCenterView::ControlCenterView() {
   SetPreferredSize(gfx::Size(kPanelWidth, kPanelHeight));
   SetAccessibleName(u"KibaOS control center");
   UpdateFooterClock();
+  LoadPanelIcons();
 
   if (PowerStatus::IsInitialized()) {
     PowerStatus::Get()->AddObserver(this);
@@ -459,6 +480,22 @@ ControlCenterView::~ControlCenterView() {
 gfx::Size ControlCenterView::CalculatePreferredSize(
     const views::SizeBounds& available_size) const {
   return gfx::Size(kPanelWidth, kPanelHeight);
+}
+
+void ControlCenterView::LoadPanelIcons() {
+  icons_.wifi = LoadPanelIcon("network-wireless-symbolic");
+  icons_.bluetooth = LoadPanelIcon("bluetooth-symbolic");
+  icons_.dnd = LoadPanelIcon("notifications-disabled-symbolic");
+  icons_.dark_mode = LoadPanelIcon("dark-mode-symbolic");
+  icons_.settings = LoadPanelIcon("preferences-system-symbolic");
+  icons_.brightness = LoadPanelIcon("display-brightness-symbolic");
+  icons_.volume = LoadPanelIcon("audio-volume-high-symbolic");
+  icons_.media_previous = LoadPanelIcon("media-skip-backward-symbolic");
+  icons_.media_play = LoadPanelIcon("media-playback-start-symbolic");
+  icons_.media_pause = LoadPanelIcon("media-playback-pause-symbolic");
+  icons_.media_next = LoadPanelIcon("media-skip-forward-symbolic");
+  icons_.battery = LoadPanelIcon("battery-good-symbolic");
+  icons_.network = LoadPanelIcon("network-wireless-symbolic");
 }
 
 void ControlCenterView::OnMinuteTimer() {
@@ -753,15 +790,14 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
       DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupTile);
     }
 
-    // An inactive tile draws the icon pack glyph (Colloid by default), with
-    // the painted glyph as fallback. An active tile has a white glyph on the
-    // blue fill; the dark pack glyph is not recolored, so the painted white
-    // glyph is used there.
-    static constexpr const char* kTileIcons[] = {
-        "network-wireless-symbolic", "bluetooth-symbolic",
-        "notifications-disabled-symbolic", "dark-mode-symbolic",
-        "preferences-system-symbolic"};
-    if (!active[i] && DrawThemedIcon(canvas, kTileIcons[i], center, 38)) {
+    // An inactive tile draws the preloaded icon pack glyph (Colloid by
+    // default), with the painted glyph as fallback. An active tile has a white
+    // glyph on the blue fill; the dark pack glyph is not recolored, so the
+    // painted white glyph is used there.
+    const gfx::ImageSkia* const tile_icons[] = {
+        &icons_.wifi, &icons_.bluetooth, &icons_.dnd, &icons_.dark_mode,
+        &icons_.settings};
+    if (!active[i] && DrawPanelIcon(canvas, *tile_icons[i], center, 38)) {
       // The icon pack supplied the glyph.
     } else {
       switch (i) {
@@ -795,10 +831,10 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   const int row_ys[] = {kBrightnessRowY, kVolumeRowY};
   for (int i = 0; i < 2; ++i) {
     const float cy = static_cast<float>(row_ys[i]);
-    const std::string_view slider_icon =
-        i == 0 ? "display-brightness-symbolic" : "audio-volume-high-symbolic";
-    if (!DrawThemedIcon(canvas, slider_icon,
-                        gfx::PointF(kSliderIconX, cy), 24)) {
+    const gfx::ImageSkia& slider_icon =
+        i == 0 ? icons_.brightness : icons_.volume;
+    if (!DrawPanelIcon(canvas, slider_icon, gfx::PointF(kSliderIconX, cy),
+                       24)) {
       if (i == 0) {
         DrawSunGlyph(canvas, gfx::PointF(kSliderIconX, cy),
                      kibaos::kMockupText);
@@ -839,8 +875,13 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
                 kMediaCardRadius, kMediaCardFill);
   const gfx::RectF art(kMediaArtLeft, kMediaTop, kMediaArtSize,
                        kMediaArtSize);
-  DrawAlbumArt(canvas, art);
-  DrawMusicNoteGlyph(canvas, art.CenterPoint(), SK_ColorWHITE);
+  // Draw the artwork only when its rect is non-empty and inside the panel.
+  if (art.width() > 0.0f && art.height() > 0.0f && art.x() >= 0.0f &&
+      art.y() >= 0.0f && art.right() <= bounds.width() &&
+      art.bottom() <= bounds.height()) {
+    DrawAlbumArt(canvas, art);
+    DrawMusicNoteGlyph(canvas, art.CenterPoint(), SK_ColorWHITE);
+  }
 
   const KibaMediaController::Track& media = media_controller_.track();
   if (media.available) {
@@ -853,20 +894,19 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
         gfx::Rect(102, kMediaTop + 29, 172, 18),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
-    if (!DrawThemedIcon(canvas, "media-skip-backward-symbolic",
-                        gfx::PointF(kPrevButtonX, kMediaCenterY), 22)) {
+    if (!DrawPanelIcon(canvas, icons_.media_previous,
+                       gfx::PointF(kPrevButtonX, kMediaCenterY), 22)) {
       DrawSkipGlyph(canvas, gfx::PointF(kPrevButtonX, kMediaCenterY), false,
                     kibaos::kMockupText);
     }
-    if (!DrawThemedIcon(canvas,
-                        media.playing ? "media-playback-pause-symbolic"
-                                      : "media-playback-start-symbolic",
-                        gfx::PointF(kPlayButtonX, kMediaCenterY), 24)) {
+    if (!DrawPanelIcon(canvas,
+                       media.playing ? icons_.media_pause : icons_.media_play,
+                       gfx::PointF(kPlayButtonX, kMediaCenterY), 24)) {
       DrawPlayPauseGlyph(canvas, gfx::PointF(kPlayButtonX, kMediaCenterY),
                          media.playing, kibaos::kMockupText);
     }
-    if (!DrawThemedIcon(canvas, "media-skip-forward-symbolic",
-                        gfx::PointF(kNextButtonX, kMediaCenterY), 22)) {
+    if (!DrawPanelIcon(canvas, icons_.media_next,
+                       gfx::PointF(kNextButtonX, kMediaCenterY), 22)) {
       DrawSkipGlyph(canvas, gfx::PointF(kNextButtonX, kMediaCenterY), true,
                     kibaos::kMockupText);
     }
@@ -883,8 +923,7 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
                 0.5f, kFooterLine);
 
   const float fy = static_cast<float>(kFooterCenterY);
-  if (!DrawThemedIcon(canvas, "battery-good-symbolic",
-                      gfx::PointF(38.0f, fy), 20)) {
+  if (!DrawPanelIcon(canvas, icons_.battery, gfx::PointF(38.0f, fy), 20)) {
     DrawBatteryGlyph(canvas, gfx::PointF(38.0f, fy), kibaos::kMockupText);
   }
   canvas->DrawStringRectWithFlags(
@@ -895,8 +934,8 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   DrawRoundRect(canvas, gfx::RectF(102.0f, fy - 9.0f, 1.0f, 18.0f), 0.5f,
                 kFooterLine);
 
-  if (!DrawThemedIcon(canvas, "network-wireless-symbolic",
-                      gfx::PointF(124.0f, fy - 1.0f), 18)) {
+  if (!DrawPanelIcon(canvas, icons_.network, gfx::PointF(124.0f, fy - 1.0f),
+                     18)) {
     DrawWifiGlyph(canvas, gfx::PointF(124.0f, fy - 1.0f), 1.05f, 1.8f,
                   kibaos::kMockupText);
   }
