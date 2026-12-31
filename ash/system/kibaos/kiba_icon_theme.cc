@@ -477,6 +477,23 @@ std::string GetKibaIconThemeName() {
   return std::string(kDefaultIconThemeName);
 }
 
+namespace {
+
+// The desktop app scan resolves icons on a worker thread, while the dock and
+// the panel paint them on the UI thread. ImageSkia is bound to the sequence
+// that made it unless it is made thread safe, and reading it from another
+// sequence fails CHECK(CanRead()) inside ImageSkia::GetRepresentation().
+gfx::ImageSkia CreateThreadSafeIcon(const SkBitmap& bitmap) {
+  gfx::ImageSkia icon = gfx::ImageSkia::CreateFrom1xBitmap(bitmap);
+  if (icon.isNull()) {
+    return icon;
+  }
+  icon.MakeThreadSafe();
+  return icon;
+}
+
+}  // namespace
+
 gfx::ImageSkia GetKibaThemedIcon(std::string_view icon_name) {
   if (icon_name.empty()) {
     return gfx::ImageSkia();
@@ -486,9 +503,7 @@ gfx::ImageSkia GetKibaThemedIcon(std::string_view icon_name) {
   const std::string cache_key(icon_name);
   const auto existing = cache.find(cache_key);
   if (existing != cache.end()) {
-    return existing->second.isNull()
-               ? gfx::ImageSkia()
-               : gfx::ImageSkia::CreateFrom1xBitmap(existing->second);
+    return CreateThreadSafeIcon(existing->second);
   }
 
   SkBitmap bitmap;
@@ -510,8 +525,7 @@ gfx::ImageSkia GetKibaThemedIcon(std::string_view icon_name) {
     }
   }
   cache[cache_key] = bitmap;
-  return bitmap.isNull() ? gfx::ImageSkia()
-                         : gfx::ImageSkia::CreateFrom1xBitmap(bitmap);
+  return CreateThreadSafeIcon(bitmap);
 }
 
 void ClearKibaIconCache() {

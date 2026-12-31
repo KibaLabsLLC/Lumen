@@ -3937,3 +3937,50 @@ LDE its own product and give a Wayland path to test on.
   lookup against a real installed Colloid/Papirus/hicolor tree, the new panel
   layout and dock icons on screen, the icon tint on active tiles, or the media
   card with and without an MPRIS player.
+
+- Dynamic island click crash: harden the pill-to-control-center path and fix
+  a cross-thread icon crash. No backtrace was available, so this pass removes
+  the concrete crash found in the icon code and the re-entrancy hazards in the
+  click path.
+  - `ash/system/kibaos/kiba_icon_theme.cc`: `GetKibaThemedIcon()` returned a
+    `gfx::ImageSkia` built with `CreateFrom1xBitmap()` on whatever thread
+    called it. The desktop app scan (`DiscoverDesktopAppsOnWorker()`, a
+    thread-pool task in `ash/system/kibaos/kiba_app_launcher.cc`) resolves
+    `app.icon` there, and the dock paints those icons on the UI thread
+    (`KibaDockView::OnPaint` -> `PaintAppIcon`). `ImageSkiaStorage::CanRead()`
+    is false on another sequence unless the image is read-only with no
+    source, so `ImageSkia::GetRepresentation()` fails `CHECK(CanRead())`.
+    Icons are now built through a local `CreateThreadSafeIcon()` helper that
+    calls `MakeThreadSafe()` (read-only, source deleted, allowed from any
+    sequence), so an icon created on a worker thread can be painted on the UI
+    thread.
+  - `ash/system/top_bar/top_bar_widget.{h,cc}`: the island click handler now
+    posts the toggle to the current sequencer (`ToggleControlCenter()` ->
+    `ToggleControlCenterNow()` via `base::BindOnce` and a new last member
+    `base::WeakPtrFactory<TopBarWidget>`), so the control center widget is
+    never created, shown or closed inside the mouse-release dispatch of the
+    island. The posted task does nothing when the island is not visible, and
+    `ShowControlCenter()` drops the bubble again when `Show()` could not show
+    it.
+  - `ash/system/top_bar/control_center_bubble.cc`: `Show()` now null-checks the
+    whole anchor chain (`anchor_view_` -> `GetWidget()` -> `GetNativeWindow()`
+    -> `GetRootWindow()`) and the new widget's native window before
+    `ApplySurfaceStyle()`, and resets the widget if the window is missing.
+
+  **Checked:** read the edited code against the tree declarations
+  (`ui/gfx/image/image_skia.cc`: `CreateFrom1xBitmap`, `GetRepresentation`
+  `CHECK(CanRead())`, `MakeThreadSafe`, `EnsureRepsForSupportedScales`,
+  `CanRead`; `base/functional/bind.h` `BindOnce`; `SequencedTaskRunner::
+  GetCurrentDefault` already used in `ash/`); confirmed the worker-thread icon
+  creation (`kiba_app_launcher.cc:780` `PostTaskAndReplyWithResult` -> line
+  641 `GetKibaThemedIcon`) and the UI-thread dock paint
+  (`kiba_dock_widget.cc` `OnPaint` -> `PaintAppIcon`); `git diff --check`
+  passes. Could not compile: this workspace has no Chromium build tree or
+  third-party checkout (`gn`, `ninja`, clang, Skia and base buildflags headers
+  are absent).
+
+  **Not checked:** not built, linked or run. Not confirmed: that this removes
+  the reported click crash (the crash was not reproduced or logged here, and
+  the first-paint path of the panel, including the tinted icon draw, was not
+  proven or ruled out); the dock and app drawer after the scan; the control
+  center opening one task later on a real click.

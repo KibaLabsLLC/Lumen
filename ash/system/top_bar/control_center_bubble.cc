@@ -43,12 +43,15 @@ void ControlCenterBubble::Show() {
   if (bubble_widget_ && bubble_widget_->IsClosed()) {
     bubble_widget_.reset();
   }
-  if (bubble_widget_ || !anchor_view_ || !anchor_view_->GetWidget()) {
+  views::Widget* anchor_widget =
+      anchor_view_ ? anchor_view_->GetWidget() : nullptr;
+  aura::Window* anchor_window =
+      anchor_widget ? anchor_widget->GetNativeWindow() : nullptr;
+  if (bubble_widget_ || !anchor_window) {
     return;
   }
 
-  aura::Window* root_window =
-      anchor_view_->GetWidget()->GetNativeWindow()->GetRootWindow();
+  aura::Window* root_window = anchor_window->GetRootWindow();
   if (!root_window) {
     return;
   }
@@ -79,7 +82,12 @@ void ControlCenterBubble::Show() {
   style.corner_radius = kPanelCornerRadius;
   style.backdrop_blur_sigma = 0.0f;
   style.surface_alpha = 1.0f;
-  aura::kibaos::ApplySurfaceStyle(bubble_widget_->GetNativeWindow(), style);
+  aura::Window* bubble_window = bubble_widget_->GetNativeWindow();
+  if (!bubble_window) {
+    bubble_widget_.reset();
+    return;
+  }
+  aura::kibaos::ApplySurfaceStyle(bubble_window, style);
 
   const gfx::Rect screen = root_window->GetBoundsInRootWindow();
   const int x = screen.x() + (screen.width() - kPanelWidth) / 2;

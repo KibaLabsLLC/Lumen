@@ -29,6 +29,7 @@
 #include "base/i18n/time_formatting.h"
 #include "base/location.h"
 #include "base/memory/raw_ptr.h"
+#include "base/task/sequenced_task_runner.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
 #include "base/timer/timer.h"
@@ -464,6 +465,20 @@ void TopBarWidget::SetInFocusCycle(bool in_focus_cycle) {
 }
 
 void TopBarWidget::ToggleControlCenter() {
+  // Defer the panel work out of the mouse release that the island is handling.
+  // Creating, showing or closing a widget while the root view dispatches the
+  // release can re-enter event handling; one posted task avoids that.
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+      FROM_HERE, base::BindOnce(&TopBarWidget::ToggleControlCenterNow,
+                                weak_factory_.GetWeakPtr()));
+}
+
+void TopBarWidget::ToggleControlCenterNow() {
+  // The session may have left the desktop while the task was queued.
+  if (!IsVisible()) {
+    HideControlCenter();
+    return;
+  }
   if (control_center_ && control_center_->IsShown()) {
     HideControlCenter();
   } else {
@@ -472,12 +487,17 @@ void TopBarWidget::ToggleControlCenter() {
 }
 
 void TopBarWidget::ShowControlCenter() {
-  if (control_center_ && control_center_->IsShown()) {
+  if (!view_ || (control_center_ && control_center_->IsShown())) {
     return;
   }
   control_center_ = std::make_unique<ControlCenterBubble>(
       view_, nullptr, base::DoNothing());
   control_center_->Show();
+  // Show() is a no-op when the anchor has no root window; do not keep a
+  // bubble that never showed, so the next click tries again.
+  if (!control_center_->IsShown()) {
+    control_center_.reset();
+  }
 }
 
 void TopBarWidget::HideControlCenter() {

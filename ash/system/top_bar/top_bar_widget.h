@@ -10,6 +10,7 @@
 #include "ash/ash_export.h"
 #include "ash/public/cpp/session/session_observer.h"
 #include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
 #include "ui/views/widget/widget.h"
 
 namespace aura {
@@ -41,7 +42,9 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
   TopBarWidget& operator=(const TopBarWidget&) = delete;
   ~TopBarWidget() override;
 
-  // Toggles the control center panel.
+  // Toggles the control center panel on the next task. The click handler calls
+  // this, so the panel widget is never created or closed inside the mouse
+  // event dispatch of the island.
   void ToggleControlCenter();
 
   // SessionObserver:
@@ -58,6 +61,7 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
   // Positions the island centred at the top of its display.
   void PlaceIsland();
 
+  void ToggleControlCenterNow();
   void ShowControlCenter();
   void HideControlCenter();
 
@@ -73,6 +77,9 @@ class ASH_EXPORT TopBarWidget : public views::Widget, public SessionObserver {
 
   // Declared last, so the observation ends before the other members.
   ScopedSessionObserver session_observer_{this};
+
+  // Last member: cancels a posted toggle when the island is gone.
+  base::WeakPtrFactory<TopBarWidget> weak_factory_{this};
 };
 
 }  // namespace ash
