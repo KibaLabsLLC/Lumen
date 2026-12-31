@@ -5,6 +5,8 @@
 #include "ash/shelf/kiba_dock_widget.h"
 
 #include <algorithm>
+#include <array>
+#include <cmath>
 #include <memory>
 #include <optional>
 #include <ranges>
@@ -23,6 +25,8 @@
 #include "ash/shell.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
+#include "ash/style/liquid_layer_animation.h"
+#include "ash/style/liquid_physics.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
 #include "ash/system/kibaos/kiba_icon_theme.h"
 #include "ash/wm/desks/desks_util.h"
@@ -39,12 +43,18 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/task_runner.h"
+#include "base/time/time.h"
+#include "base/timer/timer.h"
 #include "ui/aura/client/aura_constants.h"
 #include "ui/aura/window.h"
+#include "ui/compositor/compositor.h"
+#include "ui/compositor/compositor_animation_observer.h"
+#include "ui/compositor/layer.h"
 #include "ui/display/screen.h"
 #include "ui/events/event.h"
 #include "ui/events/event_handler.h"
 #include "ui/events/keycodes/keyboard_codes_posix.h"
+#include "ui/gfx/animation/animation.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/font_list.h"
 #include "ui/gfx/geometry/point.h"
@@ -52,6 +62,7 @@
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/views/view.h"
 #include "ui/wm/core/window_util.h"
@@ -378,7 +389,9 @@ void PaintAppIcon(gfx::Canvas* canvas,
   }
 }
 
-class KibaDockView : public views::View, public ColorModeObserver {
+class KibaDockView : public views::View,
+                    public ColorModeObserver,
+                    public ui::CompositorAnimationObserver {
  public:
   using LauncherCallback = base::RepeatingCallback<void(base::TimeTicks)>;
   using AppCallback = base::RepeatingCallback<void(size_t)>;
@@ -398,16 +411,53 @@ class KibaDockView : public views::View, public ColorModeObserver {
       observing_color_mode_ = true;
     }
     dark_ = IsSystemDarkMode();
+    for (SlotMotion& motion : slots_) {
+      motion.scale = std::make_unique<liquid::Spring>(liquid::kSettleSpring);
+      motion.scale->SnapTo(1.0);
+      motion.hover = std::make_unique<liquid::Spring>(liquid::kSettleSpring);
+      motion.hover->SnapTo(0.0);
+    }
   }
 
   KibaDockView(const KibaDockView&) = delete;
   KibaDockView& operator=(const KibaDockView&) = delete;
   ~KibaDockView() override {
+    StopTicking();
     if (observing_color_mode_ && color_mode_controller_ &&
         DarkLightModeControllerImpl::Get() == color_mode_controller_) {
       color_mode_controller_->RemoveObserver(this);
     }
     observing_color_mode_ = false;
+  }
+
+  // ui::CompositorAnimationObserver:
+  void OnAnimationStep(base::TimeTicks timestamp) override {
+    const base::TimeDelta delta = last_frame_.is_null()
+                                      ? base::Milliseconds(16)
+                                      : timestamp - last_frame_;
+    last_frame_ = timestamp;
+    const double dt = delta.InSecondsF();
+    bool moving = false;
+    for (SlotMotion& motion : slots_) {
+      if (!motion.scale) {
+        continue;
+      }
+      motion.scale->Step(dt);
+      motion.hover->Step(dt);
+      if (!motion.scale->IsAtRest() || !motion.hover->IsAtRest()) {
+        moving = true;
+      }
+    }
+    SchedulePaint();
+    if (!moving) {
+      StopTicking();
+    }
+  }
+
+  void OnCompositingShuttingDown(ui::Compositor* compositor) override {
+    observing_compositor_ = false;
+    compositor_ = nullptr;
+    last_frame_ = base::TimeTicks();
   }
 
   // ColorModeObserver:
@@ -426,6 +476,18 @@ class KibaDockView : public views::View, public ColorModeObserver {
     }
     running_.assign(apps_.size(), false);
     active_.assign(apps_.size(), false);
+    if (pressed_slot_ >= SlotCount()) {
+      pressed_slot_ = -1;
+    }
+    if (hovered_slot_ >= SlotCount()) {
+      hovered_slot_ = -1;
+    }
+    for (int slot = 0; slot < kMaxSlots; ++slot) {
+      if (slot >= SlotCount() && slots_[slot].scale) {
+        slots_[slot].scale->set_target(1.0);
+        slots_[slot].hover->set_target(0.0);
+      }
+    }
     SchedulePaint();
   }
 
@@ -461,12 +523,43 @@ class KibaDockView : public views::View, public ColorModeObserver {
     // Each app slot and the launcher keep a hit target of kSlotSpacing by the
     // dock height (72 x 74 px), larger than the 54 px tile that is drawn.
     const int center_y = bounds.height() / 2 - 2;
-    PaintLauncher(canvas, gfx::Point(FirstSlotCenterX(0), center_y), dark_);
+
+    // A slot under the pointer lifts a little and a pressed slot squashes down
+    // while keeping its volume, as a drop of liquid would. The hit targets stay
+    // the fixed slot rects, so the motion never makes a click miss.
+    auto paint_with_motion = [&](int slot, const gfx::Point& center,
+                                 auto&& paint) {
+      double scale = 1.0;
+      double lift = 0.0;
+      if (slot >= 0 && slot < kMaxSlots && slots_[slot].scale &&
+          slots_[slot].hover) {
+        scale = slots_[slot].scale->position();
+        lift = slots_[slot].hover->position();
+      }
+      if (std::abs(scale - 1.0) < 0.002 && std::abs(lift) < 0.05) {
+        paint(center);
+        return;
+      }
+      canvas->Save();
+      canvas->Translate(gfx::Vector2d(
+          center.x(), static_cast<int>(std::lround(center.y() - lift))));
+      canvas->Scale(static_cast<float>(scale), static_cast<float>(scale));
+      canvas->Translate(gfx::Vector2d(-center.x(), -center.y()));
+      paint(center);
+      canvas->Restore();
+    };
+
+    paint_with_motion(0, gfx::Point(FirstSlotCenterX(0), center_y),
+                      [&](const gfx::Point& c) {
+                        PaintLauncher(canvas, c, dark_);
+                      });
     for (size_t i = 0; i < apps_.size(); ++i) {
-      PaintAppIcon(canvas, apps_[i],
-                   gfx::Point(FirstSlotCenterX(static_cast<int>(i) + 1),
-                              center_y),
-                   dark_);
+      paint_with_motion(
+          static_cast<int>(i) + 1,
+          gfx::Point(FirstSlotCenterX(static_cast<int>(i) + 1), center_y),
+          [&](const gfx::Point& c) {
+            PaintAppIcon(canvas, apps_[i], c, dark_);
+          });
     }
 
     // Vertical separator before Trash.
@@ -475,9 +568,10 @@ class KibaDockView : public views::View, public ColorModeObserver {
               gfx::PointF(separator_x, bounds.height() - 19),
               ash::kibaos::MockupGlassBorder(dark_), 1.2f);
 
-    PaintTrash(canvas,
-               gfx::Point(TrashCenterXForAppCount(apps_.size()), center_y),
-               dark_);
+    paint_with_motion(
+        static_cast<int>(apps_.size()) + 1,
+        gfx::Point(TrashCenterXForAppCount(apps_.size()), center_y),
+        [&](const gfx::Point& c) { PaintTrash(canvas, c, dark_); });
 
     // A blue dot under each app that has an open window. The active app keeps
     // the original 4 px mockup dot; a running background app has a smaller
@@ -502,32 +596,200 @@ class KibaDockView : public views::View, public ColorModeObserver {
     if (!GetLocalBounds().Contains(location)) {
       return false;
     }
-    constexpr int kHalfSlot = kSlotSpacing / 2;
-    const int launcher_x = FirstSlotCenterX(0);
-    if (location.x() >= launcher_x - kHalfSlot &&
-        location.x() < launcher_x + kHalfSlot) {
+    const int slot = SlotAt(location);
+    if (slot < 0) {
+      return true;
+    }
+    BeginPress(slot);
+    if (slot == 0) {
       if (on_launcher_) {
         on_launcher_.Run(event.time_stamp());
       }
-      return true;
-    }
-    for (size_t i = 0; i < apps_.size(); ++i) {
-      const int center_x = FirstSlotCenterX(static_cast<int>(i) + 1);
-      if (location.x() >= center_x - kHalfSlot &&
-          location.x() < center_x + kHalfSlot) {
-        if (on_app_) {
-          on_app_.Run(i);
-        }
-        return true;
+    } else if (slot <= static_cast<int>(apps_.size())) {
+      if (on_app_) {
+        on_app_.Run(static_cast<size_t>(slot - 1));
       }
-    }
-    if (location.x() >= SeparatorXForAppCount(apps_.size()) && on_trash_) {
+    } else if (on_trash_) {
       on_trash_.Run();
     }
     return true;
   }
 
+  bool OnMouseReleased(const ui::MouseEvent& event) override {
+    EndPress();
+    return views::View::OnMouseReleased(event);
+  }
+
+  void OnMouseCaptureLost() override {
+    EndPress();
+    views::View::OnMouseCaptureLost();
+  }
+
+  void OnMouseMoved(const ui::MouseEvent& event) override {
+    const int slot = SlotAt(event.location());
+    if (slot != hovered_slot_) {
+      hovered_slot_ = slot;
+      for (int i = 0; i < kMaxSlots; ++i) {
+        if (!slots_[i].hover) {
+          continue;
+        }
+        double target = 0.0;
+        if (slot >= 0 && i == slot) {
+          target = 2.0;
+        } else if (slot >= 0 && std::abs(i - slot) == 1) {
+          // Neighbours rise a little, like liquid pulled by a neighbour.
+          target = 0.6;
+        }
+        slots_[i].hover->set_target(target);
+      }
+      StartTicking();
+    }
+    views::View::OnMouseMoved(event);
+  }
+
+  void OnMouseExited(const ui::MouseEvent& event) override {
+    if (hovered_slot_ != -1) {
+      hovered_slot_ = -1;
+      for (SlotMotion& motion : slots_) {
+        if (motion.hover) {
+          motion.hover->set_target(0.0);
+        }
+      }
+      StartTicking();
+    }
+    views::View::OnMouseExited(event);
+  }
+
  private:
+  struct SlotMotion {
+    std::unique_ptr<liquid::Spring> scale;
+    std::unique_ptr<liquid::Spring> hover;
+  };
+
+  int SlotCount() const { return static_cast<int>(apps_.size()) + 2; }
+
+  // Returns the slot under |location|: 0 is the launcher, 1..apps_.size() the
+  // apps and apps_.size() + 1 the Trash, or -1 when no slot matches.
+  int SlotAt(const gfx::Point& location) const {
+    if (!GetLocalBounds().Contains(location)) {
+      return -1;
+    }
+    constexpr int kHalfSlot = kSlotSpacing / 2;
+    const int launcher_x = FirstSlotCenterX(0);
+    if (location.x() >= launcher_x - kHalfSlot &&
+        location.x() < launcher_x + kHalfSlot) {
+      return 0;
+    }
+    for (size_t i = 0; i < apps_.size(); ++i) {
+      const int center_x = FirstSlotCenterX(static_cast<int>(i) + 1);
+      if (location.x() >= center_x - kHalfSlot &&
+          location.x() < center_x + kHalfSlot) {
+        return static_cast<int>(i) + 1;
+      }
+    }
+    if (location.x() >= SeparatorXForAppCount(apps_.size())) {
+      return static_cast<int>(apps_.size()) + 1;
+    }
+    return -1;
+  }
+
+  void BeginPress(int slot) {
+    if (slot < 0 || slot >= kMaxSlots || !slots_[slot].scale) {
+      return;
+    }
+    pressed_slot_ = slot;
+    press_start_ = base::TimeTicks::Now();
+    slots_[slot].scale->SetSpec(liquid::kSettleSpring);
+    slots_[slot].scale->set_target(kPressedScale);
+    StartTicking();
+  }
+
+  void EndPress() {
+    if (pressed_slot_ < 0 || pressed_slot_ >= kMaxSlots ||
+        !slots_[pressed_slot_].scale) {
+      pressed_slot_ = -1;
+      return;
+    }
+    liquid::Spring& spring = *slots_[pressed_slot_].scale;
+    const base::TimeDelta held = base::TimeTicks::Now() - press_start_;
+    spring.set_target(1.0);
+    if (held < kQuickPressLimit) {
+      // A quick tap or click releases like a flick: a small upward speed and
+      // the slightly bouncy spring, so the icon pops back with a tiny overshoot
+      // and settles. A long press just eases back with no bounce.
+      spring.SetSpec(liquid::kFlickSpring);
+      spring.StartAt(spring.position(), kReleaseKick);
+    } else {
+      spring.SetSpec(liquid::kSettleSpring);
+    }
+    pressed_slot_ = -1;
+    StartTicking();
+  }
+
+  void SnapAllSprings() {
+    for (SlotMotion& motion : slots_) {
+      if (motion.scale) {
+        motion.scale->SnapTo(motion.scale->target());
+      }
+      if (motion.hover) {
+        motion.hover->SnapTo(motion.hover->target());
+      }
+    }
+  }
+
+  void StartTicking() {
+    if (gfx::Animation::PrefersReducedMotion()) {
+      SnapAllSprings();
+      SchedulePaint();
+      return;
+    }
+    if (observing_compositor_) {
+      return;
+    }
+    if (!GetWidget()) {
+      return;
+    }
+    ui::Compositor* compositor = GetWidget()->GetCompositor();
+    if (!compositor) {
+      SnapAllSprings();
+      SchedulePaint();
+      return;
+    }
+    compositor_ = compositor;
+    compositor_->AddAnimationObserver(this);
+    observing_compositor_ = true;
+    last_frame_ = base::TimeTicks();
+  }
+
+  void StopTicking() {
+    if (observing_compositor_) {
+      observing_compositor_ = false;
+      last_frame_ = base::TimeTicks();
+      if (compositor_) {
+        compositor_->RemoveAnimationObserver(this);
+        compositor_ = nullptr;
+      }
+    }
+    SnapAllSprings();
+  }
+
+  // The scale a slot squashes to while held (volume preserved).
+  static constexpr double kPressedScale = 0.9;
+  // A press shorter than this counts as a quick tap and gets the small bounce.
+  static constexpr base::TimeDelta kQuickPressLimit = base::Milliseconds(260);
+  // The release speed that gives the tap its small overshoot, in scale/s.
+  static constexpr double kReleaseKick = 2.6;
+  // Launcher + the most apps + Trash.
+  static constexpr int kMaxSlots = static_cast<int>(kMaxDockApps) + 2;
+
+  std::array<SlotMotion, kMaxSlots> slots_;
+  int pressed_slot_ = -1;
+  int hovered_slot_ = -1;
+  base::TimeTicks press_start_;
+  raw_ptr<ui::Compositor> compositor_ = nullptr;
+  bool observing_compositor_ = false;
+  base::TimeTicks last_frame_;
+
   LauncherCallback on_launcher_;
   AppCallback on_app_;
   TrashCallback on_trash_;
@@ -551,7 +813,9 @@ constexpr int kDrawerHeaderHeight = 38;
 constexpr int kDrawerIconSize = 48;
 constexpr int kDrawerCornerRadius = 22;
 
-class KibaAppDrawerView : public views::View, public ColorModeObserver {
+class KibaAppDrawerView : public views::View,
+                         public ColorModeObserver,
+                         public ui::CompositorAnimationObserver {
  public:
   using AppCallback = base::RepeatingCallback<void(size_t)>;
   using CloseCallback = base::RepeatingClosure;
@@ -569,6 +833,7 @@ class KibaAppDrawerView : public views::View, public ColorModeObserver {
   }
 
   ~KibaAppDrawerView() override {
+    StopTicking();
     if (observing_color_mode_ && color_mode_controller_ &&
         DarkLightModeControllerImpl::Get() == color_mode_controller_) {
       color_mode_controller_->RemoveObserver(this);
@@ -582,6 +847,62 @@ class KibaAppDrawerView : public views::View, public ColorModeObserver {
       return;
     }
     dark_ = dark_mode_enabled;
+    SchedulePaint();
+  }
+
+  // ui::CompositorAnimationObserver:
+  void OnAnimationStep(base::TimeTicks timestamp) override {
+    const base::TimeDelta delta = last_frame_.is_null()
+                                      ? base::Milliseconds(16)
+                                      : timestamp - last_frame_;
+    last_frame_ = timestamp;
+    panel_spring_.Step(delta.InSecondsF());
+    SchedulePaint();
+    if (panel_spring_.IsAtRest()) {
+      StopTicking();
+    }
+  }
+
+  void OnCompositingShuttingDown(ui::Compositor* compositor) override {
+    observing_compositor_ = false;
+    compositor_ = nullptr;
+    last_frame_ = base::TimeTicks();
+  }
+
+  // Opens the panel: from a closed drawer it rises from 0 to 1 on the settling
+  // spring. Called again while it is still closing, it continues from where it
+  // is and keeps its speed (interruptible).
+  void AnimateOpen(bool from_closed) {
+    if (gfx::Animation::PrefersReducedMotion()) {
+      panel_spring_.set_target(1.0);
+      StopTicking();
+      panel_spring_.SnapTo(1.0);
+      SchedulePaint();
+      return;
+    }
+    panel_spring_.SetSpec(liquid::kSettleSpring);
+    if (from_closed) {
+      panel_spring_.StartAt(0.0, 0.0);
+    }
+    panel_spring_.set_target(1.0);
+    StartTicking();
+  }
+
+  // Closes the panel on the quick critical spring, no bounce.
+  void AnimateClose() {
+    if (gfx::Animation::PrefersReducedMotion()) {
+      FinishClose();
+      return;
+    }
+    panel_spring_.SetSpec(liquid::kQuickSpring);
+    panel_spring_.set_target(0.0);
+    StartTicking();
+  }
+
+  void FinishClose() {
+    panel_spring_.set_target(0.0);
+    StopTicking();
+    panel_spring_.SnapTo(0.0);
     SchedulePaint();
   }
 
@@ -639,96 +960,125 @@ class KibaAppDrawerView : public views::View, public ColorModeObserver {
     scrim.setColor(SkColorSetARGB(0x66, 0x00, 0x00, 0x00));
     canvas->DrawRect(gfx::RectF(bounds), scrim);
 
-    // Opaque Material 3 panel with a hairline outline, in the current mode.
-    const gfx::Rect panel = PanelRect();
-    PaintRoundedRect(canvas, gfx::RectF(panel), kDrawerCornerRadius,
-                     kibaos::MockupPanel(dark_));
-    PaintStrokeRect(canvas, gfx::RectF(panel.x() + 0.5f, panel.y() + 0.5f,
-                                      panel.width() - 1.0f,
-                                      panel.height() - 1.0f),
-                    kDrawerCornerRadius, kibaos::MockupGlassBorder(dark_),
-                    1.0f);
-
-    const gfx::FontList heading_font =
-        gfx::FontList().DeriveWithSizeDelta(4);
-    canvas->DrawStringRectWithFlags(
-        u"Apps", heading_font, kibaos::MockupText(dark_),
-        gfx::Rect(panel.x() + kDrawerPadding, panel.y() + kDrawerPadding - 4,
-                  panel.width() - 2 * kDrawerPadding, kDrawerHeaderHeight),
-        gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
-
-    if (apps_.empty()) {
-      // A friendly empty state: say what is missing and what happens next.
-      const gfx::Rect empty_rect(
-          panel.x() + kDrawerPadding,
-          panel.y() + kDrawerPadding + kDrawerHeaderHeight,
-          panel.width() - 2 * kDrawerPadding,
-          panel.height() - kDrawerPadding - kDrawerHeaderHeight);
-      const gfx::FontList empty_font = gfx::FontList().DeriveWithSizeDelta(1);
-      const gfx::FontList hint_font = gfx::FontList().DeriveWithSizeDelta(-1);
-      const int text_height = empty_font.GetHeight() + hint_font.GetHeight() + 6;
-      const gfx::Rect text_rect(
-          empty_rect.x(),
-          empty_rect.y() + std::max(0, (empty_rect.height() - text_height) / 2),
-          empty_rect.width(), text_height);
-      const gfx::Rect title_rect(text_rect.x(), text_rect.y(),
-                                 text_rect.width(), empty_font.GetHeight());
-      const gfx::Rect hint_rect(title_rect.x(),
-                                title_rect.bottom() + 6,
-                                title_rect.width(), hint_font.GetHeight());
-      canvas->DrawStringRectWithFlags(
-          u"No apps yet", empty_font, kibaos::MockupText(dark_), title_rect,
-          gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
-      canvas->DrawStringRectWithFlags(
-          u"Apps you add will show up here.", hint_font,
-          kibaos::MockupTextMuted(dark_), hint_rect,
-          gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
-      return;
+    // The panel rises and grows into place about its bottom edge, like liquid
+    // settling into a glass. Scrim stays still while the panel moves.
+    const double progress =
+        std::clamp(panel_spring_.position(), 0.0, 1.0);
+    const bool transformed = progress < 0.999;
+    if (transformed) {
+      const gfx::Rect anchor_panel = PanelRect();
+      const double anchor_x = anchor_panel.CenterPoint().x();
+      const double anchor_y = anchor_panel.bottom();
+      const float scale = static_cast<float>(0.94 + 0.06 * progress);
+      const double rise = (1.0 - progress) * 10.0;
+      canvas->Save();
+      canvas->Translate(gfx::Vector2d(
+          static_cast<int>(std::lround(anchor_x)),
+          static_cast<int>(std::lround(anchor_y + rise))));
+      canvas->Scale(scale, scale);
+      canvas->Translate(gfx::Vector2d(
+          -static_cast<int>(std::lround(anchor_x)),
+          -static_cast<int>(std::lround(anchor_y))));
     }
 
-    const gfx::FontList name_font = gfx::FontList().DeriveWithSizeDelta(-1);
-    for (size_t i = 0; i < apps_.size(); ++i) {
-      const gfx::Rect tile = TileRect(i);
-      if (tile.bottom() > panel.bottom() - kDrawerPadding / 2) {
-        break;
-      }
-      if (tile.right() > panel.right() - kDrawerPadding / 2) {
-        continue;
-      }
-      PaintRoundedRect(canvas, gfx::RectF(tile), 15.0f,
-                       kibaos::MockupTile(dark_));
-      PaintStrokeRect(canvas, gfx::RectF(tile), 15.0f,
-                      kibaos::MockupGlassBorder(dark_), 1.0f);
-      const gfx::Point icon_center(
-          tile.CenterPoint().x(),
-          tile.y() + 10 + kDrawerIconSize / 2);
-      const kibaos::DesktopApp& app = apps_[i];
-      if (!app.icon.isNull()) {
-        canvas->DrawImageInt(app.icon, 0, 0, app.icon.width(),
-                             app.icon.height(),
-                             icon_center.x() - kDrawerIconSize / 2,
-                             icon_center.y() - kDrawerIconSize / 2,
-                             kDrawerIconSize, kDrawerIconSize,
-                             /*filter=*/true);
-      } else {
-        PaintRoundedRect(canvas, gfx::RectF(TileAt(icon_center, 44)),
-                         12.0f, kibaos::MockupTile(dark_));
-        if (!app.name.empty()) {
-          canvas->DrawStringRectWithFlags(
-              base::UTF8ToUTF16(
-                  base::ToUpperASCII(app.name.substr(0, 1))),
-              gfx::FontList().DeriveWithSizeDelta(6),
-              kibaos::MockupText(dark_),
-              gfx::Rect(icon_center.x() - 22, icon_center.y() - 22, 44, 44),
-              gfx::Canvas::TEXT_ALIGN_CENTER |
-                  gfx::Canvas::NO_SUBPIXEL_RENDERING);
-        }
-      }
+    auto draw_panel = [&]() {
+      // Opaque Material 3 panel with a hairline outline, in the current mode.
+      const gfx::Rect panel = PanelRect();
+      PaintRoundedRect(canvas, gfx::RectF(panel), kDrawerCornerRadius,
+                       kibaos::MockupPanel(dark_));
+      PaintStrokeRect(canvas, gfx::RectF(panel.x() + 0.5f, panel.y() + 0.5f,
+                                        panel.width() - 1.0f,
+                                        panel.height() - 1.0f),
+                      kDrawerCornerRadius, kibaos::MockupGlassBorder(dark_),
+                      1.0f);
+
+      const gfx::FontList heading_font =
+          gfx::FontList().DeriveWithSizeDelta(4);
       canvas->DrawStringRectWithFlags(
-          base::UTF8ToUTF16(app.name), name_font,
-          kibaos::MockupText(dark_),
-          gfx::Rect(tile.x() + 4, tile.y() + 64, tile.width() - 8, 24),
-          gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+          u"Apps", heading_font, kibaos::MockupText(dark_),
+          gfx::Rect(panel.x() + kDrawerPadding, panel.y() + kDrawerPadding - 4,
+                    panel.width() - 2 * kDrawerPadding, kDrawerHeaderHeight),
+          gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+
+      if (apps_.empty()) {
+        // A friendly empty state: say what is missing and what happens next.
+        const gfx::Rect empty_rect(
+            panel.x() + kDrawerPadding,
+            panel.y() + kDrawerPadding + kDrawerHeaderHeight,
+            panel.width() - 2 * kDrawerPadding,
+            panel.height() - kDrawerPadding - kDrawerHeaderHeight);
+        const gfx::FontList empty_font = gfx::FontList().DeriveWithSizeDelta(1);
+        const gfx::FontList hint_font = gfx::FontList().DeriveWithSizeDelta(-1);
+        const int text_height =
+            empty_font.GetHeight() + hint_font.GetHeight() + 6;
+        const gfx::Rect text_rect(
+            empty_rect.x(),
+            empty_rect.y() +
+                std::max(0, (empty_rect.height() - text_height) / 2),
+            empty_rect.width(), text_height);
+        const gfx::Rect title_rect(text_rect.x(), text_rect.y(),
+                                   text_rect.width(), empty_font.GetHeight());
+        const gfx::Rect hint_rect(title_rect.x(), title_rect.bottom() + 6,
+                                  title_rect.width(), hint_font.GetHeight());
+        canvas->DrawStringRectWithFlags(
+            u"No apps yet", empty_font, kibaos::MockupText(dark_), title_rect,
+            gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+        canvas->DrawStringRectWithFlags(
+            u"Apps you add will show up here.", hint_font,
+            kibaos::MockupTextMuted(dark_), hint_rect,
+            gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+        return;
+      }
+
+      const gfx::FontList name_font = gfx::FontList().DeriveWithSizeDelta(-1);
+      for (size_t i = 0; i < apps_.size(); ++i) {
+        const gfx::Rect tile = TileRect(i);
+        if (tile.bottom() > panel.bottom() - kDrawerPadding / 2) {
+          break;
+        }
+        if (tile.right() > panel.right() - kDrawerPadding / 2) {
+          continue;
+        }
+        PaintRoundedRect(canvas, gfx::RectF(tile), 15.0f,
+                         kibaos::MockupTile(dark_));
+        PaintStrokeRect(canvas, gfx::RectF(tile), 15.0f,
+                        kibaos::MockupGlassBorder(dark_), 1.0f);
+        const gfx::Point icon_center(
+            tile.CenterPoint().x(),
+            tile.y() + 10 + kDrawerIconSize / 2);
+        const kibaos::DesktopApp& app = apps_[i];
+        if (!app.icon.isNull()) {
+          canvas->DrawImageInt(app.icon, 0, 0, app.icon.width(),
+                               app.icon.height(),
+                               icon_center.x() - kDrawerIconSize / 2,
+                               icon_center.y() - kDrawerIconSize / 2,
+                               kDrawerIconSize, kDrawerIconSize,
+                               /*filter=*/true);
+        } else {
+          PaintRoundedRect(canvas, gfx::RectF(TileAt(icon_center, 44)),
+                           12.0f, kibaos::MockupTile(dark_));
+          if (!app.name.empty()) {
+            canvas->DrawStringRectWithFlags(
+                base::UTF8ToUTF16(
+                    base::ToUpperASCII(app.name.substr(0, 1))),
+                gfx::FontList().DeriveWithSizeDelta(6),
+                kibaos::MockupText(dark_),
+                gfx::Rect(icon_center.x() - 22, icon_center.y() - 22, 44, 44),
+                gfx::Canvas::TEXT_ALIGN_CENTER |
+                    gfx::Canvas::NO_SUBPIXEL_RENDERING);
+          }
+        }
+        canvas->DrawStringRectWithFlags(
+            base::UTF8ToUTF16(app.name), name_font,
+            kibaos::MockupText(dark_),
+            gfx::Rect(tile.x() + 4, tile.y() + 64, tile.width() - 8, 24),
+            gfx::Canvas::TEXT_ALIGN_CENTER |
+                gfx::Canvas::NO_SUBPIXEL_RENDERING);
+      }
+    };
+    draw_panel();
+    if (transformed) {
+      canvas->Restore();
     }
   }
 
@@ -760,9 +1110,45 @@ class KibaAppDrawerView : public views::View, public ColorModeObserver {
   }
 
  private:
+  void StartTicking() {
+    if (observing_compositor_) {
+      return;
+    }
+    if (!GetWidget()) {
+      panel_spring_.SnapTo(panel_spring_.target());
+      return;
+    }
+    ui::Compositor* compositor = GetWidget()->GetCompositor();
+    if (!compositor) {
+      panel_spring_.SnapTo(panel_spring_.target());
+      SchedulePaint();
+      return;
+    }
+    compositor_ = compositor;
+    compositor_->AddAnimationObserver(this);
+    observing_compositor_ = true;
+    last_frame_ = base::TimeTicks();
+  }
+
+  void StopTicking() {
+    if (observing_compositor_) {
+      observing_compositor_ = false;
+      last_frame_ = base::TimeTicks();
+      if (compositor_) {
+        compositor_->RemoveAnimationObserver(this);
+        compositor_ = nullptr;
+      }
+    }
+    panel_spring_.SnapTo(panel_spring_.target());
+  }
+
   raw_ptr<DarkLightModeControllerImpl> color_mode_controller_ = nullptr;
   bool observing_color_mode_ = false;
   bool dark_ = false;
+  liquid::Spring panel_spring_{liquid::kSettleSpring};
+  raw_ptr<ui::Compositor> compositor_ = nullptr;
+  bool observing_compositor_ = false;
+  base::TimeTicks last_frame_;
   AppCallback on_app_;
   CloseCallback on_close_;
   std::vector<kibaos::DesktopApp> apps_;
@@ -792,15 +1178,39 @@ class KibaAppDrawerWidget : public views::Widget, public ui::EventHandler {
     SetContentsView(std::move(view));
   }
 
-  ~KibaAppDrawerWidget() override { RemoveFromRoot(); }
+  ~KibaAppDrawerWidget() override {
+    hide_timer_.Stop();
+    RemoveFromRoot();
+  }
 
   void ShowApps(const std::vector<kibaos::DesktopApp>& apps,
                 const gfx::Rect& bounds) {
+    const bool was_visible = HasNativeWindow() && IsVisible();
+    const bool reopening = was_visible && closing_;
+    hide_timer_.Stop();
+    closing_ = false;
     view_->SetApps(apps);
     SetBounds(bounds);
-    ShowInactive();
+    if (!was_visible) {
+      ShowInactive();
+    }
     StackAtTop();
+    // AddToRoot() is idempotent; it is needed again when the drawer is reopened
+    // while it is still closing, because closing removed the Escape handler.
     AddToRoot();
+    // Fade the scrim and panel in on the settling spring. Reopening while the
+    // drawer is still closing interrupts the fade from its live opacity.
+    const bool animate = !gfx::Animation::PrefersReducedMotion();
+    if (ui::Layer* layer = Layer()) {
+      if (!animate) {
+        layer->SetOpacity(1.0f);
+      } else if (!was_visible || reopening) {
+        liquid::SpringAnimationOptions options;
+        options.spec = liquid::kSettleSpring;
+        liquid::ScheduleSpringOpacity(layer, 0.0f, 1.0f, options);
+      }
+    }
+    view_->AnimateOpen(/*from_closed=*/!was_visible);
   }
 
   void UpdateApps(const std::vector<kibaos::DesktopApp>& apps) {
@@ -818,13 +1228,44 @@ class KibaAppDrawerWidget : public views::Widget, public ui::EventHandler {
 
   void HideDrawer() {
     RemoveFromRoot();
-    if (GetNativeWindow()) {
-      Hide();
+    hide_timer_.Stop();
+    aura::Window* window = GetNativeWindow();
+    ui::Layer* layer = Layer();
+    if (!window || !IsVisible()) {
+      closing_ = false;
+      view_->FinishClose();
+      if (window) {
+        Hide();
+      }
+      return;
     }
+    if (gfx::Animation::PrefersReducedMotion() || !layer) {
+      closing_ = false;
+      view_->FinishClose();
+      Hide();
+      return;
+    }
+    // Fade out on the quick critical spring, no bounce, and hide the widget
+    // when the fade has finished. The panel collapses on its own spring at the
+    // same time. If the drawer is opened again before the timer fires, the
+    // timer is stopped and the fade is interrupted from where it is.
+    closing_ = true;
+    view_->AnimateClose();
+    liquid::SpringAnimationOptions options;
+    options.spec = liquid::kQuickSpring;
+    const double seconds =
+        liquid::ScheduleSpringOpacity(layer, 1.0f, 0.0f, options);
+    if (!(seconds > 0.0)) {
+      FinishHide();
+      return;
+    }
+    hide_timer_.Start(FROM_HERE, base::Seconds(seconds), this,
+                      &KibaAppDrawerWidget::FinishHide);
   }
 
   bool HasNativeWindow() const { return GetNativeWindow() != nullptr; }
   bool IsOpen() const { return HasNativeWindow() && IsVisible(); }
+  bool IsClosing() const { return closing_; }
 
   // ui::EventHandler:
   void OnKeyEvent(ui::KeyEvent* event) override {
@@ -862,9 +1303,25 @@ class KibaAppDrawerWidget : public views::Widget, public ui::EventHandler {
     handler_root_ = nullptr;
   }
 
+  ui::Layer* Layer() const {
+    aura::Window* window = GetNativeWindow();
+    return window ? window->layer() : nullptr;
+  }
+
+  void FinishHide() {
+    closing_ = false;
+    view_->FinishClose();
+    RemoveFromRoot();
+    if (GetNativeWindow()) {
+      Hide();
+    }
+  }
+
   raw_ptr<KibaAppDrawerView> view_ = nullptr;
   raw_ptr<aura::Window> handler_root_ = nullptr;
   base::RepeatingClosure on_close_;
+  base::OneShotTimer hide_timer_;
+  bool closing_ = false;
 };
 
 KibaDockWidget::KibaDockWidget(aura::Window* container) {
@@ -1293,7 +1750,7 @@ void KibaDockWidget::OpenAppList(base::TimeTicks /*event_time_stamp*/) {
   if (!Shell::HasInstance() || !GetNativeWindow() || !root_window_) {
     return;
   }
-  if (app_drawer_ && app_drawer_->IsOpen()) {
+  if (app_drawer_ && app_drawer_->IsOpen() && !app_drawer_->IsClosing()) {
     CloseAppDrawer();
     return;
   }

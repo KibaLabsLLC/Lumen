@@ -4,6 +4,7 @@
 
 #include "ash/wm/window_resizer.h"
 
+#include <algorithm>
 #include <cmath>
 #include <optional>
 
@@ -347,8 +348,12 @@ void WindowResizer::EndLiquidDrag() {
     return;
   }
 
-  const bool trailing = std::abs(liquid_drag_->x()) > 0.5 ||
-                        std::abs(liquid_drag_->y()) > 0.5;
+  const double trail_x = liquid_drag_->x();
+  const double trail_y = liquid_drag_->y();
+  const double trail_vx = liquid_drag_->velocity_x();
+  const double trail_vy = liquid_drag_->velocity_y();
+  const bool flick = liquid_drag_->IsFlick();
+  const bool trailing = std::abs(trail_x) > 0.5 || std::abs(trail_y) > 0.5;
   liquid_drag_.reset();
   has_liquid_origin_ = false;
 
@@ -363,13 +368,29 @@ void WindowResizer::EndLiquidDrag() {
     return;
   }
 
-  // Put the frame back under the pointer on the same spring the window open,
-  // minimise and close animations use. The transform is copied first: the
-  // scheduler moves the layer to its start value, and a reference into the
-  // layer would change under it.
+  // Put the frame back under the pointer on a spring. The offset the layer
+  // carries is (trail_x, trail_y) toward zero, so the progress velocity of the
+  // settle is the trail's own speed along that direction. A slow release
+  // settles critically (no bounce); a fast flick keeps its momentum and gets
+  // the small, short bounce the flick preset adds.
+  double progress_velocity = 0.0;
+  const double length_squared = trail_x * trail_x + trail_y * trail_y;
+  if (length_squared > 1e-6) {
+    progress_velocity =
+        -(trail_vx * trail_x + trail_vy * trail_y) / length_squared;
+    progress_velocity = std::clamp(progress_velocity, -8.0, 8.0);
+  }
+
+  liquid::SpringAnimationOptions options;
+  options.spec = flick ? liquid::kFlickQuickSpring : liquid::kSettleSpring;
+  options.initial_velocity = flick ? progress_velocity : 0.0;
+  options.allow_overshoot = flick;
+
+  // The transform is copied first: the scheduler moves the layer to its start
+  // value, and a reference into the layer would change under it.
   const gfx::Transform trailing_transform = window->layer()->transform();
   liquid::ScheduleSpringTransform(window->layer(), trailing_transform,
-                                  gfx::Transform());
+                                  gfx::Transform(), options);
 }
 
 void WindowResizer::SetBoundsDuringResize(const gfx::Rect& bounds) {

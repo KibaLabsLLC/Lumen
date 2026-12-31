@@ -5,6 +5,7 @@
 #include "ui/message_center/views/message_popup_collection.h"
 
 #include <algorithm>
+#include <cmath>
 #include <ranges>
 #include <vector>
 
@@ -34,11 +35,45 @@ namespace message_center {
 
 namespace {
 
-// Animation duration for kFadeIn and kFadeOut.
-constexpr base::TimeDelta kFadeInFadeOutDuration = base::Milliseconds(200);
+// Animation duration for kFadeIn and kFadeOut. The progress is shaped by the
+// spring below, so the toast rises fast and settles softly within this time.
+constexpr base::TimeDelta kFadeInFadeOutDuration = base::Milliseconds(260);
 
 // Animation duration for kMoveDown.
-constexpr base::TimeDelta kMoveDownDuration = base::Milliseconds(120);
+constexpr base::TimeDelta kMoveDownDuration = base::Milliseconds(140);
+
+// The KibaOS liquid spring shape: the critically damped step response of a
+// mass-1 spring (stiffness 700, damping ratio 1.0), normalised to run from 0
+// to 1 over the progress range. It rises quickly and settles softly, like a
+// drop coming to rest, and never passes its target: there is no bounce.
+// These numbers match ash::liquid::kSettleSpring in ash/style/liquid_physics.h;
+// this file cannot include that header (ui must not depend on ash), so the math
+// is repeated here.
+double LiquidSpringEase(double progress) {
+  if (progress <= 0.0) {
+    return 0.0;
+  }
+  if (progress >= 1.0) {
+    return 1.0;
+  }
+  constexpr double kStiffness = 700.0;
+  constexpr double kSettleSeconds = 0.32;
+  const double w0 = std::sqrt(kStiffness);
+  auto response = [w0](double t) {
+    return 1.0 - (1.0 + w0 * t) * std::exp(-w0 * t);
+  };
+  const double end = response(kSettleSeconds);
+  if (!(end > 0.0)) {
+    return progress;
+  }
+  return std::clamp(response(progress * kSettleSeconds) / end, 0.0, 1.0);
+}
+
+// The release shape: starts slowly and lets go like a drop falling off a
+// surface. It is the mirror of LiquidSpringEase, so it also never overshoots.
+double LiquidSpringRelease(double progress) {
+  return 1.0 - LiquidSpringEase(1.0 - std::clamp(progress, 0.0, 1.0));
+}
 
 }  // namespace
 
@@ -556,9 +591,14 @@ void MessagePopupCollection::UpdateByAnimation() {
     if (!item.is_animating)
       continue;
 
-    double value = gfx::Tween::CalculateValue(
-        state_ == State::kFadeOut ? gfx::Tween::EASE_IN : gfx::Tween::EASE_OUT,
-        animation_->GetCurrentValue());
+    const double progress = animation_->GetCurrentValue();
+    // Spring-shaped timing instead of a linear ease: a new toast rises and
+    // settles on the critically damped spring, a removed toast releases slowly
+    // and then falls away, and the stack slides down and settles on the same
+    // soft curve. There is no overshoot and no bounce by default.
+    const double value = state_ == State::kFadeOut
+                             ? LiquidSpringRelease(progress)
+                             : LiquidSpringEase(progress);
 
     if (state_ == State::kFadeIn)
       item.popup->SetOpacity(gfx::Tween::FloatValueBetween(value, 0.0f, 1.0f));

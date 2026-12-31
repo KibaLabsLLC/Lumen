@@ -576,12 +576,32 @@ void FrameViewAsh::UpdateWindowRoundedCorners() {
   const gfx::RoundedCornersF window_radii =
       window_state->GetWindowRoundedCorners();
 
+  gfx::RoundedCornersF applied_radii = window_radii;
+  if (kibaos_frame_border_) {
+    // The KibaOS corner is a spring: point it at the new radius and apply the
+    // radius the window is showing now. The callback applies every step of
+    // the spring until it settles.
+    kibaos_frame_border_->SetTargetCornerRadius(window_radii.upper_left());
+    applied_radii =
+        gfx::RoundedCornersF(kibaos_frame_border_->corner_radius());
+  }
+  ApplyWindowRoundedCorners(applied_radii);
+}
+
+void FrameViewAsh::ApplyWindowRoundedCorners(
+    const gfx::RoundedCornersF& window_radii) {
+  if (!GetWidget()) {
+    return;
+  }
   if (frame_enabled_) {
     CHECK_EQ(window_radii.upper_left(), window_radii.upper_right());
     header_view_->SetHeaderCornerRadius(window_radii.upper_left());
   }
-
   GetWidget()->client_view()->UpdateWindowRoundedCorners(window_radii);
+}
+
+void FrameViewAsh::OnCornerRadiusAnimated(float radius) {
+  ApplyWindowRoundedCorners(gfx::RoundedCornersF(radius));
 }
 
 base::RepeatingCallback<void()> FrameViewAsh::GetToggleResizeLockMenuCallback()
@@ -608,6 +628,11 @@ void FrameViewAsh::AddedToWidget() {
       widget_->GetLayer()) {
     kibaos_frame_border_ = std::make_unique<KibaosFrameBorder>(widget_);
     kibaos_frame_border_->SetFrameEnabled(frame_enabled_);
+    // The header and the client view follow the border's corner spring, so a
+    // maximize, restore or snap flows between square and round together.
+    kibaos_frame_border_->SetCornerRadiusChangedCallback(base::BindRepeating(
+        &FrameViewAsh::OnCornerRadiusAnimated, weak_factory_.GetWeakPtr()));
+    UpdateWindowRoundedCorners();
   }
 
   if (highlight_border_overlay_ ||

@@ -15,6 +15,8 @@
 #include "ash/public/cpp/style/color_mode_observer.h"
 #include "ash/shell.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
+#include "ash/style/liquid_layer_animation.h"
+#include "ash/style/liquid_physics.h"
 #include "ash/system/night_light/night_light_controller_impl.h"
 #include "ash/wm/desks/desks_util.h"
 #include "base/functional/bind.h"
@@ -47,12 +49,15 @@
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/color/color_variant.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/compositor/layer.h"
 #include "ui/display/manager/display_manager.h"
 #include "ui/display/manager/display_manager_observer.h"
 #include "ui/events/event.h"
 #include "ui/events/keycodes/keyboard_codes.h"
+#include "ui/gfx/animation/animation.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/font_list.h"
+#include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
@@ -193,8 +198,18 @@ class NavIconView : public views::View {
   SkColor color_;
 };
 
+// Scales a layer about its own centre. A small scale reads as a soft press.
+gfx::Transform ScaleAboutCenter(float width, float height, float scale) {
+  gfx::Transform transform;
+  transform.Translate(width * (1.0f - scale) / 2.0f,
+                      height * (1.0f - scale) / 2.0f);
+  transform.Scale(scale, scale);
+  return transform;
+}
+
 // One sidebar row: icon plus a focusable button. A click on the icon also
-// selects the page.
+// selects the page. Pressing the row gives a short spring squash and release,
+// and the row settles from a small scale when it becomes the selected page.
 class NavRow : public views::BoxLayoutView {
  public:
   explicit NavRow(base::RepeatingClosure on_click)
@@ -203,12 +218,31 @@ class NavRow : public views::BoxLayoutView {
     SetCrossAxisAlignment(views::LayoutAlignment::kCenter);
     SetInsideBorderInsets(gfx::Insets::VH(0, 10));
     SetBetweenChildSpacing(8);
+    // A layer makes the row transformable. It is not opaque, so the rounded
+    // selected background still blends with the sidebar behind it.
+    SetPaintToLayer();
+    layer()->SetFillsBoundsOpaquely(false);
+  }
+
+  // The row was picked: settle it from a slightly smaller scale. No bounce:
+  // this is not a flick.
+  void AnimateSelected() {
+    ui::Layer* row_layer = layer();
+    if (!row_layer || gfx::Animation::PrefersReducedMotion()) {
+      return;
+    }
+    liquid::SpringAnimationOptions options;
+    options.spec = liquid::kQuickSpring;
+    liquid::ScheduleSpringTransform(
+        row_layer, ScaleAboutCenter(width(), height(), 0.96f),
+        gfx::Transform(), options);
   }
 
   bool OnMousePressed(const ui::MouseEvent& event) override {
     // Select on release, not on press, so a press-and-drag off the row does
     // not change the page.
     if (event.IsOnlyLeftMouseButton()) {
+      SetPressedVisual(true);
       return true;
     }
     return views::BoxLayoutView::OnMousePressed(event);
@@ -216,6 +250,7 @@ class NavRow : public views::BoxLayoutView {
 
   void OnMouseReleased(const ui::MouseEvent& event) override {
     if (event.IsOnlyLeftMouseButton()) {
+      SetPressedVisual(false);
       if (on_click_ && HitTestPoint(event.location())) {
         on_click_.Run();
       }
@@ -224,7 +259,33 @@ class NavRow : public views::BoxLayoutView {
     views::BoxLayoutView::OnMouseReleased(event);
   }
 
+  void OnMouseCaptureLost() override {
+    SetPressedVisual(false);
+    views::BoxLayoutView::OnMouseCaptureLost();
+  }
+
  private:
+  void SetPressedVisual(bool pressed) {
+    ui::Layer* row_layer = layer();
+    if (!row_layer) {
+      return;
+    }
+    if (gfx::Animation::PrefersReducedMotion()) {
+      row_layer->SetTransform(gfx::Transform());
+      return;
+    }
+    // Critical damping: the press releases to rest with no wobble.
+    liquid::SpringAnimationOptions options;
+    options.spec = liquid::kQuickSpring;
+    gfx::Transform target;
+    if (pressed) {
+      target = ScaleAboutCenter(width(), height(), 0.96f);
+    }
+    liquid::ScheduleSpringTransform(
+        row_layer, pressed ? gfx::Transform() : ScaleAboutCenter(width(), height(), 0.96f),
+        target, options);
+  }
+
   base::RepeatingClosure on_click_;
 };
 
@@ -398,13 +459,46 @@ class LumenSettingsWindow : public views::WidgetDelegate,
       }
       widget_->SetBounds(bounds);
     }
+    const bool was_visible = widget_->IsVisible();
     widget_->Show();
+    if (!was_visible) {
+      AnimateWindowOpen();
+    }
     if (IsOpen()) {
       widget_->Activate();
       if (search_field_) {
         search_field_->RequestFocus();
       }
     }
+  }
+
+  // A short, calm entrance: the panel fades in and grows from 96% to its full
+  // size on a critically damped spring (no bounce). Reduced motion snaps.
+  void AnimateWindowOpen() {
+    if (!widget_) {
+      return;
+    }
+    ui::Layer* window_layer =
+        widget_->GetNativeWindow() ? widget_->GetNativeWindow()->layer()
+                                   : nullptr;
+    if (!window_layer) {
+      return;
+    }
+    if (gfx::Animation::PrefersReducedMotion()) {
+      window_layer->SetOpacity(1.0f);
+      window_layer->SetTransform(gfx::Transform());
+      return;
+    }
+    const gfx::Rect bounds = window_layer->bounds();
+    constexpr float kOpenScale = 0.96f;
+    liquid::SpringAnimationOptions options;
+    options.spec = liquid::kSettleSpring;
+    liquid::ScheduleSpringOpacity(window_layer, 0.0f, 1.0f, options);
+    liquid::ScheduleSpringTransform(window_layer,
+                                   ScaleAboutCenter(bounds.width(),
+                                                    bounds.height(),
+                                                    kOpenScale),
+                                   gfx::Transform(), options);
   }
 
   void WidgetIsZombie(views::Widget* widget) override {
@@ -645,12 +739,15 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     nav_->SetBetweenChildSpacing(2);
     nav_->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
 
-    page_container_ =
-        body->AddChildView(std::make_unique<views::BoxLayoutView>());
+    page_container_ = body->AddChildView(std::make_unique<views::BoxLayoutView>());
     body->SetFlexForView(page_container_, 1);
     page_container_->SetOrientation(views::BoxLayout::Orientation::kVertical);
     page_container_->SetBetweenChildSpacing(settings::kCardSpacing);
     page_container_->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+    // The page contents get their own non-opaque layer so a page switch can
+    // fade and slide the whole page as one sheet.
+    page_container_->SetPaintToLayer();
+    page_container_->layer()->SetFillsBoundsOpaquely(false);
 
     // Load the sidebar icons once, then create the pages in a fixed order.
     // The About page has no pack icon and always paints its info glyph.
@@ -850,6 +947,8 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     if (index >= pages_.size()) {
       return;
     }
+    const size_t previous_page = current_page_;
+    const bool changed = index != previous_page;
     current_page_ = index;
     for (size_t i = 0; i < page_views_.size(); ++i) {
       if (page_views_[i]) {
@@ -858,6 +957,39 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     }
     pages_[index]->Refresh();
     RestyleNav();
+    if (changed) {
+      AnimatePageSwitch(index > previous_page);
+      if (index < nav_rows_.size() && nav_rows_[index]) {
+        nav_rows_[index]->AnimateSelected();
+      }
+    }
+  }
+
+  // A quick, calm page change: the new page fades in while sliding a few DIP
+  // from the side the user moved towards, on the quick critically damped spring
+  // (no bounce). The layer animation continues from wherever the previous one
+  // was, so fast page clicks never jump.
+  void AnimatePageSwitch(bool forward) {
+    if (!page_container_ || !widget_ || !widget_->IsVisible()) {
+      return;
+    }
+    ui::Layer* page_layer = page_container_->layer();
+    if (!page_layer) {
+      return;
+    }
+    if (gfx::Animation::PrefersReducedMotion()) {
+      page_layer->SetOpacity(1.0f);
+      page_layer->SetTransform(gfx::Transform());
+      return;
+    }
+    liquid::SpringAnimationOptions options;
+    options.spec = liquid::kQuickSpring;
+    constexpr float kSlide = 8.0f;
+    gfx::Transform slide;
+    slide.Translate(forward ? kSlide : -kSlide, 0.0f);
+    liquid::ScheduleSpringOpacity(page_layer, 0.0f, 1.0f, options);
+    liquid::ScheduleSpringTransform(page_layer, slide, gfx::Transform(),
+                                    options);
   }
 
   void RegisterObservers() {

@@ -21,6 +21,7 @@
 #include "ash/shell.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
+#include "ash/style/liquid_physics.h"
 #include "ash/system/kibaos/kiba_icon_theme.h"
 #include "ash/system/power/power_status.h"
 #include "ash/system/top_bar/control_center_bubble.h"
@@ -52,6 +53,10 @@
 #include "ui/gfx/image/image_skia.h"
 #include "ui/message_center/message_center.h"
 #include "ui/message_center/public/cpp/notification.h"
+#include "ui/compositor/compositor.h"
+#include "ui/compositor/compositor_animation_observer.h"
+#include "ui/gfx/animation/animation.h"
+#include "ui/gfx/geometry/vector2d.h"
 #include "ui/message_center/public/cpp/notification_delegate.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget_delegate.h"
@@ -64,6 +69,12 @@ constexpr int kIslandWidth = 212;
 constexpr int kIslandHeight = 32;
 constexpr int kIslandTopMargin = 6;
 constexpr int kIslandCornerRadius = 16;
+
+// Press feedback of the pill: a soft squash while it is held, then a spring
+// back to full size. A fast tap gets a small bounce, a slow press stays calm.
+constexpr double kPressedScale = 0.955;
+constexpr base::TimeDelta kFlickPressDuration = base::Milliseconds(180);
+constexpr double kMaxPillFrameSeconds = 0.033;
 
 // One notification shows while the battery charges and goes away when the
 // charger is unplugged.
@@ -200,13 +211,16 @@ bool DrawIslandIcon(gfx::Canvas* canvas,
 class TopBarView : public views::View,
                    public views::WidgetDelegate,
                    public PowerStatus::Observer,
-                   public ColorModeObserver {
+                   public ColorModeObserver,
+                   public ui::CompositorAnimationObserver {
  public:
   explicit TopBarView(base::RepeatingClosure on_click)
       : on_click_(std::move(on_click)) {
     SetOwnedByWidget(OwnedByWidgetPassKey());
     SetPreferredSize(gfx::Size(kIslandWidth, kIslandHeight));
     SetAccessibleName(u"Open quick settings");
+    pill_scale_.set_target(1.0);
+    pill_scale_.SnapTo(1.0);
     battery_percent_ = GetBatteryPercent();
     if (PowerStatus::IsInitialized()) {
       PowerStatus::Get()->AddObserver(this);
@@ -226,6 +240,7 @@ class TopBarView : public views::View,
   TopBarView(const TopBarView&) = delete;
   TopBarView& operator=(const TopBarView&) = delete;
   ~TopBarView() override {
+    StopPillAnimation();
     if (observing_color_mode_ && color_mode_controller_ &&
         DarkLightModeControllerImpl::Get() == color_mode_controller_) {
       color_mode_controller_->RemoveObserver(this);
@@ -254,8 +269,15 @@ class TopBarView : public views::View,
 
   bool OnMousePressed(const ui::MouseEvent& event) override {
     if (event.IsOnlyLeftMouseButton()) {
-      pressed_ = true;
-      SchedulePaint();
+      if (!pressed_) {
+        press_time_ = base::TimeTicks::Now();
+        pressed_ = true;
+        // Press: squash towards the centre on the critical spring (no bounce).
+        pill_scale_.SetSpec(liquid::kQuickSpring);
+        pill_scale_.set_target(kPressedScale);
+        StartPillAnimation();
+        SchedulePaint();
+      }
       return true;
     }
     return views::View::OnMousePressed(event);
@@ -264,6 +286,15 @@ class TopBarView : public views::View,
   void OnMouseReleased(const ui::MouseEvent& event) override {
     if (pressed_) {
       pressed_ = false;
+      const bool fast_tap = !press_time_.is_null() &&
+                            base::TimeTicks::Now() - press_time_ <=
+                                kFlickPressDuration;
+      press_time_ = base::TimeTicks();
+      // Release: spring back. Only a quick tap earns the small flick bounce.
+      pill_scale_.SetSpec(fast_tap ? liquid::kFlickQuickSpring
+                                   : liquid::kQuickSpring);
+      pill_scale_.set_target(1.0);
+      StartPillAnimation();
       SchedulePaint();
       if (on_click_) {
         on_click_.Run();
@@ -274,13 +305,63 @@ class TopBarView : public views::View,
   }
 
   void OnMouseCaptureLost() override {
-    pressed_ = false;
-    SchedulePaint();
+    if (pressed_ || !pill_scale_.IsAtRest()) {
+      pressed_ = false;
+      press_time_ = base::TimeTicks();
+      pill_scale_.SetSpec(liquid::kQuickSpring);
+      pill_scale_.set_target(1.0);
+      StartPillAnimation();
+      SchedulePaint();
+    }
     views::View::OnMouseCaptureLost();
+  }
+
+  void RemovedFromWidget() override {
+    StopPillAnimation();
+    views::View::RemovedFromWidget();
+  }
+
+  // ui::CompositorAnimationObserver: the pill's press spring.
+  void OnAnimationStep(base::TimeTicks timestamp) override {
+    const base::TimeDelta delta = last_frame_.is_null()
+                                      ? base::Milliseconds(16)
+                                      : timestamp - last_frame_;
+    last_frame_ = timestamp;
+    pill_scale_.Step(
+        std::clamp(delta.InSecondsF(), 0.0, kMaxPillFrameSeconds));
+    SchedulePaint();
+    if (pill_scale_.IsAtRest()) {
+      pill_scale_.StartAt(pill_scale_.target(), 0.0);
+      if (!pressed_) {
+        pill_scale_.SetSpec(liquid::kQuickSpring);
+      }
+      StopPillAnimation();
+      SchedulePaint();
+    }
+  }
+
+  void OnCompositingShuttingDown(ui::Compositor* compositor) override {
+    observing_compositor_ = false;
+    compositor_ = nullptr;
+    last_frame_ = base::TimeTicks();
   }
 
   void OnPaint(gfx::Canvas* canvas) override {
     const gfx::RectF bounds(GetLocalBounds());
+    // The press spring scales the whole pill about its centre, so the fill,
+    // rim, text and icons squash and stretch together like a soft drop. The
+    // scale is clamped so an overshoot can never leave the view.
+    const double zoom = std::clamp(pill_scale_.position(), 0.90, 1.05);
+    const bool scaled = std::abs(zoom - 1.0) > 0.001;
+    if (scaled) {
+      canvas->Save();
+      const double cx = width() / 2.0;
+      const double cy = height() / 2.0;
+      canvas->Translate(gfx::Vector2d(
+          static_cast<int>(std::lround(cx * (1.0 - zoom))),
+          static_cast<int>(std::lround(cy * (1.0 - zoom)))));
+      canvas->Scale(static_cast<float>(zoom), static_cast<float>(zoom));
+    }
     // Opaque Material 3 pill. A press dims it to the soft container color;
     // there is no glass, blur or translucent fill. Light and dark use their
     // own surface, border, text and accent colors.
@@ -330,6 +411,10 @@ class TopBarView : public views::View,
     } else {
       DrawBatteryIcon(canvas, gfx::PointF(188.0f, height() / 2.0f),
                       battery_percent_, kibaos::MockupText(dark_));
+    }
+
+    if (scaled) {
+      canvas->Restore();
     }
   }
 
@@ -410,6 +495,45 @@ class TopBarView : public views::View,
     ScheduleClockUpdate();
   }
 
+  // Starts the press spring. Reduced motion jumps to the target; a view with
+  // no compositor jumps too. The observer is only registered while the pill
+  // moves, so an idle top bar costs nothing.
+  void StartPillAnimation() {
+    if (gfx::Animation::PrefersReducedMotion()) {
+      pill_scale_.StartAt(pill_scale_.target(), 0.0);
+      SchedulePaint();
+      return;
+    }
+    if (observing_compositor_) {
+      return;
+    }
+    if (!GetWidget()) {
+      return;
+    }
+    ui::Compositor* compositor = GetWidget()->GetCompositor();
+    if (!compositor) {
+      pill_scale_.StartAt(pill_scale_.target(), 0.0);
+      SchedulePaint();
+      return;
+    }
+    compositor_ = compositor;
+    compositor_->AddAnimationObserver(this);
+    observing_compositor_ = true;
+    last_frame_ = base::TimeTicks();
+  }
+
+  void StopPillAnimation() {
+    if (!observing_compositor_) {
+      return;
+    }
+    observing_compositor_ = false;
+    last_frame_ = base::TimeTicks();
+    if (compositor_) {
+      compositor_->RemoveAnimationObserver(this);
+      compositor_ = nullptr;
+    }
+  }
+
   base::RepeatingClosure on_click_;
   std::u16string clock_;
   raw_ptr<DarkLightModeControllerImpl> color_mode_controller_ = nullptr;
@@ -419,6 +543,13 @@ class TopBarView : public views::View,
   bool charging_ = false;
   bool pressed_ = false;
   base::OneShotTimer clock_timer_;
+
+  // Press spring for the pill (1.0 at rest, kPressedScale while held).
+  liquid::Spring pill_scale_{liquid::kQuickSpring};
+  raw_ptr<ui::Compositor> compositor_ = nullptr;
+  bool observing_compositor_ = false;
+  base::TimeTicks last_frame_;
+  base::TimeTicks press_time_;
 };
 
 TopBarWidget::TopBarWidget(aura::Window* container) {

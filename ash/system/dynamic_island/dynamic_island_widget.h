@@ -6,6 +6,7 @@
 #define ASH_SYSTEM_DYNAMIC_ISLAND_DYNAMIC_ISLAND_WIDGET_H_
 
 #include "ash/public/cpp/session/session_observer.h"
+#include "ash/style/liquid_physics.h"
 #include "ash/system/dynamic_island/dynamic_island_model.h"
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
@@ -34,9 +35,12 @@ class DynamicIslandView;
 //
 // The widget resizes itself rather than drawing a wide transparent frame, so
 // the area around the pill still takes clicks: there is no dead strip over the
-// top bar's middle. The size moves on the phase 1 spring response curve, which
-// is what the rest of the Liquid Shell uses; the pill's corners stay round
-// because the radius is always half the height.
+// top bar's middle. The size moves on a real damped spring, which is what the
+// rest of the Liquid Shell uses: interrupting it (a new activity while the
+// pill is moving) keeps the position and the velocity, so the pill flows from
+// where it is instead of restarting. The default spring is critically damped
+// (no bounce). The pill's corners stay round because the radius is always half
+// the height.
 //
 // Like the top bar, the island belongs to a user session and hides outside one.
 class DynamicIslandWidget : public views::Widget,
@@ -78,10 +82,11 @@ class DynamicIslandWidget : public views::Widget,
 
   raw_ptr<ui::Compositor> compositor_ = nullptr;
   bool observing_compositor_ = false;
-  base::TimeTicks animation_start_;
-  double progress_ = 0.0;
-  double start_progress_ = 0.0;
-  double target_progress_ = 0.0;
+  // Seconds since the previous frame; the first frame uses one display frame.
+  base::TimeTicks last_frame_;
+  // The pill's open amount from 0 (compact) to 1 (open). Retargeting keeps the
+  // position and the velocity, so the motion is interruptible.
+  liquid::Spring spring_{liquid::kSettleSpring};
 
   // Declared last, so the observation ends before the other members.
   ScopedSessionObserver session_observer_{this};

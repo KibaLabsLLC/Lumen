@@ -68,6 +68,9 @@ class LiquidSlider : public QuickSettingsSlider,
   void AddedToWidget() override;
   void RemovedFromWidget() override;
 
+  // True when the slider is taller than it is wide: the track runs bottom to
+  // top and the value grows upward.
+  bool IsVertical() const;
   // The distance from each end of the track to the handle's centre at rest.
   double TrackPad() const;
   // Copies the current size into the simulation.
@@ -75,8 +78,8 @@ class LiquidSlider : public QuickSettingsSlider,
   // Points the handle at the current value, optionally jumping there.
   void SyncTargetFromValue(bool snap);
   // Maps a pointer position in view coordinates to a liquid position and a
-  // value.
-  void UpdateFromPointer(const gfx::Point& location);
+  // value. |timestamp| is the event time, used for the drag speed.
+  void UpdateFromPointer(const gfx::Point& location, base::TimeTicks timestamp);
   // Presses or releases the simulation and remembers whether a drag is open,
   // so a release or a lost capture ends it exactly once. The thumb highlight is
   // not set here: `OnSliderDragStarted()` and `OnSliderDragEnded()` own it, as
@@ -94,6 +97,7 @@ class LiquidSlider : public QuickSettingsSlider,
   bool observing_compositor_ = false;
   bool dragging_ = false;
   base::TimeTicks last_frame_;
+  base::TimeTicks last_pointer_time_;
 };
 
 }  // namespace ash

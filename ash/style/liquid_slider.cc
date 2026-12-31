@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <initializer_list>
 #include <string>
 #include <vector>
 
@@ -40,16 +41,13 @@ namespace {
 // The label of the value bubble while the slider is pressed.
 constexpr char kValueBubbleFormat[] = "%d%%";
 
-// The filled tube is shorter than the Quick Settings tube so a slosh has room
-// to rise inside the view without being clipped.
+// The filled tube is shorter than the Quick Settings tube so the handle has
+// room to move inside the view.
 constexpr double kTubeHeight = 14.0;
 
 // Half of the handle at rest. The stretch from the physics is added to the
-// width, up to liquid::LiquidPhysics::kMaxHandleStretch.
+// length along the track, up to liquid::LiquidPhysics::kMaxHandleStretch.
 constexpr double kHandleRadius = 11.0;
-
-// Longest waist of the tapered meniscus that joins the liquid to the handle.
-constexpr double kNeckLength = 12.0;
 
 // The value bubble.
 constexpr double kBubbleHeight = 22.0;
@@ -60,6 +58,10 @@ constexpr int kBubbleFontSize = 12;
 // The focus ring.
 constexpr float kFocusStrokeWidth = 2.f;
 constexpr float kFocusOffset = 2.f;
+
+// How far the surface line is sampled, in DIP. The physics surface is smooth,
+// so every 3 DIP is plenty at any display scale.
+constexpr double kSurfaceSampleStep = 3.0;
 
 // Falls back to one animation frame when the compositor gives no previous
 // timestamp.
@@ -88,6 +90,7 @@ void LiquidSlider::AddedToWidget() {
 void LiquidSlider::RemovedFromWidget() {
   StopTicking();
   dragging_ = false;
+  last_pointer_time_ = base::TimeTicks();
   physics_.SetPressed(false);
 }
 
@@ -98,14 +101,23 @@ void LiquidSlider::OnBoundsChanged(const gfx::Rect& previous_bounds) {
   StartTicking();
 }
 
+bool LiquidSlider::IsVertical() const {
+  const gfx::Rect content = GetContentsBounds();
+  return content.height() > content.width();
+}
+
 double LiquidSlider::TrackPad() const {
   const gfx::Rect content = GetContentsBounds();
+  const double length =
+      IsVertical() ? content.height() : content.width();
   return std::min(static_cast<double>(GetValueIndicatorRadius()),
-                  content.width() / 2.0);
+                  std::max(0.0, length / 2.0));
 }
 
 void LiquidSlider::SyncTrack() {
-  physics_.SetTrack(GetContentsBounds().width(), TrackPad());
+  const gfx::Rect content = GetContentsBounds();
+  const double length = IsVertical() ? content.height() : content.width();
+  physics_.SetTrack(length, TrackPad());
 }
 
 void LiquidSlider::SyncTargetFromValue(bool snap) {
@@ -118,18 +130,32 @@ void LiquidSlider::SyncTargetFromValue(bool snap) {
   }
 }
 
-void LiquidSlider::UpdateFromPointer(const gfx::Point& location) {
+void LiquidSlider::UpdateFromPointer(const gfx::Point& location,
+                                     base::TimeTicks timestamp) {
   const gfx::Rect content = GetContentsBounds();
+  const bool vertical = IsVertical();
   const double pad = TrackPad();
-  const double usable = std::max(1.0, content.width() - 2.0 * pad);
+  const double length = vertical ? content.height() : content.width();
+  const double usable = std::max(1.0, length - 2.0 * pad);
 
-  double x = location.x() - content.x();
-  if (base::i18n::IsRTL()) {
-    x = content.width() - x;
+  double x = 0.0;
+  if (vertical) {
+    // Bottom to top: the value grows upward.
+    x = content.bottom() - location.y();
+  } else {
+    x = location.x() - content.x();
+    if (base::i18n::IsRTL()) {
+      x = content.width() - x;
+    }
   }
   const double position = std::clamp(x, pad, pad + usable);
 
-  physics_.SetTargetFromPointer(position);
+  double dt = 0.0;
+  if (!last_pointer_time_.is_null() && timestamp > last_pointer_time_) {
+    dt = (timestamp - last_pointer_time_).InSecondsF();
+  }
+  last_pointer_time_ = timestamp;
+  physics_.SetTargetFromPointer(position, dt);
   SetValueForUser(static_cast<float>((position - pad) / usable));
 }
 
@@ -143,6 +169,7 @@ void LiquidSlider::EndDrag() {
   if (!dragging_) {
     return;
   }
+  last_pointer_time_ = base::TimeTicks();
   SetDragging(false);
   OnSliderDragEnded();
 }
@@ -155,7 +182,8 @@ bool LiquidSlider::OnMousePressed(const ui::MouseEvent& event) {
     SetDragging(true);
     OnSliderDragStarted();
   }
-  UpdateFromPointer(event.location());
+  last_pointer_time_ = base::TimeTicks();
+  UpdateFromPointer(event.location(), event.time_stamp());
   return true;
 }
 
@@ -166,7 +194,7 @@ bool LiquidSlider::OnMouseDragged(const ui::MouseEvent& event) {
     SetDragging(true);
     OnSliderDragStarted();
   }
-  UpdateFromPointer(event.location());
+  UpdateFromPointer(event.location(), event.time_stamp());
   return true;
 }
 
@@ -189,10 +217,11 @@ void LiquidSlider::OnGestureEvent(ui::GestureEvent* event) {
         SetDragging(true);
         OnSliderDragStarted();
       }
+      last_pointer_time_ = base::TimeTicks();
       [[fallthrough]];
     case ui::EventType::kGestureScrollBegin:
     case ui::EventType::kGestureScrollUpdate:
-      UpdateFromPointer(event->location());
+      UpdateFromPointer(event->location(), event->time_stamp());
       event->SetHandled();
       break;
     case ui::EventType::kGestureTapCancel:
@@ -201,7 +230,7 @@ void LiquidSlider::OnGestureEvent(ui::GestureEvent* event) {
       event->SetHandled();
       break;
     case ui::EventType::kGestureEnd:
-      UpdateFromPointer(event->location());
+      UpdateFromPointer(event->location(), event->time_stamp());
       event->SetHandled();
       if (event->details().touch_points() <= 1) {
         EndDrag();
@@ -286,77 +315,86 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
     return;
   }
 
+  // The track is a rounded tube. It runs left to right in a wide view and
+  // bottom to top in a tall one; the same code paints both, and every size is
+  // clamped so a tiny or huge slider still stays inside its own bounds. Sizes
+  // are DIP, so the canvas draws them at the right size at every display scale.
+  const bool vertical = IsVertical();
+  const double length = vertical ? content.height() : content.width();
+  const double cross = vertical ? content.width() : content.height();
   const double pad = TrackPad();
+  const double tube = std::max(1.0, std::min(kTubeHeight, cross));
+  const double tube_radius = tube / 2.0;
+  const double center_x = content.CenterPoint().x();
   const double center_y = content.CenterPoint().y();
-  const double tube_top = center_y - kTubeHeight / 2.0;
-  const double tube_bottom = center_y + kTubeHeight / 2.0;
-  const double handle_x = content.x() + physics_.handle_position();
-  const double liquid_length = physics_.liquid_length();
-  // The water stops at the handle's near edge; the neck closes the gap.
-  const double drawn_length =
-      std::max(0.0, std::min(liquid_length,
-                            handle_x - content.x() - kHandleRadius));
-  const double liquid_end = content.x() + drawn_length;
+  const double track_start_x = static_cast<double>(content.x());
+  const double track_start_y = static_cast<double>(content.bottom());
+
+  // Maps a point on the track: |s| DIP from the start (left or bottom),
+  // |across| DIP from the centre line (positive is down or right).
+  auto map = [&](double s, double across) -> gfx::PointF {
+    return vertical ? gfx::PointF(center_x + across, track_start_y - s)
+                    : gfx::PointF(track_start_x + s, center_y + across);
+  };
+
+  const gfx::RectF tube_rect =
+      vertical
+          ? gfx::RectF(center_x - tube_radius,
+                       static_cast<double>(content.y()), tube, length)
+          : gfx::RectF(track_start_x, center_y - tube_radius, length, tube);
+
+  const double handle_s =
+      std::clamp(physics_.handle_position(), 0.0, length);
 
   cc::PaintFlags flags;
   flags.setAntiAlias(true);
 
-  // The empty tube uses the mockup's dark blue track.
+  // The empty tube uses the mockup's soft track colour.
   flags.setColor(kibaos::kMockupTile);
-  canvas->DrawRoundRect(
-      gfx::RectF(content.x(), tube_top, content.width(), kTubeHeight),
-      kTubeHeight / 2.0, flags);
+  canvas->DrawRoundRect(tube_rect, tube_radius, flags);
 
-  // The tube fills the middle of the content box, so the strip above it is the
-  // only room a crest has. The physics soft-clamps the surface at 9 DIP, which
-  // is more than this room at the Quick Settings height: 22 DIP of tube in 32
-  // DIP leaves 5 DIP above the tube. The drawn wave is clamped to the room, so
-  // the water stays inside the view at any speed. A very hard slosh goes flat
-  // at the top of the content box instead of leaving a cut edge.
-  const double headroom = std::max(0.0, tube_top - content.y());
-  // Returns by value: clamp() returns a reference, and its input here is a
-  // temporary.
-  const auto lift_at = [&](double x) -> double {
-    return std::clamp(physics_.surface_at(x), -kTubeHeight, headroom);
-  };
+  // The clip is the track's exact shape: the rounded pill. Everything liquid is
+  // drawn inside it and nothing can leave the slider, at any value, wave
+  // height or flick speed.
+  SkPathBuilder clip_builder;
+  clip_builder.addRRect(SkRRect::MakeRectXY(gfx::RectFToSkRect(tube_rect),
+                                            tube_radius, tube_radius));
+  const SkPath water_clip = clip_builder.detach();
 
-  // The water is clipped to the tube, and to the strip above the tube's flat
-  // top so a crest can swell over the rim. The strip stops short of the round
-  // caps, where a square corner would read as a box, not as liquid.
-  const float cap = static_cast<float>(kTubeHeight / 2.0);
-  // `SkPath` in this tree has no drawing calls, so the clip is built with
-  // `SkPathBuilder` and moved into a path at the end.
-  SkPathBuilder water_clip_builder;
-  water_clip_builder.addRRect(SkRRect::MakeRectXY(
-      gfx::RectFToSkRect(
-          gfx::RectF(content.x(), tube_top, content.width(), kTubeHeight)),
-      kTubeHeight / 2.0, kTubeHeight / 2.0));
-  if (headroom > 0.0 && content.width() > kTubeHeight) {
-    water_clip_builder.addRect(SkRect::MakeLTRB(
-        static_cast<float>(content.x()) + cap,
-        static_cast<float>(tube_top - headroom),
-        static_cast<float>(content.right()) - cap,
-        static_cast<float>(tube_top) + 1.f));
-  }
-  const SkPath water_clip = water_clip_builder.detach();
+  // The resting surface sits a little below the top of the tube, leaving room
+  // for the meniscus and the waves. A crest can rise to the top of the tube and
+  // a trough can drop to one DIP above the bottom, never past either.
+  const double rest_inset = std::clamp(tube * 0.18, 1.5, 3.0);
+  const double headroom = std::max(0.0, rest_inset);
+  const double trough = std::max(0.0, tube - rest_inset - 1.0);
+  const double rest_across = rest_inset - tube_radius;
+
+  // The liquid fills the track from its start to the handle. The handle covers
+  // the end, so there is no gap to bridge.
+  const double water_len = std::clamp(handle_s, 0.0, length);
 
   canvas->Save();
   canvas->ClipPath(water_clip, /*do_anti_alias=*/true);
 
-  flags.setColor(kibaos::kMockupAccent);
-  if (drawn_length > 0.0) {
+  if (water_len > 0.5) {
+    auto surface_across = [&](double s) -> double {
+      const double lift =
+          std::clamp(physics_.surface_at(s), -trough, headroom);
+      return rest_across - lift;
+    };
+
     // Sample the surface and join the samples with quadratic curves through
-    // their midpoints, so the wave is a smooth liquid curve instead of a
-    // polyline with visible corners.
+    // their midpoints, so the wave is a smooth liquid curve.
     std::vector<gfx::PointF> surface;
-    surface.reserve(static_cast<size_t>(drawn_length / 3.0) + 2);
-    for (double x = 0.0; x < drawn_length; x += 3.0) {
-      surface.emplace_back(content.x() + x, tube_top - lift_at(x));
+    surface.reserve(static_cast<size_t>(water_len / kSurfaceSampleStep) + 2);
+    for (double s = 0.0; s < water_len; s += kSurfaceSampleStep) {
+      surface.push_back(map(s, surface_across(s)));
     }
-    surface.emplace_back(liquid_end, tube_top - lift_at(drawn_length));
+    surface.push_back(map(water_len, surface_across(water_len)));
 
     SkPathBuilder liquid;
-    liquid.moveTo(content.x(), tube_bottom);
+    const gfx::PointF bottom_start = map(0.0, tube_radius);
+    liquid.moveTo(bottom_start.x(), bottom_start.y());
     liquid.lineTo(surface.front().x(), surface.front().y());
     for (size_t i = 1; i + 1 < surface.size(); ++i) {
       const gfx::PointF mid((surface[i].x() + surface[i + 1].x()) / 2.0f,
@@ -364,98 +402,99 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
       liquid.quadTo(surface[i].x(), surface[i].y(), mid.x(), mid.y());
     }
     liquid.lineTo(surface.back().x(), surface.back().y());
-    liquid.lineTo(liquid_end, tube_bottom);
+    const gfx::PointF bottom_end = map(water_len, tube_radius);
+    liquid.lineTo(bottom_end.x(), bottom_end.y());
     liquid.close();
+    flags.setColor(kibaos::kMockupAccent);
     canvas->DrawPath(liquid.detach(), flags);
 
-    // A soft highlight follows just below the surface. It reads as the wet top
-    // of the liquid and keeps the wave readable without any blur.
+    // A soft highlight just below the surface reads as the wet top of the
+    // liquid and makes the wave readable without any blur.
     if (surface.size() >= 3) {
-      SkPathBuilder glint;
-      glint.moveTo(surface.front().x() + 2.0f, surface.front().y() + 2.5f);
-      for (size_t i = 1; i + 1 < surface.size(); ++i) {
-        const gfx::PointF mid((surface[i].x() + surface[i + 1].x()) / 2.0f,
-                              (surface[i].y() + surface[i + 1].y()) / 2.0f);
-        glint.quadTo(surface[i].x(), surface[i].y() + 2.5f, mid.x(),
-                     mid.y() + 2.5f);
+      constexpr double kGlintOffset = 2.5;
+      std::vector<gfx::PointF> line;
+      line.reserve(surface.size());
+      for (double s = 0.0; s < water_len; s += kSurfaceSampleStep) {
+        line.push_back(map(s, surface_across(s) + kGlintOffset));
       }
-      glint.lineTo(surface.back().x() - 2.0f, surface.back().y() + 2.5f);
-      cc::PaintFlags glint_flags;
-      glint_flags.setAntiAlias(true);
-      glint_flags.setStyle(cc::PaintFlags::kStroke_Style);
-      glint_flags.setStrokeWidth(2.0f);
-      glint_flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
-      glint_flags.setColor(SkColorSetARGB(0x66, 0xFF, 0xFF, 0xFF));
-      canvas->DrawPath(glint.detach(), glint_flags);
+      line.push_back(
+          map(water_len, surface_across(water_len) + kGlintOffset));
+      if (line.size() >= 2) {
+        SkPathBuilder glint;
+        glint.moveTo(line.front().x(), line.front().y());
+        for (size_t i = 1; i + 1 < line.size(); ++i) {
+          const gfx::PointF mid((line[i].x() + line[i + 1].x()) / 2.0f,
+                                (line[i].y() + line[i + 1].y()) / 2.0f);
+          glint.quadTo(line[i].x(), line[i].y(), mid.x(), mid.y());
+        }
+        glint.lineTo(line.back().x(), line.back().y());
+        cc::PaintFlags glint_flags;
+        glint_flags.setAntiAlias(true);
+        glint_flags.setStyle(cc::PaintFlags::kStroke_Style);
+        glint_flags.setStrokeWidth(2.0f);
+        glint_flags.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
+        glint_flags.setColor(SkColorSetARGB(0x66, 0xFF, 0xFF, 0xFF));
+        canvas->DrawPath(glint.detach(), glint_flags);
+      }
     }
   }
-  canvas->Restore();
 
-  // The meniscus bridge: a smooth tapered neck that joins the water surface to
-  // the handle. The waist pinches when the liquid trails the handle and widens
-  // as the two meet, like surface tension drawing a drop back into a body.
-  if (drawn_length > 0.0) {
-    flags.setColor(kibaos::kMockupAccent);
-    const double start_x = std::max(content.x() + 1.0, liquid_end - 4.0);
-    const double start_y = tube_top - lift_at(drawn_length);
-    const double gap = std::max(0.0, handle_x - liquid_end);
-    const double waist = std::clamp(gap * 0.24, 3.0, kNeckLength);
-    const double neck_half = kTubeHeight * 0.36 + std::min(3.0, gap * 0.05);
-    SkPathBuilder neck;
-    neck.moveTo(start_x, start_y);
-    neck.cubicTo(start_x + waist, center_y - neck_half,
-                 handle_x - waist, center_y - neck_half,
-                 handle_x, center_y - kHandleRadius * 0.9);
-    neck.lineTo(handle_x, center_y + kHandleRadius * 0.9);
-    neck.cubicTo(handle_x - waist, center_y + neck_half,
-                 start_x + waist, center_y + neck_half,
-                 start_x, tube_bottom);
-    neck.close();
-    canvas->DrawPath(neck.detach(), flags);
-  }
-
-  // The droplets thrown by the splash. The physics bounces them off a ceiling
-  // above the centre line, which is taller than the room above the tube in this
-  // view, so the painter also holds every drop inside the content box.
-  constexpr double kDropletRadius = liquid::LiquidPhysics::kDropletRadius;
-  const double drop_x_offset = content.x() + pad;
-  const double drop_top = content.y() + kDropletRadius;
-  const double drop_bottom =
-      std::max(drop_top, content.bottom() - kDropletRadius);
+  // Droplets thrown up by a hard flick. Clipped to the track like the water, so
+  // a drop can never land outside the slider.
+  const double drop_radius = std::max(
+      1.0, std::min({liquid::LiquidPhysics::kDropletRadius, tube_radius - 1.0,
+                     water_len / 2.0}));
   for (const liquid::Droplet& droplet : physics_.droplets()) {
     if (!droplet.active) {
       continue;
     }
-    const gfx::PointF drop_center(
-        drop_x_offset + droplet.x,
-        std::clamp(center_y - droplet.y, drop_top, drop_bottom));
+    const double s = std::clamp(
+        droplet.x, drop_radius,
+        std::max(drop_radius, water_len - drop_radius));
+    const double across = std::clamp(
+        rest_across - droplet.y, -tube_radius + drop_radius,
+        tube_radius - drop_radius);
+    const gfx::PointF drop_center = map(s, across);
     flags.setColor(kibaos::kMockupAccent);
-    canvas->DrawCircle(drop_center, static_cast<float>(kDropletRadius), flags);
+    canvas->DrawCircle(drop_center, static_cast<float>(drop_radius), flags);
     flags.setColor(SkColorSetARGB(0x80, 0xFF, 0xFF, 0xFF));
     canvas->DrawCircle(
         gfx::PointF(drop_center.x() - 1.2f, drop_center.y() - 1.2f),
-        static_cast<float>(kDropletRadius) * 0.35f, flags);
+        static_cast<float>(drop_radius) * 0.35f, flags);
   }
 
+  canvas->Restore();
+
   // The handle: a white thumb over the blue water. It stretches along the track
-  // with speed and squashes across it to keep its volume, then joins the water
-  // through the meniscus above.
-  const float stretch = static_cast<float>(physics_.handle_stretch());
-  const float handle_ry = static_cast<float>(
-      std::max(8.5, kHandleRadius - physics_.handle_stretch() * 0.22));
-  const float handle_rx = static_cast<float>(kHandleRadius) + stretch;
+  // with speed and squashes across it to keep its volume. It is clamped so it
+  // always fits inside the slider's content box, even at 0% or 100%.
+  const double handle_radius =
+      std::max(3.0, std::min({kHandleRadius, cross / 2.0 - 1.0, length / 2.0}));
+  const float stretch = static_cast<float>(
+      std::min(physics_.handle_stretch(), std::max(0.0, length / 2.0 - handle_radius)));
+  const double handle_along = handle_radius + stretch;
+  const double handle_across =
+      std::max(handle_radius * 0.72,
+               handle_radius - physics_.handle_stretch() * 0.22);
+  const gfx::PointF handle_point = map(handle_s, 0.0);
+  const gfx::RectF handle_rect =
+      vertical
+          ? gfx::RectF(handle_point.x() - handle_across,
+                       handle_point.y() - handle_along, 2.0 * handle_across,
+                       2.0 * handle_along)
+          : gfx::RectF(handle_point.x() - handle_along,
+                       handle_point.y() - handle_across, 2.0 * handle_along,
+                       2.0 * handle_across);
+  const float handle_corner = static_cast<float>(handle_across);
   flags.setColor(SkColorSetARGB(0x26, 0x1F, 0x1F, 0x1F));
   canvas->DrawRoundRect(
-      gfx::RectF(handle_x - handle_rx, center_y - handle_ry + 1.5,
-                 2.0 * handle_rx, 2.0 * handle_ry),
-      handle_ry, flags);
+      gfx::RectF(handle_rect.x(), handle_rect.y() + 1.5, handle_rect.width(),
+                 handle_rect.height()),
+      handle_corner, flags);
   flags.setColor(SK_ColorWHITE);
-  canvas->DrawRoundRect(
-      gfx::RectF(handle_x - handle_rx, center_y - handle_ry,
-                 2.0 * handle_rx, 2.0 * handle_ry),
-      handle_ry, flags);
+  canvas->DrawRoundRect(handle_rect, handle_corner, flags);
 
-  // The value bubble, scaled by the press spring.
+  // The value bubble, scaled by the press spring. It stays inside the view.
   const double press = physics_.press_amount();
   if (press > 0.01) {
     const std::u16string text = base::UTF8ToUTF16(
@@ -465,13 +504,29 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
                              kBubbleFontSize, gfx::Font::Weight::MEDIUM);
     const double bubble_width =
         gfx::Canvas::GetStringWidth(text, font) + 2.0 * kBubblePadding;
-    const double bubble_left =
-        std::clamp(handle_x + kHandleRadius + kBubbleGap,
-                   static_cast<double>(content.x()),
-                   std::max(static_cast<double>(content.x()),
-                            content.right() - bubble_width));
-    const gfx::RectF bubble(bubble_left, center_y - kBubbleHeight / 2.0,
-                            bubble_width, kBubbleHeight);
+
+    gfx::RectF bubble;
+    if (vertical) {
+      const double bubble_left =
+          std::clamp(handle_point.x() - bubble_width / 2.0,
+                     static_cast<double>(content.x()),
+                     std::max(static_cast<double>(content.x()),
+                              content.right() - bubble_width));
+      const double bubble_top =
+          std::clamp(handle_point.y() - handle_radius - kBubbleGap - kBubbleHeight,
+                     static_cast<double>(content.y()),
+                     std::max(static_cast<double>(content.y()),
+                              content.bottom() - kBubbleHeight));
+      bubble = gfx::RectF(bubble_left, bubble_top, bubble_width, kBubbleHeight);
+    } else {
+      const double bubble_left =
+          std::clamp(handle_point.x() + handle_radius + kBubbleGap,
+                     static_cast<double>(content.x()),
+                     std::max(static_cast<double>(content.x()),
+                              content.right() - bubble_width));
+      bubble = gfx::RectF(bubble_left, center_y - kBubbleHeight / 2.0,
+                          bubble_width, kBubbleHeight);
+    }
 
     const double scale = 0.6 + 0.4 * press;
     canvas->Save();
@@ -484,8 +539,7 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
     flags.setColor(kibaos::kMockupAccent);
     canvas->DrawRoundRect(bubble, kBubbleHeight / 2.0, flags);
     canvas->DrawStringRectWithFlags(
-        text, font, SK_ColorWHITE,
-        gfx::ToEnclosingRect(bubble),
+        text, font, SK_ColorWHITE, gfx::ToEnclosingRect(bubble),
         gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
     canvas->Restore();
   }
@@ -498,10 +552,10 @@ void LiquidSlider::OnPaint(gfx::Canvas* canvas) {
     ring.setStrokeWidth(kFocusStrokeWidth);
     ring.setColor(kibaos::kMockupAccent);
     canvas->DrawRoundRect(
-        gfx::RectF(content.x() - kFocusOffset, tube_top - kFocusOffset,
-                   content.width() + 2.0 * kFocusOffset,
-                   kTubeHeight + 2.0 * kFocusOffset),
-        kTubeHeight / 2.0 + kFocusOffset, ring);
+        gfx::RectF(tube_rect.x() - kFocusOffset, tube_rect.y() - kFocusOffset,
+                   tube_rect.width() + 2.0 * kFocusOffset,
+                   tube_rect.height() + 2.0 * kFocusOffset),
+        tube_radius + kFocusOffset, ring);
   }
 }
 

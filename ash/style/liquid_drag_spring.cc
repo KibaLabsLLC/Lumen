@@ -5,6 +5,7 @@
 #include "ash/style/liquid_drag_spring.h"
 
 #include <algorithm>
+#include <cmath>
 
 namespace ash::liquid {
 
@@ -29,11 +30,27 @@ void DragSpring::SetPointerDelta(double dx, double dy, double dt) {
   // kTimeConstant at the speed the pointer just moved.
   x_.set_target(ClampTrail(-dx / dt * kTimeConstant));
   y_.set_target(ClampTrail(-dy / dt * kTimeConstant));
+  pointer_speed_ = std::hypot(dx, dy) / dt;
+  // While the pointer moves, the trail stays critical: no bounce during a
+  // drag. The flick spec is only chosen on release.
+  x_.SetSpec(kSettleSpring);
+  y_.SetSpec(kSettleSpring);
 }
 
 void DragSpring::Release() {
   x_.set_target(0.0);
   y_.set_target(0.0);
+  // A flick keeps its momentum and gets the small bounce; a slow stop settles
+  // critically and stays calm. SetSpec keeps the position and velocity, so the
+  // motion continues without a jump.
+  if (IsFlick()) {
+    x_.SetSpec(kFlickSpring);
+    y_.SetSpec(kFlickSpring);
+  } else {
+    x_.SetSpec(kSettleSpring);
+    y_.SetSpec(kSettleSpring);
+  }
+  pointer_speed_ = 0.0;
 }
 
 void DragSpring::SnapToRest() {
@@ -43,6 +60,9 @@ void DragSpring::SnapToRest() {
   y_.set_target(0.0);
   x_.SnapTo(0.0);
   y_.SnapTo(0.0);
+  x_.SetSpec(kSettleSpring);
+  y_.SetSpec(kSettleSpring);
+  pointer_speed_ = 0.0;
 }
 
 void DragSpring::Step(double dt) {

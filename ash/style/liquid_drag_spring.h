@@ -38,7 +38,9 @@ class DragSpring {
   // took, in seconds. |dt| must be positive; a non-positive |dt| is ignored.
   void SetPointerDelta(double dx, double dy, double dt);
 
-  // The pointer stopped: the lag returns to zero on the spring.
+  // The pointer stopped: the lag returns to zero on the spring. A slow stop
+  // settles on the critical spring (no bounce); a fast flick switches to the
+  // small-bounce flick spring and keeps the trail velocity.
   void Release();
 
   // Jumps to the rest state with no motion. This is the reduced-motion path.
@@ -49,6 +51,17 @@ class DragSpring {
 
   double x() const { return x_.position(); }
   double y() const { return y_.position(); }
+  // The trail's own speed, in DIP per second. Captured before Release() resets
+  // the drag, so the settle animation can carry it.
+  double velocity_x() const { return x_.velocity(); }
+  double velocity_y() const { return y_.velocity(); }
+  // The pointer speed the trail was last fed, in DIP per second.
+  double pointer_speed() const { return pointer_speed_; }
+  // True when the last pointer movement was fast enough to count as a flick.
+  bool IsFlick() const { return pointer_speed_ >= kFlickPointerSpeed; }
+
+  // Pointer speed above which a release counts as a flick.
+  static constexpr double kFlickPointerSpeed = 700.0;
 
   // True when the window sits under the pointer, within the rest threshold.
   bool IsAtRest() const;
@@ -56,6 +69,7 @@ class DragSpring {
  private:
   Spring x_;
   Spring y_;
+  double pointer_speed_ = 0.0;
 };
 
 }  // namespace ash::liquid

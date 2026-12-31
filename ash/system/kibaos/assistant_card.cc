@@ -4,6 +4,8 @@
 
 #include "ash/system/kibaos/assistant_card.h"
 
+#include <algorithm>
+#include <cmath>
 #include <memory>
 #include <string>
 #include <utility>
@@ -18,7 +20,13 @@
 #include "ui/aura/window.h"
 #include "ui/base/models/image_model.h"
 #include "ui/base/ui_base_types.h"
+#include "ui/compositor/compositor.h"
+#include "ui/compositor/layer.h"
+#include "ui/events/event.h"
+#include "ui/gfx/animation/animation.h"
 #include "ui/gfx/geometry/rect.h"
+#include "ui/gfx/geometry/size.h"
+#include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/image/image_skia_operations.h"
@@ -51,6 +59,43 @@ constexpr int kLevelBarHeightDip = 3;
 
 constexpr SkColor kCardBackgroundColor = SkColorSetARGB(0xF2, 0x1E, 0x1E, 0x1E);
 constexpr SkColor kStatusColor = SkColorSetRGB(0xF5, 0xF5, 0xF5);
+
+// Motion. This target has no //ash dependency, so the springs here follow the
+// shared presets in ash/style/liquid_physics.h by value: kSettleSpring
+// (700, 1.0 critical, no bounce) for the card reveal, and kQuickSpring
+// (1400, 1.0) for the mascot press with a small bounce (0.8) only after a
+// quick tap.
+constexpr double kRevealStiffness = 700.0;
+constexpr double kRevealDampingRatio = 1.0;
+constexpr double kRevealScaleFrom = 0.94;
+constexpr double kRevealRiseDip = 6.0;
+constexpr double kPressStiffness = 1400.0;
+constexpr double kPressDampingRatio = 1.0;
+constexpr double kPressFlickDampingRatio = 0.8;
+constexpr double kPressScale = 0.92;
+constexpr base::TimeDelta kQuickTap = base::Milliseconds(250);
+constexpr double kMaxFrameSeconds = 0.033;
+constexpr double kSpringSubstepSeconds = 0.004;
+constexpr double kSpringRestPosition = 0.005;
+constexpr double kSpringRestVelocity = 0.02;
+
+// One semi-implicit Euler step of a mass-1 damped spring. Stiffness and damping
+// ratio have the same meaning as in ash::liquid::Spring.
+void StepSpring(double* position,
+                double* velocity,
+                double target,
+                double stiffness,
+                double damping_ratio,
+                double dt) {
+  if (!(dt > 0.0)) {
+    return;
+  }
+  const double damping = 2.0 * damping_ratio * std::sqrt(stiffness);
+  const double acceleration =
+      stiffness * (target - *position) - damping * *velocity;
+  *velocity += acceleration * dt;
+  *position += *velocity * dt;
+}
 
 // Reads and rescales the mascot. Returns an empty image when the art is missing
 // or does not decode, which the card draws without rather than failing on.
@@ -129,7 +174,8 @@ std::u16string PlainStatus(const std::string& status) {
 }  // namespace
 
 // The inside of the card: mascot, one line of text and the level bar.
-class AssistantCard::Contents : public views::View {
+class AssistantCard::Contents : public views::View,
+                                public ui::CompositorAnimationObserver {
  public:
   Contents() {
     // A plain name for assistive readers, so the card is not an unlabeled
@@ -145,6 +191,12 @@ class AssistantCard::Contents : public views::View {
     mascot_ = AddChildView(std::make_unique<views::ImageView>());
     mascot_->SetCanProcessEventsWithinSubtree(false);
     mascot_->SetVisible(false);
+    // The mascot paints to its own layer, so a click can squash it with a
+    // layer transform without repainting the whole card.
+    mascot_->SetPaintToLayer();
+    if (mascot_->layer()) {
+      mascot_->layer()->SetFillsBoundsOpaquely(false);
+    }
 
     status_ = AddChildView(std::make_unique<views::Label>());
     status_->SetCanProcessEventsWithinSubtree(false);
@@ -160,7 +212,9 @@ class AssistantCard::Contents : public views::View {
     level_->SetVisible(false);
   }
 
-  ~Contents() override = default;
+  ~Contents() override {
+    StopPressObserver();
+  }
 
   void set_on_click(base::RepeatingClosure on_click) {
     on_click_ = std::move(on_click);
@@ -186,18 +240,162 @@ class AssistantCard::Contents : public views::View {
   }
 
   // views::View:
-  bool OnMousePressed(const ui::MouseEvent&) override {
+  bool OnMousePressed(const ui::MouseEvent& /*event*/) override {
     if (on_click_) {
       on_click_.Run();
     }
+    press_started_ = base::TimeTicks::Now();
+    pressing_ = true;
+    StartPress(/*target=*/1.0, kPressDampingRatio);
     return true;
   }
 
+  bool OnMouseReleased(const ui::MouseEvent& /*event*/) override {
+    EndPress();
+    return true;
+  }
+
+  void OnMouseCaptureLost() override {
+    EndPress();
+    views::View::OnMouseCaptureLost();
+  }
+
+  // ui::CompositorAnimationObserver. Steps the mascot press spring only while
+  // it is moving; the observer is removed as soon as it settles.
+  void OnAnimationStep(base::TimeTicks timestamp) override {
+    if (!mascot_ || !mascot_->layer()) {
+      StopPressObserver();
+      return;
+    }
+    if (last_frame_.is_null()) {
+      last_frame_ = timestamp;
+    }
+    const double dt = std::clamp(
+        (timestamp - last_frame_).InSecondsF(), 0.0, kMaxFrameSeconds);
+    last_frame_ = timestamp;
+    StepSpringValue(dt, &press_position_, &press_velocity_, press_target_,
+                    kPressStiffness, press_damping_ratio_);
+    ApplyPress();
+    if (std::abs(press_target_ - press_position_) < kSpringRestPosition &&
+        std::abs(press_velocity_) < kSpringRestVelocity) {
+      press_position_ = press_target_;
+      press_velocity_ = 0.0;
+      ApplyPress();
+      StopPressObserver();
+    }
+  }
+
+  void OnCompositingShuttingDown(ui::Compositor* compositor) override {
+    observing_ = false;
+    compositor_ = nullptr;
+    last_frame_ = base::TimeTicks();
+  }
+
  private:
+  // Releases the press: a quick tap settles with a small bounce, a long press
+  // comes back critically damped.
+  void EndPress() {
+    if (!pressing_) {
+      return;
+    }
+    pressing_ = false;
+    const base::TimeDelta held = base::TimeTicks::Now() - press_started_;
+    StartPress(/*target=*/0.0,
+               held < kQuickTap ? kPressFlickDampingRatio : kPressDampingRatio);
+  }
+
+  void StartPress(double target, double damping_ratio) {
+    press_target_ = target;
+    press_damping_ratio_ = damping_ratio;
+    if (!mascot_ || !mascot_->layer() ||
+        gfx::Animation::PrefersReducedMotion()) {
+      press_position_ = target;
+      press_velocity_ = 0.0;
+      StopPressObserver();
+      ApplyPress();
+      return;
+    }
+    StartPressObserver();
+    ApplyPress();
+  }
+
+  void StartPressObserver() {
+    if (observing_) {
+      return;
+    }
+    views::Widget* widget = GetWidget();
+    ui::Compositor* compositor = widget ? widget->GetCompositor() : nullptr;
+    if (!compositor) {
+      press_position_ = press_target_;
+      press_velocity_ = 0.0;
+      return;
+    }
+    compositor_ = compositor;
+    compositor_->AddAnimationObserver(this);
+    observing_ = true;
+    last_frame_ = base::TimeTicks();
+  }
+
+  void StopPressObserver() {
+    if (!observing_) {
+      return;
+    }
+    observing_ = false;
+    last_frame_ = base::TimeTicks();
+    if (compositor_) {
+      compositor_->RemoveAnimationObserver(this);
+      compositor_ = nullptr;
+    }
+  }
+
+  void ApplyPress() {
+    if (!mascot_ || !mascot_->layer()) {
+      return;
+    }
+    const double press = std::clamp(press_position_, 0.0, 1.0);
+    const double scale = 1.0 - (1.0 - kPressScale) * press;
+    const gfx::Size bounds = mascot_->GetLocalBounds().size();
+    gfx::Transform transform;
+    transform.Translate(
+        static_cast<float>(bounds.width() * (1.0 - scale) / 2.0),
+        static_cast<float>(bounds.height() * (1.0 - scale) / 2.0));
+    transform.Scale(static_cast<float>(scale), static_cast<float>(scale));
+    mascot_->layer()->SetTransform(transform);
+  }
+
+  // Steps a spring by |dt| in short substeps, like the shared liquid springs.
+  static void StepSpringValue(double dt,
+                              double* position,
+                              double* velocity,
+                              double target,
+                              double stiffness,
+                              double damping_ratio) {
+    if (!(dt > 0.0)) {
+      return;
+    }
+    const int steps = std::max(
+        1, static_cast<int>(std::ceil(dt / kSpringSubstepSeconds)));
+    const double h = dt / steps;
+    for (int i = 0; i < steps; ++i) {
+      StepSpring(position, velocity, target, stiffness, damping_ratio, h);
+    }
+  }
+
   raw_ptr<views::ImageView> mascot_ = nullptr;
   raw_ptr<views::Label> status_ = nullptr;
   raw_ptr<views::ProgressBar> level_ = nullptr;
   base::RepeatingClosure on_click_;
+
+  // Mascot press squash, 0 (rest) to 1 (fully pressed).
+  bool pressing_ = false;
+  base::TimeTicks press_started_;
+  double press_position_ = 0.0;
+  double press_velocity_ = 0.0;
+  double press_target_ = 0.0;
+  double press_damping_ratio_ = kPressDampingRatio;
+  raw_ptr<ui::Compositor> compositor_ = nullptr;
+  bool observing_ = false;
+  base::TimeTicks last_frame_;
 };
 
 AssistantCard::AssistantCard() {
@@ -207,6 +405,7 @@ AssistantCard::AssistantCard() {
 }
 
 AssistantCard::~AssistantCard() {
+  StopRevealObserver();
   if (widget_) {
     widget_->CloseNow();
   }
@@ -247,13 +446,192 @@ void AssistantCard::Show(const std::string& state, const std::string& status) {
   }
   SetState(state, status);
   PlaceAboveBottomCentre();
+  const bool was_visible = widget_->IsVisible();
+  hiding_ = false;
   widget_->ShowInactive();
+
+  if (gfx::Animation::PrefersReducedMotion()) {
+    // Reduced motion: the card is in place at once, no rise or fade.
+    StopRevealObserver();
+    reveal_position_ = 1.0;
+    reveal_velocity_ = 0.0;
+    reveal_target_ = 1.0;
+    if (ui::Layer* layer = widget_->GetLayer()) {
+      layer->SetOpacity(1.0f);
+      layer->SetTransform(gfx::Transform());
+    }
+    return;
+  }
+
+  // A show while the card is still fading out continues from where it is and
+  // keeps its velocity; a show from fully hidden starts the rise from zero.
+  if (!was_visible && !observing_compositor_) {
+    reveal_position_ = 0.0;
+    reveal_velocity_ = 0.0;
+  }
+  StartReveal(1.0);
 }
 
 void AssistantCard::Hide() {
-  if (widget_) {
-    widget_->Hide();
+  if (!widget_ || !widget_->IsVisible()) {
+    return;
   }
+
+  if (gfx::Animation::PrefersReducedMotion() || !widget_->GetCompositor()) {
+    StopRevealObserver();
+    hiding_ = false;
+    reveal_position_ = 0.0;
+    reveal_velocity_ = 0.0;
+    reveal_target_ = 0.0;
+    widget_->Hide();
+    if (ui::Layer* layer = widget_->GetLayer()) {
+      layer->SetOpacity(1.0f);
+      layer->SetTransform(gfx::Transform());
+    }
+    return;
+  }
+
+  // Fade out and drop a few DIP, then hide the widget when the spring settles.
+  hiding_ = true;
+  StartReveal(0.0);
+}
+
+void AssistantCard::StartReveal(double target) {
+  reveal_target_ = target;
+  if (!widget_) {
+    return;
+  }
+  if (!widget_->GetCompositor()) {
+    reveal_position_ = target;
+    reveal_velocity_ = 0.0;
+    ApplyReveal();
+    FinishHideIfNeeded();
+    return;
+  }
+  StartRevealObserver();
+  ApplyReveal();
+}
+
+void AssistantCard::StartRevealObserver() {
+  if (observing_compositor_ || !widget_) {
+    return;
+  }
+  ui::Compositor* compositor = widget_->GetCompositor();
+  if (!compositor) {
+    return;
+  }
+  compositor_ = compositor;
+  compositor_->AddAnimationObserver(this);
+  observing_compositor_ = true;
+  last_frame_ = base::TimeTicks();
+}
+
+void AssistantCard::StopRevealObserver() {
+  if (!observing_compositor_) {
+    return;
+  }
+  observing_compositor_ = false;
+  last_frame_ = base::TimeTicks();
+  if (compositor_) {
+    compositor_->RemoveAnimationObserver(this);
+    compositor_ = nullptr;
+  }
+}
+
+void AssistantCard::ApplyReveal() {
+  if (!widget_) {
+    return;
+  }
+  ui::Layer* layer = widget_->GetLayer();
+  if (!layer) {
+    return;
+  }
+  const double reveal = std::clamp(reveal_position_, 0.0, 1.0);
+  layer->SetOpacity(static_cast<float>(reveal));
+
+  // Scale about the centre from 0.94 and rise 6 DIP from below, so the card
+  // comes up off the desktop like a drop settling.
+  const double scale = kRevealScaleFrom + (1.0 - kRevealScaleFrom) * reveal;
+  const double rise = (1.0 - reveal) * kRevealRiseDip;
+  gfx::Rect bounds = layer->bounds();
+  if (bounds.IsEmpty()) {
+    bounds.set_size(widget_->GetWindowBoundsInScreen().size());
+  }
+  gfx::Transform transform;
+  transform.Translate(
+      static_cast<float>(bounds.width() * (1.0 - scale) / 2.0),
+      static_cast<float>(bounds.height() * (1.0 - scale) / 2.0 + rise));
+  transform.Scale(static_cast<float>(scale), static_cast<float>(scale));
+  layer->SetTransform(transform);
+}
+
+void AssistantCard::FinishHideIfNeeded() {
+  if (!hiding_ || !widget_) {
+    return;
+  }
+  if (std::abs(reveal_position_) > kSpringRestPosition) {
+    return;
+  }
+  hiding_ = false;
+  StopRevealObserver();
+  reveal_position_ = 0.0;
+  reveal_velocity_ = 0.0;
+  reveal_target_ = 0.0;
+  widget_->Hide();
+  // The hidden widget goes back to rest, so the next show starts clean.
+  if (ui::Layer* layer = widget_->GetLayer()) {
+    layer->SetOpacity(1.0f);
+    layer->SetTransform(gfx::Transform());
+  }
+}
+
+void AssistantCard::OnAnimationStep(base::TimeTicks timestamp) {
+  if (!widget_ || !widget_->IsVisible()) {
+    StopRevealObserver();
+    return;
+  }
+  if (last_frame_.is_null()) {
+    last_frame_ = timestamp;
+  }
+  const double dt = std::clamp(
+      (timestamp - last_frame_).InSecondsF(), 0.0, kMaxFrameSeconds);
+  last_frame_ = timestamp;
+
+  if (dt > 0.0) {
+    const int steps = std::max(
+        1, static_cast<int>(std::ceil(dt / kSpringSubstepSeconds)));
+    const double h = dt / steps;
+    for (int i = 0; i < steps; ++i) {
+      StepSpring(&reveal_position_, &reveal_velocity_, reveal_target_,
+                 kRevealStiffness, kRevealDampingRatio, h);
+    }
+  }
+  // The fade itself never leaves [0, 1], even if a hard interruption gives
+  // the spring some extra speed.
+  reveal_position_ = std::clamp(reveal_position_, -0.02, 1.02);
+  ApplyReveal();
+
+  if (std::abs(reveal_target_ - reveal_position_) < kSpringRestPosition &&
+      std::abs(reveal_velocity_) < kSpringRestVelocity) {
+    reveal_position_ = reveal_target_;
+    reveal_velocity_ = 0.0;
+    StopRevealObserver();
+    if (hiding_) {
+      FinishHideIfNeeded();
+    } else {
+      if (ui::Layer* layer = widget_->GetLayer()) {
+        layer->SetOpacity(1.0f);
+        layer->SetTransform(gfx::Transform());
+      }
+    }
+  }
+}
+
+void AssistantCard::OnCompositingShuttingDown(ui::Compositor* compositor) {
+  // The compositor removes its observers itself; do not call back into it.
+  observing_compositor_ = false;
+  compositor_ = nullptr;
+  last_frame_ = base::TimeTicks();
 }
 
 bool AssistantCard::IsVisible() const {

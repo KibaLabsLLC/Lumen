@@ -47,11 +47,14 @@ constexpr int kExpandedWidth = 360;
 constexpr int kExpandedHeight = 32;
 constexpr int kIslandPadding = 12;
 
-// Material 3 standard spatial, the token the Liquid Shell uses for surfaces
-// that settle rather than bounce.
-constexpr double kIslandStiffness = liquid::LiquidPhysics::kHandleStiffness;
-constexpr double kIslandDampingRatio =
-    liquid::LiquidPhysics::kHandleDampingRatio;
+// The pill's spring is the Liquid Shell settle spring: critically damped, no
+// bounce, and quick enough to open or fold in about a third of a second.
+constexpr liquid::SpringSpec kIslandSpring = liquid::kSettleSpring;
+
+// One display frame, used when the first frame has no previous timestamp.
+// Longer gaps are clamped, so a stalled frame cannot make the spring jump.
+constexpr base::TimeDelta kFallbackFrame = base::Milliseconds(16);
+constexpr double kMaxFrameSeconds = 0.033;
 
 // A whole number of DIP between two sizes, so every frame is on the pixel grid.
 int Interpolate(int compact, int expanded, double progress) {
@@ -169,7 +172,7 @@ void DynamicIslandWidget::UpdateForSessionState() {
   if (base::FeatureList::IsEnabled(features::kLiquidShell)) {
     StopAnimation();
     Hide();
-    progress_ = start_progress_ = target_progress_ = 0.0;
+    spring_.Retarget(0.0, 0.0, 0.0);
     ApplyProgress();
     return;
   }
@@ -189,7 +192,7 @@ void DynamicIslandWidget::UpdateForSessionState() {
   // hides there too. A hidden island keeps no frame observer and no activity.
   StopAnimation();
   Hide();
-  progress_ = start_progress_ = target_progress_ = 0.0;
+  spring_.Retarget(0.0, 0.0, 0.0);
   // Reset() tells this widget the activity ended, which snaps it back because
   // the island is already hidden.
   model_->Reset();
@@ -221,25 +224,32 @@ void DynamicIslandWidget::OnIslandActivityEnded() {
 
 void DynamicIslandWidget::SetExpanded(bool expanded) {
   const double target = expanded ? 1.0 : 0.0;
-  if (std::abs(progress_ - target) < 0.001) {
+  const double position = std::clamp(spring_.position(), 0.0, 1.0);
+  if (std::abs(position - target) < 0.001 &&
+      std::abs(spring_.velocity()) < 0.001 &&
+      spring_.target() == target) {
     // Already there: a second activity while the island is open must not start
     // an animation that would do nothing.
     StopAnimation();
-    progress_ = target;
+    spring_.Retarget(target, target, 0.0);
     ApplyProgress();
     return;
   }
-  start_progress_ = progress_;
-  target_progress_ = target;
 
   if (gfx::Animation::PrefersReducedMotion() || !IsVisible()) {
     // Reduced motion, or a hidden island: the pill is where it belongs at once.
     StopAnimation();
-    progress_ = target;
+    spring_.Retarget(target, target, 0.0);
     ApplyProgress();
     return;
   }
 
+  // Interruptible: a new activity while the pill is moving changes the target
+  // and keeps the current position and velocity, so the pill continues from
+  // where it is with its momentum instead of jumping or restarting. The spring
+  // is critically damped, so it settles without a bounce.
+  spring_.SetSpec(kIslandSpring);
+  spring_.Retarget(target, position, spring_.velocity());
   StartAnimation();
 }
 
@@ -248,17 +258,18 @@ void DynamicIslandWidget::StartAnimation() {
     ui::Compositor* compositor = GetCompositor();
     if (!compositor) {
       // No compositor yet: the pill jumps rather than staying mid-way.
-      progress_ = target_progress_;
+      const double target = spring_.target();
+      spring_.Retarget(target, target, 0.0);
       ApplyProgress();
       return;
     }
     compositor_ = compositor;
     compositor_->AddAnimationObserver(this);
     observing_compositor_ = true;
+    last_frame_ = base::TimeTicks();
   }
-  // A new activity restarts the clock, so the island always moves from where it
-  // is now, with no jump.
-  animation_start_ = base::TimeTicks::Now();
+  // Draw the current position at once, so the change is visible on the next
+  // frame without waiting for the spring to move.
   ApplyProgress();
 }
 
@@ -267,7 +278,7 @@ void DynamicIslandWidget::StopAnimation() {
     return;
   }
   observing_compositor_ = false;
-  animation_start_ = base::TimeTicks();
+  last_frame_ = base::TimeTicks();
   if (compositor_) {
     compositor_->RemoveAnimationObserver(this);
     compositor_ = nullptr;
@@ -275,26 +286,26 @@ void DynamicIslandWidget::StopAnimation() {
 }
 
 void DynamicIslandWidget::OnAnimationStep(base::TimeTicks timestamp) {
-  if (animation_start_.is_null()) {
-    StopAnimation();
+  if (!observing_compositor_) {
     return;
   }
 
-  const double settle = liquid::SpringSettleDuration(kIslandStiffness,
-                                                     kIslandDampingRatio);
-  const double t = (timestamp - animation_start_).InSecondsF();
-  const double response =
-      t >= settle
-          ? 1.0
-          : liquid::SpringResponse(t, kIslandStiffness, kIslandDampingRatio);
-  // The response is clamped, so a slight overshoot cannot make the island wider
-  // than its open size.
-  const double eased = std::clamp(response, 0.0, 1.0);
-  progress_ = start_progress_ + (target_progress_ - start_progress_) * eased;
+  const double dt =
+      last_frame_.is_null()
+          ? kFallbackFrame.InSecondsF()
+          : std::clamp((timestamp - last_frame_).InSecondsF(), 0.0,
+                       kMaxFrameSeconds);
+  last_frame_ = timestamp;
+
+  spring_.Step(dt);
+  // The pill can never grow beyond its open size or shrink below compact, even
+  // if an interrupted spring would carry it past an end.
+  spring_.ClampPosition(0.0, 1.0);
   ApplyProgress();
 
-  if (t >= settle) {
-    progress_ = target_progress_;
+  if (spring_.IsAtRest()) {
+    const double target = spring_.target();
+    spring_.Retarget(target, target, 0.0);
     ApplyProgress();
     StopAnimation();
   }
@@ -305,7 +316,7 @@ void DynamicIslandWidget::OnCompositingShuttingDown(
   // The compositor removes its observers itself; do not call back into it.
   observing_compositor_ = false;
   compositor_ = nullptr;
-  animation_start_ = base::TimeTicks();
+  last_frame_ = base::TimeTicks();
 }
 
 gfx::Rect DynamicIslandWidget::BoundsForProgress(double progress) const {
@@ -324,10 +335,11 @@ void DynamicIslandWidget::ApplyProgress() {
   if (!root_window_) {
     return;
   }
+  const double progress = std::clamp(spring_.position(), 0.0, 1.0);
   if (view_) {
-    view_->SetOpen(progress_ >= 0.5);
+    view_->SetOpen(progress >= 0.5);
   }
-  SetBounds(BoundsForProgress(progress_));
+  SetBounds(BoundsForProgress(progress));
 }
 
 }  // namespace ash

@@ -39,6 +39,9 @@
 #include "ash/style/ash_color_id.h"
 #include "ash/style/icon_button.h"
 #include "ash/style/liquid_glass.h"
+#include "ash/style/liquid_layer_animation.h"
+#include "ash/style/liquid_physics.h"
+#include "ash/style/liquid_window_motion.h"
 #include "ash/style/style_util.h"
 #include "base/check.h"
 #include "base/check_op.h"
@@ -58,10 +61,15 @@
 #include "ui/chromeos/styles/cros_tokens_color_mappings.h"
 #include "ui/compositor/animation_throughput_reporter.h"
 #include "ui/compositor/layer.h"
+#include "ui/compositor/layer_animation_element.h"
+#include "ui/compositor/layer_animation_observer.h"
+#include "ui/compositor/layer_animation_sequence.h"
+#include "ui/compositor/layer_animator.h"
 #include "ui/compositor/layer_type.h"
 #include "ui/events/event.h"
 #include "ui/events/event_handler.h"
 #include "ui/events/types/event_type.h"
+#include "ui/gfx/animation/animation.h"
 #include "ui/gfx/animation/tween.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/point_f.h"
@@ -150,6 +158,119 @@ const ui::DropTargetEvent GetTranslatedDropTargetEvent(
   return ui::DropTargetEvent(event.data(), gfx::PointF(event_location),
                              event.root_location_f(),
                              event.source_operations());
+}
+
+// Runs the callback passed to PlayBubbleSpring() once when the launcher
+// animation ends or is aborted. It owns itself, like the AnimationBuilder
+// observer it replaces: it deletes itself when its last sequence detaches.
+class BubbleSpringPlayer : public ui::LayerAnimationObserver {
+ public:
+  explicit BubbleSpringPlayer(base::OnceClosure on_done)
+      : on_done_(std::move(on_done)) {}
+
+  // ui::LayerAnimationObserver:
+  void OnLayerAnimationEnded(ui::LayerAnimationSequence* /*sequence*/) override {
+    if (--sequences_to_run_ == 0) {
+      Finish();
+    }
+  }
+  void OnLayerAnimationAborted(ui::LayerAnimationSequence* /*sequence*/) override {
+    Finish();
+  }
+  void OnLayerAnimationScheduled(ui::LayerAnimationSequence* /*sequence*/) override {}
+  void OnAttachedToSequence(ui::LayerAnimationSequence* sequence) override {
+    ui::LayerAnimationObserver::OnAttachedToSequence(sequence);
+    ++sequences_to_run_;
+  }
+  void OnDetachedFromSequence(ui::LayerAnimationSequence* /*sequence*/) override {
+    if (attached_sequences().empty()) {
+      delete this;
+    }
+  }
+  bool RequiresNotificationWhenAnimatorDestroyed() const override {
+    // The callback holds a WeakPtr to the view, so it is safe to run while the
+    // animator is torn down; it lets a pending show or hide clean up.
+    return true;
+  }
+
+ private:
+  ~BubbleSpringPlayer() override = default;
+
+  void Finish() {
+    if (finished_) {
+      return;
+    }
+    finished_ = true;
+    base::OnceClosure done = std::move(on_done_);
+    if (done) {
+      done.Run();
+    }
+    // `done` may abort animations and delete `this`; nothing to do after it.
+  }
+
+  base::OnceClosure on_done_;
+  int sequences_to_run_ = 0;
+  bool finished_ = false;
+};
+
+// Plays the Liquid Shell spring on the launcher bubble's layer: the bounds
+// flow from |start_bounds| to |end_bounds| and the opacity from
+// |start_opacity| to |end_opacity|, sampled into one layer keyframe per display
+// frame. The spring is critically damped by default (no bounce) and settles
+// in about a quarter of a second. |on_done| runs once when the animation ends
+// or is aborted, the same contract as the AnimationBuilder calls it replaces.
+void PlayBubbleSpring(ui::Layer* layer,
+                      const gfx::Rect& start_bounds,
+                      const gfx::Rect& end_bounds,
+                      float start_opacity,
+                      float end_opacity,
+                      const liquid::SpringSpec& spec,
+                      base::OnceClosure on_done) {
+  ui::LayerAnimator* animator = layer ? layer->GetAnimator() : nullptr;
+  const liquid::SpringCurve curve =
+      liquid::SampleSpringCurve(spec, liquid::kKeyframeStepSeconds);
+  if (!layer || !animator || curve.empty()) {
+    if (layer) {
+      layer->SetBounds(end_bounds);
+      layer->SetOpacity(end_opacity);
+    }
+    if (on_done) {
+      std::move(on_done).Run();
+    }
+    return;
+  }
+
+  layer->SetBounds(start_bounds);
+  layer->SetOpacity(start_opacity);
+
+  auto* player = new BubbleSpringPlayer(std::move(on_done));
+  const base::TimeDelta step = base::Seconds(liquid::kKeyframeStepSeconds);
+
+  auto bounds_sequence = std::make_unique<ui::LayerAnimationSequence>();
+  auto opacity_sequence = std::make_unique<ui::LayerAnimationSequence>();
+  for (double value : curve.values) {
+    // The curve is monotonic and ends at exactly 1 for the critically damped
+    // show and hide spec; clamping keeps a fade inside [0, 1] regardless.
+    const double fraction = std::clamp(value, 0.0, 1.0);
+    std::unique_ptr<ui::LayerAnimationElement> bounds_element =
+        ui::LayerAnimationElement::CreateBoundsElement(
+            gfx::Tween::RectValueBetween(fraction, start_bounds, end_bounds),
+            step);
+    bounds_element->set_tween_type(gfx::Tween::LINEAR);
+    bounds_sequence->AddElement(std::move(bounds_element));
+
+    std::unique_ptr<ui::LayerAnimationElement> opacity_element =
+        ui::LayerAnimationElement::CreateOpacityElement(
+            gfx::Tween::FloatValueBetween(fraction, start_opacity,
+                                          end_opacity),
+            step);
+    opacity_element->set_tween_type(gfx::Tween::LINEAR);
+    opacity_sequence->AddElement(std::move(opacity_element));
+  }
+  bounds_sequence->AddObserver(player);
+  opacity_sequence->AddObserver(player);
+  animator->StartTogether(
+      {bounds_sequence.release(), opacity_sequence.release()});
 }
 
 }  // namespace
@@ -363,22 +484,36 @@ void AppListBubbleView::StartShowAnimation(bool is_side_shelf) {
 
   // Start by making the layer shorter, pushed down, and transparent.
   const gfx::Rect target_bounds = layer()->GetTargetBounds();
-  layer()->SetBounds(GetShowHideAnimationBounds(is_side_shelf, target_bounds));
+  const gfx::Rect initial_bounds =
+      GetShowHideAnimationBounds(is_side_shelf, target_bounds);
+  layer()->SetBounds(initial_bounds);
   layer()->SetOpacity(0.f);
 
-  const base::TimeDelta duration =
-      is_side_shelf ? base::Milliseconds(100) : base::Milliseconds(150);
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      !gfx::Animation::PrefersReducedMotion()) {
+    // Liquid Shell: the launcher rises and settles like a liquid surface on a
+    // quick critically damped spring (no bounce, no overshoot). The sampled
+    // keyframes play on the compositor and stop when the spring settles.
+    PlayBubbleSpring(
+        layer(), initial_bounds, target_bounds, 0.f, 1.f,
+        liquid::kQuickSpring,
+        base::BindOnce(&AppListBubbleView::OnShowAnimationEnded,
+                       weak_factory_.GetWeakPtr(), target_bounds));
+  } else {
+    const base::TimeDelta duration =
+        is_side_shelf ? base::Milliseconds(100) : base::Milliseconds(150);
 
-  // Animate the layer to fully opaque at its target bounds.
-  views::AnimationBuilder()
-      .OnEnded(base::BindOnce(&AppListBubbleView::OnShowAnimationEnded,
-                              weak_factory_.GetWeakPtr(), target_bounds))
-      .OnAborted(base::BindOnce(&AppListBubbleView::OnShowAnimationEnded,
+    // Animate the layer to fully opaque at its target bounds.
+    views::AnimationBuilder()
+        .OnEnded(base::BindOnce(&AppListBubbleView::OnShowAnimationEnded,
                                 weak_factory_.GetWeakPtr(), target_bounds))
-      .Once()
-      .SetDuration(duration)
-      .SetBounds(layer(), target_bounds, gfx::Tween::LINEAR_OUT_SLOW_IN)
-      .SetOpacity(layer(), 1.f, gfx::Tween::LINEAR);
+        .OnAborted(base::BindOnce(&AppListBubbleView::OnShowAnimationEnded,
+                                  weak_factory_.GetWeakPtr(), target_bounds))
+        .Once()
+        .SetDuration(duration)
+        .SetBounds(layer(), target_bounds, gfx::Tween::LINEAR_OUT_SLOW_IN)
+        .SetOpacity(layer(), 1.f, gfx::Tween::LINEAR);
+  }
 
   // AppListBubbleAppsPage handles moving the individual views. It also handles
   // smoothness reporting, because the view movement animation has a longer
@@ -435,15 +570,28 @@ void AppListBubbleView::StartHideAnimation(
   const gfx::Rect final_bounds =
       GetShowHideAnimationBounds(is_side_shelf, target_bounds);
 
-  views::AnimationBuilder()
-      .OnEnded(base::BindOnce(&AppListBubbleView::OnHideAnimationEnded,
-                              weak_factory_.GetWeakPtr(), target_bounds))
-      .OnAborted(base::BindOnce(&AppListBubbleView::OnHideAnimationEnded,
+  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      !gfx::Animation::PrefersReducedMotion()) {
+    // Liquid Shell: the launcher flows down and fades out on the same quick
+    // critically damped spring. It starts from the layer's live bounds and
+    // opacity, so a dismiss during the show animation continues from where
+    // the bubble is now instead of jumping.
+    PlayBubbleSpring(
+        layer(), layer()->bounds(), final_bounds, layer()->opacity(), 0.f,
+        liquid::kQuickSpring,
+        base::BindOnce(&AppListBubbleView::OnHideAnimationEnded,
+                       weak_factory_.GetWeakPtr(), target_bounds));
+  } else {
+    views::AnimationBuilder()
+        .OnEnded(base::BindOnce(&AppListBubbleView::OnHideAnimationEnded,
                                 weak_factory_.GetWeakPtr(), target_bounds))
-      .Once()
-      .SetDuration(base::Milliseconds(100))
-      .SetBounds(layer(), final_bounds, gfx::Tween::FAST_OUT_LINEAR_IN)
-      .SetOpacity(layer(), 0.f, gfx::Tween::LINEAR);
+        .OnAborted(base::BindOnce(&AppListBubbleView::OnHideAnimationEnded,
+                                  weak_factory_.GetWeakPtr(), target_bounds))
+        .Once()
+        .SetDuration(base::Milliseconds(100))
+        .SetBounds(layer(), final_bounds, gfx::Tween::FAST_OUT_LINEAR_IN)
+        .SetOpacity(layer(), 0.f, gfx::Tween::LINEAR);
+  }
 }
 
 void AppListBubbleView::AbortAllAnimations() {

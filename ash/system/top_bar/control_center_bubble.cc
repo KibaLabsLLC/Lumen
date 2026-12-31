@@ -9,10 +9,13 @@
 
 #include "ash/public/cpp/shell_window_ids.h"
 #include "ash/shell.h"
+#include "ash/style/liquid_layer_animation.h"
 #include "ash/system/top_bar/control_center_view.h"
 #include "ui/aura/kibaos_window_effects.h"
 #include "ui/aura/window.h"
+#include "ui/compositor/layer.h"
 #include "ui/gfx/geometry/rect.h"
+#include "ui/gfx/geometry/transform.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget.h"
 
@@ -25,6 +28,12 @@ constexpr int kPanelWidth = 444;
 constexpr int kPanelHeight = 348;
 constexpr int kPanelTop = 46;  // Below the 6 + 32 island, with an 8 DIP gap.
 constexpr int kPanelCornerRadius = 28;
+
+// The open motion: the panel grows up from slightly smaller and a few DIP
+// higher (toward the pill) while it fades in, like liquid filling the space
+// under the island. It is critically damped, so it settles without a bounce.
+constexpr double kOpenScale = 0.94;
+constexpr double kOpenLift = 6.0;
 
 }  // namespace
 
@@ -94,6 +103,20 @@ void ControlCenterBubble::Show() {
   const int y = screen.y() + kPanelTop;
   bubble_widget_->SetBounds(gfx::Rect(x, y, kPanelWidth, kPanelHeight));
   bubble_widget_->ShowInactive();
+
+  // Flow the panel in on the shared spring, after it is shown so the
+  // compositor plays the frames. Reduced motion is handled inside the helpers:
+  // they put the panel at its final place and opacity at once.
+  if (ui::Layer* layer = bubble_window->layer()) {
+    liquid::SpringAnimationOptions options;
+    options.spec = liquid::kQuickSpring;
+    gfx::Transform small;
+    small.Translate(-kPanelWidth * (kOpenScale - 1.0) / 2.0,
+                    -kPanelHeight * (kOpenScale - 1.0) / 2.0 - kOpenLift);
+    small.Scale(kOpenScale, kOpenScale);
+    liquid::ScheduleSpringOpacity(layer, 0.0f, 1.0f, options);
+    liquid::ScheduleSpringTransform(layer, small, gfx::Transform(), options);
+  }
 }
 
 void ControlCenterBubble::Close() {

@@ -5,8 +5,11 @@
 #include "ui/views/controls/menu/menu_controller.h"
 
 #include <algorithm>
+#include <cmath>
+#include <memory>
 #include <set>
 #include <utility>
+#include <vector>
 
 #include "base/callback_list.h"
 #include "base/check.h"
@@ -29,14 +32,21 @@
 #include "ui/base/mojom/menu_source_type.mojom.h"
 #include "ui/base/owned_window_anchor.h"
 #include "ui/base/ui_base_types.h"
+#include "ui/compositor/layer.h"
+#include "ui/compositor/layer_animation_element.h"
+#include "ui/compositor/layer_animation_sequence.h"
+#include "ui/compositor/layer_animator.h"
 #include "ui/display/display.h"
 #include "ui/display/screen.h"
 #include "ui/events/event.h"
 #include "ui/events/event_utils.h"
+#include "ui/gfx/animation/animation.h"
+#include "ui/gfx/animation/tween.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/image/image.h"
+#include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/image/image_skia_rep.h"
 #include "ui/gfx/native_ui_types.h"
@@ -560,6 +570,93 @@ Textfield* FindFocusableTextfield(View* view) {
     }
   }
   return nullptr;
+}
+
+// Menu enter motion: the menu's layer flows in from its anchor corner on a
+// critically damped spring, so it settles quickly and never slows the user
+// down. Clicks land on the menu at once: only the layer's opacity and transform
+// animate, never its bounds or event handling.
+//
+// ui/views has no dependency on ash's motion tokens, so the curve is computed
+// here with the same numbers (stiffness 900, damping ratio 1.0) using the
+// closed-form critically damped response 1 - (1 + w0 * t) * exp(-w0 * t). No
+// bounce: menus are opened, not flicked.
+constexpr double kMenuEnterStiffness = 900.0;
+constexpr base::TimeDelta kMenuEnterFrame = base::Milliseconds(16);
+constexpr double kMenuEnterStartScale = 0.96;
+constexpr float kMenuEnterStartOpacity = 0.0f;
+constexpr double kMenuEnterTolerance = 0.002;
+
+void AnimateMenuHostIn(Widget* host) {
+  if (!host || gfx::Animation::PrefersReducedMotion()) {
+    return;
+  }
+  ui::Layer* layer = host->GetLayer();
+  if (!layer) {
+    return;
+  }
+  ui::LayerAnimator* animator = layer->GetAnimator();
+  if (!animator) {
+    return;
+  }
+
+  const double w0 = std::sqrt(kMenuEnterStiffness);
+  // The start of the last run of samples that stay inside the tolerance.
+  double settle = 0.0;
+  for (double t = 0.001; t <= 1.0; t += 0.001) {
+    if (std::abs((1.0 + w0 * t) * std::exp(-w0 * t)) < kMenuEnterTolerance) {
+      if (settle == 0.0) {
+        settle = t;
+      }
+    } else {
+      settle = 0.0;
+    }
+  }
+  if (!(settle > 0.0)) {
+    return;
+  }
+  const double step = kMenuEnterFrame.InSecondsF();
+  const int frames = std::max(1, static_cast<int>(std::ceil(settle / step)));
+
+  // The menu grows out of its top-left corner, where a pointer-opened menu
+  // starts, so the motion is spatially consistent with the click.
+  gfx::Transform from;
+  from.Translate(0.0f, 4.0f);
+  from.Scale(kMenuEnterStartScale, kMenuEnterStartScale);
+  const gfx::Transform to;
+
+  layer->SetOpacity(kMenuEnterStartOpacity);
+  layer->SetTransform(from);
+
+  auto opacity_sequence = std::make_unique<ui::LayerAnimationSequence>();
+  auto transform_sequence = std::make_unique<ui::LayerAnimationSequence>();
+  for (int frame = 1; frame <= frames; ++frame) {
+    const double t = std::min(settle, frame * step);
+    const double fraction =
+        frame == frames
+            ? 1.0
+            : std::clamp(1.0 - (1.0 + w0 * t) * std::exp(-w0 * t), 0.0, 1.0);
+
+    const float opacity = static_cast<float>(
+        static_cast<double>(kMenuEnterStartOpacity) +
+        (1.0 - kMenuEnterStartOpacity) * fraction);
+    std::unique_ptr<ui::LayerAnimationElement> opacity_element =
+        ui::LayerAnimationElement::CreateOpacityElement(opacity,
+                                                        kMenuEnterFrame);
+    opacity_element->set_tween_type(gfx::Tween::LINEAR);
+    opacity_sequence->AddElement(std::move(opacity_element));
+
+    std::unique_ptr<ui::LayerAnimationElement> transform_element =
+        ui::LayerAnimationElement::CreateTransformElement(
+            gfx::Tween::TransformValueBetween(fraction, from, to),
+            kMenuEnterFrame);
+    transform_element->set_tween_type(gfx::Tween::LINEAR);
+    transform_sequence->AddElement(std::move(transform_element));
+  }
+  // The animator takes ownership of both sequences. They finish on their own,
+  // so nothing is left running once the menu has settled.
+  animator->StartTogether(
+      {opacity_sequence.release(), transform_sequence.release()});
 }
 
 }  // namespace
@@ -3265,6 +3362,12 @@ void MenuController::OpenMenuImpl(MenuItemView* item, bool show) {
       showing_submenu_ = false;
       return;
     }
+
+    // Let the freshly shown menu flow in from its anchor corner. Reduced
+    // motion, and hosts without a layer, are left at rest. Closing stays
+    // immediate: menus live in a nested message loop, so an exit animation
+    // could hold up a click or leak a widget.
+    AnimateMenuHostIn(item->GetSubmenu()->GetWidget());
 
     if (FocusManager* focus_manager =
             item->GetSubmenu()->GetWidget()->GetFocusManager();

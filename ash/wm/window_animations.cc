@@ -455,15 +455,19 @@ void SetTransformForScaleAnimation(ui::Layer* layer,
 // sheet of glass coming up off the desktop.
 void AnimateShowHideWindow_Liquid(aura::Window* window, bool show) {
   ui::Layer* layer = window->layer();
-  constexpr float kOpenScale = 0.92f;
+  // A soft, critically damped scale with a few DIP of upward flow: the sheet
+  // rises and settles without a bounce (open and close are not flicks).
+  constexpr float kOpenScale = 0.95f;
+  constexpr float kOpenDrift = 6.0f;
   const gfx::Rect bounds = layer->bounds();
 
   // Scale about the centre: translate the centre back to where it belongs, then
-  // scale, the same order SetTransformForScaleAnimation() uses.
+  // scale, the same order SetTransformForScaleAnimation() uses, then drift.
   gfx::Transform small;
   small.Translate(-bounds.width() * (kOpenScale - 1.0f) / 2.0f,
                   -bounds.height() * (kOpenScale - 1.0f) / 2.0f);
   small.Scale(kOpenScale, kOpenScale);
+  small.Translate(0.0f, kOpenDrift);
 
   if (show) {
     layer->SetVisible(true);

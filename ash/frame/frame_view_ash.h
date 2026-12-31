@@ -16,6 +16,7 @@
 #include "chromeos/ui/frame/highlight_border_overlay.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "ui/aura/window_observer.h"
+#include "ui/gfx/geometry/rounded_corners_f.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/views/view_targeter.h"
 #include "ui/views/widget/widget.h"
@@ -161,6 +162,11 @@ class ASH_EXPORT FrameViewAsh
 
   // Called when |widget_|'s "paint as active" state has changed.
   void PaintAsActiveChanged();
+
+  // Gives |window_radii| to the frame header and the client view.
+  void ApplyWindowRoundedCorners(const gfx::RoundedCornersF& window_radii);
+  // Follows the KibaOS frame border's corner spring while it animates.
+  void OnCornerRadiusAnimated(float radius);
 
   // View which contains the title and window controls.
   raw_ptr<chromeos::HeaderView> header_view_ = nullptr;
