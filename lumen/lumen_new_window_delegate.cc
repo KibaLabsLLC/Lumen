@@ -27,9 +27,9 @@ namespace {
 // Hands |target| (a file path or an http/https URL) to the session's default
 // handler. The short-lived shell starts it in the background so the handler
 // outlives Lumen and can never become a zombie.
-void OpenWithDefaultHandler(const std::string& target) {
+bool OpenWithDefaultHandler(const std::string& target) {
   if (target.empty()) {
-    return;
+    return false;
   }
   std::vector<std::string> command = {
       "/bin/sh", "-c", "exec xdg-open \"$1\" >/dev/null 2>&1 &",
@@ -41,7 +41,7 @@ void OpenWithDefaultHandler(const std::string& target) {
   options.new_process_group = true;
   base::Process process = base::LaunchProcess(command, options);
   if (!process.IsValid()) {
-    return;
+    return false;
   }
   base::ThreadPool::PostTask(
       FROM_HERE,
@@ -50,6 +50,7 @@ void OpenWithDefaultHandler(const std::string& target) {
       base::BindOnce(
           [](base::Process launched) { launched.WaitForExit(nullptr); },
           std::move(process)));
+  return true;
 }
 
 bool IsOpenableScheme(const std::string& scheme) {
@@ -131,10 +132,12 @@ void LumenNewWindowDelegate::OpenCaptivePortalSignin(const GURL& url) {
 }
 
 void LumenNewWindowDelegate::OpenFile(const base::FilePath& file_path) {
-  if (file_path.empty() || !base::PathExists(file_path)) {
-    return;
+  // A missing file or an app that cannot be started is not a dead end: show
+  // the user's files instead, so they can find the item or pick another one.
+  if (file_path.empty() || !base::PathExists(file_path) ||
+      !OpenWithDefaultHandler(file_path.value())) {
+    ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kFiles);
   }
-  OpenWithDefaultHandler(file_path.value());
 }
 
 }  // namespace kibaos

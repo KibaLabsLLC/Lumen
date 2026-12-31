@@ -5,6 +5,7 @@
 #include "lumen/lumen_settings_window.h"
 
 #include <algorithm>
+#include <iterator>
 #include <memory>
 #include <string>
 #include <utility>
@@ -23,6 +24,7 @@
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/sequenced_task_runner.h"
+#include "cc/paint/paint_flags.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "chromeos/ash/components/network/network_handler.h"
 #include "chromeos/ash/components/network/network_state.h"
@@ -37,21 +39,31 @@
 #include "lumen/settings/settings_page.h"
 #include "lumen/settings/sound_page.h"
 #include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
+#include "third_party/skia/include/core/SkRect.h"
 #include "ui/aura/kibaos_window_effects.h"
 #include "ui/aura/window.h"
 #include "ui/base/metadata/metadata_header_macros.h"
+#include "ui/color/color_variant.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/display/manager/display_manager.h"
 #include "ui/display/manager/display_manager_observer.h"
 #include "ui/events/event.h"
+#include "ui/events/keycodes/keyboard_codes.h"
+#include "ui/gfx/canvas.h"
 #include "ui/gfx/font_list.h"
 #include "ui/gfx/geometry/insets.h"
+#include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/geometry/vector2d.h"
+#include "ui/gfx/image/image_skia.h"
+#include "ui/gfx/text_constants.h"
 #include "ui/message_center/message_center.h"
 #include "ui/message_center/message_center_observer.h"
 #include "ui/views/background.h"
+#include "ui/views/border.h"
 #include "ui/views/controls/button/label_button.h"
 #include "ui/views/controls/label.h"
 #include "ui/views/controls/textfield/textfield.h"
@@ -68,6 +80,144 @@ namespace {
 
 class LumenSettingsWindow;
 LumenSettingsWindow* g_settings_window = nullptr;
+
+// The fallback glyph of a sidebar item, painted when the icon pack has no icon.
+enum class NavGlyph { kMoon, kBell, kWifi, kSpeaker, kMonitor, kInfo };
+
+// A small sidebar icon. The pack icon is loaded once at build time; otherwise
+// a simple glyph is painted in the row's text color.
+class NavIconView : public views::View {
+ public:
+  NavIconView(NavGlyph glyph, const gfx::ImageSkia& icon, SkColor color)
+      : glyph_(glyph), icon_(icon), color_(color) {
+    SetPreferredSize(gfx::Size(settings::kNavIconSize, settings::kNavIconSize));
+    SetCanProcessEventsWithinSubtree(false);
+  }
+
+  void SetColor(SkColor color) {
+    if (color_ == color) {
+      return;
+    }
+    color_ = color;
+    SchedulePaint();
+  }
+
+  void OnPaint(gfx::Canvas* canvas) override {
+    const int size = settings::kNavIconSize;
+    const int x = (width() - size) / 2;
+    const int y = (height() - size) / 2;
+    if (!icon_.isNull() && icon_.width() > 0 && icon_.height() > 0 &&
+        icon_.width() <= 512 && icon_.height() <= 512) {
+      canvas->DrawImageInt(icon_, 0, 0, icon_.width(), icon_.height(), x, y,
+                           size, size, /*filter=*/true);
+      return;
+    }
+    DrawGlyph(canvas, gfx::PointF(width() / 2.0f, height() / 2.0f));
+  }
+
+ private:
+  void DrawGlyph(gfx::Canvas* canvas, const gfx::PointF& c) {
+    cc::PaintFlags fill;
+    fill.setAntiAlias(true);
+    fill.setColor(color_);
+    cc::PaintFlags stroke = fill;
+    stroke.setStyle(cc::PaintFlags::kStroke_Style);
+    stroke.setStrokeWidth(1.7f);
+    stroke.setStrokeCap(cc::PaintFlags::Cap::kRound_Cap);
+    switch (glyph_) {
+      case NavGlyph::kMoon: {
+        SkPathBuilder crescent(SkPathFillType::kEvenOdd);
+        crescent.addCircle(c.x(), c.y(), 6.0f);
+        crescent.addCircle(c.x() + 3.0f, c.y() - 2.4f, 5.2f);
+        canvas->DrawPath(crescent.detach(), fill);
+        break;
+      }
+      case NavGlyph::kBell: {
+        canvas->DrawRoundRect(
+            gfx::RectF(c.x() - 4.6f, c.y() - 6.0f, 9.2f, 10.0f), 4.4f, fill);
+        canvas->DrawCircle(gfx::PointF(c.x(), c.y() + 5.6f), 1.5f, fill);
+        break;
+      }
+      case NavGlyph::kWifi: {
+        SkPathBuilder outer;
+        outer.addArc(SkRect::MakeLTRB(c.x() - 6.0f, c.y() - 4.0f,
+                                      c.x() + 6.0f, c.y() + 8.0f),
+                     225.0f, 90.0f);
+        canvas->DrawPath(outer.detach(), stroke);
+        SkPathBuilder inner;
+        inner.addArc(SkRect::MakeLTRB(c.x() - 3.2f, c.y() - 1.2f,
+                                      c.x() + 3.2f, c.y() + 5.2f),
+                     225.0f, 90.0f);
+        canvas->DrawPath(inner.detach(), stroke);
+        canvas->DrawCircle(gfx::PointF(c.x(), c.y() + 5.2f), 1.4f, fill);
+        break;
+      }
+      case NavGlyph::kSpeaker: {
+        SkPathBuilder body;
+        body.moveTo(c.x() - 6.5f, c.y() - 2.2f);
+        body.lineTo(c.x() - 3.5f, c.y() - 2.2f);
+        body.lineTo(c.x(), c.y() - 5.5f);
+        body.lineTo(c.x(), c.y() + 5.5f);
+        body.lineTo(c.x() - 3.5f, c.y() + 2.2f);
+        body.lineTo(c.x() - 6.5f, c.y() + 2.2f);
+        body.close();
+        canvas->DrawPath(body.detach(), fill);
+        SkPathBuilder wave;
+        wave.addArc(SkRect::MakeLTRB(c.x() - 2.0f, c.y() - 4.4f,
+                                     c.x() + 5.6f, c.y() + 4.4f),
+                    -45.0f, 90.0f);
+        canvas->DrawPath(wave.detach(), stroke);
+        break;
+      }
+      case NavGlyph::kMonitor: {
+        canvas->DrawRoundRect(gfx::RectF(c.x() - 7.0f, c.y() - 5.5f, 14.0f, 9.5f),
+                              2.2f, stroke);
+        canvas->DrawLine(gfx::PointF(c.x(), c.y() + 4.0f),
+                         gfx::PointF(c.x(), c.y() + 6.8f), stroke);
+        canvas->DrawLine(gfx::PointF(c.x() - 3.4f, c.y() + 6.8f),
+                         gfx::PointF(c.x() + 3.4f, c.y() + 6.8f), stroke);
+        break;
+      }
+      case NavGlyph::kInfo: {
+        canvas->DrawCircle(c, 6.6f, stroke);
+        canvas->DrawCircle(gfx::PointF(c.x(), c.y() - 2.8f), 1.1f, fill);
+        canvas->DrawLine(gfx::PointF(c.x(), c.y() - 0.4f),
+                         gfx::PointF(c.x(), c.y() + 3.6f), stroke);
+        break;
+      }
+    }
+  }
+
+  NavGlyph glyph_;
+  gfx::ImageSkia icon_;
+  SkColor color_;
+};
+
+// One sidebar row: icon plus a focusable button. A click on the icon also
+// selects the page.
+class NavRow : public views::BoxLayoutView {
+ public:
+  explicit NavRow(base::RepeatingClosure on_click)
+      : on_click_(std::move(on_click)) {
+    SetOrientation(views::BoxLayout::Orientation::kHorizontal);
+    SetCrossAxisAlignment(views::LayoutAlignment::kCenter);
+    SetInsideBorderInsets(gfx::Insets::VH(0, 10));
+    SetBetweenChildSpacing(8);
+  }
+
+  bool OnMousePressed(const ui::MouseEvent& event) override {
+    if (event.IsOnlyLeftMouseButton()) {
+      if (on_click_) {
+        on_click_.Run();
+      }
+      return true;
+    }
+    return views::BoxLayoutView::OnMousePressed(event);
+  }
+
+ private:
+  base::RepeatingClosure on_click_;
+};
 
 // The title row of the frameless Settings window. Dragging it moves the
 // window; the Close button is a child and handles its own clicks.
@@ -137,7 +287,8 @@ BEGIN_METADATA(SettingsTitleBar)
 END_METADATA
 
 // Returns true when |query| matches the page title, subtitle or keywords.
-bool PageMatches(const settings::SettingsPage& page, const std::u16string& query) {
+bool PageMatches(const settings::SettingsPage& page,
+                 const std::u16string& query) {
   if (query.empty()) {
     return true;
   }
@@ -183,6 +334,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     RegisterObservers();
     RefreshAll();
     ShowPage(0);
+    ApplyColors();
   }
 
   LumenSettingsWindow(const LumenSettingsWindow&) = delete;
@@ -240,6 +392,9 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     widget_->Show();
     if (IsOpen()) {
       widget_->Activate();
+      if (search_field_) {
+        search_field_->RequestFocus();
+      }
     }
   }
 
@@ -260,9 +415,25 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     UpdateSearch(new_contents);
   }
 
+  bool HandleKeyEvent(views::Textfield* sender,
+                      const ui::KeyEvent& key_event) override {
+    if (key_event.type() == ui::EventType::kKeyPressed &&
+        key_event.key_code() == ui::VKEY_ESCAPE && sender) {
+      if (!sender->GetText().empty()) {
+        sender->SetText(std::u16string());
+        UpdateSearch(std::u16string());
+      } else {
+        OnClosePressed();
+      }
+      return true;
+    }
+    return false;
+  }
+
   // ash::ColorModeObserver:
   void OnColorModeChanged(bool dark_mode_enabled) override {
     appearance_page_->Refresh();
+    ApplyColors();
   }
 
   // message_center::MessageCenterObserver:
@@ -328,8 +499,8 @@ class LumenSettingsWindow : public views::WidgetDelegate,
         views::Widget::InitParams::TYPE_WINDOW_FRAMELESS);
     params.delegate = this;
     params.name = "KibaoSettings";
-    params.bounds = gfx::Rect(0, 0, settings::kWindowWidth,
-                              settings::kWindowHeight);
+    params.bounds =
+        gfx::Rect(0, 0, settings::kWindowWidth, settings::kWindowHeight);
     params.opacity = views::Widget::InitParams::WindowOpacity::kTranslucent;
     params.shadow_type = views::Widget::InitParams::ShadowType::kNone;
     if (ash::Shell::HasInstance()) {
@@ -367,17 +538,39 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     page_views_.push_back(page_view);
   }
 
-  views::LabelButton* AddNavButton(views::BoxLayoutView* parent,
-                                   size_t page_index) {
-    const bool dark = settings::IsDarkMode();
-    auto* button = parent->AddChildView(std::make_unique<views::LabelButton>(
+  NavRow* AddNavRow(views::BoxLayoutView* parent, size_t page_index) {
+    auto* row = parent->AddChildView(std::make_unique<NavRow>(
+        base::BindRepeating(&LumenSettingsWindow::ShowPage,
+                            weak_factory_.GetWeakPtr(), page_index)));
+    row->SetPreferredSize(gfx::Size(settings::kSidebarWidth,
+                                    settings::kNavRowHeight));
+
+    static constexpr NavGlyph kGlyphs[] = {
+        NavGlyph::kMoon, NavGlyph::kBell, NavGlyph::kWifi,
+        NavGlyph::kSpeaker, NavGlyph::kMonitor, NavGlyph::kInfo};
+    const size_t glyph_index = page_index % std::size(kGlyphs);
+    const gfx::ImageSkia icon =
+        page_index < nav_icons_.size() ? nav_icons_[page_index]
+                                       : gfx::ImageSkia();
+    auto* icon_view = row->AddChildView(std::make_unique<NavIconView>(
+        kGlyphs[glyph_index], icon, settings::TextColor(settings::IsDarkMode())));
+    if (page_index < icon_views_.size()) {
+      icon_views_[page_index] = icon_view;
+    }
+
+    auto* button = row->AddChildView(std::make_unique<views::LabelButton>(
         base::BindRepeating(&LumenSettingsWindow::ShowPage,
                             weak_factory_.GetWeakPtr(), page_index),
         pages_[page_index]->Title()));
-    button->SetEnabledTextColors(settings::TextColor(dark));
     button->SetHorizontalAlignment(gfx::ALIGN_LEFT);
-    button->SetMinSize(gfx::Size(settings::kSidebarWidth, 36));
-    return button;
+    button->SetFocusBehavior(views::View::FocusBehavior::ALWAYS);
+    button->SetAccessibleName(pages_[page_index]->Title());
+    button->SetMinSize(gfx::Size(0, settings::kNavRowHeight - 8));
+    row->SetFlexForView(button, 1);
+    if (page_index < button_views_.size()) {
+      button_views_[page_index] = button;
+    }
+    return row;
   }
 
   void BuildUi() {
@@ -393,23 +586,23 @@ class LumenSettingsWindow : public views::WidgetDelegate,
 
     auto* header_row = root->AddChildView(std::make_unique<SettingsTitleBar>());
 
-    auto* heading =
+    heading_ =
         header_row->AddChildView(std::make_unique<views::Label>(u"Settings"));
-    heading->SetFontList(gfx::FontList().DeriveWithSizeDelta(10));
-    heading->SetEnabledColor(settings::TextColor(dark));
-    heading->SetAutoColorReadabilityEnabled(false);
-    header_row->SetFlexForView(heading, 1);
+    heading_->SetFontList(gfx::FontList().DeriveWithSizeDelta(10));
+    heading_->SetEnabledColor(settings::TextColor(dark));
+    heading_->SetAutoColorReadabilityEnabled(false);
+    header_row->SetFlexForView(heading_, 1);
 
-    auto* close_button =
+    close_button_ =
         header_row->AddChildView(std::make_unique<views::LabelButton>(
             base::BindRepeating(&LumenSettingsWindow::OnClosePressed,
                                 weak_factory_.GetWeakPtr()),
             u"Close"));
-    close_button->SetEnabledTextColors(settings::TextColor(dark));
-    close_button->SetBackground(views::CreateRoundedRectBackground(
+    close_button_->SetEnabledTextColors(settings::TextColor(dark));
+    close_button_->SetBackground(views::CreateRoundedRectBackground(
         settings::ControlOffColor(dark), 12));
-    close_button->SetMinSize(gfx::Size(72, 32));
-    close_button->SetAccessibleName(u"Close Settings");
+    close_button_->SetMinSize(gfx::Size(72, 32));
+    close_button_->SetAccessibleName(u"Close Settings");
 
     auto* body = root->AddChildView(std::make_unique<views::BoxLayoutView>());
     root->SetFlexForView(body, 1);
@@ -418,23 +611,30 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     body->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
 
     // Sidebar: search box, page list, then the Advanced group.
-    auto* sidebar = body->AddChildView(std::make_unique<views::BoxLayoutView>());
-    sidebar->SetPreferredSize(
-        gfx::Size(settings::kSidebarWidth, 0));
-    sidebar->SetOrientation(views::BoxLayout::Orientation::kVertical);
-    sidebar->SetBetweenChildSpacing(settings::kRowSpacing);
-    sidebar->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+    sidebar_ = body->AddChildView(std::make_unique<views::BoxLayoutView>());
+    sidebar_->SetPreferredSize(gfx::Size(settings::kSidebarWidth, 0));
+    sidebar_->SetOrientation(views::BoxLayout::Orientation::kVertical);
+    sidebar_->SetInsideBorderInsets(gfx::Insets(10));
+    sidebar_->SetBetweenChildSpacing(settings::kCardSpacing);
+    sidebar_->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+    sidebar_->SetBackground(views::CreateRoundedRectBackground(
+        settings::SidebarColor(dark), settings::kCardRadius));
 
     search_field_ =
-        sidebar->AddChildView(std::make_unique<views::Textfield>());
+        sidebar_->AddChildView(std::make_unique<views::Textfield>());
     search_field_->SetPlaceholderText(u"Search settings");
     search_field_->SetAccessibleName(u"Search settings");
     search_field_->SetController(this);
+    search_field_->SetBackgroundColor(
+        ui::ColorVariant(settings::CardColor(dark)));
+    search_field_->SetCornerRadius(settings::kCardRadius);
+    search_field_->SetBorder(views::CreateEmptyBorder(gfx::Insets::VH(8, 8)));
+    search_field_->SetMinSize(gfx::Size(settings::kSidebarWidth - 20, 36));
 
-    auto* nav = sidebar->AddChildView(std::make_unique<views::BoxLayoutView>());
-    nav->SetOrientation(views::BoxLayout::Orientation::kVertical);
-    nav->SetBetweenChildSpacing(settings::kCardSpacing);
-    nav->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+    nav_ = sidebar_->AddChildView(std::make_unique<views::BoxLayoutView>());
+    nav_->SetOrientation(views::BoxLayout::Orientation::kVertical);
+    nav_->SetBetweenChildSpacing(2);
+    nav_->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
 
     page_container_ =
         body->AddChildView(std::make_unique<views::BoxLayoutView>());
@@ -443,7 +643,15 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     page_container_->SetBetweenChildSpacing(settings::kCardSpacing);
     page_container_->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
 
-    // Each page gets its own nav button; advanced pages go under "Advanced".
+    // Load the sidebar icons once, then create the pages in a fixed order.
+    static constexpr const char* kNavIconNames[] = {
+        "dark-mode-symbolic", "notifications-disabled-symbolic",
+        "network-wireless-symbolic", "audio-volume-high-symbolic",
+        "display-brightness-symbolic", "start-here-symbolic"};
+    for (const char* name : kNavIconNames) {
+      nav_icons_.push_back(settings::LoadSidebarIcon(name));
+    }
+
     AddPage(std::make_unique<settings::AppearancePage>());
     appearance_page_ =
         static_cast<settings::AppearancePage*>(pages_.back().get());
@@ -459,14 +667,13 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     AddPage(std::make_unique<settings::AboutPage>());
     about_page_ = static_cast<settings::AboutPage*>(pages_.back().get());
 
-    nav_buttons_.assign(pages_.size(), nullptr);
+    nav_rows_.assign(pages_.size(), nullptr);
+    button_views_.assign(pages_.size(), nullptr);
+    icon_views_.assign(pages_.size(), nullptr);
     for (size_t i = 0; i < pages_.size(); ++i) {
       if (!pages_[i]->IsAdvanced()) {
-        nav_buttons_[i] = AddNavButton(nav, i);
+        nav_rows_[i] = AddNavRow(nav_, i);
       }
-    }
-    if (pages_.empty()) {
-      return;
     }
     bool any_advanced = false;
     for (const auto& page : pages_) {
@@ -474,24 +681,156 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     }
     if (any_advanced) {
       advanced_heading_ =
-          nav->AddChildView(std::make_unique<views::Label>(u"Advanced"));
+          nav_->AddChildView(std::make_unique<views::Label>(u"Advanced"));
       advanced_heading_->SetFontList(gfx::FontList().DeriveWithSizeDelta(-1));
       advanced_heading_->SetEnabledColor(settings::MutedTextColor(dark));
       advanced_heading_->SetAutoColorReadabilityEnabled(false);
+      advanced_heading_->SetBorder(views::CreateEmptyBorder(gfx::Insets::TLBR(8, 4, 0, 0)));
       for (size_t i = 0; i < pages_.size(); ++i) {
         if (pages_[i]->IsAdvanced()) {
-          nav_buttons_[i] = AddNavButton(nav, i);
+          nav_rows_[i] = AddNavRow(nav_, i);
         }
+      }
+    }
+
+    empty_label_ = sidebar_->AddChildView(
+        std::make_unique<views::Label>(u"No settings match your search"));
+    empty_label_->SetFontList(gfx::FontList().DeriveWithSizeDelta(-1));
+    empty_label_->SetEnabledColor(settings::MutedTextColor(dark));
+    empty_label_->SetAutoColorReadabilityEnabled(false);
+    empty_label_->SetMultiLine(true);
+    empty_label_->SetMaximumWidth(settings::kSidebarWidth - 20);
+    empty_label_->SetHorizontalAlignment(gfx::ALIGN_LEFT);
+    empty_label_->SetVisible(false);
+
+    empty_hint_ = sidebar_->AddChildView(std::make_unique<views::Label>(
+        u"Try another word, or clear the search to see every page."));
+    empty_hint_->SetFontList(gfx::FontList().DeriveWithSizeDelta(-2));
+    empty_hint_->SetEnabledColor(settings::MutedTextColor(dark));
+    empty_hint_->SetAutoColorReadabilityEnabled(false);
+    empty_hint_->SetMultiLine(true);
+    empty_hint_->SetMaximumWidth(settings::kSidebarWidth - 20);
+    empty_hint_->SetHorizontalAlignment(gfx::ALIGN_LEFT);
+    empty_hint_->SetVisible(false);
+  }
+
+  // Restyles the shell widgets to the active light or dark color mode and
+  // asks each page to do the same.
+  void ApplyColors() {
+    const bool dark = settings::IsDarkMode();
+    if (contents_) {
+      static_cast<views::View*>(contents_)->SetBackground(
+          views::CreateRoundedRectBackground(settings::SurfaceColor(dark),
+                                             settings::kWindowRadius));
+    }
+    if (heading_) {
+      heading_->SetEnabledColor(settings::TextColor(dark));
+    }
+    if (close_button_) {
+      close_button_->SetEnabledTextColors(settings::TextColor(dark));
+      close_button_->SetBackground(views::CreateRoundedRectBackground(
+          settings::ControlOffColor(dark), 12));
+    }
+    if (sidebar_) {
+      sidebar_->SetBackground(views::CreateRoundedRectBackground(
+          settings::SidebarColor(dark), settings::kCardRadius));
+    }
+    if (search_field_) {
+      search_field_->SetBackgroundColor(
+          ui::ColorVariant(settings::CardColor(dark)));
+    }
+    if (advanced_heading_) {
+      advanced_heading_->SetEnabledColor(settings::MutedTextColor(dark));
+    }
+    if (empty_label_) {
+      empty_label_->SetEnabledColor(settings::MutedTextColor(dark));
+    }
+    if (empty_hint_) {
+      empty_hint_->SetEnabledColor(settings::MutedTextColor(dark));
+    }
+    RestyleNav();
+    for (auto& page : pages_) {
+      page->ApplyColors();
+    }
+  }
+
+  // Applies the selected or normal colors to every sidebar row.
+  void RestyleNav() {
+    const bool dark = settings::IsDarkMode();
+    for (size_t i = 0; i < nav_rows_.size(); ++i) {
+      if (!nav_rows_[i]) {
+        continue;
+      }
+      const bool selected = i == current_page_;
+      const bool selected_row = selected && page_views_[i]->GetVisible();
+      if (selected_row) {
+        nav_rows_[i]->SetBackground(views::CreateRoundedRectBackground(
+            settings::SelectedRowColor(dark), settings::kCardRadius));
+      } else {
+        nav_rows_[i]->SetBackground(nullptr);
+      }
+      if (i < button_views_.size() && button_views_[i]) {
+        button_views_[i]->SetEnabledTextColors(
+            selected_row ? settings::kAccentColor : settings::TextColor(dark));
+      }
+      if (i < icon_views_.size() && icon_views_[i]) {
+        icon_views_[i]->SetColor(
+            selected_row ? settings::kAccentColor : settings::TextColor(dark));
       }
     }
   }
 
   void UpdateSearch(const std::u16string& query) {
     const std::u16string lowered = base::ToLowerASCII(query);
+    bool any_match = false;
+    size_t first_match = pages_.size();
     for (size_t i = 0; i < pages_.size(); ++i) {
-      if (nav_buttons_[i]) {
-        nav_buttons_[i]->SetVisible(PageMatches(*pages_[i], lowered));
+      const bool match = PageMatches(*pages_[i], lowered);
+      if (nav_rows_[i]) {
+        nav_rows_[i]->SetVisible(match);
       }
+      if (match) {
+        any_match = true;
+        if (first_match == pages_.size()) {
+          first_match = i;
+        }
+      }
+    }
+    if (empty_label_) {
+      empty_label_->SetVisible(!any_match);
+    }
+    if (empty_hint_) {
+      empty_hint_->SetVisible(!any_match);
+    }
+    if (advanced_heading_) {
+      bool any_advanced_visible = false;
+      for (size_t i = 0; i < pages_.size(); ++i) {
+        if (nav_rows_[i] && pages_[i]->IsAdvanced() && nav_rows_[i]->GetVisible()) {
+          any_advanced_visible = true;
+          break;
+        }
+      }
+      advanced_heading_->SetVisible(any_advanced_visible);
+    }
+
+    if (!any_match) {
+      for (auto* page_view : page_views_) {
+        if (page_view) {
+          page_view->SetVisible(false);
+        }
+      }
+      RestyleNav();
+      return;
+    }
+    if (lowered.empty()) {
+      ShowPage(current_page_);
+      return;
+    }
+    if (current_page_ >= pages_.size() ||
+        !PageMatches(*pages_[current_page_], lowered)) {
+      ShowPage(first_match);
+    } else {
+      ShowPage(current_page_);
     }
   }
 
@@ -500,21 +839,13 @@ class LumenSettingsWindow : public views::WidgetDelegate,
       return;
     }
     current_page_ = index;
-    const bool dark = settings::IsDarkMode();
     for (size_t i = 0; i < page_views_.size(); ++i) {
-      page_views_[i]->SetVisible(i == index);
-      if (nav_buttons_[i]) {
-        const bool selected = i == index;
-        nav_buttons_[i]->SetBackground(selected
-            ? views::CreateRoundedRectBackground(
-                  SkColorSetA(settings::kAccentColor, dark ? 0x40 : 0x24),
-                  settings::kCardRadius)
-            : nullptr);
-        nav_buttons_[i]->SetEnabledTextColors(
-            selected ? settings::kAccentColor : settings::TextColor(dark));
+      if (page_views_[i]) {
+        page_views_[i]->SetVisible(i == index);
       }
     }
     pages_[index]->Refresh();
+    RestyleNav();
   }
 
   void RegisterObservers() {
@@ -631,13 +962,22 @@ class LumenSettingsWindow : public views::WidgetDelegate,
   }
 
   raw_ptr<views::BoxLayoutView> contents_ = nullptr;
+  raw_ptr<views::Label> heading_ = nullptr;
+  raw_ptr<views::LabelButton> close_button_ = nullptr;
+  raw_ptr<views::BoxLayoutView> sidebar_ = nullptr;
+  raw_ptr<views::BoxLayoutView> nav_ = nullptr;
   raw_ptr<views::Textfield> search_field_ = nullptr;
   raw_ptr<views::BoxLayoutView> page_container_ = nullptr;
   raw_ptr<views::Label> advanced_heading_ = nullptr;
+  raw_ptr<views::Label> empty_label_ = nullptr;
+  raw_ptr<views::Label> empty_hint_ = nullptr;
   std::unique_ptr<views::Widget> widget_;
   std::vector<std::unique_ptr<settings::SettingsPage>> pages_;
-  std::vector<views::BoxLayoutView*> page_views_;
-  std::vector<raw_ptr<views::LabelButton>> nav_buttons_;
+  std::vector<raw_ptr<views::BoxLayoutView>> page_views_;
+  std::vector<gfx::ImageSkia> nav_icons_;
+  std::vector<raw_ptr<NavRow>> nav_rows_;
+  std::vector<raw_ptr<views::LabelButton>> button_views_;
+  std::vector<raw_ptr<NavIconView>> icon_views_;
   size_t current_page_ = 0;
 
   raw_ptr<settings::AppearancePage> appearance_page_ = nullptr;

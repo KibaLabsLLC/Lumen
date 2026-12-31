@@ -10,6 +10,7 @@
 #include <string>
 
 #include "ash/ash_export.h"
+#include "ash/public/cpp/style/color_mode_observer.h"
 #include "ash/system/power/power_status.h"
 #include "ash/system/top_bar/kiba_media_controller.h"
 #include "base/memory/weak_ptr.h"
@@ -40,10 +41,11 @@ namespace ash {
 //     Dark Mode, Settings),
 //   - brightness and volume sliders,
 //   - a media row for the active MPRIS media player (live title, artist and
-//     working transport buttons), or "No media playing" when there is none,
+//     working transport buttons), or a friendly empty hint when there is none,
 //   - a footer with battery, network and date/time.
-// The panel is drawn in one custom-painted view so the geometry, white
-// Material 3 surfaces and dark line icons stay on the design grid.
+// The panel is drawn in one custom-painted view so the geometry and Material 3
+// surfaces stay on the design grid. The same layout paints a light palette
+// and a dark palette, chosen from the current color mode.
 class ASH_EXPORT ControlCenterView
     : public views::View,
       public PowerStatus::Observer,
@@ -52,7 +54,8 @@ class ASH_EXPORT ControlCenterView
       public message_center::MessageCenterObserver,
       public NetworkStateHandlerObserver,
       public bluetooth_config::mojom::SystemPropertiesObserver,
-      public KibaMediaController::Observer {
+      public KibaMediaController::Observer,
+      public ColorModeObserver {
  public:
   ControlCenterView();
   ControlCenterView(const ControlCenterView&) = delete;
@@ -130,6 +133,9 @@ class ASH_EXPORT ControlCenterView
 
   // KibaMediaController::Observer:
   void OnKibaMediaChanged() override;
+
+  // ColorModeObserver:
+  void OnColorModeChanged(bool dark_mode_enabled) override;
 
   bool wifi_on_ = false;
   bool bluetooth_on_ = false;

@@ -62,20 +62,22 @@ namespace ash {
 
 namespace {
 
-constexpr int kDockHeight = 87;
-constexpr int kDockBottomMargin = 6;
-constexpr float kDockCornerRadius = 28.0f;
+// Sizes are about 15% smaller than the first dock pass so the dock takes less
+// room, while each slot keeps a hit target of at least 44 px in both ways.
+constexpr int kDockHeight = 74;
+constexpr int kDockBottomMargin = 5;
+constexpr float kDockCornerRadius = 24.0f;
 
-constexpr int kTileSize = 64;
-constexpr float kTileRadius = 16.0f;
-constexpr int kFirstSlotCenterX = 50;
-constexpr int kSlotSpacing = 84;
+constexpr int kTileSize = 54;
+constexpr float kTileRadius = 14.0f;
+constexpr int kFirstSlotCenterX = 42;
+constexpr int kSlotSpacing = 72;
 // The dock shows at most this many discovered apps.
 constexpr size_t kMaxDockApps = 8;
-constexpr int kSeparatorGap = 46;
-constexpr int kTrashGap = 40;
-constexpr int kRightMargin = 74;
-constexpr int kIconDrawSize = 52;
+constexpr int kSeparatorGap = 38;
+constexpr int kTrashGap = 34;
+constexpr int kRightMargin = 62;
+constexpr int kIconDrawSize = 44;
 
 int VisibleAppCount(size_t app_count) {
   return static_cast<int>(std::min(app_count, kMaxDockApps));
@@ -280,11 +282,11 @@ void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center) {
                    ash::kibaos::kMockupTile);
   PaintStrokeRect(canvas, TileAt(center, kTileSize), kTileRadius,
                   ash::kibaos::kMockupGlassBorder, 1.0f);
-  if (PaintThemedIcon(canvas, "start-here-symbolic", center, 34)) {
+  if (PaintThemedIcon(canvas, "start-here-symbolic", center, 29)) {
     return;
   }
-  constexpr int kDotRadius = 3;
-  constexpr int kDotGrid = 12;
+  constexpr float kDotRadius = 2.5f;
+  constexpr int kDotGrid = 10;
   for (int row = -1; row <= 1; ++row) {
     for (int col = -1; col <= 1; ++col) {
       PaintCircle(canvas,
@@ -297,35 +299,35 @@ void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center) {
 
 void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
   // The Colloid trash can; the painted can below is the default fallback.
-  if (PaintThemedIcon(canvas, "user-trash", center, 44)) {
+  if (PaintThemedIcon(canvas, "user-trash", center, 37)) {
     return;
   }
   const SkColor body = ash::kibaos::kMockupTextMuted;
   // Lid and handle.
   PaintRoundedRect(canvas,
-                   gfx::RectF(center.x() - 18, center.y() - 18, 36, 5), 2.5f,
+                   gfx::RectF(center.x() - 15, center.y() - 15, 30, 4), 2.0f,
                    body);
   PaintRoundedRect(canvas,
-                   gfx::RectF(center.x() - 7, center.y() - 23, 14, 6), 3.0f,
+                   gfx::RectF(center.x() - 6, center.y() - 19, 12, 5), 2.5f,
                    body);
   // Can body, tapering slightly.
   SkPathBuilder can;
-  can.moveTo(center.x() - 14, center.y() - 10);
-  can.lineTo(center.x() + 14, center.y() - 10);
-  can.lineTo(center.x() + 11, center.y() + 23);
-  can.lineTo(center.x() - 11, center.y() + 23);
+  can.moveTo(center.x() - 12, center.y() - 8);
+  can.lineTo(center.x() + 12, center.y() - 8);
+  can.lineTo(center.x() + 9, center.y() + 19);
+  can.lineTo(center.x() - 9, center.y() + 19);
   can.close();
   cc::PaintFlags flags;
   flags.setAntiAlias(true);
   flags.setColor(body);
   canvas->DrawPath(can.detach(), flags);
   // Two soft ribs.
-  PaintLine(canvas, gfx::PointF(center.x() - 5, center.y() - 4),
-            gfx::PointF(center.x() - 4, center.y() + 17),
-            ash::kibaos::kMockupIsland, 2.0f);
-  PaintLine(canvas, gfx::PointF(center.x() + 5, center.y() - 4),
-            gfx::PointF(center.x() + 4, center.y() + 17),
-            ash::kibaos::kMockupIsland, 2.0f);
+  PaintLine(canvas, gfx::PointF(center.x() - 4, center.y() - 3),
+            gfx::PointF(center.x() - 3, center.y() + 14),
+            ash::kibaos::kMockupIsland, 1.7f);
+  PaintLine(canvas, gfx::PointF(center.x() + 4, center.y() - 3),
+            gfx::PointF(center.x() + 3, center.y() + 14),
+            ash::kibaos::kMockupIsland, 1.7f);
 }
 
 // Paints a discovered app's icon. Apps without a PNG icon get a neutral tile
@@ -348,7 +350,7 @@ void PaintAppIcon(gfx::Canvas* canvas,
   if (!app.name.empty()) {
     const std::u16string initial = base::UTF8ToUTF16(
         base::ToUpperASCII(app.name.substr(0, 1)));
-    const gfx::FontList font = gfx::FontList().DeriveWithSizeDelta(8);
+    const gfx::FontList font = gfx::FontList().DeriveWithSizeDelta(6);
     const gfx::Rect text_rect = gfx::Rect(center.x() - kTileSize / 2,
                                           center.y() - kTileSize / 2, kTileSize,
                                           kTileSize);
@@ -368,7 +370,9 @@ class KibaDockView : public views::View {
                TrashCallback on_trash)
       : on_launcher_(std::move(on_launcher)),
         on_app_(std::move(on_app)),
-        on_trash_(std::move(on_trash)) {}
+        on_trash_(std::move(on_trash)) {
+    SetAccessibleName(u"Dock");
+  }
 
   KibaDockView(const KibaDockView&) = delete;
   KibaDockView& operator=(const KibaDockView&) = delete;
@@ -411,6 +415,8 @@ class KibaDockView : public views::View {
                                       bounds.height() - 1.0f),
                     kDockCornerRadius, ash::kibaos::kMockupGlassBorder, 1.0f);
 
+    // Each app slot and the launcher keep a hit target of kSlotSpacing by the
+    // dock height (72 x 74 px), larger than the 54 px tile that is drawn.
     const int center_y = bounds.height() / 2 - 2;
     PaintLauncher(canvas, gfx::Point(FirstSlotCenterX(0), center_y));
     for (size_t i = 0; i < apps_.size(); ++i) {
@@ -421,8 +427,8 @@ class KibaDockView : public views::View {
 
     // Vertical separator before Trash.
     const int separator_x = SeparatorXForAppCount(apps_.size());
-    PaintLine(canvas, gfx::PointF(separator_x, 22),
-              gfx::PointF(separator_x, bounds.height() - 22),
+    PaintLine(canvas, gfx::PointF(separator_x, 19),
+              gfx::PointF(separator_x, bounds.height() - 19),
               ash::kibaos::kMockupGlassBorder, 1.2f);
 
     PaintTrash(canvas,
@@ -488,13 +494,13 @@ class KibaDockView : public views::View {
 // tiles. It is a KibaOS surface like the dock and the top bar, so opening it
 // does not depend on the browser-process app list views.
 constexpr int kDrawerColumns = 5;
-constexpr int kDrawerTileWidth = 112;
-constexpr int kDrawerTileHeight = 112;
-constexpr int kDrawerTileGap = 6;
-constexpr int kDrawerPadding = 28;
-constexpr int kDrawerHeaderHeight = 44;
-constexpr int kDrawerIconSize = 56;
-constexpr int kDrawerCornerRadius = 26;
+constexpr int kDrawerTileWidth = 96;
+constexpr int kDrawerTileHeight = 96;
+constexpr int kDrawerTileGap = 5;
+constexpr int kDrawerPadding = 24;
+constexpr int kDrawerHeaderHeight = 38;
+constexpr int kDrawerIconSize = 48;
+constexpr int kDrawerCornerRadius = 22;
 
 class KibaAppDrawerView : public views::View {
  public:
@@ -502,7 +508,9 @@ class KibaAppDrawerView : public views::View {
   using CloseCallback = base::RepeatingClosure;
 
   KibaAppDrawerView(AppCallback on_app, CloseCallback on_close)
-      : on_app_(std::move(on_app)), on_close_(std::move(on_close)) {}
+      : on_app_(std::move(on_app)), on_close_(std::move(on_close)) {
+    SetAccessibleName(u"Apps");
+  }
 
   void SetApps(const std::vector<kibaos::DesktopApp>& apps) {
     apps_ = apps;
@@ -576,13 +584,30 @@ class KibaAppDrawerView : public views::View {
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
     if (apps_.empty()) {
+      // A friendly empty state: say what is missing and what happens next.
+      const gfx::Rect empty_rect(
+          panel.x() + kDrawerPadding,
+          panel.y() + kDrawerPadding + kDrawerHeaderHeight,
+          panel.width() - 2 * kDrawerPadding,
+          panel.height() - kDrawerPadding - kDrawerHeaderHeight);
       const gfx::FontList empty_font = gfx::FontList().DeriveWithSizeDelta(1);
+      const gfx::FontList hint_font = gfx::FontList().DeriveWithSizeDelta(-1);
+      const int text_height = empty_font.GetHeight() + hint_font.GetHeight() + 6;
+      const gfx::Rect text_rect(
+          empty_rect.x(),
+          empty_rect.y() + std::max(0, (empty_rect.height() - text_height) / 2),
+          empty_rect.width(), text_height);
+      const gfx::Rect title_rect(text_rect.x(), text_rect.y(),
+                                 text_rect.width(), empty_font.GetHeight());
+      const gfx::Rect hint_rect(title_rect.x(),
+                                title_rect.bottom() + 6,
+                                title_rect.width(), hint_font.GetHeight());
       canvas->DrawStringRectWithFlags(
-          u"No installed apps found", empty_font, kibaos::kMockupTextMuted,
-          gfx::Rect(panel.x() + kDrawerPadding,
-                    panel.y() + kDrawerPadding + kDrawerHeaderHeight,
-                    panel.width() - 2 * kDrawerPadding,
-                    panel.height() - kDrawerPadding - kDrawerHeaderHeight),
+          u"No apps yet", empty_font, kibaos::kMockupText, title_rect,
+          gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+      canvas->DrawStringRectWithFlags(
+          u"Apps you add will show up here.", hint_font,
+          kibaos::kMockupTextMuted, hint_rect,
           gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
       return;
     }
@@ -596,12 +621,12 @@ class KibaAppDrawerView : public views::View {
       if (tile.right() > panel.right() - kDrawerPadding / 2) {
         continue;
       }
-      PaintRoundedRect(canvas, gfx::RectF(tile), 18.0f, kibaos::kMockupTile);
-      PaintStrokeRect(canvas, gfx::RectF(tile), 18.0f,
+      PaintRoundedRect(canvas, gfx::RectF(tile), 15.0f, kibaos::kMockupTile);
+      PaintStrokeRect(canvas, gfx::RectF(tile), 15.0f,
                       kibaos::kMockupGlassBorder, 1.0f);
       const gfx::Point icon_center(
           tile.CenterPoint().x(),
-          tile.y() + 12 + kDrawerIconSize / 2);
+          tile.y() + 10 + kDrawerIconSize / 2);
       const kibaos::DesktopApp& app = apps_[i];
       if (!app.icon.isNull()) {
         canvas->DrawImageInt(app.icon, 0, 0, app.icon.width(),
@@ -611,21 +636,21 @@ class KibaAppDrawerView : public views::View {
                              kDrawerIconSize, kDrawerIconSize,
                              /*filter=*/true);
       } else {
-        PaintRoundedRect(canvas, gfx::RectF(TileAt(icon_center, 52)),
-                         14.0f, kibaos::kMockupTile);
+        PaintRoundedRect(canvas, gfx::RectF(TileAt(icon_center, 44)),
+                         12.0f, kibaos::kMockupTile);
         if (!app.name.empty()) {
           canvas->DrawStringRectWithFlags(
               base::UTF8ToUTF16(
                   base::ToUpperASCII(app.name.substr(0, 1))),
-              gfx::FontList().DeriveWithSizeDelta(8), kibaos::kMockupText,
-              gfx::Rect(icon_center.x() - 26, icon_center.y() - 26, 52, 52),
+              gfx::FontList().DeriveWithSizeDelta(6), kibaos::kMockupText,
+              gfx::Rect(icon_center.x() - 22, icon_center.y() - 22, 44, 44),
               gfx::Canvas::TEXT_ALIGN_CENTER |
                   gfx::Canvas::NO_SUBPIXEL_RENDERING);
         }
       }
       canvas->DrawStringRectWithFlags(
           base::UTF8ToUTF16(app.name), name_font, kibaos::kMockupText,
-          gfx::Rect(tile.x() + 4, tile.y() + 76, tile.width() - 8, 28),
+          gfx::Rect(tile.x() + 4, tile.y() + 64, tile.width() - 8, 24),
           gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
     }
   }

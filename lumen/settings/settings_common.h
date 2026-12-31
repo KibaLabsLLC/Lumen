@@ -6,9 +6,11 @@
 #define LUMEN_SETTINGS_SETTINGS_COMMON_H_
 
 #include <string>
+#include <string_view>
 
 #include "ash/style/kibaos_theme.h"
 #include "third_party/skia/include/core/SkColor.h"
+#include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/font_list.h"
 #include "ui/views/controls/button/button.h"
 #include "ui/views/view.h"
@@ -33,6 +35,8 @@ inline constexpr int kSidebarWidth = 208;
 inline constexpr int kCardPadding = 14;
 inline constexpr int kCardSpacing = 8;
 inline constexpr int kRowSpacing = 12;
+inline constexpr int kNavRowHeight = 40;
+inline constexpr int kNavIconSize = 18;
 inline constexpr float kWindowRadius = ash::kibaos::kPanelCornerRadius;
 inline constexpr float kCardRadius = ash::kibaos::kControlCornerRadius;
 
@@ -45,6 +49,9 @@ SkColor TextColor(bool dark);
 SkColor MutedTextColor(bool dark);
 inline constexpr SkColor kAccentColor = ash::kibaos::kPrimary;
 SkColor ControlOffColor(bool dark);
+// Selected sidebar row and the soft sidebar panel behind the page list.
+SkColor SelectedRowColor(bool dark);
+SkColor SidebarColor(bool dark);
 
 // True when the shell is in dark mode. Safe to call before the shell exists.
 bool IsDarkMode();
@@ -60,6 +67,10 @@ views::BoxLayoutView* AddRow(views::BoxLayoutView* card,
 ash::Switch* AddToggle(views::BoxLayoutView* row,
                        const std::u16string& accessible_name,
                        views::Button::PressedCallback callback);
+
+// Resolves a sidebar icon once, at window build time. Returns a null image
+// when the pack has no usable icon; the nav item then paints its own glyph.
+gfx::ImageSkia LoadSidebarIcon(std::string_view name);
 
 }  // namespace kibaos::settings
 

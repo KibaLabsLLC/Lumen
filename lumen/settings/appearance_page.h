@@ -9,6 +9,7 @@
 #include "base/memory/weak_ptr.h"
 #include "lumen/settings/settings_page.h"
 #include "ui/views/controls/button/toggle_button.h"
+#include "ui/views/controls/label.h"
 
 namespace kibaos::settings {
 
@@ -20,6 +21,7 @@ class AppearancePage : public SettingsPage {
 
   // SettingsPage:
   std::u16string Title() const override;
+  std::u16string Subtitle() const override;
   std::vector<std::u16string> Keywords() const override;
   void Build(views::View* parent) override;
   void Refresh() override;
@@ -28,6 +30,8 @@ class AppearancePage : public SettingsPage {
   void OnDarkModeToggle();
 
   raw_ptr<views::ToggleButton> dark_mode_toggle_ = nullptr;
+  raw_ptr<views::Label> hint_label_ = nullptr;
+  raw_ptr<views::Label> state_label_ = nullptr;
   base::WeakPtrFactory<AppearancePage> weak_factory_{this};
 };
 

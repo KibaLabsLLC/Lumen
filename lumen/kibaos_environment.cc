@@ -9,6 +9,7 @@
 
 #include "base/environment.h"
 #include "base/strings/string_number_conversions.h"
+#include "base/strings/string_util.h"
 #include "build/chromeos_buildflags.h"
 #include "components/version_info/channel.h"
 
@@ -29,6 +30,9 @@ std::string GetVersionString() {
 
 version_info::Channel GetChannel() {
   auto env = base::Environment::Create();
+  if (!env) {
+    return version_info::Channel::UNKNOWN;
+  }
   // GetVar returns nullopt when the variable is unset. A variable that is set
   // to the empty string is not a channel, so it falls through to UNKNOWN.
   const std::optional<std::string> channel_str = env->GetVar(kChannelEnvVar);
@@ -36,10 +40,14 @@ version_info::Channel GetChannel() {
     return version_info::Channel::UNKNOWN;
   }
 
-  if (*channel_str == "stable") return version_info::Channel::STABLE;
-  if (*channel_str == "beta")   return version_info::Channel::BETA;
-  if (*channel_str == "dev")    return version_info::Channel::DEV;
-  if (*channel_str == "canary") return version_info::Channel::CANARY;
+  // Accept any letter case and surrounding spaces so a value like "Stable "
+  // still selects the channel instead of silently falling back to UNKNOWN.
+  const std::string channel = base::ToLowerASCII(
+      base::TrimWhitespaceASCII(*channel_str, base::TRIM_ALL));
+  if (channel == "stable") return version_info::Channel::STABLE;
+  if (channel == "beta")   return version_info::Channel::BETA;
+  if (channel == "dev")    return version_info::Channel::DEV;
+  if (channel == "canary") return version_info::Channel::CANARY;
   return version_info::Channel::UNKNOWN;
 }
 
@@ -52,6 +60,9 @@ void SetUpLockedFullscreenEnvironment() {
 
 bool IsLoggingRedirectDisabled() {
   auto env = base::Environment::Create();
+  if (!env) {
+    return false;
+  }
   return env->GetVar(kLoggingRedirectDisabledEnvVar)
              .value_or(std::string()) == "1";
 }

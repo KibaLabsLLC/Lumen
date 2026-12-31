@@ -44,6 +44,7 @@ class LumenKeyboardUI : public keyboard::KeyboardUI {
 
     window_ = std::make_unique<aura::Window>(/*delegate=*/nullptr);
     window_->Init(ui::LAYER_NOT_DRAWN);
+    window_->SetName("On-screen keyboard");
     window_->set_owned_by_parent(false);
 
     // The bottom third of the primary display, which is the share Ash gives an

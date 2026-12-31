@@ -191,7 +191,7 @@ class TopBarView : public views::View,
       : on_click_(std::move(on_click)) {
     SetOwnedByWidget(OwnedByWidgetPassKey());
     SetPreferredSize(gfx::Size(kIslandWidth, kIslandHeight));
-    SetAccessibleName(u"KibaOS dynamic island");
+    SetAccessibleName(u"Open quick settings");
     battery_percent_ = GetBatteryPercent();
     if (PowerStatus::IsInitialized()) {
       PowerStatus::Get()->AddObserver(this);
@@ -336,7 +336,8 @@ class TopBarView : public views::View,
     auto notification = CreateSystemNotificationPtr(
         message_center::NOTIFICATION_TYPE_SIMPLE, kChargingNotificationId,
         u"Charging",
-        u"Battery is charging at " + base::NumberToString16(percent) + u"%.",
+        u"Your battery is at " + base::NumberToString16(percent) +
+            u"% and is charging.",
         /*display_source=*/std::u16string(),
         message_center::NotifierId(message_center::NotifierType::SYSTEM_COMPONENT,
                                    kChargingNotifierId,

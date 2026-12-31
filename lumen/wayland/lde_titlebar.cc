@@ -13,23 +13,30 @@ namespace kibaos {
 namespace titlebar {
 namespace {
 
-// XRGB8888 colors as 0xFFRRGGBB.
-constexpr uint32_t kFocusedBackground = 0xFF2B2F36u;
-constexpr uint32_t kInactiveBackground = 0xFF24272Cu;
-constexpr uint32_t kFocusedHighlight = 0xFF3D434Du;
-constexpr uint32_t kInactiveHighlight = 0xFF31353Cu;
+// XRGB8888 colors as 0xFFRRGGBB. The software compositor has no access to the
+// Ash color provider or the light/dark setting, so the bar always uses the
+// KibaOS dark surface tokens from ash/style/kibaos_theme.cc: surface 0x1E1F22,
+// inactive surface 0x17181B, dark text 0xE6E6E6, muted text 0xA8ADB5, and the
+// Material 3 error red 0xB3261E for Close.
+constexpr uint32_t kFocusedBackground = 0xFF1E1F22u;
+constexpr uint32_t kInactiveBackground = 0xFF17181Bu;
+constexpr uint32_t kFocusedHighlight = 0xFF3A3D43u;
+constexpr uint32_t kInactiveHighlight = 0xFF282A2Fu;
 constexpr uint32_t kFocusedBorder = 0xFF15181Cu;
-constexpr uint32_t kInactiveBorder = 0xFF1A1D21u;
-constexpr uint32_t kFocusedText = 0xFFF0F2F5u;
-constexpr uint32_t kInactiveText = 0xFF9AA0A8u;
-constexpr uint32_t kCloseBackground = 0xFFB23A3Au;
+constexpr uint32_t kInactiveBorder = 0xFF111214u;
+constexpr uint32_t kFocusedText = 0xFFE6E6E6u;
+constexpr uint32_t kInactiveText = 0xFFA8ADB5u;
+constexpr uint32_t kCloseBackground = 0xFFB3261Eu;
 constexpr uint32_t kCloseInactiveBackground = 0xFF5E3335u;
 constexpr uint32_t kCloseGlyph = 0xFFFFFFFFu;
 constexpr uint32_t kInactiveCloseGlyph = 0xFFD7C7C8u;
-constexpr uint32_t kMaximizeBackground = 0xFF3C424Bu;
-constexpr uint32_t kMaximizeInactiveBackground = 0xFF2F333Au;
-constexpr uint32_t kMaximizeGlyph = 0xFFE8EAEDu;
-constexpr uint32_t kInactiveMaximizeGlyph = 0xFFA9AEB5u;
+constexpr uint32_t kMaximizeBackground = 0xFF2A2D33u;
+constexpr uint32_t kMaximizeInactiveBackground = 0xFF222428u;
+constexpr uint32_t kMaximizeGlyph = 0xFFE6E6E6u;
+constexpr uint32_t kInactiveMaximizeGlyph = 0xFFA8ADB5u;
+
+// Shown in the title bar when the app has not set a title (or only whitespace).
+constexpr char kFallbackTitle[] = "Window";
 
 // 5x7 bitmap font, printable ASCII 0x20..0x7E. Each glyph is five columns,
 // top row in bit 0 of each byte.
@@ -144,13 +151,16 @@ bool Contains(const Rect& rect, int px, int py) {
 }
 
 // Button geometry shared by the drawing and the hit test. The buttons sit at
-// the right end of the bar, close rightmost, maximize left of it.
+// the right end of the bar, close rightmost, maximize left of it. In a 28 px
+// bar each button is 22 px tall and 22 px wide; HitTest gives each one the full
+// height of the bar and the space next to it, so the click targets are larger
+// than the drawn buttons.
 void ButtonRects(int x, int y, int width, int height, Rect* close, Rect* maximize) {
   Rect close_rect;
   Rect maximize_rect;
   if (width > 0 && height > 0) {
     int button = height - 6;
-    button = std::min(button, 18);
+    button = std::min(button, 24);
     button = std::max(button, 4);
     button = std::min(button, height);
     int margin = 6;
@@ -175,6 +185,38 @@ void ButtonRects(int x, int y, int width, int height, Rect* close, Rect* maximiz
   }
   if (maximize) {
     *maximize = maximize_rect;
+  }
+}
+
+// Clickable rectangles of the two buttons: the drawn rectangle grown to the
+// full bar height, plus the gap and the right margin, so a near miss still
+// lands on the button. Close owns everything right of the midpoint between the
+// two buttons; Maximize owns the half gap to its left.
+void HitRects(int x, int y, int width, int height, Rect* close, Rect* maximize) {
+  Rect close_draw;
+  Rect maximize_draw;
+  ButtonRects(x, y, width, height, &close_draw, &maximize_draw);
+  Rect close_hit;
+  Rect maximize_hit;
+  if (close_draw.w > 0 && height > 0) {
+    const int gap = maximize_draw.w > 0
+                        ? close_draw.x - (maximize_draw.x + maximize_draw.w)
+                        : 0;
+    const int half_gap = std::max(0, gap / 2);
+    const int close_left = std::max(x, close_draw.x - half_gap);
+    const int bar_right = x + width;
+    close_hit = Rect{close_left, y, std::max(0, bar_right - close_left), height};
+    if (maximize_draw.w > 0) {
+      const int max_left = std::max(x, maximize_draw.x - half_gap);
+      const int max_right = std::max(max_left, close_left);
+      maximize_hit = Rect{max_left, y, max_right - max_left, height};
+    }
+  }
+  if (close) {
+    *close = close_hit;
+  }
+  if (maximize) {
+    *maximize = maximize_hit;
   }
 }
 
@@ -444,6 +486,10 @@ void DrawTitleBar(uint8_t* pixels,
   if (text_width >= advance && height >= 7 * scale) {
     const int max_chars = text_width / advance;
     std::string text = AsciiTitle(title);
+    // A missing or blank title shows a plain word instead of an empty bar.
+    if (text.find_first_not_of(' ') == std::string::npos) {
+      text = kFallbackTitle;
+    }
     if (static_cast<int>(text.size()) > max_chars) {
       if (max_chars >= 4) {
         text.resize(static_cast<size_t>(max_chars - 3));
@@ -473,7 +519,7 @@ Button HitTest(int px, int py, int x, int y, int width, int height) {
   }
   Rect close_rect;
   Rect maximize_rect;
-  ButtonRects(x, y, width, height, &close_rect, &maximize_rect);
+  HitRects(x, y, width, height, &close_rect, &maximize_rect);
   if (Contains(close_rect, px, py)) {
     return Button::kClose;
   }

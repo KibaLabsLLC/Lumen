@@ -8,11 +8,15 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "lumen/settings/settings_page.h"
+#include "ui/gfx/image/image_skia.h"
 #include "ui/views/controls/button/toggle_button.h"
+#include "ui/views/controls/label.h"
 
 namespace kibaos::settings {
 
-// Notifications: Do Not Disturb and the current quiet-mode state.
+class DndGlyphView;
+
+// Notifications: Do Not Disturb and what the current state means.
 class NotificationsPage : public SettingsPage {
  public:
   NotificationsPage();
@@ -28,6 +32,10 @@ class NotificationsPage : public SettingsPage {
   void OnDndToggle();
 
   raw_ptr<views::ToggleButton> dnd_toggle_ = nullptr;
+  raw_ptr<views::Label> status_label_ = nullptr;
+  raw_ptr<DndGlyphView> glyph_ref_ = nullptr;
+  // Preloaded in Build() so no paint ever reads the icon themes from disk.
+  gfx::ImageSkia dnd_icon_;
   base::WeakPtrFactory<NotificationsPage> weak_factory_{this};
 };
 

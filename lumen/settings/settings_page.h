@@ -40,6 +40,10 @@ class SettingsPage {
   // True when this page is the "Advanced" page. Advanced pages are listed
   // under the Advanced group in the sidebar.
   virtual bool IsAdvanced() const { return false; }
+
+  // Updates the page colors after a light/dark color mode change. The default
+  // does nothing; pages that read colors at Build time override it.
+  virtual void ApplyColors() {}
 };
 
 }  // namespace kibaos::settings

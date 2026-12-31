@@ -13,7 +13,7 @@
 
 namespace kibaos::settings {
 
-// Network: Wi-Fi on or off and the current connection state.
+// Network: Wi-Fi on or off, and what the computer is connected to.
 class NetworkPage : public SettingsPage {
  public:
   NetworkPage();
@@ -30,6 +30,8 @@ class NetworkPage : public SettingsPage {
 
   raw_ptr<views::ToggleButton> wifi_toggle_ = nullptr;
   raw_ptr<views::Label> network_status_ = nullptr;
+  raw_ptr<views::Label> connection_status_ = nullptr;
+  raw_ptr<views::Label> connection_hint_ = nullptr;
   base::WeakPtrFactory<NetworkPage> weak_factory_{this};
 };
 

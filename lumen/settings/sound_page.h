@@ -16,7 +16,7 @@
 
 namespace kibaos::settings {
 
-// Sound: output volume and mute.
+// Sound: speaker volume and mute.
 class SoundPage : public SettingsPage, public views::SliderListener {
  public:
   SoundPage();
@@ -40,6 +40,7 @@ class SoundPage : public SettingsPage, public views::SliderListener {
   raw_ptr<views::Slider> volume_slider_ = nullptr;
   raw_ptr<views::Label> volume_status_ = nullptr;
   raw_ptr<views::ToggleButton> mute_toggle_ = nullptr;
+  raw_ptr<views::Label> sound_status_ = nullptr;
   bool updating_volume_ = false;
   base::WeakPtrFactory<SoundPage> weak_factory_{this};
 };

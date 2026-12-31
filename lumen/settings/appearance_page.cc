@@ -12,6 +12,7 @@
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "base/functional/bind.h"
 #include "lumen/settings/settings_common.h"
+#include "ui/gfx/font_list.h"
 #include "ui/views/layout/box_layout_view.h"
 
 namespace kibaos::settings {
@@ -23,18 +24,31 @@ std::u16string AppearancePage::Title() const {
   return u"Appearance";
 }
 
+std::u16string AppearancePage::Subtitle() const {
+  return u"Light and dark look";
+}
+
 std::vector<std::u16string> AppearancePage::Keywords() const {
-  return {u"dark", u"light", u"theme", u"color"};
+  return {u"dark", u"light", u"theme", u"color", u"black", u"night"};
 }
 
 void AppearancePage::Build(views::View* parent) {
   auto* column = static_cast<views::BoxLayoutView*>(parent);
   auto* appearance = AddCard(column, u"Appearance");
-  auto* dark_row = AddRow(appearance, u"Dark Mode");
+
+  auto* dark_row = AddRow(appearance, u"Dark mode");
   dark_mode_toggle_ = AddToggle(
-      dark_row, u"Dark Mode",
+      dark_row, u"Dark mode",
       base::BindRepeating(&AppearancePage::OnDarkModeToggle,
                           weak_factory_.GetWeakPtr()));
+
+  hint_label_ = AddStatusLabel(appearance, u"Make windows and menus darker.");
+  hint_label_->SetMaxLines(2);
+
+  // Shown only when the switch cannot be used yet, with the next step.
+  state_label_ = AddStatusLabel(appearance, u"Sign in to change this.");
+  state_label_->SetMaxLines(2);
+  state_label_->SetVisible(false);
 }
 
 void AppearancePage::Refresh() {
@@ -45,10 +59,20 @@ void AppearancePage::Refresh() {
       ash::DarkLightModeControllerImpl::Get();
   // IsDarkModeEnabled() reads the session controller from Shell, so the
   // controller is only usable while the shell and its session exist.
-  const bool available = controller != nullptr && ash::Shell::HasInstance() &&
-                         ash::Shell::Get()->session_controller() != nullptr;
-  dark_mode_toggle_->SetEnabled(available);
-  dark_mode_toggle_->SetIsOn(available && controller->IsDarkModeEnabled());
+  const bool readable = controller != nullptr && ash::Shell::HasInstance() &&
+                        ash::Shell::Get()->session_controller() != nullptr;
+  // Changing the mode also needs the signed-in user's settings.
+  const bool ready =
+      readable &&
+      ash::Shell::Get()->session_controller()->GetActivePrefService() != nullptr;
+
+  dark_mode_toggle_->SetEnabled(ready);
+  dark_mode_toggle_->SetIsOn(readable && controller->IsDarkModeEnabled());
+
+  if (state_label_) {
+    state_label_->SetText(ready ? u"" : u"Sign in to change this.");
+    state_label_->SetVisible(!ready);
+  }
 }
 
 void AppearancePage::OnDarkModeToggle() {

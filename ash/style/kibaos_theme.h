@@ -82,6 +82,56 @@ ASH_EXPORT inline constexpr SkColor kMockupTextMuted =
     SkColorSetRGB(0x5F, 0x63, 0x68);
 ASH_EXPORT inline constexpr SkColor kMockupLogoCircle = SK_ColorWHITE;
 
+// Dark-mode counterparts of the kMockup* colors. Widgets that paint their own
+// layers (dock, title bar, control center, Settings) pick one of each pair with
+// the helpers below, so every surface stays the same in light and dark mode.
+// The values match the dark surfaces in ash/style/kibaos_theme.cc: an opaque
+// dark panel, charcoal containers, light text and a brighter blue accent.
+ASH_EXPORT inline constexpr SkColor kMockupIslandDark =
+    SkColorSetRGB(0x1E, 0x1F, 0x22);
+ASH_EXPORT inline constexpr SkColor kMockupPanelDark =
+    SkColorSetRGB(0x1E, 0x1F, 0x22);
+ASH_EXPORT inline constexpr SkColor kMockupGlassDark =
+    SkColorSetRGB(0x1E, 0x1F, 0x22);
+ASH_EXPORT inline constexpr SkColor kMockupGlassBorderDark =
+    SkColorSetRGB(0x3A, 0x3D, 0x43);
+ASH_EXPORT inline constexpr SkColor kMockupTileDark =
+    SkColorSetRGB(0x28, 0x2A, 0x30);
+// Active controls keep the primary blue fill and the white glyph in both modes.
+ASH_EXPORT inline constexpr SkColor kMockupActiveDark = kPrimary;
+ASH_EXPORT inline constexpr SkColor kMockupAccentDark =
+    SkColorSetRGB(0x8F, 0xB4, 0xFF);
+ASH_EXPORT inline constexpr SkColor kMockupTextDark =
+    SkColorSetRGB(0xE6, 0xE6, 0xE6);
+ASH_EXPORT inline constexpr SkColor kMockupTextMutedDark =
+    SkColorSetRGB(0xA8, 0xAD, 0xB5);
+ASH_EXPORT inline constexpr SkColor kMockupTrackDark =
+    SkColorSetRGB(0x34, 0x37, 0x3D);
+
+// Pairs: return the light or the dark color for `dark`. Widgets that paint their
+// own layers use these instead of hardcoding either scheme.
+ASH_EXPORT inline constexpr SkColor MockupPanel(bool dark) {
+  return dark ? kMockupPanelDark : kMockupPanel;
+}
+ASH_EXPORT inline constexpr SkColor MockupGlassBorder(bool dark) {
+  return dark ? kMockupGlassBorderDark : kMockupGlassBorder;
+}
+ASH_EXPORT inline constexpr SkColor MockupTile(bool dark) {
+  return dark ? kMockupTileDark : kMockupTile;
+}
+ASH_EXPORT inline constexpr SkColor MockupActive(bool dark) {
+  return dark ? kMockupActiveDark : kMockupActive;
+}
+ASH_EXPORT inline constexpr SkColor MockupAccent(bool dark) {
+  return dark ? kMockupAccentDark : kMockupAccent;
+}
+ASH_EXPORT inline constexpr SkColor MockupText(bool dark) {
+  return dark ? kMockupTextDark : kMockupText;
+}
+ASH_EXPORT inline constexpr SkColor MockupTextMuted(bool dark) {
+  return dark ? kMockupTextMutedDark : kMockupTextMuted;
+}
+
 // Metrics. KibaOS uses one rounded ChromeOS radius scale: 24 px for windows,
 // 28 px for panels, 20 px for cards and menus, 16 px for controls, and a
 // soft-square 12 px taskbar that stretches border to border.

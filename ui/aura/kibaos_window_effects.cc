@@ -6,7 +6,6 @@
 
 #include <algorithm>
 
-#include "base/check.h"
 #include "ui/aura/window.h"
 #include "ui/compositor/layer.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
@@ -63,7 +62,11 @@ SurfaceStyle SurfaceStyleForLayer(SurfaceLayer layer) {
 }
 
 void ApplySurfaceStyle(Window* window, const SurfaceStyle& style) {
-  CHECK(window);
+  // A missing window has nothing to style; callers during shutdown may pass
+  // one, and the desktop must not crash for that.
+  if (!window) {
+    return;
+  }
 
   ui::Layer* layer = window->layer();
   if (!layer) {

@@ -4,6 +4,7 @@
 
 #include "ash/frame/kibaos_frame_border.h"
 
+#include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
 #include "ash/style/liquid_corners.h"
 #include "ash/wm/window_state.h"
@@ -12,6 +13,7 @@
 #include "ui/aura/window.h"
 #include "ui/compositor/layer.h"
 #include "ui/compositor/layer_textured.h"
+#include "ui/color/color_provider_key.h"
 #include "ui/compositor/paint_recorder.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/point_f.h"
@@ -25,6 +27,10 @@ namespace {
 // The KibaOS hairline. The stroke is 1 DIP and is drawn inset by half of it, so
 // the whole line sits inside the window and no pixel is clipped.
 constexpr float kHairlineWidth = 1.0f;
+
+// A soft white hairline for dark windows: the light kHairline (black at 12%)
+// would vanish on the dark KibaOS surface 0x1E1F22.
+constexpr SkColor kDarkHairline = SkColorSetARGB(0x29, 0xFF, 0xFF, 0xFF);
 
 }  // namespace
 
@@ -44,9 +50,22 @@ KibaosFrameBorder::KibaosFrameBorder(views::Widget* widget)
   window_layer->StackAtTop(layer_.get());
 
   window_observation_.Observe(window_);
+
+  if (DarkLightModeControllerImpl* controller =
+          DarkLightModeControllerImpl::Get()) {
+    color_mode_controller_ = controller;
+    color_mode_controller_->AddObserver(this);
+    observing_color_mode_ = true;
+  }
 }
 
-KibaosFrameBorder::~KibaosFrameBorder() = default;
+KibaosFrameBorder::~KibaosFrameBorder() {
+  if (observing_color_mode_ && color_mode_controller_ &&
+      DarkLightModeControllerImpl::Get() == color_mode_controller_) {
+    color_mode_controller_->RemoveObserver(this);
+  }
+  observing_color_mode_ = false;
+}
 
 void KibaosFrameBorder::SetFrameEnabled(bool enabled) {
   if (frame_enabled_ == enabled) {
@@ -68,7 +87,14 @@ void KibaosFrameBorder::OnPaintLayer(const ui::PaintContext& context) {
   flags.setAntiAlias(true);
   flags.setStyle(cc::PaintFlags::kStroke_Style);
   flags.setStrokeWidth(kHairlineWidth);
-  flags.setColor(kibaos::kHairline);
+  SkColor hairline = kibaos::kHairline;
+  if (widget_) {
+    const ui::ColorProviderKey key = widget_->GetColorProviderKey();
+    if (key.color_mode == ui::ColorProviderKey::ColorMode::kDark) {
+      hairline = kDarkHairline;
+    }
+  }
+  flags.setColor(hairline);
 
   // A circular path, not the organic one: the frame header paints its corners
   // with `gfx::RoundedCornersF`, and the outline has to sit on that edge.
@@ -93,6 +119,10 @@ void KibaosFrameBorder::OnWindowPropertyChanged(aura::Window* window,
       key == chromeos::kWindowStateTypeKey) {
     UpdateShape();
   }
+}
+
+void KibaosFrameBorder::OnColorModeChanged(bool /*dark_mode_enabled*/) {
+  UpdateShape();
 }
 
 void KibaosFrameBorder::OnWindowDestroying(aura::Window* window) {

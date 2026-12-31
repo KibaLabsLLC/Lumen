@@ -100,6 +100,56 @@ constexpr SkColor kAlbumFill = SkColorSetRGB(0x6D, 0x5A, 0xD6);
 constexpr SkColor kAlbumHill = SkColorSetRGB(0xB9, 0xA8, 0xF5);
 constexpr SkColor kAlbumHillLow = SkColorSetRGB(0x9F, 0x8B, 0xEC);
 
+// The panel palette for light and dark mode. The dark values match the dark
+// surfaces of ash::kibaos (ash/style/kibaos_theme.cc): an opaque dark panel,
+// soft charcoal tiles and cards, light text and a brighter blue accent.
+struct PanelPalette {
+  SkColor panel;
+  SkColor outline;
+  SkColor tile;
+  SkColor text;
+  SkColor muted;
+  SkColor track;
+  SkColor line;
+  SkColor card;
+  SkColor accent;
+  SkColor active_fill;
+  // Pack icons are dark glyphs, so they only draw on the light surfaces. In
+  // dark mode the painted light glyphs are used instead.
+  bool use_pack_icons;
+};
+
+PanelPalette MakePanelPalette(bool dark) {
+  if (!dark) {
+    return PanelPalette{
+        kibaos::kMockupPanel,
+        kibaos::kMockupGlassBorder,
+        kibaos::kMockupTile,
+        kibaos::kMockupText,
+        kibaos::kMockupTextMuted,
+        kTrackColor,
+        kFooterLine,
+        kMediaCardFill,
+        kibaos::kMockupAccent,
+        kibaos::kMockupActive,
+        /*use_pack_icons=*/true,
+    };
+  }
+  return PanelPalette{
+      SkColorSetRGB(0x1E, 0x1F, 0x22),
+      SkColorSetRGB(0x3A, 0x3D, 0x43),
+      SkColorSetRGB(0x2A, 0x2C, 0x31),
+      SkColorSetRGB(0xE6, 0xE6, 0xE6),
+      SkColorSetRGB(0xA8, 0xAD, 0xB5),
+      SkColorSetRGB(0x34, 0x37, 0x3D),
+      SkColorSetRGB(0x34, 0x37, 0x3D),
+      SkColorSetRGB(0x28, 0x2A, 0x30),
+      SkColorSetRGB(0x8F, 0xB4, 0xFF),
+      kibaos::kMockupActive,
+      /*use_pack_icons=*/false,
+  };
+}
+
 // Bundled pack icons are 64 px; an installed theme can offer up to 512 px.
 // Anything larger is rejected so OnPaint never scales a huge image.
 constexpr int kMaxPanelIconPixels = 512;
@@ -402,7 +452,7 @@ void DrawBatteryGlyph(gfx::Canvas* canvas, const gfx::PointF& c,
 
 ControlCenterView::ControlCenterView() {
   SetPreferredSize(gfx::Size(kPanelWidth, kPanelHeight));
-  SetAccessibleName(u"KibaOS control center");
+  SetAccessibleName(u"Quick settings");
   UpdateFooterClock();
   LoadPanelIcons();
 
@@ -531,7 +581,9 @@ void ControlCenterView::UpdateFooterBattery() {
 }
 
 void ControlCenterView::UpdateFooterNetwork() {
-  footer_network_ = u"Offline";
+  // Plain words that say what the user can do next: turn Wi-Fi on, or pick a
+  // network when Wi-Fi is already on.
+  footer_network_ = wifi_on_ ? u"No internet" : u"Wi-Fi off";
   if (!NetworkHandler::IsInitialized()) {
     return;
   }
@@ -545,9 +597,9 @@ void ControlCenterView::UpdateFooterNetwork() {
     return;
   }
   if (network->IsConnectedState()) {
-    footer_network_ = u"Connected";
+    footer_network_ = u"Online";
   } else if (network->IsConnectingState()) {
-    footer_network_ = u"Connecting";
+    footer_network_ = u"Connecting...";
   }
 }
 
@@ -594,8 +646,8 @@ void ControlCenterView::RefreshPlatformState() {
   const bool old_dark = dark_mode_on_;
 
   UpdateFooterBattery();
-  UpdateFooterNetwork();
   UpdateWiFiState();
+  UpdateFooterNetwork();
   UpdateDndState();
   UpdateDarkModeState();
   const bool volume_changed = UpdateVolumeState();
@@ -754,15 +806,25 @@ void ControlCenterView::OnKibaMediaChanged() {
   SchedulePaint();
 }
 
+void ControlCenterView::OnColorModeChanged(bool dark_mode_enabled) {
+  if (dark_mode_on_ == dark_mode_enabled) {
+    return;
+  }
+  dark_mode_on_ = dark_mode_enabled;
+  SchedulePaint();
+}
+
 void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   const gfx::RectF bounds(0.0f, 0.0f, kPanelWidth, kPanelHeight);
+  const PanelPalette p = MakePanelPalette(dark_mode_on_);
 
-  // Opaque white ChromeOS Material 3 panel with a hairline outline.
-  DrawRoundRect(canvas, bounds, kPanelRadius, kibaos::kMockupPanel);
+  // Opaque Material 3 panel with a hairline outline. The same layout paints
+  // light and dark surfaces.
+  DrawRoundRect(canvas, bounds, kPanelRadius, p.panel);
   DrawRoundRectStroke(canvas,
                       gfx::RectF(0.5f, 0.5f, bounds.width() - 1.0f,
                                  bounds.height() - 1.0f),
-                      kPanelRadius - 0.5f, 1.0f, kibaos::kMockupGlassBorder);
+                      kPanelRadius - 0.5f, 1.0f, p.outline);
 
   const gfx::FontList tile_font = gfx::FontList().DeriveWithSizeDelta(-1);
   const gfx::FontList title_font = gfx::FontList().DeriveWithSizeDelta(1);
@@ -770,9 +832,10 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   const int flags = gfx::Canvas::TEXT_ALIGN_CENTER |
                     gfx::Canvas::NO_SUBPIXEL_RENDERING;
 
-  // Quick-setting tiles.
+  // Quick-setting tiles. Labels use sentence case, like the rest of the
+  // desktop; "Do Not Disturb" keeps its name.
   const char16_t* labels[] = {u"Wi-Fi", u"Bluetooth", u"Do Not Disturb",
-                              u"Dark Mode", u"Settings"};
+                              u"Dark mode", u"Settings"};
   const bool active[] = {wifi_on_, bluetooth_on_, dnd_on_, dark_mode_on_, false};
   for (int i = 0; i < 5; ++i) {
     const int x = kTileLeft + i * (kTileSize + kTileGap);
@@ -780,24 +843,25 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
     const gfx::PointF center(x + kTileSize / 2.0f,
                              kTileTop + kTileSize / 2.0f);
 
-    // The mockup's light tiles: a soft grey container with a dark glyph. An
-    // active toggle switches to the primary blue fill with a white glyph.
-    SkColor glyph_color = kibaos::kMockupText;
+    // Inactive tiles are a soft container with a contrast glyph. An active
+    // toggle switches to the blue fill with a white glyph.
+    SkColor glyph_color = p.text;
     if (active[i]) {
-      DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupActive);
+      DrawRoundRect(canvas, tile, kTileRadius, p.active_fill);
       glyph_color = SK_ColorWHITE;
     } else {
-      DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupTile);
+      DrawRoundRect(canvas, tile, kTileRadius, p.tile);
     }
 
-    // An inactive tile draws the preloaded icon pack glyph (Colloid by
-    // default), with the painted glyph as fallback. An active tile has a white
-    // glyph on the blue fill; the dark pack glyph is not recolored, so the
-    // painted white glyph is used there.
+    // An inactive tile on a light surface draws the preloaded icon pack glyph
+    // (Colloid by default), with the painted glyph as fallback. An active tile
+    // has a white glyph on the blue fill, and a dark surface draws the painted
+    // light glyph; the pack glyph is not recolored, so it is not used there.
     const gfx::ImageSkia* const tile_icons[] = {
         &icons_.wifi, &icons_.bluetooth, &icons_.dnd, &icons_.dark_mode,
         &icons_.settings};
-    if (!active[i] && DrawPanelIcon(canvas, *tile_icons[i], center, 38)) {
+    if (!active[i] && p.use_pack_icons &&
+        DrawPanelIcon(canvas, *tile_icons[i], center, 38)) {
       // The icon pack supplied the glyph.
     } else {
       switch (i) {
@@ -821,7 +885,7 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
     }
 
     canvas->DrawStringRectWithFlags(
-        labels[i], tile_font, kibaos::kMockupText,
+        labels[i], tile_font, p.text,
         gfx::Rect(x - 6, kTileLabelTop, kTileSize + 12, kTileLabelHeight),
         flags);
   }
@@ -833,27 +897,27 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
     const float cy = static_cast<float>(row_ys[i]);
     const gfx::ImageSkia& slider_icon =
         i == 0 ? icons_.brightness : icons_.volume;
-    if (!DrawPanelIcon(canvas, slider_icon, gfx::PointF(kSliderIconX, cy),
-                       24)) {
+    const bool drew_slider_icon =
+        p.use_pack_icons &&
+        DrawPanelIcon(canvas, slider_icon, gfx::PointF(kSliderIconX, cy), 24);
+    if (!drew_slider_icon) {
       if (i == 0) {
-        DrawSunGlyph(canvas, gfx::PointF(kSliderIconX, cy),
-                     kibaos::kMockupText);
+        DrawSunGlyph(canvas, gfx::PointF(kSliderIconX, cy), p.text);
       } else {
-        DrawSpeakerGlyph(canvas, gfx::PointF(kSliderIconX, cy),
-                         kibaos::kMockupText);
+        DrawSpeakerGlyph(canvas, gfx::PointF(kSliderIconX, cy), p.text);
       }
     }
 
     const gfx::RectF track(kSliderLeft, cy - kTrackHeight / 2.0f, kSliderWidth,
                            kTrackHeight);
-    DrawRoundRect(canvas, track, kTrackHeight / 2.0f, kTrackColor);
+    DrawRoundRect(canvas, track, kTrackHeight / 2.0f, p.track);
 
     const float fill_width =
         std::max(kTrackHeight, static_cast<float>(values[i]) * kSliderWidth);
     if (values[i] > 0.0) {
       DrawRoundRect(canvas,
                     gfx::RectF(kSliderLeft, track.y(), fill_width, kTrackHeight),
-                    kTrackHeight / 2.0f, kibaos::kMockupAccent);
+                    kTrackHeight / 2.0f, p.accent);
     }
 
     const float thumb_x =
@@ -862,17 +926,17 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
     DrawCircle(canvas, gfx::PointF(thumb_x, cy + 1.0f), kThumbRadius + 2.0f,
                SkColorSetARGB(0x26, 0x1F, 0x1F, 0x1F));
     DrawCircle(canvas, gfx::PointF(thumb_x, cy), kThumbRadius + 1.0f,
-               kibaos::kMockupAccent);
+               p.accent);
     DrawCircle(canvas, gfx::PointF(thumb_x, cy), kThumbRadius,
                SK_ColorWHITE);
   }
 
-  // Media row: a soft rounded card holds the artwork, the active MPRIS player
-  // and the transport buttons. With no player it shows an idle label.
+  // Media row: a soft rounded card holds the artwork, the active media player
+  // and the transport buttons. With no player it shows a friendly hint.
   DrawRoundRect(canvas,
                 gfx::RectF(kMediaCardLeft, kMediaCardTop, kMediaCardWidth,
                            kMediaCardHeight),
-                kMediaCardRadius, kMediaCardFill);
+                kMediaCardRadius, p.card);
   const gfx::RectF art(kMediaArtLeft, kMediaTop, kMediaArtSize,
                        kMediaArtSize);
   // Draw the artwork only when its rect is non-empty and inside the panel.
@@ -886,69 +950,88 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   const KibaMediaController::Track& media = media_controller_.track();
   if (media.available) {
     canvas->DrawStringRectWithFlags(
-        media.title, title_font, kibaos::kMockupText,
+        media.title, title_font, p.text,
         gfx::Rect(102, kMediaTop + 6, 172, 22),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
     canvas->DrawStringRectWithFlags(
-        media.artist, footer_font, kibaos::kMockupTextMuted,
+        media.artist, footer_font, p.muted,
         gfx::Rect(102, kMediaTop + 29, 172, 18),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
-    if (!DrawPanelIcon(canvas, icons_.media_previous,
-                       gfx::PointF(kPrevButtonX, kMediaCenterY), 22)) {
+    const bool drew_previous =
+        p.use_pack_icons &&
+        DrawPanelIcon(canvas, icons_.media_previous,
+                      gfx::PointF(kPrevButtonX, kMediaCenterY), 22);
+    if (!drew_previous) {
       DrawSkipGlyph(canvas, gfx::PointF(kPrevButtonX, kMediaCenterY), false,
-                    kibaos::kMockupText);
+                    p.text);
     }
-    if (!DrawPanelIcon(canvas,
-                       media.playing ? icons_.media_pause : icons_.media_play,
-                       gfx::PointF(kPlayButtonX, kMediaCenterY), 24)) {
+    const bool drew_play =
+        p.use_pack_icons &&
+        DrawPanelIcon(canvas,
+                      media.playing ? icons_.media_pause : icons_.media_play,
+                      gfx::PointF(kPlayButtonX, kMediaCenterY), 24);
+    if (!drew_play) {
       DrawPlayPauseGlyph(canvas, gfx::PointF(kPlayButtonX, kMediaCenterY),
-                         media.playing, kibaos::kMockupText);
+                         media.playing, p.text);
     }
-    if (!DrawPanelIcon(canvas, icons_.media_next,
-                       gfx::PointF(kNextButtonX, kMediaCenterY), 22)) {
+    const bool drew_next =
+        p.use_pack_icons &&
+        DrawPanelIcon(canvas, icons_.media_next,
+                      gfx::PointF(kNextButtonX, kMediaCenterY), 22);
+    if (!drew_next) {
       DrawSkipGlyph(canvas, gfx::PointF(kNextButtonX, kMediaCenterY), true,
-                    kibaos::kMockupText);
+                    p.text);
     }
   } else {
+    // Empty state: say what is happening and what the user can do.
     canvas->DrawStringRectWithFlags(
-        u"No media playing", footer_font, kibaos::kMockupTextMuted,
-        gfx::Rect(102, kMediaTop + 22, 240, 18),
+        u"Nothing is playing", footer_font, p.text,
+        gfx::Rect(102, kMediaTop + 12, 240, 18),
+        gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
+    canvas->DrawStringRectWithFlags(
+        u"Start music in an app to see it here.", footer_font, p.muted,
+        gfx::Rect(102, kMediaTop + 30, 240, 18),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
   }
 
   // Footer.
   DrawRoundRect(canvas,
                 gfx::RectF(18.0f, kFooterLineY, kPanelWidth - 36.0f, 1.0f),
-                0.5f, kFooterLine);
+                0.5f, p.line);
 
   const float fy = static_cast<float>(kFooterCenterY);
-  if (!DrawPanelIcon(canvas, icons_.battery, gfx::PointF(38.0f, fy), 20)) {
-    DrawBatteryGlyph(canvas, gfx::PointF(38.0f, fy), kibaos::kMockupText);
+  const bool drew_battery =
+      p.use_pack_icons &&
+      DrawPanelIcon(canvas, icons_.battery, gfx::PointF(38.0f, fy), 20);
+  if (!drew_battery) {
+    DrawBatteryGlyph(canvas, gfx::PointF(38.0f, fy), p.text);
   }
   canvas->DrawStringRectWithFlags(
-      footer_battery_, footer_font, kibaos::kMockupText,
+      footer_battery_, footer_font, p.text,
       gfx::Rect(52, kFooterCenterY - 9, 40, 18),
       gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
   DrawRoundRect(canvas, gfx::RectF(102.0f, fy - 9.0f, 1.0f, 18.0f), 0.5f,
-                kFooterLine);
+                p.line);
 
-  if (!DrawPanelIcon(canvas, icons_.network, gfx::PointF(124.0f, fy - 1.0f),
-                     18)) {
-    DrawWifiGlyph(canvas, gfx::PointF(124.0f, fy - 1.0f), 1.05f, 1.8f,
-                  kibaos::kMockupText);
+  const bool drew_network =
+      p.use_pack_icons &&
+      DrawPanelIcon(canvas, icons_.network, gfx::PointF(124.0f, fy - 1.0f),
+                    18);
+  if (!drew_network) {
+    DrawWifiGlyph(canvas, gfx::PointF(124.0f, fy - 1.0f), 1.05f, 1.8f, p.text);
   }
   canvas->DrawStringRectWithFlags(
-      footer_network_, footer_font, kibaos::kMockupText,
+      footer_network_, footer_font, p.text,
       gfx::Rect(137, kFooterCenterY - 9, 80, 18),
       gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
   DrawRoundRect(canvas, gfx::RectF(226.0f, fy - 9.0f, 1.0f, 18.0f), 0.5f,
-                kFooterLine);
+                p.line);
 
   canvas->DrawStringRectWithFlags(
-      footer_clock_, footer_font, kibaos::kMockupText,
+      footer_clock_, footer_font, p.text,
       gfx::Rect(238, kFooterCenterY - 9, 188, 18),
       gfx::Canvas::TEXT_ALIGN_RIGHT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 }

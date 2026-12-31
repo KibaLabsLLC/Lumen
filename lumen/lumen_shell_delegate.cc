@@ -12,6 +12,9 @@
 #include "ash/accelerators/accelerator_prefs_delegate.h"
 #include "ash/accessibility/accessibility_delegate.h"
 #include "ash/accessibility/accessibility_prefs_custom_associator.h"
+#include "ash/constants/ash_pref_names.h"
+#include "ash/session/session_controller_impl.h"
+#include "ash/shell.h"
 #include "ash/api/tasks/tasks_client.h"
 #include "ash/api/tasks/tasks_delegate.h"
 #include "ash/capture_mode/capture_mode_metrics.h"
@@ -40,6 +43,7 @@
 #include "chromeos/ash/services/recording/public/mojom/recording_service.mojom.h"
 #include "components/account_id/account_id.h"
 #include "components/app_restore/app_launch_info.h"
+#include "components/prefs/pref_service.h"
 #include "components/global_media_controls/public/views/media_item_ui_device_selector.h"
 #include "components/global_media_controls/public/views/media_item_ui_footer.h"
 #include "components/user_education/common/tutorial/tutorial_description.h"
@@ -70,7 +74,17 @@ class LumenCaptureModeDelegate : public CaptureModeDelegate {
   }
   void OpenScreenCaptureItem(const base::FilePath& file_path) override {}
   void OpenScreenshotInImageEditor(const base::FilePath& file_path) override {}
-  bool Uses24HourFormat() const override { return false; }
+  // Reads the signed-in user's 24-hour clock choice, so screenshots and
+  // recordings get file names in the same time style the user sees. Falls back
+  // to the 12-hour default when no user settings are available yet.
+  bool Uses24HourFormat() const override {
+    if (!Shell::HasInstance() || !Shell::Get()->session_controller()) {
+      return false;
+    }
+    PrefService* prefs =
+        Shell::Get()->session_controller()->GetActivePrefService();
+    return prefs && prefs->GetBoolean(prefs::kUse24HourClock);
+  }
 
   void CheckCaptureModeInitRestrictionByDlp(
       bool shutting_down,
@@ -380,7 +394,7 @@ class LumenNearbyShareDelegate : public NearbyShareDelegate {
     return gfx::VectorIcon::EmptyIcon();
   }
   std::u16string GetPlaceholderFeatureName() const override {
-    return std::u16string();
+    return u"Nearby Share";
   }
   ::nearby_share::mojom::Visibility GetVisibility() const override {
     return ::nearby_share::mojom::Visibility::kUnknown;

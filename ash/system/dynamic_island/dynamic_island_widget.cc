@@ -80,9 +80,16 @@ class DynamicIslandView : public views::WidgetDelegateView {
     layout->set_main_axis_alignment(
         views::BoxLayout::MainAxisAlignment::kCenter);
 
+    // A short plain name for assistive readers, so the pill is never a
+    // mystery box with no label.
+    SetAccessibleName(u"Status message");
+
     label_ = AddChildView(std::make_unique<views::Label>());
     label_->SetHorizontalAlignment(gfx::ALIGN_CENTER);
+    // kCrosSysOnSurface follows light and dark mode through the color provider,
+    // so the text always matches the KibaOS panel behind it.
     label_->SetEnabledColor(cros_tokens::kCrosSysOnSurface);
+    label_->SetAutoColorReadabilityEnabled(false);
     // The compact pill carries no text; the label appears as the island opens.
     label_->SetVisible(false);
 
@@ -167,7 +174,10 @@ void DynamicIslandWidget::UpdateForSessionState() {
     return;
   }
 
+  // No shell session yet: there is no signed-in user, so hide like the lock
+  // screen instead of dereferencing a null controller.
   const bool visible =
+      Shell::HasInstance() && Shell::Get()->session_controller() &&
       !Shell::Get()->session_controller()->IsUserSessionBlocked();
   if (visible) {
     ShowInactive();
@@ -192,6 +202,13 @@ void DynamicIslandWidget::OnSessionStateChanged(session_manager::SessionState) {
 
 void DynamicIslandWidget::OnIslandActivityChanged() {
   if (!model_->has_activity()) {
+    return;
+  }
+  // Never open the pill on a blank message: an empty activity just folds the
+  // island back to its compact state instead of showing an empty card.
+  if (model_->activity().text.empty()) {
+    view_->SetText(std::u16string());
+    SetExpanded(false);
     return;
   }
   view_->SetText(model_->activity().text);

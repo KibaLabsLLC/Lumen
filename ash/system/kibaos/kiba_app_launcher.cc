@@ -418,6 +418,41 @@ std::vector<Candidate> CandidatesFor(KibaApp app) {
   return candidates;
 }
 
+// A plain fallback name for an entry that has no Name= line. Strips the
+// ".desktop" suffix and a reverse-DNS prefix, turns '-', '_' and '.' into
+// spaces and capitalizes each word, so "org.gnome.Totem" reads "Totem".
+std::string FriendlyAppName(std::string id) {
+  constexpr std::string_view kDesktopSuffix = ".desktop";
+  if (id.size() > kDesktopSuffix.size() && id.ends_with(kDesktopSuffix)) {
+    id.resize(id.size() - kDesktopSuffix.size());
+  }
+  if (const size_t dot = id.rfind('.'); dot != std::string::npos &&
+      dot + 1 < id.size()) {
+    id.erase(0, dot + 1);
+  }
+  std::string name;
+  bool new_word = true;
+  for (const char c : id) {
+    if (c == '-' || c == '_' || c == '.') {
+      if (!name.empty() && name.back() != ' ') {
+        name.push_back(' ');
+      }
+      new_word = true;
+      continue;
+    }
+    if (new_word) {
+      name.push_back(static_cast<char>(base::ToUpperASCII(c)));
+      new_word = false;
+    } else {
+      name.push_back(c);
+    }
+  }
+  while (!name.empty() && name.back() == ' ') {
+    name.pop_back();
+  }
+  return name;
+}
+
 bool IsDesktopTruthy(std::string_view value) {
   const std::string lower = base::ToLowerASCII(
       base::TrimWhitespaceASCII(value, base::TRIM_ALL));
@@ -623,7 +658,10 @@ std::vector<DesktopApp> DiscoverDesktopAppsOnWorker() {
         app.name = LocalizedDesktopName(localized_names);
       }
       if (app.name.empty()) {
-        app.name = id;
+        app.name = FriendlyAppName(id);
+      }
+      if (app.name.empty()) {
+        app.name = "App";
       }
       if (app.icon_name.empty()) {
         // Desktop-entry fallback: the desktop file id without ".desktop" is

@@ -6,6 +6,7 @@
 
 #include <stdint.h>
 
+#include <algorithm>
 #include <cmath>
 #include <csignal>
 #include <memory>
@@ -203,8 +204,12 @@ bool HasService(dbus::Bus* bus, const char* service_name) {
 // Ozone's display::Screen reports it. They feed both the display delegate and
 // the Ash DisplayManager sync below.
 float DisplayScale(const display::Display& display) {
+  // A good default for a non-technical user is 100%: readable and predictable.
+  // Ozone's display::Screen supplies the scale LDE should show; a missing,
+  // zero, negative or non-finite value falls back to 100% instead of producing
+  // a zero-sized or infinite layout.
   const float scale = display.device_scale_factor();
-  return scale > 0.0f ? scale : 1.0f;
+  return std::isfinite(scale) && scale > 0.0f ? scale : 1.0f;
 }
 
 gfx::Size DisplayPixelSize(const display::Display& display) {
@@ -213,9 +218,13 @@ gfx::Size DisplayPixelSize(const display::Display& display) {
     return size;
   }
   const float scale = DisplayScale(display);
+  // Clamp to at least one pixel so a very small reported scale can never turn
+  // a real display into a zero-sized one that Ash then drops.
   return gfx::Size(
-      static_cast<int>(std::lround(display.bounds().width() * scale)),
-      static_cast<int>(std::lround(display.bounds().height() * scale)));
+      std::max(
+          1, static_cast<int>(std::lround(display.bounds().width() * scale))),
+      std::max(
+          1, static_cast<int>(std::lround(display.bounds().height() * scale))));
 }
 
 gfx::Point DisplayNativeOrigin(const display::Display& display) {

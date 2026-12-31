@@ -34,8 +34,9 @@ enum class Button {
 // The rectangle is clipped to [0, buffer_width) x [0, buffer_height), so a
 // partly off-screen or huge rectangle never writes outside the buffer. The
 // title is clipped to the space left of the buttons and ellipsized when it
-// does not fit. |focused| selects the active or inactive colors; |maximized|
-// selects the restore glyph instead of the maximize glyph.
+// does not fit; an empty or blank title shows "Window". |focused| selects the
+// active or inactive colors; |maximized| selects the restore glyph instead of
+// the maximize glyph.
 void DrawTitleBar(uint8_t* pixels,
                   int buffer_width,
                   int buffer_height,
@@ -50,11 +51,13 @@ void DrawTitleBar(uint8_t* pixels,
 
 // Hit-tests a point against a title bar rectangle: returns kClose or kMaximize
 // when the point is inside a button, kTitleBar for the rest of the bar and
-// kNone outside. The button rectangles are the same ones DrawTitleBar uses.
+// kNone outside. The hit targets span the full height of the bar and include
+// the gap and margin around the drawn buttons, so they are larger than the
+// rectangles DrawTitleBar paints.
 Button HitTest(int px, int py, int x, int y, int width, int height);
 
-// The close and maximize button rectangles inside a title bar at (x, y) with
-// (width, height). Any out pointer may be null.
+// The painted close and maximize button rectangles inside a title bar at
+// (x, y) with (width, height). Any out pointer may be null.
 void CloseButtonRect(int x,
                      int y,
                      int width,

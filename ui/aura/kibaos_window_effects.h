@@ -58,7 +58,7 @@ AURA_EXPORT SurfaceStyle SurfaceStyleForLayer(SurfaceLayer layer);
 //
 // The Ash system dialogs call this for their window (see
 // ash/style/system_dialog_delegate_view.cc), so dialogs are rounded opaque
-// panels.
+// panels. A null `window` is ignored.
 AURA_EXPORT void ApplySurfaceStyle(Window* window, const SurfaceStyle& style);
 
 }  // namespace kibaos

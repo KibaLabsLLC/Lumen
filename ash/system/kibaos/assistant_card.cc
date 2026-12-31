@@ -76,28 +76,54 @@ gfx::ImageSkia LoadMascot() {
       gfx::Size(kMascotDip, kMascotDip));
 }
 
-// What the state strings from org.kibaos.Kiba1 read like on the card. The
-// daemon's own Status text wins when it has one.
+// What the state strings from org.kibaos.Kiba1 read like on the card. Every
+// line is plain words for a person who does not know what a model or a
+// microphone daemon is, and every problem says what to do next.
 std::u16string StateText(const std::string& state) {
   if (state == "setup") {
-    return u"Setting Gummi up";
+    return u"Getting your voice helper ready. This takes a moment.";
   }
   if (state == "unavailable") {
-    return u"Gummi is not running";
+    return u"Your voice helper is not running. Try again in a moment.";
   }
   if (state == "listening") {
-    return u"Listening";
+    return u"Listening. Speak now.";
   }
   if (state == "transcribing") {
-    return u"Transcribing";
+    return u"Writing down what you said";
   }
   if (state == "thinking") {
     return u"Thinking";
   }
   if (state == "speaking") {
-    return u"Speaking";
+    return u"Speaking. Tap me to stop.";
   }
   return u"Tap me to talk";
+}
+
+// The helper's own Status text can use words like "loading model" that mean
+// nothing to a person. Replace the phrases we know with plain words that say
+// what is happening and what to do next; keep any other text as it is.
+std::u16string PlainStatus(const std::string& status) {
+  std::string lower = status;
+  for (char& c : lower) {
+    if (c >= 'A' && c <= 'Z') {
+      c = static_cast<char>(c - 'A' + 'a');
+    }
+  }
+  if (lower == "loading model") {
+    return u"Getting ready. This takes a moment.";
+  }
+  if (lower == "no microphone") {
+    return u"No microphone was found. Connect one, then tap me to talk.";
+  }
+  if (lower == "downloading model" || lower == "downloading") {
+    return u"Finishing setup. This takes a moment.";
+  }
+  if (lower == "no network" || lower == "offline") {
+    return u"You are offline. Connect to the internet, then try again.";
+  }
+  return base::UTF8ToUTF16(status);
 }
 
 }  // namespace
@@ -106,6 +132,9 @@ std::u16string StateText(const std::string& state) {
 class AssistantCard::Contents : public views::View {
  public:
   Contents() {
+    // A plain name for assistive readers, so the card is not an unlabeled
+    // window when it opens without focus.
+    SetAccessibleName(u"Voice helper");
     SetLayoutManager(std::make_unique<views::BoxLayout>(
         views::BoxLayout::Orientation::kVertical, gfx::Insets(kCardPaddingDip),
         kCardSpacingDip));
@@ -237,9 +266,9 @@ void AssistantCard::SetState(const std::string& state,
     return;
   }
   // The daemon's Status is the assistant's own words ("loading model", "no
-  // microphone"); fall back to a description of the state when it has none.
-  contents_->SetStatus(status.empty() ? StateText(state)
-                                      : base::UTF8ToUTF16(status));
+  // microphone"); it is shown in plain words when we know the phrase. Fall
+  // back to a description of the state when it has no text.
+  contents_->SetStatus(status.empty() ? StateText(state) : PlainStatus(status));
 }
 
 void AssistantCard::SetCaption(const std::string& caption) {

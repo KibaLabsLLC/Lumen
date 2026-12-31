@@ -8,7 +8,6 @@
 #include <utility>
 
 #include "base/functional/bind.h"
-#include "base/strings/string_number_conversions.h"
 #include "base/strings/utf_string_conversions.h"
 #include "chromeos/ash/components/network/network_handler.h"
 #include "chromeos/ash/components/network/network_handler_callbacks.h"
@@ -23,13 +22,12 @@ namespace kibaos::settings {
 
 namespace {
 
+// A readable name for a network. The service type is an internal word, so the
+// fallback shown to the user is plain language.
 std::u16string NetworkName(const ash::NetworkState* network) {
   std::u16string name = base::UTF8ToUTF16(network->name());
   if (name.empty()) {
-    name = base::UTF8ToUTF16(network->type());
-  }
-  if (name.empty()) {
-    name = u"Network";
+    name = u"your network";
   }
   return name;
 }
@@ -44,30 +42,44 @@ std::u16string NetworkPage::Title() const {
 }
 
 std::vector<std::u16string> NetworkPage::Keywords() const {
-  return {u"wi-fi", u"wifi", u"internet", u"wireless", u"connection"};
+  return {u"wi-fi", u"wifi", u"internet", u"wireless", u"connection", u"online",
+          u"offline"};
 }
 
 void NetworkPage::Build(views::View* parent) {
   auto* column = static_cast<views::BoxLayoutView*>(parent);
-  auto* network = AddCard(column, u"Network");
+  auto* network = AddCard(column, u"Wi-Fi");
   auto* wifi_row = AddRow(network, u"Wi-Fi");
   wifi_toggle_ = AddToggle(
       wifi_row, u"Wi-Fi",
       base::BindRepeating(&NetworkPage::OnWifiToggle,
                           weak_factory_.GetWeakPtr()));
-  network_status_ = AddStatusLabel(network, u"Checking network state...");
+  network_status_ = AddStatusLabel(network, u"Checking Wi-Fi…");
+
+  auto* connection = AddCard(column, u"Current connection");
+  connection_status_ = AddStatusLabel(connection, u"Checking connection…");
+  connection_hint_ = AddStatusLabel(connection, std::u16string());
+  connection_hint_->SetVisible(false);
 }
 
 void NetworkPage::Refresh() {
-  if (!wifi_toggle_ || !network_status_) {
+  if (!wifi_toggle_ || !network_status_ || !connection_status_ ||
+      !connection_hint_) {
     return;
   }
+
   if (!ash::NetworkHandler::IsInitialized() ||
       !ash::NetworkHandler::Get() ||
       !ash::NetworkHandler::Get()->network_state_handler()) {
     wifi_toggle_->SetEnabled(false);
     wifi_toggle_->SetIsOn(false);
-    network_status_->SetText(u"Network state is not available.");
+    network_status_->SetText(
+        u"Wi-Fi is not available right now. Restart the computer and try "
+        u"again.");
+    connection_status_->SetText(u"No network information");
+    connection_hint_->SetText(
+        u"Restart the computer if this message stays here.");
+    connection_hint_->SetVisible(true);
     return;
   }
   ash::NetworkStateHandler* handler =
@@ -88,43 +100,75 @@ void NetworkPage::Refresh() {
   std::u16string status;
   switch (state) {
     case ash::NetworkStateHandler::TECHNOLOGY_UNAVAILABLE:
-      status = u"Wi-Fi is not available.";
+      status = u"Wi-Fi is not available on this computer.";
       break;
     case ash::NetworkStateHandler::TECHNOLOGY_PROHIBITED:
-      status = u"Wi-Fi is disabled by policy.";
+      status =
+          u"Wi-Fi is turned off by your organization and cannot be changed "
+          u"here. Contact your support team if you need Wi-Fi.";
       break;
     case ash::NetworkStateHandler::TECHNOLOGY_UNINITIALIZED:
-      status = u"Wi-Fi is starting.";
+      status = u"Wi-Fi is starting…";
       break;
     case ash::NetworkStateHandler::TECHNOLOGY_DISABLING:
-      status = u"Wi-Fi is turning off.";
+      status = u"Wi-Fi is turning off…";
       break;
     case ash::NetworkStateHandler::TECHNOLOGY_AVAILABLE:
-      status = u"Wi-Fi is off.";
+      status = u"Wi-Fi is off. Turn it on to connect to a network.";
       break;
     case ash::NetworkStateHandler::TECHNOLOGY_ENABLING:
-      status = u"Wi-Fi is turning on.";
+      status = u"Wi-Fi is turning on…";
       break;
     case ash::NetworkStateHandler::TECHNOLOGY_ENABLED:
       if (!default_network) {
-        status = u"Wi-Fi is on. No network is connected.";
+        status =
+            u"Not connected. Pick a network from the top bar to go online.";
+      } else if (default_network->IsConnectedState()) {
+        status = u"Connected to " + NetworkName(default_network);
+      } else if (default_network->IsConnectingState()) {
+        status = u"Connecting to " + NetworkName(default_network) + u"…";
       } else {
-        status = NetworkName(default_network);
-        if (default_network->IsConnectedState()) {
-          status += u" - Connected";
-        } else if (default_network->IsConnectingState()) {
-          status += u" - Connecting";
-        } else {
-          status += u" - Not connected";
-        }
+        status = u"Not connected to " + NetworkName(default_network) +
+                 u". Pick another network from the top bar.";
       }
       break;
   }
-
-  if (state != ash::NetworkStateHandler::TECHNOLOGY_ENABLED && default_network) {
-    status += u" Current network: " + NetworkName(default_network);
-  }
   network_status_->SetText(status);
+
+  // The connection card says where the computer is now and what to do next.
+  std::u16string connection;
+  std::u16string hint;
+  if (state == ash::NetworkStateHandler::TECHNOLOGY_UNAVAILABLE) {
+    connection = u"Wi-Fi is not available";
+    hint = u"Connect the computer to a wired network, or use a USB Wi-Fi "
+           u"device.";
+  } else if (state == ash::NetworkStateHandler::TECHNOLOGY_PROHIBITED) {
+    connection = u"Wi-Fi is managed by your organization";
+    hint = u"Contact your support team to change your Wi-Fi settings.";
+  } else if (state == ash::NetworkStateHandler::TECHNOLOGY_AVAILABLE ||
+             state == ash::NetworkStateHandler::TECHNOLOGY_DISABLING) {
+    connection = u"No network connected";
+    hint = u"Turn on Wi-Fi above, then pick a network from the top bar.";
+  } else if (state == ash::NetworkStateHandler::TECHNOLOGY_UNINITIALIZED ||
+             state == ash::NetworkStateHandler::TECHNOLOGY_ENABLING) {
+    connection = u"Getting Wi-Fi ready…";
+    hint = u"This usually takes a few seconds.";
+  } else if (default_network && default_network->IsConnectedState()) {
+    connection = u"Connected to " + NetworkName(default_network);
+    hint = u"You are online. Open an app from the dock to get started.";
+  } else if (default_network && default_network->IsConnectingState()) {
+    connection = u"Connecting to " + NetworkName(default_network) + u"…";
+    hint = u"This usually takes a few seconds.";
+  } else if (default_network) {
+    connection = u"Not connected to " + NetworkName(default_network);
+    hint = u"Pick another network from the top bar to go online.";
+  } else {
+    connection = u"No network connected";
+    hint = u"Pick a network from the top bar to go online.";
+  }
+  connection_status_->SetText(connection);
+  connection_hint_->SetText(hint);
+  connection_hint_->SetVisible(!hint.empty());
 }
 
 void NetworkPage::OnWifiToggle() {

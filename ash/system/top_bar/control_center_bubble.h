@@ -22,8 +22,8 @@ class Shelf;
 
 // The KibaOS quick settings panel: a frameless rounded widget that sits
 // directly below the floating dynamic island, horizontally centred on the
-// display. It paints its own opaque white panel (ControlCenterView), so no tray
-// bubble arrow or stock bubble chrome is added.
+// display. It paints its own opaque panel (ControlCenterView) in light or dark
+// colors, so no tray bubble arrow or stock bubble chrome is added.
 //
 // The widget is owned by this object and closed when the control center is
 // toggled off or when the session leaves the user desktop.

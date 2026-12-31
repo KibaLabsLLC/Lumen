@@ -29,6 +29,7 @@
 #include "base/logging.h"
 #include "base/path_service.h"
 #include "base/strings/string_util.h"
+#include "base/strings/utf_string_conversions.h"
 #include "components/account_id/account_id.h"
 #include "ui/aura/window.h"
 #include "ui/base/mojom/menu_source_type.mojom.h"
@@ -45,7 +46,7 @@ namespace kibaos {
 
 namespace {
 
-constexpr int kCommandOpenTerminal = 1;
+constexpr int kCommandOpenFiles = 1;
 constexpr int kCommandOpenSettings = 2;
 constexpr int kCommandOpenDisplaySettings = 3;
 constexpr int kCommandLockScreen = 4;
@@ -61,6 +62,36 @@ bool HasImageExtension(const base::FilePath& path) {
   return extension == ".png" || extension == ".jpg" ||
          extension == ".jpeg" || extension == ".webp" ||
          extension == ".bmp";
+}
+
+// A plain menu name from a wallpaper file name: no extension, no underscores
+// or dashes, and a capital first letter. "IMG_2024-1.jpg" reads "IMG 2024 1".
+std::u16string FriendlyWallpaperName(const base::FilePath& path) {
+  std::string stem = path.BaseName().RemoveExtension().value();
+  std::string name;
+  bool new_word = true;
+  for (const char c : stem) {
+    if (c == '-' || c == '_' || c == '.') {
+      if (!name.empty() && name.back() != ' ') {
+        name.push_back(' ');
+      }
+      new_word = true;
+      continue;
+    }
+    if (new_word) {
+      name.push_back(static_cast<char>(base::ToUpperASCII(c)));
+      new_word = false;
+    } else {
+      name.push_back(c);
+    }
+  }
+  while (!name.empty() && name.back() == ' ') {
+    name.pop_back();
+  }
+  if (name.empty()) {
+    return u"New picture";
+  }
+  return base::UTF8ToUTF16(name);
 }
 
 }  // namespace
@@ -212,14 +243,14 @@ std::vector<base::FilePath> DesktopContextMenu::FindWallpaperFiles() const {
 void DesktopContextMenu::BuildMenu() {
   ResetMenu();
   menu_model_ = std::make_unique<ui::SimpleMenuModel>(this);
-  menu_model_->AddItem(kCommandOpenTerminal, u"Open Terminal");
-  menu_model_->AddItem(kCommandOpenSettings, u"System Settings");
+  menu_model_->AddItem(kCommandOpenFiles, u"Open Files");
+  menu_model_->AddItem(kCommandOpenSettings, u"Settings");
   ash::SystemTrayModel* tray_model = ash::Shell::Get()->system_tray_model();
   if (tray_model && tray_model->client()) {
-    menu_model_->AddItem(kCommandOpenDisplaySettings, u"Display Settings");
+    menu_model_->AddItem(kCommandOpenDisplaySettings, u"Screen settings");
   }
   menu_model_->AddSeparator(ui::NORMAL_SEPARATOR);
-  menu_model_->AddItem(kCommandLockScreen, u"Lock Screen");
+  menu_model_->AddItem(kCommandLockScreen, u"Lock");
   menu_model_->AddSeparator(ui::NORMAL_SEPARATOR);
 
   wallpapers_ = FindWallpaperFiles();
@@ -227,14 +258,17 @@ void DesktopContextMenu::BuildMenu() {
   for (size_t index = 0; index < wallpapers_.size(); ++index) {
     wallpaper_submenu_->AddItem(
         kCommandWallpaperFileBase + static_cast<int>(index),
-        wallpapers_[index].BaseName().LossyDisplayName());
+        FriendlyWallpaperName(wallpapers_[index]));
+  }
+  if (wallpapers_.empty()) {
+    // A friendly empty state instead of a submenu with only one item.
+    wallpaper_submenu_->AddTitle(u"No other pictures found in Pictures");
   }
   if (!wallpapers_.empty()) {
     wallpaper_submenu_->AddSeparator(ui::NORMAL_SEPARATOR);
   }
-  wallpaper_submenu_->AddItem(kCommandWallpaperDefault,
-                              u"KibaOS Default Wallpaper");
-  menu_model_->AddSubMenu(kCommandChangeWallpaper, u"Change Wallpaper",
+  wallpaper_submenu_->AddItem(kCommandWallpaperDefault, u"Default wallpaper");
+  menu_model_->AddSubMenu(kCommandChangeWallpaper, u"Change wallpaper",
                           wallpaper_submenu_.get());
 }
 
@@ -293,8 +327,8 @@ bool DesktopContextMenu::IsCommandIdEnabled(int command_id) const {
 
 void DesktopContextMenu::ExecuteCommand(int command_id, int /*event_flags*/) {
   switch (command_id) {
-    case kCommandOpenTerminal:
-      ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kTerminal);
+    case kCommandOpenFiles:
+      ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kFiles);
       break;
     case kCommandOpenSettings:
       ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kSettings);

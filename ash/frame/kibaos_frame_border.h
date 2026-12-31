@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "ash/ash_export.h"
+#include "ash/public/cpp/style/color_mode_observer.h"
 #include "base/memory/raw_ptr.h"
 #include "base/scoped_observation.h"
 #include "ui/aura/window_observer.h"
@@ -25,6 +26,8 @@ class Widget;
 
 namespace ash {
 
+class DarkLightModeControllerImpl;
+
 // Draws the 1 DIP KibaOS hairline around a window.
 //
 // Nothing clips an app window's layer to a rounded shape in this tree: only the
@@ -34,7 +37,8 @@ namespace ash {
 // frame view also gives the header, so the outline follows the header's circular
 // corners and disappears when the window is square (maximized or fullscreen).
 class ASH_EXPORT KibaosFrameBorder : public ui::LayerDelegate,
-                                     public aura::WindowObserver {
+                                     public aura::WindowObserver,
+                                     public ColorModeObserver {
  public:
   explicit KibaosFrameBorder(views::Widget* widget);
   KibaosFrameBorder(const KibaosFrameBorder&) = delete;
@@ -59,6 +63,11 @@ class ASH_EXPORT KibaosFrameBorder : public ui::LayerDelegate,
                                const void* key,
                                intptr_t old) override;
   void OnWindowDestroying(aura::Window* window) override;
+
+  // ash::ColorModeObserver:
+  // The hairline is dark on light surfaces and light on dark surfaces, so the
+  // outline repaints when the color mode changes.
+  void OnColorModeChanged(bool dark_mode_enabled) override;
 
  private:
   // Reads the window's radius and size, then shows, hides or repaints the
@@ -85,6 +94,9 @@ class ASH_EXPORT KibaosFrameBorder : public ui::LayerDelegate,
 
   base::ScopedObservation<aura::Window, aura::WindowObserver>
       window_observation_{this};
+
+  raw_ptr<DarkLightModeControllerImpl> color_mode_controller_ = nullptr;
+  bool observing_color_mode_ = false;
 };
 
 }  // namespace ash

@@ -9,6 +9,7 @@
 #include "ash/shell.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/switch.h"
+#include "ash/system/kibaos/kiba_icon_theme.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/views/background.h"
 #include "ui/views/controls/label.h"
@@ -47,6 +48,25 @@ SkColor MutedTextColor(bool dark) {
 
 SkColor ControlOffColor(bool dark) {
   return dark ? kControlOffDark : kControlOffLight;
+}
+
+SkColor SelectedRowColor(bool dark) {
+  return dark ? SkColorSetA(ash::kibaos::kPrimary, 0x4D)
+              : SkColorSetA(ash::kibaos::kPrimary, 0x1F);
+}
+
+SkColor SidebarColor(bool dark) {
+  return dark ? SkColorSetRGB(0x17, 0x18, 0x1B)
+              : SkColorSetRGB(0xF7, 0xF9, 0xFC);
+}
+
+gfx::ImageSkia LoadSidebarIcon(std::string_view name) {
+  gfx::ImageSkia icon = ash::kibaos::GetKibaThemedIcon(name);
+  if (icon.isNull() || icon.width() < 16 || icon.height() < 16 ||
+      icon.width() > 512 || icon.height() > 512) {
+    return gfx::ImageSkia();
+  }
+  return icon;
 }
 
 bool IsDarkMode() {
