@@ -44,9 +44,9 @@
 #include "ui/gfx/animation/tween.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/point.h"
+#include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/image/image.h"
-#include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/image/image_skia_rep.h"
 #include "ui/gfx/native_ui_types.h"
@@ -584,7 +584,8 @@ Textfield* FindFocusableTextfield(View* view) {
 constexpr double kMenuEnterStiffness = 900.0;
 constexpr base::TimeDelta kMenuEnterFrame = base::Milliseconds(16);
 constexpr double kMenuEnterStartScale = 0.96;
-constexpr float kMenuEnterStartOpacity = 0.0f;
+// Start slightly visible so a slow first commit never shows an invisible menu.
+constexpr float kMenuEnterStartOpacity = 0.15f;
 constexpr double kMenuEnterTolerance = 0.002;
 
 void AnimateMenuHostIn(Widget* host) {
@@ -654,9 +655,17 @@ void AnimateMenuHostIn(Widget* host) {
     transform_sequence->AddElement(std::move(transform_element));
   }
   // The animator takes ownership of both sequences. They finish on their own,
-  // so nothing is left running once the menu has settled.
+  // so nothing is left running once the menu has settled. If a spring is still
+  // running on this host, animate from its live value instead of queueing or
+  // snapping: the conflicting properties are aborted here and the new
+  // sequences start from the current opacity and transform.
+  const ui::LayerAnimator::PreemptionStrategy old_strategy =
+      animator->preemption_strategy();
+  animator->set_preemption_strategy(
+      ui::LayerAnimator::IMMEDIATELY_ANIMATE_TO_NEW_TARGET);
   animator->StartTogether(
       {opacity_sequence.release(), transform_sequence.release()});
+  animator->set_preemption_strategy(old_strategy);
 }
 
 }  // namespace

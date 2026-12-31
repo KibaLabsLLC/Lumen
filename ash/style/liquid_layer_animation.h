@@ -40,8 +40,9 @@ struct SpringAnimationOptions {
 // was mid way somewhere else.
 //
 // The animation is interruptible: when the same layer is already running a
-// Liquid Shell spring, the new animation starts from where that one is now and
-// keeps its speed instead of jumping back to `start`.
+// Liquid Shell spring, the new animation preempts it at its live value and
+// starts from where that one is now, keeping its speed (rescaled or reversed
+// when the new target lies the other way), instead of jumping back to `start`.
 //
 // Reduced motion sets `end` at once. Returns the duration in seconds, or 0 when
 // nothing was scheduled.

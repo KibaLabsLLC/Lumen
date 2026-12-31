@@ -303,7 +303,14 @@ void DynamicIslandWidget::OnAnimationStep(base::TimeTicks timestamp) {
   spring_.ClampPosition(0.0, 1.0);
   ApplyProgress();
 
-  if (spring_.IsAtRest()) {
+  // Progress is 0..1 over the pill's width, so a small progress error is a
+  // visible jump in DIP. Only snap when the pill is within a fraction of a
+  // pixel of its target and nearly still; the observer keeps running until
+  // then (and IsAtRest() bounds that wait).
+  const bool at_target =
+      std::abs(spring_.target() - spring_.position()) < 0.001 &&
+      std::abs(spring_.velocity()) < 0.005;
+  if (spring_.IsAtRest() && at_target) {
     const double target = spring_.target();
     spring_.Retarget(target, target, 0.0);
     ApplyProgress();

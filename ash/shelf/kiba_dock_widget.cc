@@ -62,6 +62,7 @@
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/views/view.h"
@@ -436,7 +437,8 @@ class KibaDockView : public views::View,
                                       ? base::Milliseconds(16)
                                       : timestamp - last_frame_;
     last_frame_ = timestamp;
-    const double dt = delta.InSecondsF();
+    // Clamp a stalled frame so the springs can never diverge.
+    const double dt = std::clamp(delta.InSecondsF(), 0.0, 0.033);
     bool moving = false;
     for (SlotMotion& motion : slots_) {
       if (!motion.scale) {
@@ -540,11 +542,17 @@ class KibaDockView : public views::View,
         paint(center);
         return;
       }
+      // Use a fractional transform (not the integer canvas Translate/Scale)
+      // so the small hover lift and press squash stay fluid instead of
+      // snapping in whole pixels.
+      gfx::Transform motion;
+      motion.Translate(static_cast<float>(-center.x()),
+                       static_cast<float>(-center.y()));
+      motion.Scale(static_cast<float>(scale), static_cast<float>(scale));
+      motion.Translate(static_cast<float>(center.x()),
+                       static_cast<float>(center.y() - lift));
       canvas->Save();
-      canvas->Translate(gfx::Vector2d(
-          center.x(), static_cast<int>(std::lround(center.y() - lift))));
-      canvas->Scale(static_cast<float>(scale), static_cast<float>(scale));
-      canvas->Translate(gfx::Vector2d(-center.x(), -center.y()));
+      canvas->Transform(motion);
       paint(center);
       canvas->Restore();
     };
@@ -856,7 +864,8 @@ class KibaAppDrawerView : public views::View,
                                       ? base::Milliseconds(16)
                                       : timestamp - last_frame_;
     last_frame_ = timestamp;
-    panel_spring_.Step(delta.InSecondsF());
+    // Clamp a stalled frame so the spring can never diverge.
+    panel_spring_.Step(std::clamp(delta.InSecondsF(), 0.0, 0.033));
     SchedulePaint();
     if (panel_spring_.IsAtRest()) {
       StopTicking();

@@ -5,6 +5,7 @@
 #include "ash/style/liquid_layer_animation.h"
 
 #include <algorithm>
+#include <cmath>
 #include <map>
 #include <memory>
 #include <utility>
@@ -19,6 +20,7 @@
 #include "ui/gfx/animation/animation.h"
 #include "ui/gfx/animation/tween.h"
 #include "ui/gfx/geometry/transform.h"
+#include "ui/gfx/geometry/vector2d_f.h"
 
 namespace ash::liquid {
 
@@ -33,27 +35,31 @@ struct RunningAnimation {
   gfx::Transform to_transform;
   float from_opacity = 0.0f;
   float to_opacity = 0.0f;
-  bool transform = true;
 };
 
-// The registry is tiny (one entry per animating layer and property) and pruned
-// on every schedule. Transform and opacity are tracked separately, so
-// scheduling both on one layer does not lose either one's live progress. It
-// holds numbers only, never a pointer that is dereferenced, so a destroyed
-// layer leaves nothing to go stale.
-using RunningKey = std::pair<ui::Layer*, bool>;  // layer, is transform
+// The runtime registry is tiny (one entry per animating layer and property) and
+// pruned on every schedule. Transform and opacity live in separate maps, each
+// keyed by the layer pointer with std::less, so scheduling both on one layer
+// does not lose either one's live progress and unrelated pointers never get
+// compared with <. It holds numbers only, never a pointer that is dereferenced,
+// so a destroyed layer leaves nothing to go stale.
+using RunningMap = std::map<ui::Layer*, RunningAnimation>;
 
-RunningKey KeyFor(ui::Layer* layer, bool transform) {
-  return RunningKey(layer, transform);
-}
-
-std::map<RunningKey, RunningAnimation>& Running() {
-  static base::NoDestructor<std::map<RunningKey, RunningAnimation>> running;
+RunningMap& TransformRunning() {
+  static base::NoDestructor<RunningMap> running;
   return *running;
 }
 
-void PruneRunning() {
-  std::map<RunningKey, RunningAnimation>& running = Running();
+RunningMap& OpacityRunning() {
+  static base::NoDestructor<RunningMap> running;
+  return *running;
+}
+
+RunningMap& MapFor(bool transform) {
+  return transform ? TransformRunning() : OpacityRunning();
+}
+
+void PruneMap(RunningMap& running) {
   const base::TimeTicks now = base::TimeTicks::Now();
   for (auto it = running.begin(); it != running.end();) {
     if (now - it->second.start_time >=
@@ -70,22 +76,37 @@ void PruneRunning() {
   }
 }
 
+void PruneRunning() {
+  PruneMap(TransformRunning());
+  PruneMap(OpacityRunning());
+}
+
 // Reads the progress (0 .. 1, or beyond when bouncing) and its speed in
 // progress per second of the animation registered for `layer`. Returns false
-// when no animation is running on it.
+// when no Liquid Shell animation is actually running on that property, which
+// also covers a registry entry whose layer animation was ended or aborted by
+// something else in the meantime.
 bool CurrentProgress(ui::Layer* layer,
+                     ui::LayerAnimator* animator,
                      bool transform,
                      double* progress,
                      double* progress_velocity) {
-  std::map<RunningKey, RunningAnimation>& running = Running();
-  const auto it = running.find(KeyFor(layer, transform));
+  RunningMap& running = MapFor(transform);
+  const auto it = running.find(layer);
   if (it == running.end() || it->second.curve.empty()) {
+    return false;
+  }
+  const auto property = transform ? ui::LayerAnimationElement::TRANSFORM
+                                  : ui::LayerAnimationElement::OPACITY;
+  if (!animator || !animator->IsAnimatingOnePropertyOf(property)) {
+    running.erase(it);
     return false;
   }
   const RunningAnimation& entry = it->second;
   const double elapsed =
       (base::TimeTicks::Now() - entry.start_time).InSecondsF();
   if (elapsed >= entry.curve.seconds || elapsed < 0.0) {
+    running.erase(it);
     return false;
   }
   const double step = entry.curve.seconds / entry.curve.values.size();
@@ -106,31 +127,66 @@ bool CurrentProgress(ui::Layer* layer,
   return true;
 }
 
-SpringAnimationOptions InterruptibleTransform(
-    ui::Layer* layer,
-    gfx::Transform* start,
-    const SpringAnimationOptions& in) {
-  SpringAnimationOptions options = in;
-  double progress = 0.0;
-  double velocity = 0.0;
-  if (!CurrentProgress(layer, /*transform=*/true, &progress, &velocity)) {
-    return options;
+// The progress speed (progress per second of the NEW curve) that matches the
+// old curve's progress speed when the new target lies on the other side or at
+// a different distance. Without this a reversal would push the layer the wrong
+// way first.
+double ConvertProgressVelocity(double old_velocity,
+                               double old_span,
+                               double new_span) {
+  if (std::abs(new_span) < 1e-6) {
+    return 0.0;
   }
-  const auto it = Running().find(KeyFor(layer, /*transform=*/true));
-  if (it == Running().end()) {
-    return options;
+  return old_velocity * old_span / new_span;
+}
+
+// Same idea for a transform: project the old motion (in DIP per second, taken
+// from its translation over the curve) on the new travel. Scale-only moves
+// carry no translation and simply start without extra speed.
+double ConvertTransformVelocity(double old_velocity,
+                                const RunningAnimation& old_entry,
+                                const gfx::Transform& new_start,
+                                const gfx::Transform& new_end,
+                                double progress) {
+  const double dx = new_end.To2dTranslation().x() -
+                    new_start.To2dTranslation().x();
+  const double dy = new_end.To2dTranslation().y() -
+                    new_start.To2dTranslation().y();
+  const double span_sq = dx * dx + dy * dy;
+  if (span_sq < 1e-6) {
+    return 0.0;
   }
-  // Continue from the transform the layer is showing now, carrying the old
-  // animation's speed into the new spring.
-  *start = gfx::Tween::TransformValueBetween(
-      progress, it->second.from_transform, it->second.to_transform);
-  options.initial_velocity = velocity;
-  return options;
+  constexpr double kProbe = 0.02;
+  const gfx::Transform before = gfx::Tween::TransformValueBetween(
+      progress - kProbe, old_entry.from_transform, old_entry.to_transform);
+  const gfx::Transform after = gfx::Tween::TransformValueBetween(
+      progress + kProbe, old_entry.from_transform, old_entry.to_transform);
+  const double vx =
+      (after.To2dTranslation().x() - before.To2dTranslation().x()) *
+      (old_velocity / (2.0 * kProbe));
+  const double vy =
+      (after.To2dTranslation().y() - before.To2dTranslation().y()) *
+      (old_velocity / (2.0 * kProbe));
+  return (vx * dx + vy * dy) / span_sq;
 }
 
 float Lerp(float from, float to, double fraction) {
   return static_cast<float>(static_cast<double>(from) +
                             (static_cast<double>(to) - from) * fraction);
+}
+
+// Starts `sequence` on `animator`, aborting any running animation on the same
+// property at its current value instead of queueing behind it
+// (ScheduleAnimation) or jumping it to its end (the default preemption
+// strategy). The previous preemption strategy is restored afterwards.
+void StartInterrupting(ui::LayerAnimator* animator,
+                       ui::LayerAnimationSequence* sequence) {
+  const ui::LayerAnimator::PreemptionStrategy previous =
+      animator->preemption_strategy();
+  animator->set_preemption_strategy(
+      ui::LayerAnimator::IMMEDIATELY_ANIMATE_TO_NEW_TARGET);
+  animator->StartAnimation(sequence);
+  animator->set_preemption_strategy(previous);
 }
 
 }  // namespace
@@ -154,7 +210,7 @@ double ScheduleSpringTransform(ui::Layer* layer,
   }
 
   if (gfx::Animation::PrefersReducedMotion()) {
-    Running().erase(KeyFor(layer, /*transform=*/true));
+    TransformRunning().erase(layer);
     layer->SetTransform(end);
     return 0.0;
   }
@@ -162,14 +218,28 @@ double ScheduleSpringTransform(ui::Layer* layer,
   PruneRunning();
 
   gfx::Transform live_start = start;
-  const SpringAnimationOptions live =
-      InterruptibleTransform(layer, &live_start, options);
+  SpringAnimationOptions live = options;
+  double progress = 0.0;
+  double velocity = 0.0;
+  if (CurrentProgress(layer, animator, /*transform=*/true, &progress,
+                      &velocity)) {
+    const auto it = TransformRunning().find(layer);
+    if (it != TransformRunning().end()) {
+      const RunningAnimation& entry = it->second;
+      live_start = gfx::Tween::TransformValueBetween(progress,
+                                                     entry.from_transform,
+                                                     entry.to_transform);
+      live.initial_velocity = ConvertTransformVelocity(
+          velocity, entry, live_start, end, progress);
+    }
+  }
 
   const SpringCurve curve =
       SampleSpringCurveFrom(live.spec, kKeyframeStepSeconds, 0.002, 0.0,
                             live.initial_velocity,
                             /*allow_overshoot=*/live.allow_overshoot);
   if (curve.empty()) {
+    TransformRunning().erase(layer);
     layer->SetTransform(end);
     return 0.0;
   }
@@ -188,14 +258,13 @@ double ScheduleSpringTransform(ui::Layer* layer,
     element->set_tween_type(gfx::Tween::LINEAR);
     sequence->AddElement(std::move(element));
   }
-  animator->ScheduleAnimation(sequence.release());
+  StartInterrupting(animator, sequence.release());
 
-  RunningAnimation& entry = Running()[KeyFor(layer, /*transform=*/true)];
+  RunningAnimation& entry = TransformRunning()[layer];
   entry.curve = curve;
   entry.start_time = base::TimeTicks::Now();
   entry.from_transform = live_start;
   entry.to_transform = end;
-  entry.transform = true;
   return curve.seconds;
 }
 
@@ -216,7 +285,7 @@ double ScheduleSpringOpacity(ui::Layer* layer,
   }
 
   if (gfx::Animation::PrefersReducedMotion()) {
-    Running().erase(KeyFor(layer, /*transform=*/false));
+    OpacityRunning().erase(layer);
     layer->SetOpacity(end);
     return 0.0;
   }
@@ -227,12 +296,15 @@ double ScheduleSpringOpacity(ui::Layer* layer,
   float live_start = start;
   double progress = 0.0;
   double velocity = 0.0;
-  if (CurrentProgress(layer, /*transform=*/false, &progress, &velocity)) {
-    const auto it = Running().find(KeyFor(layer, /*transform=*/false));
-    if (it != Running().end()) {
-      live_start = Lerp(it->second.from_opacity, it->second.to_opacity,
-                        progress);
-      live.initial_velocity = velocity;
+  if (CurrentProgress(layer, animator, /*transform=*/false, &progress,
+                      &velocity)) {
+    const auto it = OpacityRunning().find(layer);
+    if (it != OpacityRunning().end()) {
+      const RunningAnimation& entry = it->second;
+      live_start = Lerp(entry.from_opacity, entry.to_opacity, progress);
+      live.initial_velocity =
+          ConvertProgressVelocity(velocity, entry.to_opacity - entry.from_opacity,
+                                  static_cast<double>(end) - live_start);
     }
   }
 
@@ -241,6 +313,7 @@ double ScheduleSpringOpacity(ui::Layer* layer,
                             live.initial_velocity,
                             /*allow_overshoot=*/live.allow_overshoot);
   if (curve.empty()) {
+    OpacityRunning().erase(layer);
     layer->SetOpacity(end);
     return 0.0;
   }
@@ -257,14 +330,13 @@ double ScheduleSpringOpacity(ui::Layer* layer,
     element->set_tween_type(gfx::Tween::LINEAR);
     sequence->AddElement(std::move(element));
   }
-  animator->ScheduleAnimation(sequence.release());
+  StartInterrupting(animator, sequence.release());
 
-  RunningAnimation& entry = Running()[KeyFor(layer, /*transform=*/false)];
+  RunningAnimation& entry = OpacityRunning()[layer];
   entry.curve = curve;
   entry.start_time = base::TimeTicks::Now();
   entry.from_opacity = live_start;
   entry.to_opacity = end;
-  entry.transform = false;
   return curve.seconds;
 }
 

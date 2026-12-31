@@ -136,11 +136,13 @@ class ASH_EXPORT AppListBubbleView : public views::View,
   // `disabled` is true, such that focus is contained in the folder view.
   void DisableFocusForShowingActiveFolder(bool disabled);
 
-  // Called when the show animation ends or aborts.
-  void OnShowAnimationEnded(const gfx::Rect& layer_bounds);
+  // Called when the show animation ends or aborts. `generation` must match
+  // `spring_generation_`, otherwise a newer show or hide took over and this
+  // older phase must not run its cleanup.
+  void OnShowAnimationEnded(const gfx::Rect& layer_bounds, int generation);
 
-  // Called when the hide animation ends or aborts.v
-  void OnHideAnimationEnded(const gfx::Rect& layer_bounds);
+  // Called when the hide animation ends or aborts. Same generation rule.
+  void OnHideAnimationEnded(const gfx::Rect& layer_bounds, int generation);
 
   // Hides the folder view if it's currently shown. It can be called if the
   // folder is not currently shown.
@@ -176,6 +178,19 @@ class ASH_EXPORT AppListBubbleView : public views::View,
   raw_ptr<views::View> separator_ = nullptr;
   raw_ptr<AppListBubbleAppsPage> apps_page_ = nullptr;
   raw_ptr<AppListBubbleSearchPage> search_page_ = nullptr;
+
+  // Generation of the Liquid Shell bubble spring. Bumped whenever a new show
+  // or hide phase starts so a player from a superseded phase drops its
+  // callback instead of resetting bounds or running the old cleanup.
+  int spring_generation_ = 0;
+
+  // True while a Liquid Shell show/hide spring is running, so the opposite
+  // phase can continue from the live bounds and opacity.
+  bool spring_running_ = false;
+
+  // Full-size bubble bounds remembered during a Liquid Shell spring, so a
+  // phase switch mid-motion still knows where the bubble settles.
+  gfx::Rect spring_target_bounds_;
 
   // Lives in this class because it can overlap the search box.
   raw_ptr<AppListFolderView, DanglingUntriaged> folder_view_ = nullptr;

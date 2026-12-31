@@ -81,6 +81,8 @@
 
 namespace kibaos {
 
+namespace liquid = ash::liquid;
+
 namespace {
 
 class LumenSettingsWindow;
@@ -987,7 +989,9 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     constexpr float kSlide = 8.0f;
     gfx::Transform slide;
     slide.Translate(forward ? kSlide : -kSlide, 0.0f);
-    liquid::ScheduleSpringOpacity(page_layer, 0.0f, 1.0f, options);
+    // Start part-way up so the new page never flashes blank before the
+    // fade takes hold; the spring still continues from the live opacity.
+    liquid::ScheduleSpringOpacity(page_layer, 0.5f, 1.0f, options);
     liquid::ScheduleSpringTransform(page_layer, slide, gfx::Transform(),
                                     options);
   }

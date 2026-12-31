@@ -240,8 +240,16 @@ void PlayBubbleSpring(ui::Layer* layer,
     return;
   }
 
-  layer->SetBounds(start_bounds);
-  layer->SetOpacity(start_opacity);
+  // If another Liquid Shell spring is still running on this layer, leave the
+  // layer at its live bounds and opacity: the new sequences below start from
+  // there. Otherwise begin at the requested start state.
+  const bool animating = animator->IsAnimatingOnePropertyOf(
+      ui::LayerAnimationElement::BOUNDS |
+      ui::LayerAnimationElement::OPACITY);
+  if (!animating) {
+    layer->SetBounds(start_bounds);
+    layer->SetOpacity(start_opacity);
+  }
 
   auto* player = new BubbleSpringPlayer(std::move(on_done));
   const base::TimeDelta step = base::Seconds(liquid::kKeyframeStepSeconds);
@@ -269,8 +277,16 @@ void PlayBubbleSpring(ui::Layer* layer,
   }
   bounds_sequence->AddObserver(player);
   opacity_sequence->AddObserver(player);
+  // Animate from the live value instead of queueing behind or snapping past a
+  // running show/hide spring: the conflicts are aborted in place and these
+  // sequences start from the current bounds and opacity.
+  const ui::LayerAnimator::PreemptionStrategy old_strategy =
+      animator->preemption_strategy();
+  animator->set_preemption_strategy(
+      ui::LayerAnimator::IMMEDIATELY_ANIMATE_TO_NEW_TARGET);
   animator->StartTogether(
       {bounds_sequence.release(), opacity_sequence.release()});
+  animator->set_preemption_strategy(old_strategy);
 }
 
 }  // namespace
@@ -483,32 +499,56 @@ void AppListBubbleView::StartShowAnimation(bool is_side_shelf) {
   // Side shelf uses shorter duration (100ms) and visually moves down.
 
   // Start by making the layer shorter, pushed down, and transparent.
-  const gfx::Rect target_bounds = layer()->GetTargetBounds();
+  // Bumping the generation makes any older spring player (for example a hide
+  // that is still running) drop its callback, so a re-show flows from the live
+  // state instead of running the old hide cleanup.
+  const int generation = ++spring_generation_;
+  const bool liquid_shell =
+      base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      !gfx::Animation::PrefersReducedMotion();
+  const bool resuming =
+      liquid_shell && spring_running_ && !spring_target_bounds_.IsEmpty() &&
+      layer()->GetAnimator()->IsAnimatingOnePropertyOf(
+          ui::LayerAnimationElement::BOUNDS |
+          ui::LayerAnimationElement::OPACITY);
+  const gfx::Rect target_bounds =
+      resuming ? spring_target_bounds_ : layer()->GetTargetBounds();
   const gfx::Rect initial_bounds =
       GetShowHideAnimationBounds(is_side_shelf, target_bounds);
-  layer()->SetBounds(initial_bounds);
-  layer()->SetOpacity(0.f);
 
-  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
-      !gfx::Animation::PrefersReducedMotion()) {
+  if (liquid_shell) {
+    // A hide was interrupted by this show: drop its pending cleanup so the
+    // launcher stays visible and the search box can take focus again.
+    is_hiding_ = false;
+    on_hide_animation_ended_.reset();
     // Liquid Shell: the launcher rises and settles like a liquid surface on a
     // quick critically damped spring (no bounce, no overshoot). The sampled
-    // keyframes play on the compositor and stop when the spring settles.
+    // keyframes play on the compositor and stop when the spring settles. A
+    // show that interrupts a hide continues from the live bounds and opacity.
+    const gfx::Rect start_bounds = resuming ? layer()->bounds() : initial_bounds;
+    const float start_opacity = resuming ? layer()->opacity() : 0.f;
+    spring_running_ = true;
+    spring_target_bounds_ = target_bounds;
     PlayBubbleSpring(
-        layer(), initial_bounds, target_bounds, 0.f, 1.f,
+        layer(), start_bounds, target_bounds, start_opacity, 1.f,
         liquid::kQuickSpring,
         base::BindOnce(&AppListBubbleView::OnShowAnimationEnded,
-                       weak_factory_.GetWeakPtr(), target_bounds));
+                       weak_factory_.GetWeakPtr(), target_bounds, generation));
   } else {
+    spring_running_ = false;
+    layer()->SetBounds(initial_bounds);
+    layer()->SetOpacity(0.f);
     const base::TimeDelta duration =
         is_side_shelf ? base::Milliseconds(100) : base::Milliseconds(150);
 
     // Animate the layer to fully opaque at its target bounds.
     views::AnimationBuilder()
         .OnEnded(base::BindOnce(&AppListBubbleView::OnShowAnimationEnded,
-                                weak_factory_.GetWeakPtr(), target_bounds))
+                                weak_factory_.GetWeakPtr(), target_bounds,
+                                generation))
         .OnAborted(base::BindOnce(&AppListBubbleView::OnShowAnimationEnded,
-                                  weak_factory_.GetWeakPtr(), target_bounds))
+                                  weak_factory_.GetWeakPtr(), target_bounds,
+                                  generation))
         .Once()
         .SetDuration(duration)
         .SetBounds(layer(), target_bounds, gfx::Tween::LINEAR_OUT_SLOW_IN)
@@ -533,17 +573,31 @@ void AppListBubbleView::StartHideAnimation(
   // For performance, don't animate the shadow.
   view_shadow_.reset();
 
+  // Capture the full bubble bounds before aborting: a show or hide may be
+  // mid-flight, and its remembered target is the full size.
+  const bool liquid_shell =
+      base::FeatureList::IsEnabled(features::kLiquidShell) &&
+      !gfx::Animation::PrefersReducedMotion();
+  const gfx::Rect target_bounds =
+      (liquid_shell && spring_running_ && !spring_target_bounds_.IsEmpty())
+          ? spring_target_bounds_
+          : layer()->GetTargetBounds();
+
+  // For the Liquid Shell path, bump the generation before aborting so the
+  // superseded show's cleanup does not snap the bounds to full size before
+  // this hide reads the live bounds. The new hide then continues from there.
+  const int generation =
+      liquid_shell ? ++spring_generation_ : spring_generation_;
+
   // Ensure any in-progress animations have their cleanup callbacks called.
   AbortAllAnimations();
 
   if (current_page_ == AppListBubblePage::kApps)
     apps_page_->PrepareForHideLauncher();
 
-  const gfx::Rect target_bounds = layer()->GetTargetBounds();
-
   if (view_delegate_->ShouldDismissImmediately()) {
     // Don't animate, just clean up.
-    OnHideAnimationEnded(target_bounds);
+    OnHideAnimationEnded(target_bounds, generation);
     return;
   }
 
@@ -570,23 +624,27 @@ void AppListBubbleView::StartHideAnimation(
   const gfx::Rect final_bounds =
       GetShowHideAnimationBounds(is_side_shelf, target_bounds);
 
-  if (base::FeatureList::IsEnabled(features::kLiquidShell) &&
-      !gfx::Animation::PrefersReducedMotion()) {
+  if (liquid_shell) {
     // Liquid Shell: the launcher flows down and fades out on the same quick
     // critically damped spring. It starts from the layer's live bounds and
     // opacity, so a dismiss during the show animation continues from where
     // the bubble is now instead of jumping.
+    spring_running_ = true;
+    spring_target_bounds_ = target_bounds;
     PlayBubbleSpring(
         layer(), layer()->bounds(), final_bounds, layer()->opacity(), 0.f,
         liquid::kQuickSpring,
         base::BindOnce(&AppListBubbleView::OnHideAnimationEnded,
-                       weak_factory_.GetWeakPtr(), target_bounds));
+                       weak_factory_.GetWeakPtr(), target_bounds, generation));
   } else {
+    spring_running_ = false;
     views::AnimationBuilder()
         .OnEnded(base::BindOnce(&AppListBubbleView::OnHideAnimationEnded,
-                                weak_factory_.GetWeakPtr(), target_bounds))
+                                weak_factory_.GetWeakPtr(), target_bounds,
+                                generation))
         .OnAborted(base::BindOnce(&AppListBubbleView::OnHideAnimationEnded,
-                                  weak_factory_.GetWeakPtr(), target_bounds))
+                                  weak_factory_.GetWeakPtr(), target_bounds,
+                                  generation))
         .Once()
         .SetDuration(base::Milliseconds(100))
         .SetBounds(layer(), final_bounds, gfx::Tween::FAST_OUT_LINEAR_IN)
@@ -847,7 +905,15 @@ void AppListBubbleView::DisableFocusForShowingActiveFolder(bool disabled) {
   apps_page_->DisableFocusForShowingActiveFolder(disabled);
 }
 
-void AppListBubbleView::OnShowAnimationEnded(const gfx::Rect& layer_bounds) {
+void AppListBubbleView::OnShowAnimationEnded(const gfx::Rect& layer_bounds,
+                                             int generation) {
+  // A newer show or hide took over (for example a dismiss during the show):
+  // its callback owns the cleanup and the layer bounds, so this one is stale.
+  if (generation != spring_generation_) {
+    return;
+  }
+  spring_running_ = false;
+
   // Restore the layer bounds. If the animation completed normally, this isn't
   // visible because the bounds won't change. If the animation was aborted, this
   // is needed to reset state before starting the hide animation.
@@ -858,7 +924,15 @@ void AppListBubbleView::OnShowAnimationEnded(const gfx::Rect& layer_bounds) {
   }
 }
 
-void AppListBubbleView::OnHideAnimationEnded(const gfx::Rect& layer_bounds) {
+void AppListBubbleView::OnHideAnimationEnded(const gfx::Rect& layer_bounds,
+                                             int generation) {
+  // A newer show or hide took over: do not hide the bubble or clear the pages
+  // for a hide that is no longer current.
+  if (generation != spring_generation_) {
+    return;
+  }
+  spring_running_ = false;
+
   // Restore the layer bounds. This isn't visible because opacity is 0.
   layer()->SetBounds(layer_bounds);
 

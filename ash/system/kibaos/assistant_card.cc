@@ -328,6 +328,7 @@ class AssistantCard::Contents : public views::View,
     if (!compositor) {
       press_position_ = press_target_;
       press_velocity_ = 0.0;
+      ApplyPress();
       return;
     }
     compositor_ = compositor;

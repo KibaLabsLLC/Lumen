@@ -43,20 +43,20 @@
 #include "third_party/skia/include/core/SkRect.h"
 #include "ui/aura/kibaos_window_effects.h"
 #include "ui/aura/window.h"
+#include "ui/compositor/compositor.h"
+#include "ui/compositor/compositor_animation_observer.h"
+#include "ui/events/event.h"
+#include "ui/gfx/animation/animation.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/font_list.h"
-#include "ui/events/event.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rect_f.h"
+#include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/message_center/message_center.h"
 #include "ui/message_center/public/cpp/notification.h"
-#include "ui/compositor/compositor.h"
-#include "ui/compositor/compositor_animation_observer.h"
-#include "ui/gfx/animation/animation.h"
-#include "ui/gfx/geometry/vector2d.h"
 #include "ui/message_center/public/cpp/notification_delegate.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget_delegate.h"
@@ -508,6 +508,8 @@ class TopBarView : public views::View,
       return;
     }
     if (!GetWidget()) {
+      pill_scale_.StartAt(pill_scale_.target(), 0.0);
+      SchedulePaint();
       return;
     }
     ui::Compositor* compositor = GetWidget()->GetCompositor();

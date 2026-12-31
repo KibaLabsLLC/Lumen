@@ -580,24 +580,32 @@ void FrameViewAsh::UpdateWindowRoundedCorners() {
   if (kibaos_frame_border_) {
     // The KibaOS corner is a spring: point it at the new radius and apply the
     // radius the window is showing now. The callback applies every step of
-    // the spring until it settles.
+    // the spring until it settles (and has already applied the first one if
+    // the target changed), so only apply here when nothing was reported.
+    const float before = kibaos_frame_border_->corner_radius();
     kibaos_frame_border_->SetTargetCornerRadius(window_radii.upper_left());
-    applied_radii =
-        gfx::RoundedCornersF(kibaos_frame_border_->corner_radius());
+    const float after = kibaos_frame_border_->corner_radius();
+    if (after != before) {
+      return;
+    }
+    applied_radii = gfx::RoundedCornersF(after);
   }
   ApplyWindowRoundedCorners(applied_radii);
 }
 
 void FrameViewAsh::ApplyWindowRoundedCorners(
     const gfx::RoundedCornersF& window_radii) {
-  if (!GetWidget()) {
+  views::Widget* const widget = GetWidget();
+  if (!widget || !widget->client_view()) {
     return;
   }
   if (frame_enabled_) {
     CHECK_EQ(window_radii.upper_left(), window_radii.upper_right());
-    header_view_->SetHeaderCornerRadius(window_radii.upper_left());
+    if (header_view_) {
+      header_view_->SetHeaderCornerRadius(window_radii.upper_left());
+    }
   }
-  GetWidget()->client_view()->UpdateWindowRoundedCorners(window_radii);
+  widget->client_view()->UpdateWindowRoundedCorners(window_radii);
 }
 
 void FrameViewAsh::OnCornerRadiusAnimated(float radius) {

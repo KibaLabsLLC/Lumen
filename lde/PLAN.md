@@ -4083,3 +4083,55 @@ LDE its own product and give a Wayland path to test on.
   **Not checked:** not built, linked or run. Not observed on screen: the new
   Settings shell and pages, dock sizes, light/dark switches in every widget,
   lock (unchanged no-op), DRM output scaling, and the menu labels.
+
+- Motion pass (organic, fluid motion for the custom KibaOS desktop):
+  - Shared core: `ash/style/liquid_physics.{h,cc}` rewritten with `SpringSpec`
+    presets (`kSettleSpring` critical no bounce, `kQuickSpring`,
+    `kGentleSpring`, `kFlickSpring`/`kFlickQuickSpring` small bounce),
+    interruptible `Spring` (velocity kept on retarget, frame step clamped to
+    33 ms and substepped, rest epsilon 1e-3), `ProjectFlickPosition`, and a
+    32-column liquid surface (damping, viscosity, tension, constant volume,
+    meniscus, clamped waves, flick impulse, droplets).
+    `ash/style/liquid_window_motion.{h,cc}` samples spring curves from live
+    value/velocity. `ash/style/liquid_layer_animation.{h,cc}` schedules
+    spring-sampled layer transform/opacity keyframes that preempt the running
+    animation on the same property and convert the carried velocity when the
+    target reverses; reduced motion snaps.
+  - Liquid slider (`ash/style/liquid_slider.{h,cc}`): horizontal and vertical
+    orientations, exact rounded-pill clip for water/glint/droplets, handle and
+    value bubble clamped to the content box, handle stretch clamped at 0 % and
+    100 %, droplets sized from the tube, pointer speed from event timestamps.
+  - Components moved onto the same quick critical springs (bounce only after
+    flicks/fast taps, reduced motion snaps, observers stop when idle): windows
+    open/close and caption drag (`ash/wm/window_animations.cc`,
+    `window_resizer.{h,cc}`, `liquid_drag_spring.{h,cc}`), dock press/hover
+    and app drawer (`ash/shelf/kiba_dock_widget.{h,cc}`), top bar pill and
+    control center open (`ash/system/top_bar/*`), dynamic island (real
+    interruptible `Spring`), launcher show/hide
+    (`ash/app_list/views/app_list_bubble_view.{h,cc}`), settings window open,
+    page switch and nav rows (`lumen/lumen_settings_window.cc`), notification
+    popups (`ui/message_center/views/message_popup_collection.cc`), menu enter
+    (`ui/views/controls/menu/menu_controller.cc`), window corner radius
+    (`ash/frame/kibaos_frame_border.{h,cc}`, `frame_view_ash.{h,cc}`) and
+    assistant card show/hide and press (`ash/system/kibaos/assistant_card.{h,cc}`).
+  - Three reviewer agents and three fixer agents reviewed the diff against
+    tree headers and fixed what they found (layer preemption and velocity
+    conversion, `Spring::Step` dt clamp, launcher/menu preemption and
+    generation guard, settings namespace alias and page fade start, dock
+    fractional transform, vertical slider surface and droplet/handle clamps,
+    island rest snap, include order, null guards).
+
+  **Checked:** pure-C++ core compiles clean with `g++ -std=c++17 -Wall -Wextra`
+  (`liquid_physics.cc`, `liquid_window_motion.cc`, `liquid_drag_spring.cc`);
+  throwaway g++ tests: serial slider widths 60-1024 DIP with pads 11-24, slow
+  drag wave ~0.2 DIP (meniscus apart), flick wave clamped at 4.0 DIP, handle
+  stays inside track at the end stops, `IsCalm()` true 0.3-1.7 s after release,
+  flick release overshoots ~12 DIP then settles while a slow release does not;
+  spring curves settle in ~0.32 s (critical) with no overshoot; `git diff
+  --check` passes. Could not compile Views/Ash code: no Chromium build tree.
+
+  **Not checked:** not built, linked or run. Not seen on screen: liquid slider
+  feel/clipping at every size, orientation and display scale; window, dock,
+  top bar, control center, island, launcher, settings, notification, menu,
+  corner and assistant card motion; interruption mid-animation in each; dark
+  mode and reduced-motion behaviour; idle stop of every observer.

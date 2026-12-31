@@ -59,9 +59,14 @@ constexpr double kDropletGravity = 2200.0;
 constexpr double kDropletCeiling = 9.0;
 constexpr double kDropletRestitution = 0.25;
 
-// Below this, a spring is at rest: a hundredth of a DIP, or a hundredth of a
-// DIP per second.
-constexpr double kRestEpsilon = 1e-2;
+// Below this, a spring is at rest: a thousandth of a DIP, or a thousandth of
+// a DIP per second. Small enough that a 0..1 progress spring covering a few
+// hundred DIP lands sub-pixel.
+constexpr double kRestEpsilon = 1e-3;
+// Longest single frame the springs integrate in one go. A stalled frame is
+// clamped and split into substeps so a spring can never blow up.
+constexpr double kMaxSpringFrame = 0.033;
+constexpr double kMaxSpringSubstep = 0.004;
 // Below this, a column is not visibly moving.
 constexpr double kColumnRestPosition = 0.08;
 constexpr double kColumnRestSpeed = 0.8;
@@ -123,11 +128,22 @@ void Spring::ClampPosition(double min_value, double max_value) {
 }
 
 void Spring::Step(double dt) {
-  const double acceleration =
-      spec_.stiffness * (target_ - position_) - damping_ * velocity_;
-  velocity_ += acceleration * dt;
-  position_ += velocity_ * dt;
-  last_acceleration_ = acceleration;
+  if (!(dt > 0.0)) {
+    return;
+  }
+  // A long frame (hitch, app launch on weak hardware) is split into small
+  // semi-implicit Euler substeps so every spring stays stable.
+  const double total = std::min(dt, kMaxSpringFrame);
+  double remaining = total;
+  while (remaining > 0.0) {
+    const double h = std::min(remaining, kMaxSpringSubstep);
+    const double acceleration =
+        spec_.stiffness * (target_ - position_) - damping_ * velocity_;
+    velocity_ += acceleration * h;
+    position_ += velocity_ * h;
+    last_acceleration_ = acceleration;
+    remaining -= h;
+  }
 }
 
 bool Spring::IsAtRest() const {

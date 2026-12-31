@@ -67,7 +67,9 @@ class Spring {
   // when it hits an end, so the spring cannot overshoot the end stop.
   void ClampPosition(double min_value, double max_value);
 
-  // Advances one semi-implicit Euler step of |dt| seconds.
+  // Advances one semi-implicit Euler step of |dt| seconds. Frame steps longer
+  // than ~33 ms are clamped and split into small substeps, so a stalled frame
+  // can never make the spring diverge.
   void Step(double dt);
 
   double position() const { return position_; }
@@ -155,7 +157,6 @@ class LiquidPhysics {
   static constexpr size_t kMaxDroplets = 3;
   static constexpr double kDropletRadius = 4.2;
   static constexpr double kMaxHandleStretch = 6.0;
-  static constexpr double kSplashThreshold = 16.0;
 
   // The largest surface height above or below the resting level, in DIP, with
   // the meniscus included. The renderer leaves this much room inside the tube.
