@@ -1,0 +1,38 @@
+// Copyright 2026 The KibaOS Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef LUMEN_SETTINGS_NETWORK_PAGE_H_
+#define LUMEN_SETTINGS_NETWORK_PAGE_H_
+
+#include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
+#include "lumen/settings/settings_page.h"
+#include "ui/views/controls/button/toggle_button.h"
+#include "ui/views/controls/label.h"
+
+namespace kibaos::settings {
+
+// Network: Wi-Fi on or off and the current connection state.
+class NetworkPage : public SettingsPage {
+ public:
+  NetworkPage();
+  ~NetworkPage() override;
+
+  // SettingsPage:
+  std::u16string Title() const override;
+  std::vector<std::u16string> Keywords() const override;
+  void Build(views::View* parent) override;
+  void Refresh() override;
+
+ private:
+  void OnWifiToggle();
+
+  raw_ptr<views::ToggleButton> wifi_toggle_ = nullptr;
+  raw_ptr<views::Label> network_status_ = nullptr;
+  base::WeakPtrFactory<NetworkPage> weak_factory_{this};
+};
+
+}  // namespace kibaos::settings
+
+#endif  // LUMEN_SETTINGS_NETWORK_PAGE_H_

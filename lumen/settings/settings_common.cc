@@ -1,0 +1,121 @@
+// Copyright 2026 The KibaOS Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "lumen/settings/settings_common.h"
+
+#include <utility>
+
+#include "ash/shell.h"
+#include "ash/style/dark_light_mode_controller_impl.h"
+#include "ash/style/switch.h"
+#include "ui/gfx/geometry/insets.h"
+#include "ui/views/background.h"
+#include "ui/views/controls/label.h"
+#include "ui/views/layout/box_layout.h"
+#include "ui/views/layout/box_layout_view.h"
+
+namespace kibaos::settings {
+
+namespace {
+
+constexpr SkColor kCardLight = SkColorSetRGB(0xF1, 0xF4, 0xF9);
+constexpr SkColor kCardDark = SkColorSetRGB(0x28, 0x2A, 0x30);
+constexpr SkColor kTextDark = SkColorSetRGB(0xE6, 0xE6, 0xE6);
+constexpr SkColor kMutedDark = SkColorSetRGB(0xA8, 0xAD, 0xB5);
+constexpr SkColor kControlOffLight = SkColorSetRGB(0xE1, 0xE5, 0xEA);
+constexpr SkColor kControlOffDark = SkColorSetRGB(0x37, 0x39, 0x3E);
+constexpr SkColor kSurfaceDark = SkColorSetRGB(0x1E, 0x1F, 0x22);
+
+}  // namespace
+
+SkColor SurfaceColor(bool dark) {
+  return dark ? kSurfaceDark : ash::kibaos::kMockupPanel;
+}
+
+SkColor CardColor(bool dark) {
+  return dark ? kCardDark : kCardLight;
+}
+
+SkColor TextColor(bool dark) {
+  return dark ? kTextDark : ash::kibaos::kMockupText;
+}
+
+SkColor MutedTextColor(bool dark) {
+  return dark ? kMutedDark : ash::kibaos::kMockupTextMuted;
+}
+
+SkColor ControlOffColor(bool dark) {
+  return dark ? kControlOffDark : kControlOffLight;
+}
+
+bool IsDarkMode() {
+  if (!ash::Shell::HasInstance()) {
+    return false;
+  }
+  ash::DarkLightModeControllerImpl* controller =
+      ash::DarkLightModeControllerImpl::Get();
+  return controller && ash::Shell::Get()->session_controller() &&
+         controller->IsDarkModeEnabled();
+}
+
+views::BoxLayoutView* AddCard(views::BoxLayoutView* column,
+                              const std::u16string& title) {
+  const bool dark = IsDarkMode();
+  auto* card = column->AddChildView(std::make_unique<views::BoxLayoutView>());
+  card->SetOrientation(views::BoxLayout::Orientation::kVertical);
+  card->SetInsideBorderInsets(gfx::Insets(kCardPadding));
+  card->SetBetweenChildSpacing(kCardSpacing);
+  card->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
+  card->SetBackground(
+      views::CreateRoundedRectBackground(CardColor(dark), kCardRadius));
+
+  auto* title_label = card->AddChildView(std::make_unique<views::Label>(title));
+  title_label->SetFontList(gfx::FontList().DeriveWithSizeDelta(2));
+  title_label->SetEnabledColor(TextColor(dark));
+  title_label->SetAutoColorReadabilityEnabled(false);
+  return card;
+}
+
+views::Label* AddStatusLabel(views::BoxLayoutView* card,
+                             const std::u16string& text) {
+  const bool dark = IsDarkMode();
+  auto* label = card->AddChildView(std::make_unique<views::Label>(text));
+  label->SetFontList(gfx::FontList().DeriveWithSizeDelta(-1));
+  label->SetEnabledColor(MutedTextColor(dark));
+  label->SetAutoColorReadabilityEnabled(false);
+  label->SetMultiLine(true);
+  label->SetMaxLines(6);
+  return label;
+}
+
+views::BoxLayoutView* AddRow(views::BoxLayoutView* card,
+                             const std::u16string& label_text) {
+  const bool dark = IsDarkMode();
+  auto* row = card->AddChildView(std::make_unique<views::BoxLayoutView>());
+  row->SetOrientation(views::BoxLayout::Orientation::kHorizontal);
+  row->SetCrossAxisAlignment(views::LayoutAlignment::kCenter);
+  row->SetBetweenChildSpacing(kRowSpacing);
+
+  auto* label = row->AddChildView(std::make_unique<views::Label>(label_text));
+  label->SetEnabledColor(TextColor(dark));
+  label->SetAutoColorReadabilityEnabled(false);
+  row->SetFlexForView(label, 1);
+  return row;
+}
+
+ash::Switch* AddToggle(views::BoxLayoutView* row,
+                       const std::u16string& accessible_name,
+                       views::Button::PressedCallback callback) {
+  const bool dark = IsDarkMode();
+  auto* toggle =
+      row->AddChildView(std::make_unique<ash::Switch>(std::move(callback)));
+  toggle->SetThumbOnColor(SK_ColorWHITE);
+  toggle->SetThumbOffColor(SK_ColorWHITE);
+  toggle->SetTrackOnColor(kAccentColor);
+  toggle->SetTrackOffColor(ControlOffColor(dark));
+  toggle->SetAccessibleName(accessible_name);
+  return toggle;
+}
+
+}  // namespace kibaos::settings
