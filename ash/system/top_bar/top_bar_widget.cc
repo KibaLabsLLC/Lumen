@@ -22,6 +22,7 @@
 #include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
 #include "ash/style/liquid_physics.h"
+#include "ash/system/kibaos/kiba_assistant_bridge.h"
 #include "ash/system/kibaos/kiba_icon_theme.h"
 #include "ash/system/power/power_status.h"
 #include "ash/system/top_bar/control_center_bubble.h"
@@ -183,6 +184,33 @@ void DrawBatteryIcon(gfx::Canvas* canvas,
       nub);
 }
 
+// A four-point sparkle, the Kiba AI mark. It marks the assistant button at the
+// left end of the island.
+void DrawSparkleIcon(gfx::Canvas* canvas,
+                     const gfx::PointF& center,
+                     float outer,
+                     float inner,
+                     SkColor color) {
+  constexpr float kPi = 3.14159265358979323846f;
+  SkPathBuilder path;
+  for (int i = 0; i < 8; ++i) {
+    const float angle = -kPi / 2.0f + i * kPi / 4.0f;
+    const float radius = (i % 2 == 0) ? outer : inner;
+    const float x = center.x() + std::cos(angle) * radius;
+    const float y = center.y() + std::sin(angle) * radius;
+    if (i == 0) {
+      path.moveTo(x, y);
+    } else {
+      path.lineTo(x, y);
+    }
+  }
+  path.close();
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setColor(color);
+  canvas->DrawPath(path.detach(), flags);
+}
+
 // Draws an island icon from the installed icon packs. Returns false when the
 // pack has no such icon.
 bool DrawIslandIcon(gfx::Canvas* canvas,
@@ -212,13 +240,14 @@ class TopBarView : public views::View,
                    public views::WidgetDelegate,
                    public PowerStatus::Observer,
                    public ColorModeObserver,
-                   public ui::CompositorAnimationObserver {
+                   public ui::CompositorAnimationObserver,
+                   public ash::kibaos::KibaAssistantObserver {
  public:
   explicit TopBarView(base::RepeatingClosure on_click)
       : on_click_(std::move(on_click)) {
     SetOwnedByWidget(OwnedByWidgetPassKey());
     SetPreferredSize(gfx::Size(kIslandWidth, kIslandHeight));
-    SetAccessibleName(u"Open quick settings");
+    SetAccessibleName(u"Kiba AI and quick settings");
     pill_scale_.set_target(1.0);
     pill_scale_.SnapTo(1.0);
     battery_percent_ = GetBatteryPercent();
@@ -233,6 +262,7 @@ class TopBarView : public views::View,
     }
     dark_ = IsSystemDarkMode();
     charging_ = IsCharging();
+    ash::kibaos::AddKibaAssistantObserver(this);
     UpdateClock();
     ScheduleClockUpdate();
   }
@@ -241,6 +271,7 @@ class TopBarView : public views::View,
   TopBarView& operator=(const TopBarView&) = delete;
   ~TopBarView() override {
     StopPillAnimation();
+    ash::kibaos::RemoveKibaAssistantObserver(this);
     if (observing_color_mode_ && color_mode_controller_ &&
         DarkLightModeControllerImpl::Get() == color_mode_controller_) {
       color_mode_controller_->RemoveObserver(this);
@@ -260,6 +291,9 @@ class TopBarView : public views::View,
     SchedulePaint();
   }
 
+  // ash::kibaos::KibaAssistantObserver:
+  void OnKibaAssistantChanged() override { SchedulePaint(); }
+
   // views::WidgetDelegate. The view is its own contents view.
   views::View* GetContentsView() override { return this; }
   views::Widget* GetWidget() override { return views::View::GetWidget(); }
@@ -272,6 +306,10 @@ class TopBarView : public views::View,
       if (!pressed_) {
         press_time_ = base::TimeTicks::Now();
         pressed_ = true;
+        // The left end of the pill is the Kiba AI button; the rest of the
+        // island opens the control center.
+        const int x = event.location().x();
+        press_on_assistant_ = x >= 18 && x < 54;
         // Press: squash towards the centre on the critical spring (no bounce).
         pill_scale_.SetSpec(liquid::kQuickSpring);
         pill_scale_.set_target(kPressedScale);
@@ -296,7 +334,11 @@ class TopBarView : public views::View,
       pill_scale_.set_target(1.0);
       StartPillAnimation();
       SchedulePaint();
-      if (on_click_) {
+      const bool on_assistant = press_on_assistant_;
+      press_on_assistant_ = false;
+      if (on_assistant && ash::kibaos::KibaAssistantHasActions()) {
+        ash::kibaos::KibaAssistantToggleTalk();
+      } else if (on_click_) {
         on_click_.Run();
       }
       return;
@@ -307,6 +349,7 @@ class TopBarView : public views::View,
   void OnMouseCaptureLost() override {
     if (pressed_ || !pill_scale_.IsAtRest()) {
       pressed_ = false;
+      press_on_assistant_ = false;
       press_time_ = base::TimeTicks();
       pill_scale_.SetSpec(liquid::kQuickSpring);
       pill_scale_.set_target(1.0);
@@ -380,9 +423,29 @@ class TopBarView : public views::View,
                                      bounds.height() - 1.0f),
                           kIslandCornerRadius - 0.5f, rim);
 
-    // Blue live dot.
-    DrawCircleIcon(canvas, gfx::PointF(38.0f, height() / 2.0f), 5.0f,
-                   kibaos::MockupActive(dark_));
+    // Kiba AI button at the left end of the island: a sparkle in a round badge
+    // that turns blue while the assistant is listening or speaking and grey
+    // while it is muted or not available. A ring marks a busy assistant.
+    const ash::kibaos::KibaAssistantSnapshot assistant =
+        ash::kibaos::GetKibaAssistantSnapshot();
+    const bool assistant_available = ash::kibaos::KibaAssistantHasActions();
+    const bool assistant_busy =
+        ash::kibaos::KibaAssistantIsBusy(assistant.state);
+    const gfx::PointF assistant_center(38.0f, height() / 2.0f);
+    const SkColor assistant_color =
+        assistant_available && !assistant.muted
+            ? kibaos::MockupActive(dark_)
+            : kibaos::MockupTextMuted(dark_);
+    if (assistant_busy) {
+      cc::PaintFlags ring;
+      ring.setAntiAlias(true);
+      ring.setStyle(cc::PaintFlags::kStroke_Style);
+      ring.setStrokeWidth(1.6f);
+      ring.setColor(kibaos::MockupActive(dark_));
+      canvas->DrawCircle(assistant_center, 10.5f, ring);
+    }
+    DrawCircleIcon(canvas, assistant_center, 7.5f, assistant_color);
+    DrawSparkleIcon(canvas, assistant_center, 4.8f, 1.9f, SK_ColorWHITE);
 
     // Clock.
     const gfx::FontList clock_font =
@@ -544,6 +607,7 @@ class TopBarView : public views::View,
   float battery_percent_ = 0.0f;
   bool charging_ = false;
   bool pressed_ = false;
+  bool press_on_assistant_ = false;
   base::OneShotTimer clock_timer_;
 
   // Press spring for the pill (1.0 at rest, kPressedScale while held).

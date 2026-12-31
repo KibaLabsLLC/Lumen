@@ -309,6 +309,8 @@ source_set("ash_shell_init") {
     "settings/appearance_page.h",
     "settings/display_page.cc",
     "settings/display_page.h",
+    "settings/kiba_ai_page.cc",
+    "settings/kiba_ai_page.h",
     "settings/network_page.cc",
     "settings/network_page.h",
     "settings/notifications_page.cc",

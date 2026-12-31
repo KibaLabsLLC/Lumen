@@ -28,6 +28,7 @@
 #include "ash/style/liquid_layer_animation.h"
 #include "ash/style/liquid_physics.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
+#include "ash/system/kibaos/kiba_assistant_bridge.h"
 #include "ash/system/kibaos/kiba_icon_theme.h"
 #include "ash/wm/desks/desks_util.h"
 #include "ash/wm/mru_window_tracker.h"
@@ -119,7 +120,8 @@ int DockWidthForAppCount(size_t app_count) {
       kFirstSlotCenterX + VisibleAppCount(app_count) * kSlotSpacing;
   const int separator_x = last_center + kSeparatorGap;
   const int trash_center_x = separator_x + kTrashGap;
-  return trash_center_x + kRightMargin;
+  const int assistant_center_x = trash_center_x + kSlotSpacing;
+  return assistant_center_x + kRightMargin;
 }
 
 int SeparatorXForAppCount(size_t app_count) {
@@ -129,6 +131,10 @@ int SeparatorXForAppCount(size_t app_count) {
 
 int TrashCenterXForAppCount(size_t app_count) {
   return SeparatorXForAppCount(app_count) + kTrashGap;
+}
+
+int AssistantCenterXForAppCount(size_t app_count) {
+  return TrashCenterXForAppCount(app_count) + kSlotSpacing;
 }
 
 // Normalizes an app id: lower case and without the .desktop suffix.
@@ -359,6 +365,55 @@ void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center, bool dark) {
             ash::kibaos::MockupPanel(dark), 1.7f);
 }
 
+// The Kiba AI button at the right end of the dock: a sparkle tile that fills
+// blue while the assistant is listening or speaking, and shows a busy dot
+// like a running app.
+void PaintKibaAssistant(gfx::Canvas* canvas,
+                        const gfx::Point& center,
+                        bool dark,
+                        const ash::kibaos::KibaAssistantSnapshot& assistant,
+                        bool available) {
+  const bool busy = ash::kibaos::KibaAssistantIsBusy(assistant.state);
+  const SkColor accent = ash::kibaos::MockupActive(dark);
+  const SkColor accent_soft =
+      dark ? ash::kibaos::kMockupAccentDark : kibaos::kPrimary;
+  if (busy) {
+    PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius, accent);
+  } else {
+    PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
+                     ash::kibaos::MockupTile(dark));
+    PaintStrokeRect(canvas, TileAt(center, kTileSize), kTileRadius,
+                    ash::kibaos::MockupGlassBorder(dark), 1.0f);
+  }
+  const SkColor glyph =
+      busy ? SK_ColorWHITE
+           : (available && !assistant.muted
+                  ? accent_soft
+                  : ash::kibaos::MockupTextMuted(dark));
+  constexpr float kPi = 3.14159265358979323846f;
+  SkPathBuilder star;
+  for (int i = 0; i < 8; ++i) {
+    const float angle = -kPi / 2.0f + i * kPi / 4.0f;
+    const float radius = (i % 2 == 0) ? 14.0f : 5.5f;
+    const float x = center.x() + std::cos(angle) * radius;
+    const float y = center.y() + std::sin(angle) * radius;
+    if (i == 0) {
+      star.moveTo(x, y);
+    } else {
+      star.lineTo(x, y);
+    }
+  }
+  star.close();
+  cc::PaintFlags flags;
+  flags.setAntiAlias(true);
+  flags.setColor(glyph);
+  canvas->DrawPath(star.detach(), flags);
+  if (busy) {
+    PaintCircle(canvas, gfx::PointF(center.x(), kDockHeight - 5), 4.0f,
+                accent);
+  }
+}
+
 // Paints a discovered app's icon. Apps without a PNG icon get a neutral tile
 // with the first letter of their name.
 void PaintAppIcon(gfx::Canvas* canvas,
@@ -392,19 +447,24 @@ void PaintAppIcon(gfx::Canvas* canvas,
 
 class KibaDockView : public views::View,
                     public ColorModeObserver,
-                    public ui::CompositorAnimationObserver {
+                    public ui::CompositorAnimationObserver,
+                    public ash::kibaos::KibaAssistantObserver {
  public:
   using LauncherCallback = base::RepeatingCallback<void(base::TimeTicks)>;
   using AppCallback = base::RepeatingCallback<void(size_t)>;
   using TrashCallback = base::RepeatingCallback<void()>;
+  using AssistantCallback = base::RepeatingCallback<void()>;
 
   KibaDockView(LauncherCallback on_launcher,
                AppCallback on_app,
-               TrashCallback on_trash)
+               TrashCallback on_trash,
+               AssistantCallback on_assistant)
       : on_launcher_(std::move(on_launcher)),
         on_app_(std::move(on_app)),
-        on_trash_(std::move(on_trash)) {
+        on_trash_(std::move(on_trash)),
+        on_assistant_(std::move(on_assistant)) {
     SetAccessibleName(u"Dock");
+    ash::kibaos::AddKibaAssistantObserver(this);
     if (DarkLightModeControllerImpl* controller =
             DarkLightModeControllerImpl::Get()) {
       color_mode_controller_ = controller;
@@ -424,6 +484,7 @@ class KibaDockView : public views::View,
   KibaDockView& operator=(const KibaDockView&) = delete;
   ~KibaDockView() override {
     StopTicking();
+    ash::kibaos::RemoveKibaAssistantObserver(this);
     if (observing_color_mode_ && color_mode_controller_ &&
         DarkLightModeControllerImpl::Get() == color_mode_controller_) {
       color_mode_controller_->RemoveObserver(this);
@@ -470,6 +531,9 @@ class KibaDockView : public views::View,
     dark_ = dark_mode_enabled;
     SchedulePaint();
   }
+
+  // ash::kibaos::KibaAssistantObserver:
+  void OnKibaAssistantChanged() override { SchedulePaint(); }
 
   void SetApps(std::vector<kibaos::DesktopApp> apps) {
     apps_ = std::move(apps);
@@ -581,6 +645,17 @@ class KibaDockView : public views::View,
         gfx::Point(TrashCenterXForAppCount(apps_.size()), center_y),
         [&](const gfx::Point& c) { PaintTrash(canvas, c, dark_); });
 
+    // Kiba AI button at the right end of the dock.
+    const ash::kibaos::KibaAssistantSnapshot assistant =
+        ash::kibaos::GetKibaAssistantSnapshot();
+    const bool assistant_available = ash::kibaos::KibaAssistantHasActions();
+    paint_with_motion(
+        static_cast<int>(apps_.size()) + 2,
+        gfx::Point(AssistantCenterXForAppCount(apps_.size()), center_y),
+        [&](const gfx::Point& c) {
+          PaintKibaAssistant(canvas, c, dark_, assistant, assistant_available);
+        });
+
     // A blue dot under each app that has an open window. The active app keeps
     // the original 4 px mockup dot; a running background app has a smaller
     // 3 px dot in the same colour and position.
@@ -617,8 +692,12 @@ class KibaDockView : public views::View,
       if (on_app_) {
         on_app_.Run(static_cast<size_t>(slot - 1));
       }
-    } else if (on_trash_) {
-      on_trash_.Run();
+    } else if (slot == static_cast<int>(apps_.size()) + 1) {
+      if (on_trash_) {
+        on_trash_.Run();
+      }
+    } else if (on_assistant_) {
+      on_assistant_.Run();
     }
     return true;
   }
@@ -674,10 +753,11 @@ class KibaDockView : public views::View,
     std::unique_ptr<liquid::Spring> hover;
   };
 
-  int SlotCount() const { return static_cast<int>(apps_.size()) + 2; }
+  int SlotCount() const { return static_cast<int>(apps_.size()) + 3; }
 
   // Returns the slot under |location|: 0 is the launcher, 1..apps_.size() the
-  // apps and apps_.size() + 1 the Trash, or -1 when no slot matches.
+  // apps, apps_.size() + 1 the Trash and apps_.size() + 2 Kiba AI, or -1 when
+  // no slot matches.
   int SlotAt(const gfx::Point& location) const {
     if (!GetLocalBounds().Contains(location)) {
       return -1;
@@ -695,8 +775,15 @@ class KibaDockView : public views::View,
         return static_cast<int>(i) + 1;
       }
     }
-    if (location.x() >= SeparatorXForAppCount(apps_.size())) {
+    const int separator_x = SeparatorXForAppCount(apps_.size());
+    const int trash_center_x = TrashCenterXForAppCount(apps_.size());
+    const int assistant_center_x = AssistantCenterXForAppCount(apps_.size());
+    if (location.x() >= separator_x &&
+        location.x() < (trash_center_x + assistant_center_x) / 2) {
       return static_cast<int>(apps_.size()) + 1;
+    }
+    if (location.x() >= (trash_center_x + assistant_center_x) / 2) {
+      return static_cast<int>(apps_.size()) + 2;
     }
     return -1;
   }
@@ -787,8 +874,8 @@ class KibaDockView : public views::View,
   static constexpr base::TimeDelta kQuickPressLimit = base::Milliseconds(260);
   // The release speed that gives the tap its small overshoot, in scale/s.
   static constexpr double kReleaseKick = 2.6;
-  // Launcher + the most apps + Trash.
-  static constexpr int kMaxSlots = static_cast<int>(kMaxDockApps) + 2;
+  // Launcher + the most apps + Trash + Kiba AI.
+  static constexpr int kMaxSlots = static_cast<int>(kMaxDockApps) + 3;
 
   std::array<SlotMotion, kMaxSlots> slots_;
   int pressed_slot_ = -1;
@@ -801,6 +888,7 @@ class KibaDockView : public views::View,
   LauncherCallback on_launcher_;
   AppCallback on_app_;
   TrashCallback on_trash_;
+  AssistantCallback on_assistant_;
   raw_ptr<DarkLightModeControllerImpl> color_mode_controller_ = nullptr;
   bool observing_color_mode_ = false;
   bool dark_ = false;
@@ -1359,6 +1447,8 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
       base::BindRepeating(&KibaDockWidget::OnAppClicked,
                           base::Unretained(this)),
       base::BindRepeating(&KibaDockWidget::OnTrashClicked,
+                          base::Unretained(this)),
+      base::BindRepeating(&KibaDockWidget::OnAssistantClicked,
                           base::Unretained(this)));
   dock_view_ = dock_view.get();
   SetContentsView(std::move(dock_view));
@@ -1717,6 +1807,10 @@ void KibaDockWidget::OnAppClicked(size_t app_index) {
 
 void KibaDockWidget::OnTrashClicked() {
   kibaos::OpenKibaApp(kibaos::KibaApp::kTrash);
+}
+
+void KibaDockWidget::OnAssistantClicked() {
+  ash::kibaos::KibaAssistantToggleTalk();
 }
 
 void KibaDockWidget::UpdateForSessionState() {

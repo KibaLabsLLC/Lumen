@@ -41,6 +41,8 @@ class AssistantClient {
                                   double low,
                                   double mid,
                                   double high) = 0;
+    virtual void OnAssistantMutedChanged(bool muted) = 0;
+    virtual void OnAssistantReadyChanged(bool ready) = 0;
 
    protected:
     virtual ~Observer() = default;
@@ -64,6 +66,8 @@ class AssistantClient {
   // has succeeded.
   void Talk();
   void StopTalking();
+  void Ask(const std::string& text);
+  void SetMuted(bool muted);
   void SetLevelStream(bool enabled);
 
  private:
@@ -88,6 +92,8 @@ class AssistantClient {
   raw_ptr<dbus::ObjectProxy> proxy_ = nullptr;
   std::string state_;
   std::string status_;
+  bool muted_ = false;
+  bool ready_ = false;
   base::WeakPtrFactory<AssistantClient> weak_factory_{this};
 };
 

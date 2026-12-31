@@ -97,6 +97,8 @@ bool AssistantClient::Start(Observer* observer) {
 
   RequestProperty("State");
   RequestProperty("Status");
+  RequestProperty("Muted");
+  RequestProperty("Ready");
   return true;
 }
 
@@ -109,6 +111,8 @@ void AssistantClient::Shutdown() {
   observer_ = nullptr;
   state_.clear();
   status_.clear();
+  muted_ = false;
+  ready_ = false;
 }
 
 void AssistantClient::Talk() {
@@ -117,6 +121,30 @@ void AssistantClient::Talk() {
 
 void AssistantClient::StopTalking() {
   Call("Stop", nullptr);
+}
+
+void AssistantClient::Ask(const std::string& text) {
+  if (!proxy_ || text.empty()) {
+    return;
+  }
+  dbus::MethodCall call(kInterface, "Ask");
+  dbus::MessageWriter writer(&call);
+  writer.AppendString(text);
+  proxy_->CallMethod(&call, dbus::ObjectProxy::TIMEOUT_USE_DEFAULT,
+                     base::BindOnce(&DeleteResponse));
+}
+
+void AssistantClient::SetMuted(bool muted) {
+  if (!proxy_) {
+    return;
+  }
+  if (muted_ != muted) {
+    muted_ = muted;
+    if (observer_) {
+      observer_->OnAssistantMutedChanged(muted_);
+    }
+  }
+  Call("SetMuted", &muted);
 }
 
 void AssistantClient::SetLevelStream(bool enabled) {
@@ -172,6 +200,22 @@ void AssistantClient::OnPropertyResponse(const std::string& property,
     if (reader.PopVariantOfString(&status) && observer_) {
       status_ = status;
       observer_->OnAssistantStateChanged(state_, status_);
+    }
+    return;
+  }
+  if (property == "Muted") {
+    bool muted = false;
+    if (reader.PopVariantOfBool(&muted) && observer_) {
+      muted_ = muted;
+      observer_->OnAssistantMutedChanged(muted_);
+    }
+    return;
+  }
+  if (property == "Ready") {
+    bool ready = false;
+    if (reader.PopVariantOfBool(&ready) && observer_) {
+      ready_ = ready;
+      observer_->OnAssistantReadyChanged(ready_);
     }
   }
 }

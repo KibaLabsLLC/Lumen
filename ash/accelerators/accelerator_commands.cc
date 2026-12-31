@@ -45,6 +45,7 @@
 #include "ash/system/accessibility/floating_accessibility_controller.h"
 #include "ash/system/brightness_control_delegate.h"
 #include "ash/system/ime_menu/ime_menu_tray.h"
+#include "ash/system/kibaos/kiba_assistant_bridge.h"
 #include "ash/system/keyboard_brightness_control_delegate.h"
 #include "ash/system/model/system_tray_model.h"
 #include "ash/system/notification_center/notification_center_tray.h"
@@ -93,7 +94,6 @@
 #include "base/time/time.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "chromeos/ash/components/dbus/biod/fake_biod_client.h"
-#include "chromeos/ash/services/assistant/public/cpp/assistant_browser_delegate.h"
 #include "chromeos/dbus/power/power_manager_client.h"
 #include "chromeos/ui/base/display_util.h"
 #include "chromeos/ui/base/window_properties.h"
@@ -1310,7 +1310,7 @@ void ToggleAssignToAllDesk() {
 }
 
 void ToggleAssistant() {
-  assistant::AssistantBrowserDelegate::Get()->OpenNewEntryPoint();
+  kibaos::KibaAssistantToggleTalk();
 }
 
 void ToggleCalendar() {

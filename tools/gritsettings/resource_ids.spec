@@ -332,6 +332,11 @@
     "includes": [10160],
   },
 
+  "ash/system/kibaos/kiba_icon_resources.grd": {
+    "META": {"sizes": {"includes": [27]}},
+    "includes": [10170],
+  },
+
 
   # END "everything else" section.
   # Everything but chrome/, components/, content/, and ios/

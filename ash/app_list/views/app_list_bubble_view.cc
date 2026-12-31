@@ -203,7 +203,7 @@ class BubbleSpringPlayer : public ui::LayerAnimationObserver {
     finished_ = true;
     base::OnceClosure done = std::move(on_done_);
     if (done) {
-      done.Run();
+      std::move(done).Run();
     }
     // `done` may abort animations and delete `this`; nothing to do after it.
   }
@@ -520,7 +520,7 @@ void AppListBubbleView::StartShowAnimation(bool is_side_shelf) {
     // A hide was interrupted by this show: drop its pending cleanup so the
     // launcher stays visible and the search box can take focus again.
     is_hiding_ = false;
-    on_hide_animation_ended_.reset();
+    on_hide_animation_ended_ = base::OnceClosure();
     // Liquid Shell: the launcher rises and settles like a liquid surface on a
     // quick critically damped spring (no bounce, no overshoot). The sampled
     // keyframes play on the compositor and stop when the spring settles. A

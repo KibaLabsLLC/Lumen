@@ -64,6 +64,8 @@ class AssistantCard : public views::WidgetDelegate,
   bool IsVisible() const;
 
   void SetState(const std::string& state, const std::string& status);
+  // Shows the question the person asked above the state text. Empty hides it.
+  void SetQuestion(const std::string& question);
   // Shows what was heard or answered in place of the state text.
   void SetCaption(const std::string& caption);
   // |rms| is the daemon's Level signal, 0..1.

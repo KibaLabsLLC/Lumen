@@ -17,6 +17,7 @@
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
+#include "ash/system/kibaos/kiba_assistant_bridge.h"
 #include "ash/system/model/system_tray_model.h"
 #include "ash/wallpaper/views/wallpaper_widget_controller.h"
 #include "ash/wallpaper/wallpaper_controller_impl.h"
@@ -52,6 +53,8 @@ constexpr int kCommandOpenDisplaySettings = 3;
 constexpr int kCommandLockScreen = 4;
 constexpr int kCommandChangeWallpaper = 5;
 constexpr int kCommandWallpaperDefault = 6;
+constexpr int kCommandAskKiba = 7;
+constexpr int kCommandToggleKibaMute = 8;
 constexpr int kCommandWallpaperFileBase = 100;
 
 // Keep the menu short enough to open quickly on a local desktop.
@@ -245,6 +248,12 @@ void DesktopContextMenu::BuildMenu() {
   menu_model_ = std::make_unique<ui::SimpleMenuModel>(this);
   menu_model_->AddItem(kCommandOpenFiles, u"Open Files");
   menu_model_->AddItem(kCommandOpenSettings, u"Settings");
+  if (ash::kibaos::KibaAssistantHasActions()) {
+    menu_model_->AddItem(kCommandAskKiba, u"Ask Kiba AI");
+    const bool muted = ash::kibaos::GetKibaAssistantSnapshot().muted;
+    menu_model_->AddItem(kCommandToggleKibaMute,
+                         muted ? u"Unmute Kiba AI" : u"Mute Kiba AI");
+  }
   ash::SystemTrayModel* tray_model = ash::Shell::Get()->system_tray_model();
   if (tray_model && tray_model->client()) {
     menu_model_->AddItem(kCommandOpenDisplaySettings, u"Display settings");
@@ -313,6 +322,9 @@ bool DesktopContextMenu::IsCommandIdEnabled(int command_id) const {
           ash::Shell::Get()->system_tray_model();
       return tray_model && tray_model->client() != nullptr;
     }
+    case kCommandAskKiba:
+    case kCommandToggleKibaMute:
+      return ash::kibaos::KibaAssistantHasActions();
     case kCommandWallpaperDefault:
       return !GetDefaultWallpaperPath().empty();
     default:
@@ -332,6 +344,12 @@ void DesktopContextMenu::ExecuteCommand(int command_id, int /*event_flags*/) {
       break;
     case kCommandOpenSettings:
       ash::kibaos::OpenKibaApp(ash::kibaos::KibaApp::kSettings);
+      break;
+    case kCommandAskKiba:
+      ash::kibaos::KibaAssistantTalk();
+      break;
+    case kCommandToggleKibaMute:
+      ash::kibaos::KibaAssistantToggleMute();
       break;
     case kCommandOpenDisplaySettings:
       if (ash::Shell::HasInstance()) {

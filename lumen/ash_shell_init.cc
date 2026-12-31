@@ -827,8 +827,8 @@ bool AshShellInit::Init(ShellGlue* glue) {
     app_list_model_ = std::make_unique<ash::AppListModel>(nullptr);
     app_list_search_model_ = std::make_unique<ash::SearchModel>();
     quick_app_access_model_ = std::make_unique<ash::QuickAppAccessModel>();
-    app_list_client_ =
-        std::make_unique<LumenAppListClient>(app_list_model_.get());
+    app_list_client_ = std::make_unique<LumenAppListClient>(
+        app_list_model_.get(), app_list_search_model_.get());
     app_list_controller->SetClient(app_list_client_.get());
     app_list_controller->SetActiveModel(
         ash::kAppListProfileIdStartFrom, app_list_model_.get(),

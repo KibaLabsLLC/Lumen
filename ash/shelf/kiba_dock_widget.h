@@ -109,6 +109,7 @@ class ASH_EXPORT KibaDockWidget
   // Handles a click on a discovered app slot and on Trash.
   void OnAppClicked(size_t app_index);
   void OnTrashClicked();
+  void OnAssistantClicked();
 
   raw_ptr<aura::Window> container_ = nullptr;
   raw_ptr<aura::Window> root_window_ = nullptr;

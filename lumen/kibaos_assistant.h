@@ -52,15 +52,30 @@ class KibaAssistant : public AssistantClient::Observer {
                         double low,
                         double mid,
                         double high) override;
+  void OnAssistantMutedChanged(bool muted) override;
+  void OnAssistantReadyChanged(bool ready) override;
+
+  // Commands installed in ash::kibaos bridge for the shell surfaces.
+  void Talk();
+  void Stop();
+  void Ask(const std::string& text);
+  void SetMuted(bool muted);
 
   void OnMascotClicked();
   void HideCardSoon(base::TimeDelta delay);
   void HideCard();
+  void ShowCardForActivity();
+  void PublishSnapshot();
 
   AssistantClient client_;
   std::unique_ptr<ash::kibaos::AssistantCard> card_;
   std::string state_;
   std::string status_;
+  bool muted_ = false;
+  bool ready_ = false;
+  std::string question_;
+  std::string answer_;
+  bool bridge_installed_ = false;
   base::OneShotTimer hide_timer_;
   base::WeakPtrFactory<KibaAssistant> weak_factory_{this};
 };

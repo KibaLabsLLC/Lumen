@@ -8,17 +8,54 @@
 #include <set>
 #include <utility>
 
+#include "ash/app_list/app_list_controller_impl.h"
 #include "ash/app_list/model/app_list_item.h"
 #include "ash/app_list/model/app_list_model.h"
+#include "ash/app_list/model/search/search_model.h"
+#include "ash/app_list/model/search/search_result.h"
 #include "ash/public/cpp/app_list/app_list_types.h"
 #include "ash/public/cpp/app_list/string_ordinal.h"
+#include "ash/shell.h"
+#include "ash/system/kibaos/kiba_assistant_bridge.h"
+#include "ash/system/kibaos/kiba_icon_theme.h"
 #include "base/functional/bind.h"
 #include "base/logging.h"
+#include "base/strings/utf_string_conversions.h"
+#include "ui/base/models/image_model.h"
+#include "ui/gfx/image/image_skia.h"
 
 namespace kibaos {
+namespace {
 
-LumenAppListClient::LumenAppListClient(ash::AppListModel* model)
-    : model_(model) {}
+constexpr char kAskKibaResultId[] = "kiba-ai-ask";
+
+// The one search result the launcher offers: ask Kiba AI what the person just
+// typed. Picking it hands the query to the assistant and closes the launcher.
+class AskKibaSearchResult : public ash::SearchResult {
+ public:
+  explicit AskKibaSearchResult(const std::u16string& query) {
+    set_id(kAskKibaResultId);
+    set_result_type(ash::AppListSearchResultType::kAssistantText);
+    set_category(ash::AppListSearchResultCategory::kSearchAndAssistant);
+    set_display_type(ash::SearchResultDisplayType::kList);
+    set_best_match(true);
+    SetTitle(u"Ask Kiba AI");
+    SetDetails(query);
+    SetAccessibleName(u"Ask Kiba AI: " + query);
+    const gfx::ImageSkia icon =
+        ash::kibaos::GetKibaThemedIcon("system-search");
+    if (!icon.isNull()) {
+      SetIcon(ash::SearchResultIconInfo(ui::ImageModel::FromImageSkia(icon),
+                                        /*dimension=*/40));
+    }
+  }
+};
+
+}  // namespace
+
+LumenAppListClient::LumenAppListClient(ash::AppListModel* model,
+                                       ash::SearchModel* search_model)
+    : model_(model), search_model_(search_model) {}
 
 LumenAppListClient::~LumenAppListClient() = default;
 
@@ -88,7 +125,9 @@ void LumenAppListClient::OnAppListControllerDestroyed() {
   // the scan callback and the model pointer so a late result cannot touch it.
   weak_factory_.InvalidateWeakPtrs();
   model_ = nullptr;
+  search_model_ = nullptr;
   desktop_files_.clear();
+  last_query_.clear();
 }
 
 std::vector<ash::AppListSearchControlCategory>
@@ -103,15 +142,41 @@ void LumenAppListClient::StartZeroStateSearch(base::OnceClosure on_done,
   }
 }
 
-void LumenAppListClient::StartSearch(const std::u16string& trimmed_query) {}
+void LumenAppListClient::StartSearch(const std::u16string& trimmed_query) {
+  last_query_ = trimmed_query;
+  if (!search_model_) {
+    return;
+  }
+  std::vector<std::unique_ptr<ash::SearchResult>> results;
+  if (!trimmed_query.empty() && ash::kibaos::KibaAssistantHasActions()) {
+    results.push_back(std::make_unique<AskKibaSearchResult>(trimmed_query));
+  }
+  search_model_->PublishResults(
+      std::move(results),
+      {ash::AppListSearchResultCategory::kSearchAndAssistant});
+}
 
-void LumenAppListClient::OpenSearchResult(int profile_id,
-                                          const std::string& result_id,
-                                          int event_flags,
-                                          ash::AppListLaunchedFrom launched_from,
-                                          ash::AppListLaunchType launch_type,
-                                          int suggestion_index,
-                                          bool launch_as_default) {}
+void LumenAppListClient::OpenSearchResult(
+    int profile_id,
+    const std::string& result_id,
+    int event_flags,
+    ash::AppListLaunchedFrom launched_from,
+    ash::AppListLaunchType launch_type,
+    int suggestion_index,
+    bool launch_as_default) {
+  if (result_id != kAskKibaResultId) {
+    return;
+  }
+  if (!last_query_.empty()) {
+    ash::kibaos::KibaAssistantAsk(base::UTF16ToUTF8(last_query_));
+  }
+  if (ash::Shell::HasInstance()) {
+    if (ash::AppListControllerImpl* controller =
+            ash::Shell::Get()->app_list_controller()) {
+      controller->DismissAppList();
+    }
+  }
+}
 
 void LumenAppListClient::InvokeSearchResultAction(
     const std::string& result_id,

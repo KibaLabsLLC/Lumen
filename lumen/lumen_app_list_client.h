@@ -16,17 +16,18 @@
 
 namespace ash {
 class AppListModel;
-}
+class SearchModel;
+}  // namespace ash
 
 namespace kibaos {
 
 // Ash's app list asks the embedder for search results, icons and launches.
 // LDE has no browser process, so this client fills the app list model with the
 // installed XDG desktop applications and launches them from their desktop
-// entries. Search is a no-op.
+// entries. Search offers one result: "Ask Kiba AI" for whatever was typed.
 class LumenAppListClient : public ash::AppListClient {
  public:
-  explicit LumenAppListClient(ash::AppListModel* model);
+  LumenAppListClient(ash::AppListModel* model, ash::SearchModel* search_model);
   LumenAppListClient(const LumenAppListClient&) = delete;
   LumenAppListClient& operator=(const LumenAppListClient&) = delete;
   ~LumenAppListClient() override;
@@ -82,8 +83,12 @@ class LumenAppListClient : public ash::AppListClient {
 
   // Null after the app list controller is destroyed.
   raw_ptr<ash::AppListModel> model_ = nullptr;
+  raw_ptr<ash::SearchModel> search_model_ = nullptr;
   // Desktop file path keyed by desktop-file id.
   std::map<std::string, std::string> desktop_files_;
+  // The query of the active search, sent to Kiba AI when the user picks
+  // "Ask Kiba AI".
+  std::u16string last_query_;
   // True after the first Start(), so a second call does not scan again.
   bool started_ = false;
 

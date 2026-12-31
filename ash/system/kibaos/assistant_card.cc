@@ -50,7 +50,7 @@ constexpr char kMascotPath[] = "/usr/share/kibaos/gummi.png";
 
 constexpr int kMascotDip = 96;
 constexpr int kCardWidthDip = 320;
-constexpr int kCardHeightDip = 224;
+constexpr int kCardHeightDip = 248;
 constexpr int kCardBottomMarginDip = 72;
 constexpr float kCardCornerRadiusDip = 16;
 constexpr int kCardPaddingDip = 16;
@@ -59,6 +59,7 @@ constexpr int kLevelBarHeightDip = 3;
 
 constexpr SkColor kCardBackgroundColor = SkColorSetARGB(0xF2, 0x1E, 0x1E, 0x1E);
 constexpr SkColor kStatusColor = SkColorSetRGB(0xF5, 0xF5, 0xF5);
+constexpr SkColor kQuestionColor = SkColorSetRGB(0xB8, 0xC4, 0xD9);
 
 // Motion. This target has no //ash dependency, so the springs here follow the
 // shared presets in ash/style/liquid_physics.h by value: kSettleSpring
@@ -198,6 +199,14 @@ class AssistantCard::Contents : public views::View,
       mascot_->layer()->SetFillsBoundsOpaquely(false);
     }
 
+    question_ = AddChildView(std::make_unique<views::Label>());
+    question_->SetCanProcessEventsWithinSubtree(false);
+    question_->SetHorizontalAlignment(gfx::ALIGN_CENTER);
+    question_->SetMultiLine(true);
+    question_->SetMaxLines(2);
+    question_->SetEnabledColor(kQuestionColor);
+    question_->SetVisible(false);
+
     status_ = AddChildView(std::make_unique<views::Label>());
     status_->SetCanProcessEventsWithinSubtree(false);
     status_->SetHorizontalAlignment(gfx::ALIGN_CENTER);
@@ -234,6 +243,11 @@ class AssistantCard::Contents : public views::View,
     status_->SetVisible(!text.empty());
   }
 
+  void SetQuestion(const std::u16string& text) {
+    question_->SetText(text);
+    question_->SetVisible(!text.empty());
+  }
+
   void SetLevel(double rms) {
     level_->SetValue(rms);
     level_->SetVisible(rms > 0.0);
@@ -250,9 +264,8 @@ class AssistantCard::Contents : public views::View,
     return true;
   }
 
-  bool OnMouseReleased(const ui::MouseEvent& /*event*/) override {
+  void OnMouseReleased(const ui::MouseEvent& /*event*/) override {
     EndPress();
-    return true;
   }
 
   void OnMouseCaptureLost() override {
@@ -383,6 +396,7 @@ class AssistantCard::Contents : public views::View,
   }
 
   raw_ptr<views::ImageView> mascot_ = nullptr;
+  raw_ptr<views::Label> question_ = nullptr;
   raw_ptr<views::Label> status_ = nullptr;
   raw_ptr<views::ProgressBar> level_ = nullptr;
   base::RepeatingClosure on_click_;
@@ -648,6 +662,12 @@ void AssistantCard::SetState(const std::string& state,
   // microphone"); it is shown in plain words when we know the phrase. Fall
   // back to a description of the state when it has no text.
   contents_->SetStatus(status.empty() ? StateText(state) : PlainStatus(status));
+}
+
+void AssistantCard::SetQuestion(const std::string& question) {
+  if (contents_) {
+    contents_->SetQuestion(base::UTF8ToUTF16(question));
+  }
 }
 
 void AssistantCard::SetCaption(const std::string& caption) {

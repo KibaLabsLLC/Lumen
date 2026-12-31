@@ -5,6 +5,7 @@
 #include "lumen/lumen_settings_window.h"
 
 #include <algorithm>
+#include <cmath>
 #include <iterator>
 #include <memory>
 #include <string>
@@ -35,6 +36,7 @@
 #include "lumen/settings/about_page.h"
 #include "lumen/settings/appearance_page.h"
 #include "lumen/settings/display_page.h"
+#include "lumen/settings/kiba_ai_page.h"
 #include "lumen/settings/network_page.h"
 #include "lumen/settings/notifications_page.h"
 #include "lumen/settings/settings_common.h"
@@ -89,7 +91,7 @@ class LumenSettingsWindow;
 LumenSettingsWindow* g_settings_window = nullptr;
 
 // The fallback glyph of a sidebar item, painted when the icon pack has no icon.
-enum class NavGlyph { kMoon, kBell, kWifi, kSpeaker, kMonitor, kInfo };
+enum class NavGlyph { kMoon, kBell, kWifi, kSpeaker, kMonitor, kSparkle, kInfo };
 
 // A small sidebar icon. The pack icon is loaded once at build time; otherwise
 // a simple glyph is painted in the row's text color.
@@ -183,6 +185,24 @@ class NavIconView : public views::View {
                          gfx::PointF(c.x(), c.y() + 6.8f), stroke);
         canvas->DrawLine(gfx::PointF(c.x() - 3.4f, c.y() + 6.8f),
                          gfx::PointF(c.x() + 3.4f, c.y() + 6.8f), stroke);
+        break;
+      }
+      case NavGlyph::kSparkle: {
+        // A four-point sparkle for Kiba AI.
+        SkPathBuilder star;
+        for (int i = 0; i < 8; ++i) {
+          const float angle = -1.5707963f + i * 0.7853982f;
+          const float radius = (i % 2 == 0) ? 7.0f : 2.7f;
+          const float px = c.x() + std::cos(angle) * radius;
+          const float py = c.y() + std::sin(angle) * radius;
+          if (i == 0) {
+            star.moveTo(px, py);
+          } else {
+            star.lineTo(px, py);
+          }
+        }
+        star.close();
+        canvas->DrawPath(star.detach(), fill);
         break;
       }
       case NavGlyph::kInfo: {
@@ -538,6 +558,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
   // ash::ColorModeObserver:
   void OnColorModeChanged(bool dark_mode_enabled) override {
     appearance_page_->Refresh();
+    kiba_ai_page_->Refresh();
     ApplyColors();
   }
 
@@ -652,7 +673,8 @@ class LumenSettingsWindow : public views::WidgetDelegate,
 
     static constexpr NavGlyph kGlyphs[] = {
         NavGlyph::kMoon, NavGlyph::kBell, NavGlyph::kWifi,
-        NavGlyph::kSpeaker, NavGlyph::kMonitor, NavGlyph::kInfo};
+        NavGlyph::kSpeaker, NavGlyph::kMonitor, NavGlyph::kSparkle,
+        NavGlyph::kInfo};
     const size_t glyph_index = page_index % std::size(kGlyphs);
     const gfx::ImageSkia icon =
         page_index < nav_icons_.size() ? nav_icons_[page_index]
@@ -756,7 +778,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     static constexpr const char* kNavIconNames[] = {
         "dark-mode-symbolic", "notifications-disabled-symbolic",
         "network-wireless-symbolic", "audio-volume-high-symbolic",
-        "display-brightness-symbolic", ""};
+        "display-brightness-symbolic", "", ""};
     for (const char* name : kNavIconNames) {
       nav_icons_.push_back(settings::LoadSidebarIcon(name));
     }
@@ -773,6 +795,8 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     sound_page_ = static_cast<settings::SoundPage*>(pages_.back().get());
     AddPage(std::make_unique<settings::DisplayPage>());
     display_page_ = static_cast<settings::DisplayPage*>(pages_.back().get());
+    AddPage(std::make_unique<settings::KibaAiPage>());
+    kiba_ai_page_ = static_cast<settings::KibaAiPage*>(pages_.back().get());
     AddPage(std::make_unique<settings::AboutPage>());
     about_page_ = static_cast<settings::AboutPage*>(pages_.back().get());
 
@@ -1092,6 +1116,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     network_page_->Refresh();
     sound_page_->Refresh();
     display_page_->Refresh();
+    kiba_ai_page_->Refresh();
   }
 
   void OnClosePressed() {
@@ -1133,6 +1158,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
   raw_ptr<settings::NetworkPage> network_page_ = nullptr;
   raw_ptr<settings::SoundPage> sound_page_ = nullptr;
   raw_ptr<settings::DisplayPage> display_page_ = nullptr;
+  raw_ptr<settings::KibaAiPage> kiba_ai_page_ = nullptr;
   raw_ptr<settings::AboutPage> about_page_ = nullptr;
 
   raw_ptr<ash::DarkLightModeControllerImpl> dark_light_controller_ = nullptr;
