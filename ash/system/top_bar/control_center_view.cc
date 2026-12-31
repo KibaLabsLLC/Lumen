@@ -25,7 +25,6 @@
 #include "base/location.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
-#include "cc/paint/color_filter.h"
 #include "cc/paint/paint_flags.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "chromeos/ash/components/network/network_handler.h"
@@ -101,29 +100,21 @@ constexpr SkColor kAlbumFill = SkColorSetRGB(0x6D, 0x5A, 0xD6);
 constexpr SkColor kAlbumHill = SkColorSetRGB(0xB9, 0xA8, 0xF5);
 constexpr SkColor kAlbumHillLow = SkColorSetRGB(0x9F, 0x8B, 0xEC);
 
-// Draws an icon from the installed icon packs (Colloid by default). Returns
-// false when the pack has no such icon, so the caller draws its default glyph.
+// Draws an icon from the installed icon packs (Colloid by default) untinted.
+// Returns false when the pack has no such icon, so the caller draws its default
+// glyph.
 bool DrawThemedIcon(gfx::Canvas* canvas,
                     std::string_view name,
                     const gfx::PointF& center,
-                    int size,
-                    std::optional<SkColor> tint = std::nullopt) {
+                    int size) {
   const gfx::ImageSkia icon = kibaos::GetKibaThemedIcon(name);
   if (icon.isNull()) {
     return false;
   }
   const int x = static_cast<int>(std::lround(center.x() - size / 2.0f));
   const int y = static_cast<int>(std::lround(center.y() - size / 2.0f));
-  if (tint.has_value()) {
-    cc::PaintFlags flags;
-    flags.setColorFilter(cc::ColorFilter::MakeBlend(
-        SkColor4f::FromColor(*tint), SkBlendMode::kSrcIn));
-    canvas->DrawImageInt(icon, 0, 0, icon.width(), icon.height(), x, y, size,
-                         size, /*filter=*/true, flags);
-  } else {
-    canvas->DrawImageInt(icon, 0, 0, icon.width(), icon.height(), x, y, size,
-                         size, /*filter=*/true);
-  }
+  canvas->DrawImageInt(icon, 0, 0, icon.width(), icon.height(), x, y, size,
+                       size, /*filter=*/true);
   return true;
 }
 
@@ -762,15 +753,15 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
       DrawRoundRect(canvas, tile, kTileRadius, kibaos::kMockupTile);
     }
 
-    // The tile glyphs come from the icon pack (Colloid by default). The
-    // painted glyphs are the fallback when the pack has no such icon.
+    // An inactive tile draws the icon pack glyph (Colloid by default), with
+    // the painted glyph as fallback. An active tile has a white glyph on the
+    // blue fill; the dark pack glyph is not recolored, so the painted white
+    // glyph is used there.
     static constexpr const char* kTileIcons[] = {
         "network-wireless-symbolic", "bluetooth-symbolic",
         "notifications-disabled-symbolic", "dark-mode-symbolic",
         "preferences-system-symbolic"};
-    const std::optional<SkColor> tint =
-        active[i] ? std::optional<SkColor>(SK_ColorWHITE) : std::nullopt;
-    if (DrawThemedIcon(canvas, kTileIcons[i], center, 38, tint)) {
+    if (!active[i] && DrawThemedIcon(canvas, kTileIcons[i], center, 38)) {
       // The icon pack supplied the glyph.
     } else {
       switch (i) {

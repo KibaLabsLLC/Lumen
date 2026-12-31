@@ -3984,3 +3984,21 @@ LDE its own product and give a Wayland path to test on.
   the first-paint path of the panel, including the tinted icon draw, was not
   proven or ruled out); the dock and app drawer after the scan; the control
   center opening one task later on a real click.
+
+- Remove the tinted icon draw from the control center first paint.
+  - `ash/system/top_bar/control_center_view.cc`: `DrawThemedIcon()` no longer
+    takes a tint and no longer uses `cc::ColorFilter::MakeBlend` with the
+    `DrawImageInt(..., flags)` overload. Every pack icon is drawn untinted with
+    the plain `DrawImageInt` call that the top bar and dock already use. An
+    active toggle tile (blue fill, white glyph) now draws its painted white
+    glyph instead of the untinted dark pack icon, so the glyph stays readable.
+    The `cc/paint/color_filter.h` include was removed. This was the only new
+    draw call in the panel's first frame.
+
+  **Checked:** read the edited file around `DrawThemedIcon` and the tile loop;
+  searched `control_center_view.cc` to confirm no other use of `ColorFilter`,
+  `MakeBlend`, `SkColor4f` or a tint remains; `git diff --check` passes. Could
+  not compile here: no Chromium build tree exists in this workspace.
+
+  **Not checked:** not built, linked or run. Not observed: the active tile
+  glyphs on screen, and whether this removes the click crash.
