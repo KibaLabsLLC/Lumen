@@ -11,6 +11,7 @@
 #include "ui/gfx/image/image_skia.h"
 #include "ui/views/controls/button/toggle_button.h"
 #include "ui/views/controls/label.h"
+#include "ui/views/layout/box_layout_view.h"
 
 namespace kibaos::settings {
 
@@ -27,10 +28,15 @@ class NotificationsPage : public SettingsPage {
   std::vector<std::u16string> Keywords() const override;
   void Build(views::View* parent) override;
   void Refresh() override;
+  void ApplyColors() override;
 
  private:
   void OnDndToggle();
 
+  raw_ptr<views::BoxLayoutView> card_ = nullptr;
+  raw_ptr<views::Label> title_label_ = nullptr;
+  raw_ptr<views::Label> row_title_label_ = nullptr;
+  raw_ptr<views::Label> row_subtitle_label_ = nullptr;
   raw_ptr<views::ToggleButton> dnd_toggle_ = nullptr;
   raw_ptr<views::Label> status_label_ = nullptr;
   raw_ptr<DndGlyphView> glyph_ref_ = nullptr;

@@ -16,6 +16,7 @@
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
 #include "lumen/settings/settings_common.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/views/background.h"
 #include "ui/views/layout/box_layout_view.h"
 
 namespace kibaos::settings {
@@ -50,8 +51,16 @@ void SoundPage::Build(views::View* parent) {
   const bool dark = IsDarkMode();
   auto* column = static_cast<views::BoxLayoutView*>(parent);
   auto* sound = AddCard(column, u"Sound");
+  card_ = sound;
+  if (!sound->children().empty()) {
+    title_label_ = static_cast<views::Label*>(sound->children().front().get());
+  }
 
   auto* volume_row = AddRow(sound, u"Volume");
+  if (!volume_row->children().empty()) {
+    volume_row_label_ =
+        static_cast<views::Label*>(volume_row->children().front().get());
+  }
   volume_status_ = volume_row->AddChildView(std::make_unique<views::Label>());
   volume_status_->SetEnabledColor(MutedTextColor(dark));
   volume_status_->SetAutoColorReadabilityEnabled(false);
@@ -62,6 +71,10 @@ void SoundPage::Build(views::View* parent) {
   volume_slider_->SetValueIndicatorRadius(8.0f);
 
   auto* mute_row = AddRow(sound, u"Mute");
+  if (!mute_row->children().empty()) {
+    mute_row_label_ =
+        static_cast<views::Label*>(mute_row->children().front().get());
+  }
   mute_toggle_ = AddToggle(
       mute_row, u"Mute",
       base::BindRepeating(&SoundPage::OnMuteToggle,
@@ -117,6 +130,32 @@ void SoundPage::Refresh() {
                               ? output_device.device_name
                               : output_device.display_name) +
         u".");
+  }
+}
+
+void SoundPage::ApplyColors() {
+  const bool dark = IsDarkMode();
+  if (card_) {
+    card_->SetBackground(
+        views::CreateRoundedRectBackground(CardColor(dark), kCardRadius));
+  }
+  if (title_label_) {
+    title_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (volume_row_label_) {
+    volume_row_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (mute_row_label_) {
+    mute_row_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (volume_status_) {
+    volume_status_->SetEnabledColor(MutedTextColor(dark));
+  }
+  if (sound_status_) {
+    sound_status_->SetEnabledColor(MutedTextColor(dark));
+  }
+  if (mute_toggle_) {
+    mute_toggle_->SetTrackOffColor(ControlOffColor(dark));
   }
 }
 

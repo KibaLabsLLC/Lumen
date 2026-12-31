@@ -13,6 +13,7 @@
 #include "ui/views/controls/button/toggle_button.h"
 #include "ui/views/controls/label.h"
 #include "ui/views/controls/slider.h"
+#include "ui/views/layout/box_layout_view.h"
 
 namespace kibaos::settings {
 
@@ -27,6 +28,7 @@ class SoundPage : public SettingsPage, public views::SliderListener {
   std::vector<std::u16string> Keywords() const override;
   void Build(views::View* parent) override;
   void Refresh() override;
+  void ApplyColors() override;
 
   // views::SliderListener:
   void SliderValueChanged(views::Slider* sender,
@@ -37,6 +39,10 @@ class SoundPage : public SettingsPage, public views::SliderListener {
  private:
   void OnMuteToggle();
 
+  raw_ptr<views::BoxLayoutView> card_ = nullptr;
+  raw_ptr<views::Label> title_label_ = nullptr;
+  raw_ptr<views::Label> volume_row_label_ = nullptr;
+  raw_ptr<views::Label> mute_row_label_ = nullptr;
   raw_ptr<views::Slider> volume_slider_ = nullptr;
   raw_ptr<views::Label> volume_status_ = nullptr;
   raw_ptr<views::ToggleButton> mute_toggle_ = nullptr;

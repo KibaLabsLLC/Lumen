@@ -30,8 +30,16 @@ constexpr int kMaxDrmCards = 10;
 // many outputs can be driven.
 constexpr size_t kMaxOutputs = 32;
 
+// Upper bound for a mode width or height. A real panel is far below this; a
+// bogus mode from a virtual or broken connector is skipped instead of asking
+// for a huge dumb buffer. 16384 keeps |width * 4| and |stride * height| in the
+// 32-bit range of the DRM structures.
+constexpr int kMaxModeDimension = 16384;
+
 bool IsUsableMode(const drmModeModeInfo& mode) {
-  return mode.hdisplay > 0 && mode.vdisplay > 0;
+  return mode.hdisplay > 0 && mode.vdisplay > 0 &&
+         mode.hdisplay <= kMaxModeDimension &&
+         mode.vdisplay <= kMaxModeDimension;
 }
 
 // DRM connector type prefix used by the kernel connector names (e.g. HDMI-A-1,
@@ -396,6 +404,12 @@ bool LdeDrmOutput::CreateBuffer(int fd,
                                 uint32_t width,
                                 uint32_t height,
                                 Buffer* buffer) {
+  if (width == 0 || height == 0 || width > kMaxModeDimension ||
+      height > kMaxModeDimension) {
+    LOG(ERROR) << "Refusing a " << width << "x" << height
+               << " dumb buffer: the size is not a valid frame size.";
+    return false;
+  }
   struct drm_mode_create_dumb create = {};
   create.width = width;
   create.height = height;

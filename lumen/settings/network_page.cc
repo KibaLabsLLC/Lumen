@@ -16,6 +16,7 @@
 #include "chromeos/ash/components/network/network_type_pattern.h"
 #include "chromeos/ash/components/network/technology_state_controller.h"
 #include "lumen/settings/settings_common.h"
+#include "ui/views/background.h"
 #include "ui/views/layout/box_layout_view.h"
 
 namespace kibaos::settings {
@@ -49,7 +50,15 @@ std::vector<std::u16string> NetworkPage::Keywords() const {
 void NetworkPage::Build(views::View* parent) {
   auto* column = static_cast<views::BoxLayoutView*>(parent);
   auto* network = AddCard(column, u"Wi-Fi");
+  wifi_card_ = network;
+  if (!network->children().empty()) {
+    wifi_title_label_ =
+        static_cast<views::Label*>(network->children().front().get());
+  }
   auto* wifi_row = AddRow(network, u"Wi-Fi");
+  if (!wifi_row->children().empty()) {
+    wifi_row_label_ = static_cast<views::Label*>(wifi_row->children().front().get());
+  }
   wifi_toggle_ = AddToggle(
       wifi_row, u"Wi-Fi",
       base::BindRepeating(&NetworkPage::OnWifiToggle,
@@ -57,6 +66,11 @@ void NetworkPage::Build(views::View* parent) {
   network_status_ = AddStatusLabel(network, u"Checking Wi-Fi…");
 
   auto* connection = AddCard(column, u"Current connection");
+  connection_card_ = connection;
+  if (!connection->children().empty()) {
+    connection_title_label_ =
+        static_cast<views::Label*>(connection->children().front().get());
+  }
   connection_status_ = AddStatusLabel(connection, u"Checking connection…");
   connection_hint_ = AddStatusLabel(connection, std::u16string());
   connection_hint_->SetVisible(false);
@@ -169,6 +183,37 @@ void NetworkPage::Refresh() {
   connection_status_->SetText(connection);
   connection_hint_->SetText(hint);
   connection_hint_->SetVisible(!hint.empty());
+}
+
+void NetworkPage::ApplyColors() {
+  const bool dark = IsDarkMode();
+  for (views::BoxLayoutView* card : {wifi_card_.get(), connection_card_.get()}) {
+    if (card) {
+      card->SetBackground(
+          views::CreateRoundedRectBackground(CardColor(dark), kCardRadius));
+    }
+  }
+  if (wifi_title_label_) {
+    wifi_title_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (wifi_row_label_) {
+    wifi_row_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (connection_title_label_) {
+    connection_title_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (network_status_) {
+    network_status_->SetEnabledColor(MutedTextColor(dark));
+  }
+  if (connection_status_) {
+    connection_status_->SetEnabledColor(MutedTextColor(dark));
+  }
+  if (connection_hint_) {
+    connection_hint_->SetEnabledColor(MutedTextColor(dark));
+  }
+  if (wifi_toggle_) {
+    wifi_toggle_->SetTrackOffColor(ControlOffColor(dark));
+  }
 }
 
 void NetworkPage::OnWifiToggle() {

@@ -26,6 +26,7 @@
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/size.h"
+#include "ui/views/background.h"
 #include "ui/views/layout/box_layout_view.h"
 
 namespace kibaos::settings {
@@ -76,11 +77,20 @@ void PaintLine(gfx::Canvas* canvas,
   canvas->DrawPath(path.detach(), flags);
 }
 
+}  // namespace
+
 class GlyphView : public views::View {
  public:
   GlyphView(Glyph glyph, SkColor color) : glyph_(glyph), color_(color) {
     SetPreferredSize(gfx::Size(22, 22));
     SetCanProcessEventsWithinSubtree(false);
+  }
+
+  void SetColor(SkColor color) {
+    if (color_ != color) {
+      color_ = color;
+      SchedulePaint();
+    }
   }
 
   void OnPaint(gfx::Canvas* canvas) override {
@@ -121,6 +131,8 @@ class GlyphView : public views::View {
   Glyph glyph_;
   SkColor color_;
 };
+
+namespace {
 
 // Returns the friendly name of a screen: its own name when it has one, else
 // "Built-in screen" for the screen of a laptop or tablet, else "Screen N".
@@ -203,15 +215,39 @@ void DisplayPage::Build(views::View* parent) {
 
   // Screens: which screens are on and how each one is set up.
   auto* screens = AddCard(column, u"Screens");
+  screens_card_ = screens;
+  if (!screens->children().empty()) {
+    screens_title_label_ =
+        static_cast<views::Label*>(screens->children().front().get());
+  }
   display_status_ =
       AddGlyphStatusRow(screens, Glyph::kScreen, u"Checking screens...",
                         glyph_color);
+  if (!screens->children().empty()) {
+    views::View* last = screens->children().back().get();
+    if (!last->children().empty()) {
+      screen_glyph_ = static_cast<GlyphView*>(last->children().front().get());
+    }
+  }
 
   // Night Light: the common comfort control.
   auto* night_light = AddCard(column, u"Night Light");
+  night_light_card_ = night_light;
+  if (!night_light->children().empty()) {
+    night_light_title_label_ =
+        static_cast<views::Label*>(night_light->children().front().get());
+  }
   auto* night_light_row =
       AddGlyphRow(night_light, Glyph::kSun, u"Warmer colors at night",
                   glyph_color);
+  if (!night_light_row->children().empty()) {
+    sun_glyph_ =
+        static_cast<GlyphView*>(night_light_row->children().front().get());
+    if (night_light_row->children().size() > 1) {
+      night_light_row_label_ =
+          static_cast<views::Label*>(night_light_row->children()[1].get());
+    }
+  }
   night_light_toggle_ = AddToggle(
       night_light_row, u"Night Light",
       base::BindRepeating(&DisplayPage::OnNightLightToggle,
@@ -221,9 +257,21 @@ void DisplayPage::Build(views::View* parent) {
 
   // Advanced: mirroring, only when more than one screen is connected.
   advanced_card_ = AddCard(column, u"Advanced");
+  if (!advanced_card_->children().empty()) {
+    advanced_title_label_ =
+        static_cast<views::Label*>(advanced_card_->children().front().get());
+  }
   mirror_row_ =
       AddGlyphRow(advanced_card_, Glyph::kMirror, u"Mirror screens",
                   glyph_color);
+  if (!mirror_row_->children().empty()) {
+    mirror_glyph_ =
+        static_cast<GlyphView*>(mirror_row_->children().front().get());
+    if (mirror_row_->children().size() > 1) {
+      mirror_row_label_ =
+          static_cast<views::Label*>(mirror_row_->children()[1].get());
+    }
+  }
   mirror_toggle_ = AddToggle(
       mirror_row_, u"Mirror screens",
       base::BindRepeating(&DisplayPage::OnMirrorToggle,
@@ -321,6 +369,47 @@ void DisplayPage::Refresh() {
         mirroring ? u"Both screens show the same picture."
                   : u"Each screen shows its own picture. Turn this on to show "
                     u"the same picture on both screens.");
+  }
+}
+
+void DisplayPage::ApplyColors() {
+  const bool dark = IsDarkMode();
+  for (views::BoxLayoutView* card :
+       {screens_card_.get(), night_light_card_.get(), advanced_card_.get()}) {
+    if (card) {
+      card->SetBackground(
+          views::CreateRoundedRectBackground(CardColor(dark), kCardRadius));
+    }
+  }
+  for (views::Label* title :
+       {screens_title_label_.get(), night_light_title_label_.get(),
+        advanced_title_label_.get()}) {
+    if (title) {
+      title->SetEnabledColor(TextColor(dark));
+    }
+  }
+  for (views::Label* row : {night_light_row_label_.get(), mirror_row_label_.get()}) {
+    if (row) {
+      row->SetEnabledColor(TextColor(dark));
+    }
+  }
+  for (views::Label* status :
+       {display_status_.get(), night_light_status_.get(), mirror_status_.get()}) {
+    if (status) {
+      status->SetEnabledColor(MutedTextColor(dark));
+    }
+  }
+  for (GlyphView* glyph :
+       {screen_glyph_.get(), sun_glyph_.get(), mirror_glyph_.get()}) {
+    if (glyph) {
+      glyph->SetColor(TextColor(dark));
+    }
+  }
+  if (night_light_toggle_) {
+    night_light_toggle_->SetTrackOffColor(ControlOffColor(dark));
+  }
+  if (mirror_toggle_) {
+    mirror_toggle_->SetTrackOffColor(ControlOffColor(dark));
   }
 }
 

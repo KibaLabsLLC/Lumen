@@ -13,6 +13,7 @@
 #include "base/functional/bind.h"
 #include "lumen/settings/settings_common.h"
 #include "ui/gfx/font_list.h"
+#include "ui/views/background.h"
 #include "ui/views/layout/box_layout_view.h"
 
 namespace kibaos::settings {
@@ -33,10 +34,19 @@ std::vector<std::u16string> AppearancePage::Keywords() const {
 }
 
 void AppearancePage::Build(views::View* parent) {
+  const bool dark = IsDarkMode();
   auto* column = static_cast<views::BoxLayoutView*>(parent);
   auto* appearance = AddCard(column, u"Appearance");
+  card_ = appearance;
+  if (!appearance->children().empty()) {
+    title_label_ =
+        static_cast<views::Label*>(appearance->children().front().get());
+  }
 
   auto* dark_row = AddRow(appearance, u"Dark mode");
+  if (!dark_row->children().empty()) {
+    row_label_ = static_cast<views::Label*>(dark_row->children().front().get());
+  }
   dark_mode_toggle_ = AddToggle(
       dark_row, u"Dark mode",
       base::BindRepeating(&AppearancePage::OnDarkModeToggle,
@@ -44,6 +54,7 @@ void AppearancePage::Build(views::View* parent) {
 
   hint_label_ = AddStatusLabel(appearance, u"Make windows and menus darker.");
   hint_label_->SetMaxLines(2);
+  hint_label_->SetEnabledColor(MutedTextColor(dark));
 
   // Shown only when the switch cannot be used yet, with the next step.
   state_label_ = AddStatusLabel(appearance, u"Sign in to change this.");
@@ -72,6 +83,29 @@ void AppearancePage::Refresh() {
   if (state_label_) {
     state_label_->SetText(ready ? u"" : u"Sign in to change this.");
     state_label_->SetVisible(!ready);
+  }
+}
+
+void AppearancePage::ApplyColors() {
+  const bool dark = IsDarkMode();
+  if (card_) {
+    card_->SetBackground(
+        views::CreateRoundedRectBackground(CardColor(dark), kCardRadius));
+  }
+  if (title_label_) {
+    title_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (row_label_) {
+    row_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (hint_label_) {
+    hint_label_->SetEnabledColor(MutedTextColor(dark));
+  }
+  if (state_label_) {
+    state_label_->SetEnabledColor(MutedTextColor(dark));
+  }
+  if (dark_mode_toggle_) {
+    dark_mode_toggle_->SetTrackOffColor(ControlOffColor(dark));
   }
 }
 

@@ -14,6 +14,8 @@
 
 namespace kibaos::settings {
 
+class GlyphView;
+
 // Display: the connected screens, Night Light and (under Advanced) mirroring.
 class DisplayPage : public SettingsPage {
  public:
@@ -26,10 +28,22 @@ class DisplayPage : public SettingsPage {
   std::vector<std::u16string> Keywords() const override;
   void Build(views::View* parent) override;
   void Refresh() override;
+  void ApplyColors() override;
 
  private:
   void OnNightLightToggle();
   void OnMirrorToggle();
+
+  raw_ptr<views::BoxLayoutView> screens_card_ = nullptr;
+  raw_ptr<views::BoxLayoutView> night_light_card_ = nullptr;
+  raw_ptr<views::Label> screens_title_label_ = nullptr;
+  raw_ptr<views::Label> night_light_title_label_ = nullptr;
+  raw_ptr<views::Label> advanced_title_label_ = nullptr;
+  raw_ptr<views::Label> night_light_row_label_ = nullptr;
+  raw_ptr<views::Label> mirror_row_label_ = nullptr;
+  raw_ptr<GlyphView> screen_glyph_ = nullptr;
+  raw_ptr<GlyphView> sun_glyph_ = nullptr;
+  raw_ptr<GlyphView> mirror_glyph_ = nullptr;
 
   // The list of connected screens and how each one is set up.
   raw_ptr<views::Label> display_status_ = nullptr;

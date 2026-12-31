@@ -71,8 +71,10 @@ class DndGlyphView : public views::View {
     tile_flags.setColor(tile_color);
     canvas->DrawRoundRect(tile, 12.0f, tile_flags);
 
+    // The dark pack symbol has too little contrast on the dark tile, so the
+    // painted light symbol is used in dark mode.
     const gfx::PointF center(kGlyphSize / 2.0f, kGlyphSize / 2.0f);
-    if (!active_ && IsUsableIcon(icon_)) {
+    if (!active_ && !dark && IsUsableIcon(icon_)) {
       canvas->DrawImageInt(icon_, 0, 0, icon_.width(), icon_.height(),
                            static_cast<int>(center.x() - kIconPixels / 2.0f),
                            static_cast<int>(center.y() - kIconPixels / 2.0f),
@@ -119,6 +121,11 @@ void NotificationsPage::Build(views::View* parent) {
   const bool dark = IsDarkMode();
   auto* column = static_cast<views::BoxLayoutView*>(parent);
   auto* notifications = AddCard(column, u"Notifications");
+  card_ = notifications;
+  if (!notifications->children().empty()) {
+    title_label_ =
+        static_cast<views::Label*>(notifications->children().front().get());
+  }
 
   // Preload the pack glyph once, here, and never inside OnPaint.
   dnd_icon_ = ash::kibaos::GetKibaThemedIcon("notifications-disabled-symbolic");
@@ -147,12 +154,14 @@ void NotificationsPage::Build(views::View* parent) {
   title->SetFontList(gfx::FontList().DeriveWithSizeDelta(1));
   title->SetEnabledColor(TextColor(dark));
   title->SetAutoColorReadabilityEnabled(false);
+  row_title_label_ = title;
 
   auto* subtitle = text_column->AddChildView(
       std::make_unique<views::Label>(u"Silence banners and sounds."));
   subtitle->SetFontList(gfx::FontList().DeriveWithSizeDelta(-1));
   subtitle->SetEnabledColor(MutedTextColor(dark));
   subtitle->SetAutoColorReadabilityEnabled(false);
+  row_subtitle_label_ = subtitle;
 
   dnd_toggle_ = AddToggle(
       row, u"Do Not Disturb",
@@ -189,6 +198,32 @@ void NotificationsPage::Refresh() {
   } else {
     status_label_->SetText(
         u"Off. Banners and sounds are shown as usual.");
+  }
+}
+
+void NotificationsPage::ApplyColors() {
+  const bool dark = IsDarkMode();
+  if (card_) {
+    card_->SetBackground(
+        views::CreateRoundedRectBackground(CardColor(dark), kCardRadius));
+  }
+  if (title_label_) {
+    title_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (row_title_label_) {
+    row_title_label_->SetEnabledColor(TextColor(dark));
+  }
+  if (row_subtitle_label_) {
+    row_subtitle_label_->SetEnabledColor(MutedTextColor(dark));
+  }
+  if (status_label_) {
+    status_label_->SetEnabledColor(MutedTextColor(dark));
+  }
+  if (dnd_toggle_) {
+    dnd_toggle_->SetTrackOffColor(ControlOffColor(dark));
+  }
+  if (glyph_ref_) {
+    glyph_ref_->SchedulePaint();
   }
 }
 

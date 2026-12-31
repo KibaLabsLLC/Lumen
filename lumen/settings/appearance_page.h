@@ -10,6 +10,7 @@
 #include "lumen/settings/settings_page.h"
 #include "ui/views/controls/button/toggle_button.h"
 #include "ui/views/controls/label.h"
+#include "ui/views/layout/box_layout_view.h"
 
 namespace kibaos::settings {
 
@@ -25,10 +26,14 @@ class AppearancePage : public SettingsPage {
   std::vector<std::u16string> Keywords() const override;
   void Build(views::View* parent) override;
   void Refresh() override;
+  void ApplyColors() override;
 
  private:
   void OnDarkModeToggle();
 
+  raw_ptr<views::BoxLayoutView> card_ = nullptr;
+  raw_ptr<views::Label> title_label_ = nullptr;
+  raw_ptr<views::Label> row_label_ = nullptr;
   raw_ptr<views::ToggleButton> dark_mode_toggle_ = nullptr;
   raw_ptr<views::Label> hint_label_ = nullptr;
   raw_ptr<views::Label> state_label_ = nullptr;
