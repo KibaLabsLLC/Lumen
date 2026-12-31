@@ -64,8 +64,7 @@ class DndGlyphView : public views::View {
     const bool dark = IsDarkMode();
     const SkColor tile_color =
         active_ ? kAccentColor
-                : (dark ? SkColorSetRGB(0x2F, 0x32, 0x39)
-                        : ash::kibaos::kMockupTile);
+                : (dark ? CardColor(true) : ash::kibaos::kMockupTile);
     cc::PaintFlags tile_flags;
     tile_flags.setAntiAlias(true);
     tile_flags.setColor(tile_color);
@@ -168,7 +167,7 @@ void NotificationsPage::Build(views::View* parent) {
       base::BindRepeating(&NotificationsPage::OnDndToggle,
                           weak_factory_.GetWeakPtr()));
 
-  status_label_ = AddStatusLabel(notifications, u"Checking notification state...");
+  status_label_ = AddStatusLabel(notifications, u"Checking notification state…");
 }
 
 void NotificationsPage::Refresh() {

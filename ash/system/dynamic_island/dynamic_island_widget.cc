@@ -82,7 +82,7 @@ class DynamicIslandView : public views::WidgetDelegateView {
 
     // A short plain name for assistive readers, so the pill is never a
     // mystery box with no label.
-    SetAccessibleName(u"Status message");
+    SetAccessibleName(u"Quick status");
 
     label_ = AddChildView(std::make_unique<views::Label>());
     label_->SetHorizontalAlignment(gfx::ALIGN_CENTER);

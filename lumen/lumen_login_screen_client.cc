@@ -6,16 +6,8 @@
 
 #include <utility>
 
-#include "ash/login/ui/lock_screen.h"
 #include "ash/public/cpp/child_accounts/parent_access_controller.h"
-#include "ash/public/cpp/session/session_types.h"
-#include "ash/session/session_controller_impl.h"
-#include "ash/shell.h"
-#include "base/functional/bind.h"
 #include "base/functional/callback.h"
-#include "base/location.h"
-#include "base/task/sequenced_task_runner.h"
-#include "components/session_manager/session_manager_types.h"
 
 namespace kibaos {
 
@@ -28,41 +20,9 @@ void LumenLoginScreenClient::AuthenticateUserWithPasswordOrPin(
     const std::string& password,
     bool authenticated_by_pin,
     base::OnceCallback<void(bool)> callback) {
-  const bool at_lock_screen =
-      ash::LockScreen::HasInstance() &&
-      ash::LockScreen::Get()->screen_type() ==
-          ash::LockScreen::ScreenType::kLock;
-  if (at_lock_screen) {
-    // This desktop has no password, so any entry on the lock screen unlocks.
-    // Report the result first and unlock on the next task, so the lock screen
-    // widget is not destroyed inside the password field's own callback.
-    std::move(callback).Run(/*success=*/true);
-    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
-        FROM_HERE,
-        base::BindOnce(&LumenLoginScreenClient::UnlockAfterLockScreen,
-                       weak_factory_.GetWeakPtr()));
-    return;
-  }
-  // There is no account sign-in on this desktop. The login screen is not
-  // shown, so decline instead of leaving the attempt pending.
+  // There is no account sign-in on this desktop. Decline the attempt so the
+  // caller is never left waiting.
   std::move(callback).Run(/*success=*/false);
-}
-
-void LumenLoginScreenClient::UnlockAfterLockScreen() {
-  if (!ash::Shell::HasInstance()) {
-    return;
-  }
-  ash::SessionControllerImpl* controller =
-      ash::Shell::Get()->session_controller();
-  if (!controller || controller->GetSessionState() !=
-                         session_manager::SessionState::LOCKED) {
-    return;
-  }
-  ash::SessionInfo info;
-  info.can_lock_screen = true;
-  info.should_lock_screen_automatically = false;
-  info.state = session_manager::SessionState::ACTIVE;
-  controller->SetSessionInfo(info);
 }
 
 void LumenLoginScreenClient::AuthenticateUserWithEasyUnlock(

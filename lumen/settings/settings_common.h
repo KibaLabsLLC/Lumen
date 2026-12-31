@@ -10,8 +10,8 @@
 
 #include "ash/style/kibaos_theme.h"
 #include "third_party/skia/include/core/SkColor.h"
-#include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/font_list.h"
+#include "ui/gfx/image/image_skia.h"
 #include "ui/views/controls/button/button.h"
 #include "ui/views/view.h"
 
@@ -38,7 +38,10 @@ inline constexpr int kRowSpacing = 12;
 inline constexpr int kNavRowHeight = 40;
 inline constexpr int kNavIconSize = 18;
 inline constexpr float kWindowRadius = ash::kibaos::kPanelCornerRadius;
-inline constexpr float kCardRadius = ash::kibaos::kControlCornerRadius;
+// Cards use the theme card radius; nav rows and the search field use the
+// smaller control radius.
+inline constexpr float kCardRadius = ash::kibaos::kCardCornerRadius;
+inline constexpr float kRowRadius = ash::kibaos::kControlCornerRadius;
 
 // Material 3 surfaces: a white panel, soft grey cards, dark text and one blue
 // accent. The card, text and accent colors follow the active light or dark
@@ -48,6 +51,9 @@ SkColor CardColor(bool dark);
 SkColor TextColor(bool dark);
 SkColor MutedTextColor(bool dark);
 inline constexpr SkColor kAccentColor = ash::kibaos::kPrimary;
+// Accent color for text and glyphs on the sidebar or a card. In dark mode the
+// primary blue is too dark to read, so the theme's light accent is used.
+SkColor AccentTextColor(bool dark);
 SkColor ControlOffColor(bool dark);
 // Selected sidebar row and the soft sidebar panel behind the page list.
 SkColor SelectedRowColor(bool dark);

@@ -34,8 +34,6 @@ class LumenSessionControllerClient final : public ash::SessionControllerClient {
 
   void Initialize();
 
-  // Shows the Ash lock screen and marks the session as locked. The lock screen
-  // itself is created here because LDE has no browser process to do it.
   void RequestLockScreen() override;
   void RequestSignOut() override;
   void RequestRestartForUpdate() override;

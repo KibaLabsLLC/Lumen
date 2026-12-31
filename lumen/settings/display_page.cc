@@ -6,6 +6,7 @@
 
 #include <cmath>
 #include <memory>
+#include <optional>
 #include <utility>
 
 #include "ash/public/cpp/night_light_controller.h"
@@ -221,7 +222,7 @@ void DisplayPage::Build(views::View* parent) {
         static_cast<views::Label*>(screens->children().front().get());
   }
   display_status_ =
-      AddGlyphStatusRow(screens, Glyph::kScreen, u"Checking screens...",
+      AddGlyphStatusRow(screens, Glyph::kScreen, u"Checking screens…",
                         glyph_color);
   if (!screens->children().empty()) {
     views::View* last = screens->children().back().get();
@@ -253,7 +254,7 @@ void DisplayPage::Build(views::View* parent) {
       base::BindRepeating(&DisplayPage::OnNightLightToggle,
                           weak_factory_.GetWeakPtr()));
   night_light_status_ =
-      AddStatusLabel(night_light, u"Checking Night Light...");
+      AddStatusLabel(night_light, u"Checking Night Light…");
 
   // Advanced: mirroring, only when more than one screen is connected.
   advanced_card_ = AddCard(column, u"Advanced");

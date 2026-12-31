@@ -4029,3 +4029,57 @@ LDE its own product and give a Wayland path to test on.
 
   **Not checked:** not built, linked or run. Not observed: the panel on
   screen, and whether the click crash is gone.
+
+- KibaOS desktop polish pass for people who do not know Linux (parallel agent
+  wave: 16 area agents, 2 fixer agents, 4 reviewers, 1 re-review).
+  - Settings split into a shell and one file per page: new
+    `lumen/settings/settings_page.h`, `settings_common.{h,cc}` (design colors
+    per light/dark, card/row/toggle helpers, sidebar icon loader) and
+    `appearance_page`, `notifications_page`, `network_page`, `sound_page`,
+    `display_page`, `about_page` files, added to `lumen/BUILD.gn`.
+    `lumen/lumen_settings_window.cc` is now the shell: rounded sidebar with
+    search, page rows with icons and selection, an Advanced group heading,
+    an empty search state, keyboard focus and Escape handling, live dark-mode
+    restyle through `SettingsPage::ApplyColors()`, and safe observer removal.
+    Pages use plain words, friendly states with a next step, and grouped cards
+    (Display and About put lesser items in an "Advanced" card).
+  - Dock (`ash/shelf/kiba_dock_widget.{h,cc}`): icons and padding about 15%
+    smaller (dock 87->74, tile 64->54, icon 52->44, drawer tile 112->96, icon
+    56->48, launcher 34->29, trash 44->37; 72x74 px slot hit targets kept),
+    plain empty state, dark-mode colors via the new tokens.
+  - Top bar and control center (`ash/system/top_bar/*`): control center
+    palette follows light and dark mode and now registers its ColorModeObserver
+    with `DarkLightModeControllerImpl` in the constructor (removed in the
+    destructor); top bar pill and dock/drawer observe color mode too and swap
+    dark pack icons for the painted light glyphs in dark mode; plain labels
+    ("Nothing is playing", "No internet", "Wi-Fi off", "Quick settings", etc.).
+  - Theme (`ash/style/kibaos_theme.h`): added dark `kMockup*Dark` tokens and
+    inline `Mockup*(bool dark)` helpers; existing constants and radii unchanged.
+  - Assistant/dynamic island (`ash/system/dynamic_island/dynamic_island_widget.cc`,
+    `ash/system/kibaos/assistant_card.cc`): plain state text with next steps,
+    accessible names, null-safe session check, empty activity no longer opens
+    the pill.
+  - Launcher/menu (`lumen/kibaos_desktop_menu.cc`, `ash/system/kibaos/kiba_app_launcher.cc`):
+    plain menu labels and wallpaper names, friendly empty-picture line, plain
+    fallback app names.
+  - Window controls (`lumen/wayland/lde_titlebar.{h,cc}`, `ash/frame/kibaos_frame_border.cc`):
+    "Window" title fallback, larger hit areas, dark palette, color-mode-aware
+    hairline. Display scaling guards in `lumen/ash_shell_init.cc` and
+    `lumen/wayland/lde_drm_output.cc` (finite/clamped scale, size limits);
+    `ui/aura/kibaos_window_effects.cc` null-window guard.
+  - Lock: a temporary lock-screen implementation from the login agent was
+    reverted by the fixer after review (it enabled `can_lock_screen` and a live
+    lock flow that could crash on untested Ash subsystems); lock stays a safe
+    no-op and the lock agent kept only plain-language display name changes.
+  - Reviewers then checked every changed file against tree headers (includes,
+    exact signatures, overrides, GN sources) and found no build-blocking error
+    after the fixes; the one re-review of the fixer diff also reported none.
+
+  **Checked:** read-only reviews against tree headers by four reviewer agents
+  and one re-review; `git diff --check` passes; `python3` brace balance was
+  reported by the agents; `lumen/BUILD.gn` lists all 7 new settings `.cc`
+  files and the existing deps. Could not compile: no Chromium build tree.
+
+  **Not checked:** not built, linked or run. Not observed on screen: the new
+  Settings shell and pages, dock sizes, light/dark switches in every widget,
+  lock (unchanged no-op), DRM output scaling, and the menu labels.

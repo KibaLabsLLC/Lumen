@@ -15,9 +15,11 @@
 #include "ash/constants/notifier_catalogs.h"
 #include "ash/focus/focus_cycler.h"
 #include "ash/public/cpp/notification_utils.h"
+#include "ash/public/cpp/style/color_mode_observer.h"
 #include "ash/resources/vector_icons/vector_icons.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
 #include "ash/system/kibaos/kiba_icon_theme.h"
 #include "ash/system/power/power_status.h"
@@ -67,6 +69,18 @@ constexpr int kIslandCornerRadius = 16;
 // charger is unplugged.
 constexpr char kChargingNotificationId[] = "kibaos.charging";
 constexpr char kChargingNotifierId[] = "kibaos-charging";
+
+// True when the system is in dark mode. IsDarkModeEnabled() reads the Shell
+// session, so it is skipped before the session exists or during shutdown.
+bool IsSystemDarkMode() {
+  DarkLightModeControllerImpl* controller =
+      DarkLightModeControllerImpl::Get();
+  if (!controller || !Shell::HasInstance() ||
+      !Shell::Get()->session_controller()) {
+    return false;
+  }
+  return controller->IsDarkModeEnabled();
+}
 
 // Time left in the current minute, so the clock changes when the minute rolls
 // over instead of up to a second late.
@@ -185,7 +199,8 @@ bool DrawIslandIcon(gfx::Canvas* canvas,
 // click when its child list is empty.
 class TopBarView : public views::View,
                    public views::WidgetDelegate,
-                   public PowerStatus::Observer {
+                   public PowerStatus::Observer,
+                   public ColorModeObserver {
  public:
   explicit TopBarView(base::RepeatingClosure on_click)
       : on_click_(std::move(on_click)) {
@@ -196,6 +211,13 @@ class TopBarView : public views::View,
     if (PowerStatus::IsInitialized()) {
       PowerStatus::Get()->AddObserver(this);
     }
+    if (DarkLightModeControllerImpl* controller =
+            DarkLightModeControllerImpl::Get()) {
+      color_mode_controller_ = controller;
+      color_mode_controller_->AddObserver(this);
+      observing_color_mode_ = true;
+    }
+    dark_ = IsSystemDarkMode();
     charging_ = IsCharging();
     UpdateClock();
     ScheduleClockUpdate();
@@ -204,9 +226,23 @@ class TopBarView : public views::View,
   TopBarView(const TopBarView&) = delete;
   TopBarView& operator=(const TopBarView&) = delete;
   ~TopBarView() override {
+    if (observing_color_mode_ && color_mode_controller_ &&
+        DarkLightModeControllerImpl::Get() == color_mode_controller_) {
+      color_mode_controller_->RemoveObserver(this);
+    }
+    observing_color_mode_ = false;
     if (PowerStatus::IsInitialized()) {
       PowerStatus::Get()->RemoveObserver(this);
     }
+  }
+
+  // ColorModeObserver:
+  void OnColorModeChanged(bool dark_mode_enabled) override {
+    if (dark_ == dark_mode_enabled) {
+      return;
+    }
+    dark_ = dark_mode_enabled;
+    SchedulePaint();
   }
 
   // views::WidgetDelegate. The view is its own contents view.
@@ -245,47 +281,55 @@ class TopBarView : public views::View,
 
   void OnPaint(gfx::Canvas* canvas) override {
     const gfx::RectF bounds(GetLocalBounds());
-    // Opaque white ChromeOS Material 3 pill. A press dims it to the soft grey
-    // container color; there is no glass, blur or translucent fill.
+    // Opaque Material 3 pill. A press dims it to the soft container color;
+    // there is no glass, blur or translucent fill. Light and dark use their
+    // own surface, border, text and accent colors.
     cc::PaintFlags fill;
     fill.setAntiAlias(true);
-    fill.setColor(pressed_ ? kibaos::kMockupTile : kibaos::kMockupIsland);
+    fill.setColor(pressed_ ? kibaos::MockupTile(dark_)
+                           : kibaos::MockupPanel(dark_));
     canvas->DrawRoundRect(bounds, kIslandCornerRadius, fill);
 
     cc::PaintFlags rim;
     rim.setAntiAlias(true);
     rim.setStyle(cc::PaintFlags::kStroke_Style);
     rim.setStrokeWidth(1.0f);
-    rim.setColor(kibaos::kMockupGlassBorder);
+    rim.setColor(kibaos::MockupGlassBorder(dark_));
     canvas->DrawRoundRect(gfx::RectF(0.5f, 0.5f, bounds.width() - 1.0f,
                                      bounds.height() - 1.0f),
                           kIslandCornerRadius - 0.5f, rim);
 
     // Blue live dot.
     DrawCircleIcon(canvas, gfx::PointF(38.0f, height() / 2.0f), 5.0f,
-                   kibaos::kMockupActive);
+                   kibaos::MockupActive(dark_));
 
     // Clock.
     const gfx::FontList clock_font =
         gfx::FontList().DeriveWithSizeDelta(1);
     canvas->DrawStringRectWithFlags(
-        clock_, clock_font, kibaos::kMockupText,
+        clock_, clock_font, kibaos::MockupText(dark_),
         gfx::Rect(54, 0, 86, height()),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
 
-    // Wi-Fi and battery: the installed icon pack (Colloid by default), with
-    // the painted glyphs as the fallback.
-    if (!DrawIslandIcon(canvas, "network-wireless-symbolic",
-                        gfx::PointF(158.0f, height() / 2.0f - 1.0f), 16)) {
+    // Wi-Fi and battery: on light surfaces the installed icon pack (Colloid by
+    // default) draws, with the painted glyphs as the fallback. The pack glyphs
+    // are dark, so a dark pill always uses the painted light glyphs.
+    if (!dark_ && DrawIslandIcon(canvas, "network-wireless-symbolic",
+                                 gfx::PointF(158.0f, height() / 2.0f - 1.0f),
+                                 16)) {
+      // The icon pack supplied the glyph.
+    } else {
       DrawWifiIcon(canvas, gfx::PointF(158.0f, height() / 2.0f - 1.0f), 1.0f,
-                   kibaos::kMockupText);
+                   kibaos::MockupText(dark_));
     }
-    if (!DrawIslandIcon(canvas,
-                        charging_ ? "battery-good-charging-symbolic"
-                                  : "battery-good-symbolic",
-                        gfx::PointF(188.0f, height() / 2.0f), 18)) {
+    if (!dark_ && DrawIslandIcon(canvas,
+                                 charging_ ? "battery-good-charging-symbolic"
+                                           : "battery-good-symbolic",
+                                 gfx::PointF(188.0f, height() / 2.0f), 18)) {
+      // The icon pack supplied the glyph.
+    } else {
       DrawBatteryIcon(canvas, gfx::PointF(188.0f, height() / 2.0f),
-                      battery_percent_, kibaos::kMockupText);
+                      battery_percent_, kibaos::MockupText(dark_));
     }
   }
 
@@ -368,6 +412,9 @@ class TopBarView : public views::View,
 
   base::RepeatingClosure on_click_;
   std::u16string clock_;
+  raw_ptr<DarkLightModeControllerImpl> color_mode_controller_ = nullptr;
+  bool observing_color_mode_ = false;
+  bool dark_ = false;
   float battery_percent_ = 0.0f;
   bool charging_ = false;
   bool pressed_ = false;

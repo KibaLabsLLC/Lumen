@@ -247,7 +247,7 @@ void DesktopContextMenu::BuildMenu() {
   menu_model_->AddItem(kCommandOpenSettings, u"Settings");
   ash::SystemTrayModel* tray_model = ash::Shell::Get()->system_tray_model();
   if (tray_model && tray_model->client()) {
-    menu_model_->AddItem(kCommandOpenDisplaySettings, u"Screen settings");
+    menu_model_->AddItem(kCommandOpenDisplaySettings, u"Display settings");
   }
   menu_model_->AddSeparator(ui::NORMAL_SEPARATOR);
   menu_model_->AddItem(kCommandLockScreen, u"Lock");
@@ -262,7 +262,7 @@ void DesktopContextMenu::BuildMenu() {
   }
   if (wallpapers_.empty()) {
     // A friendly empty state instead of a submenu with only one item.
-    wallpaper_submenu_->AddTitle(u"No other pictures found in Pictures");
+    wallpaper_submenu_->AddTitle(u"No other pictures");
   }
   if (!wallpapers_.empty()) {
     wallpaper_submenu_->AddSeparator(ui::NORMAL_SEPARATOR);

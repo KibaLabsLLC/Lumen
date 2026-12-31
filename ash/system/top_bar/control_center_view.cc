@@ -136,16 +136,16 @@ PanelPalette MakePanelPalette(bool dark) {
     };
   }
   return PanelPalette{
-      SkColorSetRGB(0x1E, 0x1F, 0x22),
-      SkColorSetRGB(0x3A, 0x3D, 0x43),
-      SkColorSetRGB(0x2A, 0x2C, 0x31),
-      SkColorSetRGB(0xE6, 0xE6, 0xE6),
-      SkColorSetRGB(0xA8, 0xAD, 0xB5),
-      SkColorSetRGB(0x34, 0x37, 0x3D),
-      SkColorSetRGB(0x34, 0x37, 0x3D),
-      SkColorSetRGB(0x28, 0x2A, 0x30),
-      SkColorSetRGB(0x8F, 0xB4, 0xFF),
-      kibaos::kMockupActive,
+      kibaos::kMockupPanelDark,
+      kibaos::kMockupGlassBorderDark,
+      kibaos::kMockupTileDark,
+      kibaos::kMockupTextDark,
+      kibaos::kMockupTextMutedDark,
+      kibaos::kMockupTrackDark,
+      kibaos::kMockupTrackDark,
+      kibaos::kMockupTileDark,
+      kibaos::kMockupAccentDark,
+      kibaos::kMockupActiveDark,
       /*use_pack_icons=*/false,
   };
 }
@@ -456,6 +456,15 @@ ControlCenterView::ControlCenterView() {
   UpdateFooterClock();
   LoadPanelIcons();
 
+  // Observe the color mode so the panel repaints with the other palette when
+  // dark mode is toggled from Settings or elsewhere while the panel is open.
+  if (DarkLightModeControllerImpl* controller =
+          DarkLightModeControllerImpl::Get()) {
+    color_mode_controller_ = controller;
+    color_mode_controller_->AddObserver(this);
+    observing_color_mode_ = true;
+  }
+
   if (PowerStatus::IsInitialized()) {
     PowerStatus::Get()->AddObserver(this);
   }
@@ -499,6 +508,11 @@ ControlCenterView::ControlCenterView() {
 ControlCenterView::~ControlCenterView() {
   minute_timer_.Stop();
   media_controller_.Stop();
+  if (observing_color_mode_ && color_mode_controller_ &&
+      DarkLightModeControllerImpl::Get() == color_mode_controller_) {
+    color_mode_controller_->RemoveObserver(this);
+  }
+  observing_color_mode_ = false;
   if (PowerStatus::IsInitialized()) {
     PowerStatus::Get()->RemoveObserver(this);
   }

@@ -12,6 +12,7 @@
 
 #include <algorithm>
 #include <cerrno>
+#include <cstdint>
 #include <cstring>
 #include <string>
 #include <utility>
@@ -34,7 +35,7 @@ constexpr size_t kMaxOutputs = 32;
 // bogus mode from a virtual or broken connector is skipped instead of asking
 // for a huge dumb buffer. 16384 keeps |width * 4| and |stride * height| in the
 // 32-bit range of the DRM structures.
-constexpr int kMaxModeDimension = 16384;
+constexpr uint32_t kMaxModeDimension = 16384;
 
 bool IsUsableMode(const drmModeModeInfo& mode) {
   return mode.hdisplay > 0 && mode.vdisplay > 0 &&

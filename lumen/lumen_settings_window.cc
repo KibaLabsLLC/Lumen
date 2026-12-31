@@ -106,8 +106,8 @@ class NavIconView : public views::View {
     const int size = settings::kNavIconSize;
     const int x = (width() - size) / 2;
     const int y = (height() - size) / 2;
-    if (!icon_.isNull() && icon_.width() > 0 && icon_.height() > 0 &&
-        icon_.width() <= 512 && icon_.height() <= 512) {
+    if (!settings::IsDarkMode() && !icon_.isNull() && icon_.width() > 0 &&
+        icon_.height() > 0 && icon_.width() <= 512 && icon_.height() <= 512) {
       canvas->DrawImageInt(icon_, 0, 0, icon_.width(), icon_.height(), x, y,
                            size, size, /*filter=*/true);
       return;
@@ -206,13 +206,22 @@ class NavRow : public views::BoxLayoutView {
   }
 
   bool OnMousePressed(const ui::MouseEvent& event) override {
+    // Select on release, not on press, so a press-and-drag off the row does
+    // not change the page.
     if (event.IsOnlyLeftMouseButton()) {
-      if (on_click_) {
-        on_click_.Run();
-      }
       return true;
     }
     return views::BoxLayoutView::OnMousePressed(event);
+  }
+
+  void OnMouseReleased(const ui::MouseEvent& event) override {
+    if (event.IsOnlyLeftMouseButton()) {
+      if (on_click_ && HitTestPoint(event.location())) {
+        on_click_.Run();
+      }
+      return;
+    }
+    views::BoxLayoutView::OnMouseReleased(event);
   }
 
  private:
@@ -627,7 +636,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     search_field_->SetController(this);
     search_field_->SetBackgroundColor(
         ui::ColorVariant(settings::CardColor(dark)));
-    search_field_->SetCornerRadius(settings::kCardRadius);
+    search_field_->SetCornerRadius(settings::kRowRadius);
     search_field_->SetBorder(views::CreateEmptyBorder(gfx::Insets::VH(8, 8)));
     search_field_->SetMinSize(gfx::Size(settings::kSidebarWidth - 20, 36));
 
@@ -644,10 +653,11 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     page_container_->SetCrossAxisAlignment(views::LayoutAlignment::kStretch);
 
     // Load the sidebar icons once, then create the pages in a fixed order.
+    // The About page has no pack icon and always paints its info glyph.
     static constexpr const char* kNavIconNames[] = {
         "dark-mode-symbolic", "notifications-disabled-symbolic",
         "network-wireless-symbolic", "audio-volume-high-symbolic",
-        "display-brightness-symbolic", "start-here-symbolic"};
+        "display-brightness-symbolic", ""};
     for (const char* name : kNavIconNames) {
       nav_icons_.push_back(settings::LoadSidebarIcon(name));
     }
@@ -765,17 +775,19 @@ class LumenSettingsWindow : public views::WidgetDelegate,
       const bool selected_row = selected && page_views_[i]->GetVisible();
       if (selected_row) {
         nav_rows_[i]->SetBackground(views::CreateRoundedRectBackground(
-            settings::SelectedRowColor(dark), settings::kCardRadius));
+            settings::SelectedRowColor(dark), settings::kRowRadius));
       } else {
         nav_rows_[i]->SetBackground(nullptr);
       }
       if (i < button_views_.size() && button_views_[i]) {
         button_views_[i]->SetEnabledTextColors(
-            selected_row ? settings::kAccentColor : settings::TextColor(dark));
+            selected_row ? settings::AccentTextColor(dark)
+                         : settings::TextColor(dark));
       }
       if (i < icon_views_.size() && icon_views_[i]) {
         icon_views_[i]->SetColor(
-            selected_row ? settings::kAccentColor : settings::TextColor(dark));
+            selected_row ? settings::AccentTextColor(dark)
+                         : settings::TextColor(dark));
       }
     }
   }

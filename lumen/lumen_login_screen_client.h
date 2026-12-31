@@ -8,7 +8,6 @@
 #include <string>
 
 #include "ash/public/cpp/login_screen_client.h"
-#include "base/memory/weak_ptr.h"
 #include "base/time/time.h"
 #include "ui/gfx/native_ui_types.h"
 
@@ -17,9 +16,7 @@ namespace kibaos {
 // Ash's login and lock screen ask the embedder to authenticate users and show
 // sign-in pages. LDE starts directly in an active local session and has no
 // browser process, so there is no account sign-in and every sign-in request is
-// a safe no-op. The lock screen is used: this desktop has no password, so any
-// entry on the lock screen unlocks it. Nothing else on the login screen can
-// sign in.
+// a safe no-op.
 class LumenLoginScreenClient : public ash::LoginScreenClient {
  public:
   LumenLoginScreenClient();
@@ -65,12 +62,6 @@ class LumenLoginScreenClient : public ash::LoginScreenClient {
   void OnSystemTrayBubbleShown() override;
   void OnLoginScreenShown() override;
   views::Widget* GetLoginWindowWidget() override;
-
- private:
-  // Returns the session to the active desktop after a successful unlock.
-  void UnlockAfterLockScreen();
-
-  base::WeakPtrFactory<LumenLoginScreenClient> weak_factory_{this};
 };
 
 }  // namespace kibaos

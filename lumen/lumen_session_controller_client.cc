@@ -6,11 +6,8 @@
 
 #include <utility>
 
-#include "ash/login/login_screen_controller.h"
-#include "ash/login/ui/lock_screen.h"
 #include "ash/public/cpp/session/session_types.h"
 #include "ash/session/session_controller_impl.h"
-#include "ash/shell.h"
 #include "base/check.h"
 #include "components/session_manager/session_manager_types.h"
 #include "components/user_manager/user_type.h"
@@ -45,8 +42,7 @@ void LumenSessionControllerClient::Initialize() {
   session.session_id = 1;
   session.user_info.account_id = account_id_;
   session.user_info.type = user_manager::UserType::kRegular;
-  // The lock screen shows the display name and reads the email in its
-  // accessible names, so both say "KibaOS" instead of an internal address.
+  // The user is shown as "KibaOS" instead of an internal address.
   session.user_info.display_name = "KibaOS";
   session.user_info.display_email = "KibaOS";
   session.user_info.given_name = "KibaOS";
@@ -54,39 +50,15 @@ void LumenSessionControllerClient::Initialize() {
   controller_->SetUserSessionOrder({session.session_id});
 
   ash::SessionInfo info;
-  info.can_lock_screen = true;
+  // Locking stays off: LDE has no browser process to show the lock screen.
+  info.can_lock_screen = false;
   info.should_lock_screen_automatically = false;
   info.state = session_manager::SessionState::ACTIVE;
   controller_->SetSessionInfo(info);
   controller_->NotifyFirstSessionReady();
 }
 
-void LumenSessionControllerClient::RequestLockScreen() {
-  if (!controller_ || !initialized_ || !ash::Shell::HasInstance()) {
-    return;
-  }
-  // Lock only from the active desktop, and never create a second lock screen
-  // when one is already shown; the lock screen requires a single instance.
-  if (controller_->GetSessionState() !=
-          session_manager::SessionState::ACTIVE ||
-      ash::LockScreen::HasInstance()) {
-    return;
-  }
-  ash::LoginScreenController* login_controller =
-      ash::Shell::Get()->login_screen_controller();
-  if (!login_controller) {
-    return;
-  }
-  // LDE has no browser process to show the lock screen, so show it here and
-  // then mark the session as locked. The lock screen is torn down again when
-  // the session returns to ACTIVE after a successful unlock.
-  login_controller->ShowLockScreen();
-  ash::SessionInfo info;
-  info.can_lock_screen = true;
-  info.should_lock_screen_automatically = false;
-  info.state = session_manager::SessionState::LOCKED;
-  controller_->SetSessionInfo(info);
-}
+void LumenSessionControllerClient::RequestLockScreen() {}
 
 void LumenSessionControllerClient::RequestSignOut() {}
 

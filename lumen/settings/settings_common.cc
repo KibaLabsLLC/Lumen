@@ -21,29 +21,32 @@ namespace kibaos::settings {
 namespace {
 
 constexpr SkColor kCardLight = SkColorSetRGB(0xF1, 0xF4, 0xF9);
-constexpr SkColor kCardDark = SkColorSetRGB(0x28, 0x2A, 0x30);
-constexpr SkColor kTextDark = SkColorSetRGB(0xE6, 0xE6, 0xE6);
-constexpr SkColor kMutedDark = SkColorSetRGB(0xA8, 0xAD, 0xB5);
 constexpr SkColor kControlOffLight = SkColorSetRGB(0xE1, 0xE5, 0xEA);
+// Matches the theme mixer's dark off-track value (kColorToggleButtonTrackOff
+// in ash/style/kibaos_theme.cc); it is not a named token.
 constexpr SkColor kControlOffDark = SkColorSetRGB(0x37, 0x39, 0x3E);
-constexpr SkColor kSurfaceDark = SkColorSetRGB(0x1E, 0x1F, 0x22);
 
 }  // namespace
 
 SkColor SurfaceColor(bool dark) {
-  return dark ? kSurfaceDark : ash::kibaos::kMockupPanel;
+  return dark ? ash::kibaos::kMockupPanelDark : ash::kibaos::kMockupPanel;
 }
 
 SkColor CardColor(bool dark) {
-  return dark ? kCardDark : kCardLight;
+  return dark ? ash::kibaos::kMockupTileDark : kCardLight;
 }
 
 SkColor TextColor(bool dark) {
-  return dark ? kTextDark : ash::kibaos::kMockupText;
+  return dark ? ash::kibaos::kMockupTextDark : ash::kibaos::kMockupText;
 }
 
 SkColor MutedTextColor(bool dark) {
-  return dark ? kMutedDark : ash::kibaos::kMockupTextMuted;
+  return dark ? ash::kibaos::kMockupTextMutedDark
+              : ash::kibaos::kMockupTextMuted;
+}
+
+SkColor AccentTextColor(bool dark) {
+  return dark ? ash::kibaos::kMockupAccentDark : ash::kibaos::kPrimary;
 }
 
 SkColor ControlOffColor(bool dark) {
@@ -51,7 +54,7 @@ SkColor ControlOffColor(bool dark) {
 }
 
 SkColor SelectedRowColor(bool dark) {
-  return dark ? SkColorSetA(ash::kibaos::kPrimary, 0x4D)
+  return dark ? SkColorSetA(ash::kibaos::kMockupAccentDark, 0x3D)
               : SkColorSetA(ash::kibaos::kPrimary, 0x1F);
 }
 

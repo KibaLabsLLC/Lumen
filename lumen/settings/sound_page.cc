@@ -80,7 +80,7 @@ void SoundPage::Build(views::View* parent) {
       base::BindRepeating(&SoundPage::OnMuteToggle,
                           weak_factory_.GetWeakPtr()));
 
-  sound_status_ = AddStatusLabel(sound, u"Checking sound...");
+  sound_status_ = AddStatusLabel(sound, u"Checking sound…");
 }
 
 void SoundPage::Refresh() {
@@ -123,13 +123,13 @@ void SoundPage::Refresh() {
   } else if (volume == 0) {
     sound_status_->SetText(
         u"Volume is at zero. Move the Volume slider to hear apps and alerts.");
-  } else {
+  } else if (!output_device.display_name.empty()) {
     sound_status_->SetText(
         u"Apps and alerts play through " +
-        base::UTF8ToUTF16(output_device.display_name.empty()
-                              ? output_device.device_name
-                              : output_device.display_name) +
-        u".");
+        base::UTF8ToUTF16(output_device.display_name) + u".");
+  } else {
+    // device_name can be a raw technical id, so it is never shown.
+    sound_status_->SetText(u"Sound is playing.");
   }
 }
 

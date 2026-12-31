@@ -25,7 +25,8 @@ class SettingsPage {
   // The page title in the sidebar.
   virtual std::u16string Title() const = 0;
 
-  // One short line under the title in the sidebar. Empty when not needed.
+  // Extra words for the search box (for example other names people may type
+  // for this page). It is not shown in the sidebar.
   virtual std::u16string Subtitle() const { return std::u16string(); }
 
   // Extra words that find this page in search. Never shown to the user.

@@ -13,6 +13,7 @@
 #include "ash/public/cpp/style/color_mode_observer.h"
 #include "ash/system/power/power_status.h"
 #include "ash/system/top_bar/kiba_media_controller.h"
+#include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/timer/timer.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
@@ -35,6 +36,8 @@ class MouseEvent;
 }  // namespace ui
 
 namespace ash {
+
+class DarkLightModeControllerImpl;
 
 // The KibaOS control center panel contents:
 //   - five rounded quick-setting tiles (Wi-Fi, Bluetooth, Do Not Disturb,
@@ -145,6 +148,7 @@ class ASH_EXPORT ControlCenterView
   bool observing_network_ = false;
   bool observing_power_manager_ = false;
   bool observing_audio_ = false;
+  bool observing_color_mode_ = false;
   bool brightness_known_ = false;
   bool brightness_request_pending_ = false;
 
@@ -176,6 +180,7 @@ class ASH_EXPORT ControlCenterView
     gfx::ImageSkia battery;
     gfx::ImageSkia network;
   };
+  raw_ptr<DarkLightModeControllerImpl> color_mode_controller_ = nullptr;
   PanelIcons icons_;
   base::OneShotTimer minute_timer_;
   KibaMediaController media_controller_;

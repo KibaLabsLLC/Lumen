@@ -16,10 +16,12 @@
 #include "ash/app_list/app_list_controller_impl.h"
 #include "ash/public/cpp/app_list/app_list_metrics.h"
 #include "ash/public/cpp/shelf_types.h"
+#include "ash/public/cpp/style/color_mode_observer.h"
 #include "ash/public/cpp/shell_window_ids.h"
 #include "ash/public/cpp/window_properties.h"
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
+#include "ash/style/dark_light_mode_controller_impl.h"
 #include "ash/style/kibaos_theme.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
 #include "ash/system/kibaos/kiba_icon_theme.h"
@@ -27,6 +29,7 @@
 #include "ash/wm/mru_window_tracker.h"
 #include "ash/wm/window_state.h"
 #include "ash/wm/window_util.h"
+#include "base/memory/raw_ptr.h"
 #include "base/check.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
@@ -78,6 +81,18 @@ constexpr int kSeparatorGap = 38;
 constexpr int kTrashGap = 34;
 constexpr int kRightMargin = 62;
 constexpr int kIconDrawSize = 44;
+
+// True when the system is in dark mode. IsDarkModeEnabled() reads the Shell
+// session, so it is skipped before the session exists or during shutdown.
+bool IsSystemDarkMode() {
+  DarkLightModeControllerImpl* controller =
+      DarkLightModeControllerImpl::Get();
+  if (!controller || !Shell::HasInstance() ||
+      !Shell::Get()->session_controller()) {
+    return false;
+  }
+  return controller->IsDarkModeEnabled();
+}
 
 int VisibleAppCount(size_t app_count) {
   return static_cast<int>(std::min(app_count, kMaxDockApps));
@@ -277,12 +292,13 @@ bool PaintThemedIcon(gfx::Canvas* canvas,
   return true;
 }
 
-void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center) {
+void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center, bool dark) {
   PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                   ash::kibaos::kMockupTile);
+                   ash::kibaos::MockupTile(dark));
   PaintStrokeRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                  ash::kibaos::kMockupGlassBorder, 1.0f);
-  if (PaintThemedIcon(canvas, "start-here-symbolic", center, 29)) {
+                  ash::kibaos::MockupGlassBorder(dark), 1.0f);
+  // The pack glyph is dark, so a dark dock uses the painted light dots.
+  if (!dark && PaintThemedIcon(canvas, "start-here-symbolic", center, 29)) {
     return;
   }
   constexpr float kDotRadius = 2.5f;
@@ -292,17 +308,18 @@ void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center) {
       PaintCircle(canvas,
                   gfx::PointF(center.x() + col * kDotGrid,
                               center.y() + row * kDotGrid),
-                  kDotRadius, ash::kibaos::kMockupText);
+                  kDotRadius, ash::kibaos::MockupText(dark));
     }
   }
 }
 
-void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
-  // The Colloid trash can; the painted can below is the default fallback.
-  if (PaintThemedIcon(canvas, "user-trash", center, 37)) {
+void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center, bool dark) {
+  // The Colloid trash can on light surfaces; the painted can below is the
+  // default fallback and the only glyph in dark mode.
+  if (!dark && PaintThemedIcon(canvas, "user-trash", center, 37)) {
     return;
   }
-  const SkColor body = ash::kibaos::kMockupTextMuted;
+  const SkColor body = ash::kibaos::MockupTextMuted(dark);
   // Lid and handle.
   PaintRoundedRect(canvas,
                    gfx::RectF(center.x() - 15, center.y() - 15, 30, 4), 2.0f,
@@ -321,20 +338,21 @@ void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center) {
   flags.setAntiAlias(true);
   flags.setColor(body);
   canvas->DrawPath(can.detach(), flags);
-  // Two soft ribs.
+  // Two soft ribs in the dock surface color.
   PaintLine(canvas, gfx::PointF(center.x() - 4, center.y() - 3),
             gfx::PointF(center.x() - 3, center.y() + 14),
-            ash::kibaos::kMockupIsland, 1.7f);
+            ash::kibaos::MockupPanel(dark), 1.7f);
   PaintLine(canvas, gfx::PointF(center.x() + 4, center.y() - 3),
             gfx::PointF(center.x() + 3, center.y() + 14),
-            ash::kibaos::kMockupIsland, 1.7f);
+            ash::kibaos::MockupPanel(dark), 1.7f);
 }
 
 // Paints a discovered app's icon. Apps without a PNG icon get a neutral tile
 // with the first letter of their name.
 void PaintAppIcon(gfx::Canvas* canvas,
                   const kibaos::DesktopApp& app,
-                  const gfx::Point& center) {
+                  const gfx::Point& center,
+                  bool dark) {
   if (!app.icon.isNull()) {
     const int draw_size = kIconDrawSize;
     canvas->DrawImageInt(app.icon, 0, 0, app.icon.width(), app.icon.height(),
@@ -344,9 +362,9 @@ void PaintAppIcon(gfx::Canvas* canvas,
     return;
   }
   PaintRoundedRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                   ash::kibaos::kMockupTile);
+                   ash::kibaos::MockupTile(dark));
   PaintStrokeRect(canvas, TileAt(center, kTileSize), kTileRadius,
-                  ash::kibaos::kMockupGlassBorder, 1.0f);
+                  ash::kibaos::MockupGlassBorder(dark), 1.0f);
   if (!app.name.empty()) {
     const std::u16string initial = base::UTF8ToUTF16(
         base::ToUpperASCII(app.name.substr(0, 1)));
@@ -354,12 +372,13 @@ void PaintAppIcon(gfx::Canvas* canvas,
     const gfx::Rect text_rect = gfx::Rect(center.x() - kTileSize / 2,
                                           center.y() - kTileSize / 2, kTileSize,
                                           kTileSize);
-    canvas->DrawStringRectWithFlags(initial, font, ash::kibaos::kMockupText,
-                                    text_rect, gfx::Canvas::TEXT_ALIGN_CENTER);
+    canvas->DrawStringRectWithFlags(initial, font,
+                                    ash::kibaos::MockupText(dark), text_rect,
+                                    gfx::Canvas::TEXT_ALIGN_CENTER);
   }
 }
 
-class KibaDockView : public views::View {
+class KibaDockView : public views::View, public ColorModeObserver {
  public:
   using LauncherCallback = base::RepeatingCallback<void(base::TimeTicks)>;
   using AppCallback = base::RepeatingCallback<void(size_t)>;
@@ -372,11 +391,33 @@ class KibaDockView : public views::View {
         on_app_(std::move(on_app)),
         on_trash_(std::move(on_trash)) {
     SetAccessibleName(u"Dock");
+    if (DarkLightModeControllerImpl* controller =
+            DarkLightModeControllerImpl::Get()) {
+      color_mode_controller_ = controller;
+      color_mode_controller_->AddObserver(this);
+      observing_color_mode_ = true;
+    }
+    dark_ = IsSystemDarkMode();
   }
 
   KibaDockView(const KibaDockView&) = delete;
   KibaDockView& operator=(const KibaDockView&) = delete;
-  ~KibaDockView() override = default;
+  ~KibaDockView() override {
+    if (observing_color_mode_ && color_mode_controller_ &&
+        DarkLightModeControllerImpl::Get() == color_mode_controller_) {
+      color_mode_controller_->RemoveObserver(this);
+    }
+    observing_color_mode_ = false;
+  }
+
+  // ColorModeObserver:
+  void OnColorModeChanged(bool dark_mode_enabled) override {
+    if (dark_ == dark_mode_enabled) {
+      return;
+    }
+    dark_ = dark_mode_enabled;
+    SchedulePaint();
+  }
 
   void SetApps(std::vector<kibaos::DesktopApp> apps) {
     apps_ = std::move(apps);
@@ -408,31 +449,35 @@ class KibaDockView : public views::View {
     }
 
     const gfx::RectF dock(bounds);
-    // Opaque white ChromeOS Material 3 dock pill with a hairline outline.
+    // Opaque Material 3 dock pill with a hairline outline, in the light or
+    // dark KibaOS surface colors.
     PaintRoundedRect(canvas, dock, kDockCornerRadius,
-                     ash::kibaos::kMockupGlass);
+                     ash::kibaos::MockupPanel(dark_));
     PaintStrokeRect(canvas, gfx::RectF(0.5f, 0.5f, bounds.width() - 1.0f,
                                       bounds.height() - 1.0f),
-                    kDockCornerRadius, ash::kibaos::kMockupGlassBorder, 1.0f);
+                    kDockCornerRadius, ash::kibaos::MockupGlassBorder(dark_),
+                    1.0f);
 
     // Each app slot and the launcher keep a hit target of kSlotSpacing by the
     // dock height (72 x 74 px), larger than the 54 px tile that is drawn.
     const int center_y = bounds.height() / 2 - 2;
-    PaintLauncher(canvas, gfx::Point(FirstSlotCenterX(0), center_y));
+    PaintLauncher(canvas, gfx::Point(FirstSlotCenterX(0), center_y), dark_);
     for (size_t i = 0; i < apps_.size(); ++i) {
       PaintAppIcon(canvas, apps_[i],
                    gfx::Point(FirstSlotCenterX(static_cast<int>(i) + 1),
-                              center_y));
+                              center_y),
+                   dark_);
     }
 
     // Vertical separator before Trash.
     const int separator_x = SeparatorXForAppCount(apps_.size());
     PaintLine(canvas, gfx::PointF(separator_x, 19),
               gfx::PointF(separator_x, bounds.height() - 19),
-              ash::kibaos::kMockupGlassBorder, 1.2f);
+              ash::kibaos::MockupGlassBorder(dark_), 1.2f);
 
     PaintTrash(canvas,
-               gfx::Point(TrashCenterXForAppCount(apps_.size()), center_y));
+               gfx::Point(TrashCenterXForAppCount(apps_.size()), center_y),
+               dark_);
 
     // A blue dot under each app that has an open window. The active app keeps
     // the original 4 px mockup dot; a running background app has a smaller
@@ -444,7 +489,8 @@ class KibaDockView : public views::View {
       PaintCircle(canvas,
                   gfx::PointF(FirstSlotCenterX(static_cast<int>(i) + 1),
                               bounds.height() - 5),
-                  active_[i] ? 4.0f : 3.0f, ash::kibaos::kMockupActive);
+                  active_[i] ? 4.0f : 3.0f,
+                  ash::kibaos::MockupActive(dark_));
     }
   }
 
@@ -485,6 +531,9 @@ class KibaDockView : public views::View {
   LauncherCallback on_launcher_;
   AppCallback on_app_;
   TrashCallback on_trash_;
+  raw_ptr<DarkLightModeControllerImpl> color_mode_controller_ = nullptr;
+  bool observing_color_mode_ = false;
+  bool dark_ = false;
   std::vector<kibaos::DesktopApp> apps_;
   std::vector<bool> running_;
   std::vector<bool> active_;
@@ -502,7 +551,7 @@ constexpr int kDrawerHeaderHeight = 38;
 constexpr int kDrawerIconSize = 48;
 constexpr int kDrawerCornerRadius = 22;
 
-class KibaAppDrawerView : public views::View {
+class KibaAppDrawerView : public views::View, public ColorModeObserver {
  public:
   using AppCallback = base::RepeatingCallback<void(size_t)>;
   using CloseCallback = base::RepeatingClosure;
@@ -510,6 +559,30 @@ class KibaAppDrawerView : public views::View {
   KibaAppDrawerView(AppCallback on_app, CloseCallback on_close)
       : on_app_(std::move(on_app)), on_close_(std::move(on_close)) {
     SetAccessibleName(u"Apps");
+    if (DarkLightModeControllerImpl* controller =
+            DarkLightModeControllerImpl::Get()) {
+      color_mode_controller_ = controller;
+      color_mode_controller_->AddObserver(this);
+      observing_color_mode_ = true;
+    }
+    dark_ = IsSystemDarkMode();
+  }
+
+  ~KibaAppDrawerView() override {
+    if (observing_color_mode_ && color_mode_controller_ &&
+        DarkLightModeControllerImpl::Get() == color_mode_controller_) {
+      color_mode_controller_->RemoveObserver(this);
+    }
+    observing_color_mode_ = false;
+  }
+
+  // ColorModeObserver:
+  void OnColorModeChanged(bool dark_mode_enabled) override {
+    if (dark_ == dark_mode_enabled) {
+      return;
+    }
+    dark_ = dark_mode_enabled;
+    SchedulePaint();
   }
 
   void SetApps(const std::vector<kibaos::DesktopApp>& apps) {
@@ -566,19 +639,20 @@ class KibaAppDrawerView : public views::View {
     scrim.setColor(SkColorSetARGB(0x66, 0x00, 0x00, 0x00));
     canvas->DrawRect(gfx::RectF(bounds), scrim);
 
-    // Opaque white ChromeOS Material 3 panel with a hairline outline.
+    // Opaque Material 3 panel with a hairline outline, in the current mode.
     const gfx::Rect panel = PanelRect();
     PaintRoundedRect(canvas, gfx::RectF(panel), kDrawerCornerRadius,
-                     kibaos::kMockupGlass);
+                     kibaos::MockupPanel(dark_));
     PaintStrokeRect(canvas, gfx::RectF(panel.x() + 0.5f, panel.y() + 0.5f,
                                       panel.width() - 1.0f,
                                       panel.height() - 1.0f),
-                    kDrawerCornerRadius, kibaos::kMockupGlassBorder, 1.0f);
+                    kDrawerCornerRadius, kibaos::MockupGlassBorder(dark_),
+                    1.0f);
 
     const gfx::FontList heading_font =
         gfx::FontList().DeriveWithSizeDelta(4);
     canvas->DrawStringRectWithFlags(
-        u"Apps", heading_font, kibaos::kMockupText,
+        u"Apps", heading_font, kibaos::MockupText(dark_),
         gfx::Rect(panel.x() + kDrawerPadding, panel.y() + kDrawerPadding - 4,
                   panel.width() - 2 * kDrawerPadding, kDrawerHeaderHeight),
         gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_SUBPIXEL_RENDERING);
@@ -603,11 +677,11 @@ class KibaAppDrawerView : public views::View {
                                 title_rect.bottom() + 6,
                                 title_rect.width(), hint_font.GetHeight());
       canvas->DrawStringRectWithFlags(
-          u"No apps yet", empty_font, kibaos::kMockupText, title_rect,
+          u"No apps yet", empty_font, kibaos::MockupText(dark_), title_rect,
           gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
       canvas->DrawStringRectWithFlags(
           u"Apps you add will show up here.", hint_font,
-          kibaos::kMockupTextMuted, hint_rect,
+          kibaos::MockupTextMuted(dark_), hint_rect,
           gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
       return;
     }
@@ -621,9 +695,10 @@ class KibaAppDrawerView : public views::View {
       if (tile.right() > panel.right() - kDrawerPadding / 2) {
         continue;
       }
-      PaintRoundedRect(canvas, gfx::RectF(tile), 15.0f, kibaos::kMockupTile);
+      PaintRoundedRect(canvas, gfx::RectF(tile), 15.0f,
+                       kibaos::MockupTile(dark_));
       PaintStrokeRect(canvas, gfx::RectF(tile), 15.0f,
-                      kibaos::kMockupGlassBorder, 1.0f);
+                      kibaos::MockupGlassBorder(dark_), 1.0f);
       const gfx::Point icon_center(
           tile.CenterPoint().x(),
           tile.y() + 10 + kDrawerIconSize / 2);
@@ -637,19 +712,21 @@ class KibaAppDrawerView : public views::View {
                              /*filter=*/true);
       } else {
         PaintRoundedRect(canvas, gfx::RectF(TileAt(icon_center, 44)),
-                         12.0f, kibaos::kMockupTile);
+                         12.0f, kibaos::MockupTile(dark_));
         if (!app.name.empty()) {
           canvas->DrawStringRectWithFlags(
               base::UTF8ToUTF16(
                   base::ToUpperASCII(app.name.substr(0, 1))),
-              gfx::FontList().DeriveWithSizeDelta(6), kibaos::kMockupText,
+              gfx::FontList().DeriveWithSizeDelta(6),
+              kibaos::MockupText(dark_),
               gfx::Rect(icon_center.x() - 22, icon_center.y() - 22, 44, 44),
               gfx::Canvas::TEXT_ALIGN_CENTER |
                   gfx::Canvas::NO_SUBPIXEL_RENDERING);
         }
       }
       canvas->DrawStringRectWithFlags(
-          base::UTF8ToUTF16(app.name), name_font, kibaos::kMockupText,
+          base::UTF8ToUTF16(app.name), name_font,
+          kibaos::MockupText(dark_),
           gfx::Rect(tile.x() + 4, tile.y() + 64, tile.width() - 8, 24),
           gfx::Canvas::TEXT_ALIGN_CENTER | gfx::Canvas::NO_SUBPIXEL_RENDERING);
     }
@@ -683,6 +760,9 @@ class KibaAppDrawerView : public views::View {
   }
 
  private:
+  raw_ptr<DarkLightModeControllerImpl> color_mode_controller_ = nullptr;
+  bool observing_color_mode_ = false;
+  bool dark_ = false;
   AppCallback on_app_;
   CloseCallback on_close_;
   std::vector<kibaos::DesktopApp> apps_;
