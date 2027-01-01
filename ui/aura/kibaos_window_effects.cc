@@ -24,13 +24,14 @@ constexpr float kBaseSurfaceAlpha = 0.42f;
 constexpr float kRaisedSurfaceAlpha = 0.50f;
 constexpr float kOverlaySurfaceAlpha = 0.58f;
 
-constexpr float kBaseBackdropBlurSigma = 30.0f;
-constexpr float kRaisedBackdropBlurSigma = 28.0f;
-constexpr float kOverlayBackdropBlurSigma = 36.0f;
+constexpr float kBaseBackdropBlurSigma = 24.0f;
+constexpr float kRaisedBackdropBlurSigma = 22.0f;
+constexpr float kOverlayBackdropBlurSigma = 30.0f;
 
-// Higher backdrop quality keeps the frosted blur smooth and organic instead of
-// blocky, so the wallpaper melts into a soft liquid light behind the glass.
-constexpr float kBackdropBlurQuality = 0.5f;
+// Fraction of the full blur resolution used for the backdrop. Kept at the
+// value the compositor has always handled well; a higher value renders a black
+// frame on software GL.
+constexpr float kBackdropBlurQuality = 0.33f;
 
 // Cards and navigation controls sit inside a base surface, so they take the
 // card radius; dialogs and quick settings panels take the 28 px panel radius.
