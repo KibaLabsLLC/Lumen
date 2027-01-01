@@ -1592,6 +1592,8 @@ void KibaDockWidget::OnWindowBoundsChanged(aura::Window* window,
                                            ui::PropertyChangeReason) {
   if (window == container_ || window == root_window_) {
     PlaceDock();
+    // The dock moved with the display, so a window may now cover it.
+    RefreshAutoHide();
     // A display resize or scale change moves the drawer with its display.
     if (app_drawer_ && app_drawer_->IsOpen() && root_window_) {
       app_drawer_->UpdateBounds(
@@ -1616,6 +1618,10 @@ void KibaDockWidget::OnWindowDestroying(aura::Window* window) {
   }
   observed_containers_.erase(window);
   if (window == container_ || window == root_window_) {
+    // The dock can no longer move; stop the slide and do not tick on a dead
+    // window tree.
+    hide_timer_.Stop();
+    hide_spring_.SnapTo(hide_spring_.target());
     // The drawer is parented into the shell window tree; drop it before the
     // tree that owns its native window goes away.
     app_drawer_.reset();
@@ -1864,6 +1870,11 @@ void KibaDockWidget::UpdateForSessionState() {
     ShowInactive();
     RefreshAutoHide();
   } else {
+    // Stop the slide while hidden, and forget a stale hover so the dock still
+    // auto-hides after the session is unlocked.
+    hide_timer_.Stop();
+    hide_spring_.SnapTo(hide_spring_.target());
+    pointer_inside_ = false;
     CloseAppDrawer();
     Hide();
   }
@@ -1880,7 +1891,12 @@ bool KibaDockWidget::WindowCoversDock(aura::Window* window) const {
   if (!window || !root_window_ || window == GetNativeWindow()) {
     return false;
   }
-  if (window->GetRootWindow() != root_window_ || !window->IsVisible()) {
+  if (window->GetRootWindow() != root_window_) {
+    return false;
+  }
+  // A window without a layer cannot be shown or hit, and IsVisible() requires
+  // a layer. Skip windows that have not built their layer yet.
+  if (!window->layer() || !window->IsVisible()) {
     return false;
   }
   const WindowState* state = WindowState::Get(window);
@@ -1936,6 +1952,14 @@ void KibaDockWidget::RefreshAutoHide() {
   window_covers_dock_ = covers;
   const double target = ShouldAutoHide() ? 1.0 : 0.0;
   if (hide_spring_.target() == target) {
+    // Resume a slide that was stopped before it came to rest, for example
+    // after the dock was hidden for a session change.
+    if (!hide_spring_.IsAtRest() && !hide_timer_.IsRunning() &&
+        !gfx::Animation::PrefersReducedMotion()) {
+      last_hide_tick_ = base::TimeTicks::Now();
+      hide_timer_.Start(FROM_HERE, base::Milliseconds(15), this,
+                        &KibaDockWidget::OnHideAnimationTick);
+    }
     return;
   }
   hide_spring_.set_target(target);
