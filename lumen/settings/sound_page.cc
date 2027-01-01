@@ -14,6 +14,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "chromeos/ash/components/audio/audio_device.h"
 #include "chromeos/ash/components/audio/cras_audio_handler.h"
+#include "ash/style/switch.h"
 #include "lumen/settings/settings_common.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/views/background.h"

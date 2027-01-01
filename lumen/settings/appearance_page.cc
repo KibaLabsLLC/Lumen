@@ -10,6 +10,7 @@
 #include "ash/session/session_controller_impl.h"
 #include "ash/shell.h"
 #include "ash/style/dark_light_mode_controller_impl.h"
+#include "ash/style/switch.h"
 #include "base/functional/bind.h"
 #include "lumen/settings/settings_common.h"
 #include "ui/gfx/font_list.h"

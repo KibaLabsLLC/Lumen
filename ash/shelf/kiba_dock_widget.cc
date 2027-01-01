@@ -701,9 +701,9 @@ class KibaDockView : public views::View,
     return true;
   }
 
-  bool OnMouseReleased(const ui::MouseEvent& event) override {
+  void OnMouseReleased(const ui::MouseEvent& event) override {
     EndPress();
-    return views::View::OnMouseReleased(event);
+    views::View::OnMouseReleased(event);
   }
 
   void OnMouseCaptureLost() override {

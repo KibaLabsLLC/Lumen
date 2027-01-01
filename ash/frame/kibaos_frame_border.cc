@@ -25,6 +25,7 @@
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/size_f.h"
+#include "ui/native_theme/native_theme.h"
 #include "ui/views/widget/widget.h"
 
 namespace ash {
@@ -204,7 +205,9 @@ void KibaosFrameBorder::OnPaintLayer(const ui::PaintContext& context) {
   flags.setStrokeWidth(kHairlineWidth);
   SkColor hairline = kibaos::kHairline;
   if (widget_) {
-    const ui::ColorProviderKey key = widget_->GetColorProviderKey();
+    const ui::ColorProviderKey key =
+        ui::NativeTheme::GetInstanceForNativeUi()->GetColorProviderKey(
+            nullptr);
     if (key.color_mode == ui::ColorProviderKey::ColorMode::kDark) {
       hairline = kDarkHairline;
     }

@@ -96,6 +96,8 @@ enum class NavGlyph { kMoon, kBell, kWifi, kSpeaker, kMonitor, kSparkle, kInfo }
 // A small sidebar icon. The pack icon is loaded once at build time; otherwise
 // a simple glyph is painted in the row's text color.
 class NavIconView : public views::View {
+  METADATA_HEADER(NavIconView, views::View)
+
  public:
   NavIconView(NavGlyph glyph, const gfx::ImageSkia& icon, SkColor color)
       : glyph_(glyph), icon_(icon), color_(color) {
@@ -220,6 +222,9 @@ class NavIconView : public views::View {
   SkColor color_;
 };
 
+BEGIN_METADATA(NavIconView)
+END_METADATA
+
 // Scales a layer about its own centre. A small scale reads as a soft press.
 gfx::Transform ScaleAboutCenter(float width, float height, float scale) {
   gfx::Transform transform;
@@ -233,6 +238,8 @@ gfx::Transform ScaleAboutCenter(float width, float height, float scale) {
 // selects the page. Pressing the row gives a short spring squash and release,
 // and the row settles from a small scale when it becomes the selected page.
 class NavRow : public views::BoxLayoutView {
+  METADATA_HEADER(NavRow, views::BoxLayoutView)
+
  public:
   explicit NavRow(base::RepeatingClosure on_click)
       : on_click_(std::move(on_click)) {
@@ -310,6 +317,9 @@ class NavRow : public views::BoxLayoutView {
 
   base::RepeatingClosure on_click_;
 };
+
+BEGIN_METADATA(NavRow)
+END_METADATA
 
 // The title row of the frameless Settings window. Dragging it moves the
 // window; the Close button is a child and handles its own clicks.

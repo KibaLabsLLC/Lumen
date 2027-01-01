@@ -13,6 +13,7 @@
 #include "ash/style/kibaos_theme.h"
 #include "base/functional/bind.h"
 #include "cc/paint/paint_flags.h"
+#include "ash/style/switch.h"
 #include "lumen/settings/settings_common.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/canvas.h"
