@@ -145,8 +145,7 @@ void PaintKibaGlass(gfx::Canvas* canvas,
   canvas->DrawRoundRect(rect, radius, fill);
 
   // Everything organic below is clipped to the rounded glass shape.
-  SkPath clip;
-  clip.addRRect(
+  const SkPath clip = SkPath::RRect(
       SkRRect::MakeRectXY(SkRect::MakeXYWH(x, y, w, h), radius, radius));
   canvas->Save();
   canvas->ClipPath(clip, /*do_anti_alias=*/true);
