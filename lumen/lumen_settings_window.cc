@@ -764,7 +764,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
         ui::ColorVariant(settings::CardColor(dark)));
     search_field_->SetCornerRadius(settings::kRowRadius);
     search_field_->SetBorder(views::CreateEmptyBorder(gfx::Insets::VH(8, 8)));
-    search_field_->SetMinSize(gfx::Size(settings::kSidebarWidth - 20, 36));
+    search_field_->SetPreferredSize(gfx::Size(settings::kSidebarWidth - 20, 36));
 
     nav_ = sidebar_->AddChildView(std::make_unique<views::BoxLayoutView>());
     nav_->SetOrientation(views::BoxLayout::Orientation::kVertical);
@@ -957,7 +957,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
     }
 
     if (!any_match) {
-      for (auto* page_view : page_views_) {
+      for (auto& page_view : page_views_) {
         if (page_view) {
           page_view->SetVisible(false);
         }

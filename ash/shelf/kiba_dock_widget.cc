@@ -85,6 +85,9 @@ namespace {
 constexpr int kDockHeight = 58;
 constexpr int kDockBottomMargin = 4;
 constexpr float kDockCornerRadius = 12.0f;
+// When auto-hidden, this much of the dock stays visible at the screen bottom as
+// the hover edge that brings the dock back.
+constexpr int kRevealStripHeight = 10;
 
 constexpr int kTileSize = 44;
 constexpr float kTileRadius = 12.0f;
@@ -456,15 +459,18 @@ class KibaDockView : public views::View,
   using AppCallback = base::RepeatingCallback<void(size_t)>;
   using TrashCallback = base::RepeatingCallback<void()>;
   using AssistantCallback = base::RepeatingCallback<void()>;
+  using HoverCallback = base::RepeatingCallback<void(bool)>;
 
   KibaDockView(LauncherCallback on_launcher,
                AppCallback on_app,
                TrashCallback on_trash,
-               AssistantCallback on_assistant)
+               AssistantCallback on_assistant,
+               HoverCallback on_hover)
       : on_launcher_(std::move(on_launcher)),
         on_app_(std::move(on_app)),
         on_trash_(std::move(on_trash)),
-        on_assistant_(std::move(on_assistant)) {
+        on_assistant_(std::move(on_assistant)),
+        on_hover_(std::move(on_hover)) {
     SetAccessibleName(u"Dock");
     ash::kibaos::AddKibaAssistantObserver(this);
     if (DarkLightModeControllerImpl* controller =
@@ -733,7 +739,17 @@ class KibaDockView : public views::View,
     views::View::OnMouseMoved(event);
   }
 
+  void OnMouseEntered(const ui::MouseEvent& event) override {
+    if (on_hover_) {
+      on_hover_.Run(true);
+    }
+    views::View::OnMouseEntered(event);
+  }
+
   void OnMouseExited(const ui::MouseEvent& event) override {
+    if (on_hover_) {
+      on_hover_.Run(false);
+    }
     if (hovered_slot_ != -1) {
       hovered_slot_ = -1;
       for (SlotMotion& motion : slots_) {
@@ -888,6 +904,7 @@ class KibaDockView : public views::View,
   AppCallback on_app_;
   TrashCallback on_trash_;
   AssistantCallback on_assistant_;
+  HoverCallback on_hover_;
   raw_ptr<DarkLightModeControllerImpl> color_mode_controller_ = nullptr;
   bool observing_color_mode_ = false;
   bool dark_ = false;
@@ -1456,6 +1473,8 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
       base::BindRepeating(&KibaDockWidget::OnTrashClicked,
                           base::Unretained(this)),
       base::BindRepeating(&KibaDockWidget::OnAssistantClicked,
+                          base::Unretained(this)),
+      base::BindRepeating(&KibaDockWidget::SetPointerInside,
                           base::Unretained(this)));
   dock_view_ = dock_view.get();
   SetContentsView(std::move(dock_view));
@@ -1477,6 +1496,7 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
 }
 
 KibaDockWidget::~KibaDockWidget() {
+  hide_timer_.Stop();
   app_drawer_.reset();
   kibaos::RemoveKibaRemoteWindowsObserver(this);
   if (Shell::HasInstance() && Shell::Get()->activation_client()) {
@@ -1517,6 +1537,7 @@ void KibaDockWidget::OnAppsDiscovered(std::vector<kibaos::DesktopApp> apps) {
 void KibaDockWidget::OnSessionStateChanged(session_manager::SessionState) {
   UpdateForSessionState();
   RefreshAppStates();
+  RefreshAutoHide();
 }
 
 void KibaDockWidget::OnWindowAdded(aura::Window* new_window) {
@@ -1529,6 +1550,7 @@ void KibaDockWidget::OnWindowAdded(aura::Window* new_window) {
   if (observed_windows_.insert(new_window).second) {
     new_window->AddObserver(this);
     RefreshAppStates();
+    RefreshAutoHide();
   }
 }
 
@@ -1544,6 +1566,7 @@ void KibaDockWidget::OnWindowRemoved(aura::Window* removed_window) {
     removed_window->AddObserver(this);
   }
   RefreshAppStates();
+  RefreshAutoHide();
 }
 
 void KibaDockWidget::OnWindowPropertyChanged(aura::Window* window,
@@ -1559,6 +1582,7 @@ void KibaDockWidget::OnWindowVisibilityChanged(aura::Window* window,
                                                bool /*visible*/) {
   if (observed_windows_.contains(window)) {
     RefreshAppStates();
+    RefreshAutoHide();
   }
 }
 
@@ -1573,6 +1597,9 @@ void KibaDockWidget::OnWindowBoundsChanged(aura::Window* window,
       app_drawer_->UpdateBounds(
           gfx::Rect(root_window_->GetBoundsInRootWindow().size()));
     }
+  } else if (observed_windows_.contains(window)) {
+    // A window moved into or out of the dock strip changes auto-hide.
+    RefreshAutoHide();
   }
 }
 
@@ -1582,6 +1609,9 @@ void KibaDockWidget::OnWindowDestroying(aura::Window* window) {
     // recompute the slot state after this destruction finishes.
     base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
         FROM_HERE, base::BindOnce(&KibaDockWidget::RefreshAppStates,
+                                  weak_ptr_factory_.GetWeakPtr()));
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE, base::BindOnce(&KibaDockWidget::RefreshAutoHide,
                                   weak_ptr_factory_.GetWeakPtr()));
   }
   observed_containers_.erase(window);
@@ -1608,6 +1638,7 @@ void KibaDockWidget::OnWindowActivated(ActivationReason /*reason*/,
                                        aura::Window* /*gained_active*/,
                                        aura::Window* /*lost_active*/) {
   RefreshAppStates();
+  RefreshAutoHide();
 }
 
 void KibaDockWidget::OnRemoteWindowsChanged(
@@ -1831,6 +1862,7 @@ void KibaDockWidget::UpdateForSessionState() {
   if (visible) {
     PlaceDock();
     ShowInactive();
+    RefreshAutoHide();
   } else {
     CloseAppDrawer();
     Hide();
@@ -1841,15 +1873,105 @@ void KibaDockWidget::PlaceDock() {
   if (!root_window_ || !GetNativeWindow()) {
     return;
   }
+  UpdateDockBounds();
+}
+
+bool KibaDockWidget::WindowCoversDock(aura::Window* window) const {
+  if (!window || !root_window_ || window == GetNativeWindow()) {
+    return false;
+  }
+  if (window->GetRootWindow() != root_window_ || !window->IsVisible()) {
+    return false;
+  }
+  const WindowState* state = WindowState::Get(window);
+  if (state && state->IsMinimized()) {
+    return false;
+  }
+  const gfx::Rect dock = DockBoundsForProgress(0.0);
+  return !dock.IsEmpty() && window->GetBoundsInRootWindow().Intersects(dock);
+}
+
+bool KibaDockWidget::ShouldAutoHide() const {
+  return window_covers_dock_ && !pointer_inside_;
+}
+
+gfx::Rect KibaDockWidget::DockBoundsForProgress(double progress) const {
+  if (!root_window_) {
+    return gfx::Rect();
+  }
   const gfx::Rect screen = root_window_->GetBoundsInRootWindow();
   if (screen.size().IsEmpty()) {
+    return gfx::Rect();
+  }
+  constexpr int kHiddenSlide =
+      kDockHeight + kDockBottomMargin - kRevealStripHeight;
+  const int slide = static_cast<int>(
+      std::lround(std::clamp(progress, 0.0, 1.0) * kHiddenSlide));
+  return gfx::Rect(
+      screen.x(),
+      screen.y() + screen.height() - kDockHeight - kDockBottomMargin + slide,
+      screen.width(), kDockHeight);
+}
+
+void KibaDockWidget::UpdateDockBounds() {
+  if (!GetNativeWindow()) {
     return;
   }
-  const int width = screen.width();
-  const int x = screen.x();
-  const int y =
-      screen.y() + screen.height() - kDockHeight - kDockBottomMargin;
-  SetBounds(gfx::Rect(x, y, width, kDockHeight));
+  const gfx::Rect bounds = DockBoundsForProgress(hide_spring_.position());
+  if (!bounds.IsEmpty()) {
+    SetBounds(bounds);
+  }
+}
+
+void KibaDockWidget::RefreshAutoHide() {
+  bool covers = false;
+  if (root_window_ && GetNativeWindow()) {
+    for (aura::Window* window : observed_windows_) {
+      if (WindowCoversDock(window)) {
+        covers = true;
+        break;
+      }
+    }
+  }
+  window_covers_dock_ = covers;
+  const double target = ShouldAutoHide() ? 1.0 : 0.0;
+  if (hide_spring_.target() == target) {
+    return;
+  }
+  hide_spring_.set_target(target);
+  if (gfx::Animation::PrefersReducedMotion()) {
+    hide_timer_.Stop();
+    hide_spring_.SnapTo(target);
+    UpdateDockBounds();
+    return;
+  }
+  last_hide_tick_ = base::TimeTicks::Now();
+  if (!hide_timer_.IsRunning()) {
+    hide_timer_.Start(FROM_HERE, base::Milliseconds(15), this,
+                      &KibaDockWidget::OnHideAnimationTick);
+  }
+}
+
+void KibaDockWidget::OnHideAnimationTick() {
+  const base::TimeTicks now = base::TimeTicks::Now();
+  const double dt =
+      std::clamp((now - last_hide_tick_).InSecondsF(), 0.0, 0.033);
+  last_hide_tick_ = now;
+  hide_spring_.Step(dt);
+  UpdateDockBounds();
+  if (hide_spring_.IsAtRest()) {
+    hide_timer_.Stop();
+    hide_spring_.SnapTo(hide_spring_.target());
+    UpdateDockBounds();
+  }
+}
+
+void KibaDockWidget::SetPointerInside(bool inside) {
+  if (pointer_inside_ == inside) {
+    return;
+  }
+  pointer_inside_ = inside;
+  RefreshAutoHide();
 }
 
 void KibaDockWidget::OpenAppList(base::TimeTicks /*event_time_stamp*/) {

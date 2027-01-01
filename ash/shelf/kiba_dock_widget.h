@@ -12,11 +12,14 @@
 
 #include "ash/ash_export.h"
 #include "ash/public/cpp/session/session_observer.h"
+#include "ash/style/liquid_physics.h"
 #include "ash/system/kibaos/kiba_app_launcher.h"
 #include "ash/system/kibaos/kiba_remote_windows.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/time/time.h"
+#include "base/timer/timer.h"
+#include "ui/gfx/geometry/rect.h"
 #include "ui/aura/window_observer.h"
 #include "ui/views/widget/widget.h"
 #include "ui/wm/public/activation_change_observer.h"
@@ -86,6 +89,16 @@ class ASH_EXPORT KibaDockWidget
  private:
   void UpdateForSessionState();
   void PlaceDock();
+  // Auto-hide: the dock slides down to a thin revealed strip while an app
+  // window covers its place at the bottom of the screen, and slides back up
+  // when the pointer touches the strip or the window leaves the area.
+  void RefreshAutoHide();
+  bool WindowCoversDock(aura::Window* window) const;
+  bool ShouldAutoHide() const;
+  gfx::Rect DockBoundsForProgress(double progress) const;
+  void UpdateDockBounds();
+  void OnHideAnimationTick();
+  void SetPointerInside(bool inside);
   void OpenAppList(base::TimeTicks event_time_stamp);
   void CloseAppDrawer();
   void OnDrawerAppClicked(size_t app_index);
@@ -127,6 +140,14 @@ class ASH_EXPORT KibaDockWidget
   // External client windows pushed by the embedder's DRM compositor, topmost
   // first. Empty in socket mode and when no remote windows are open.
   std::vector<kibaos::KibaRemoteWindow> remote_windows_;
+
+  // Auto-hide state: 0 is the dock shown, 1 is the dock slid down so only a
+  // thin strip stays at the screen bottom.
+  ash::liquid::Spring hide_spring_{ash::liquid::kSettleSpring};
+  base::RepeatingTimer hide_timer_;
+  base::TimeTicks last_hide_tick_;
+  bool pointer_inside_ = false;
+  bool window_covers_dock_ = false;
 
   // Last, so pending state refreshes are invalidated first on destruction.
   base::WeakPtrFactory<KibaDockWidget> weak_ptr_factory_{this};

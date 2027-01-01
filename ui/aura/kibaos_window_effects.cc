@@ -20,13 +20,17 @@ constexpr float kOpaqueSurfaceAlpha = 0.995f;
 // Per-layer surface metrics. KibaOS surfaces are frosted liquid glass sheets.
 // The base is the clearest so the wallpaper shows through the taskbar, raised
 // cards add a little more tint, and overlays add the most so text stays crisp.
-constexpr float kBaseSurfaceAlpha = 0.72f;
-constexpr float kRaisedSurfaceAlpha = 0.76f;
-constexpr float kOverlaySurfaceAlpha = 0.82f;
+constexpr float kBaseSurfaceAlpha = 0.42f;
+constexpr float kRaisedSurfaceAlpha = 0.50f;
+constexpr float kOverlaySurfaceAlpha = 0.58f;
 
-constexpr float kBaseBackdropBlurSigma = 24.0f;
-constexpr float kRaisedBackdropBlurSigma = 22.0f;
-constexpr float kOverlayBackdropBlurSigma = 30.0f;
+constexpr float kBaseBackdropBlurSigma = 30.0f;
+constexpr float kRaisedBackdropBlurSigma = 28.0f;
+constexpr float kOverlayBackdropBlurSigma = 36.0f;
+
+// Higher backdrop quality keeps the frosted blur smooth and organic instead of
+// blocky, so the wallpaper melts into a soft liquid light behind the glass.
+constexpr float kBackdropBlurQuality = 0.5f;
 
 // Cards and navigation controls sit inside a base surface, so they take the
 // card radius; dialogs and quick settings panels take the 28 px panel radius.
@@ -45,16 +49,19 @@ SurfaceStyle SurfaceStyleForLayer(SurfaceLayer layer) {
       style.corner_radius = kWindowCornerRadius;
       style.surface_alpha = kBaseSurfaceAlpha;
       style.backdrop_blur_sigma = kBaseBackdropBlurSigma;
+      style.backdrop_blur_quality = kBackdropBlurQuality;
       break;
     case SurfaceLayer::kRaised:
       style.corner_radius = kRaisedCornerRadius;
       style.surface_alpha = kRaisedSurfaceAlpha;
       style.backdrop_blur_sigma = kRaisedBackdropBlurSigma;
+      style.backdrop_blur_quality = kBackdropBlurQuality;
       break;
     case SurfaceLayer::kOverlay:
       style.corner_radius = kOverlayCornerRadius;
       style.surface_alpha = kOverlaySurfaceAlpha;
       style.backdrop_blur_sigma = kOverlayBackdropBlurSigma;
+      style.backdrop_blur_quality = kBackdropBlurQuality;
       break;
   }
   return style;

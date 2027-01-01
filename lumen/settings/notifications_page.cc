@@ -18,6 +18,8 @@
 #include "third_party/skia/include/core/SkColor.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/font_list.h"
+#include "ui/base/metadata/metadata_header_macros.h"
+#include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/gfx/image/image_skia.h"
@@ -49,6 +51,8 @@ bool IsUsableIcon(const gfx::ImageSkia& icon) {
 // off it is the soft grey tile with the icon pack glyph, or the dark symbol
 // when the pack has no icon.
 class DndGlyphView : public views::View {
+  METADATA_HEADER(DndGlyphView, views::View)
+
  public:
   DndGlyphView() { SetPreferredSize(gfx::Size(kGlyphSize, kGlyphSize)); }
 
@@ -104,6 +108,9 @@ class DndGlyphView : public views::View {
   gfx::ImageSkia icon_;
   bool active_ = false;
 };
+
+BEGIN_METADATA(DndGlyphView)
+END_METADATA
 
 NotificationsPage::NotificationsPage() = default;
 NotificationsPage::~NotificationsPage() = default;

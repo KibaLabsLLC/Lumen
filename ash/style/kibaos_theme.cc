@@ -14,7 +14,11 @@
 #include "cc/paint/paint_flags.h"
 #include "cc/paint/paint_shader.h"
 #include "third_party/skia/include/core/SkColor.h"
+#include "third_party/skia/include/core/SkPath.h"
+#include "third_party/skia/include/core/SkPathBuilder.h"
 #include "third_party/skia/include/core/SkPoint.h"
+#include "third_party/skia/include/core/SkRRect.h"
+#include "third_party/skia/include/core/SkRect.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/color/color_id.h"
@@ -94,61 +98,152 @@ void PaintKibaGlass(gfx::Canvas* canvas,
     return;
   }
   const float radius = std::max(0.0f, corner_radius);
+  const float x = rect.x();
+  const float y = rect.y();
+  const float w = rect.width();
+  const float h = rect.height();
 
-  // Frosted fill: a light top fades into a cooler, deeper glass tone at the
-  // bottom, like light passing through a thick sheet of glass.
-  const SkColor top = dark ? SkColorSetARGB(0xE0, 0x38, 0x3C, 0x45)
-                           : SkColorSetARGB(0xE6, 0xFF, 0xFF, 0xFF);
-  const SkColor bottom = dark ? SkColorSetARGB(0xAE, 0x1A, 0x1C, 0x21)
-                              : SkColorSetARGB(0xB3, 0xEC, 0xF2, 0xFD);
-  const auto make_vertical_gradient = [](float x, float y0, float y1,
-                                         SkColor c0, SkColor c1) {
-    SkPoint points[2];
-    points[0].set(x, y0);
-    points[1].set(x, y1);
+  const auto make_linear = [](const SkPoint& p0, const SkPoint& p1,
+                              const SkColor4f* colors,
+                              const SkScalar* pos,
+                              int count) {
+    const SkPoint points[2] = {p0, p1};
+    return cc::PaintShader::MakeLinearGradient(points, colors, pos, count,
+                                               SkTileMode::kClamp);
+  };
+  const auto make_radial = [](const SkPoint& center, float r,
+                              const SkColor4f* colors,
+                              const SkScalar* pos,
+                              int count) {
+    return cc::PaintShader::MakeRadialGradient(
+        center, r, colors, pos, count, SkTileMode::kClamp);
+  };
+  const auto make_vertical = [&](float top, float bottom,
+                                 SkColor c0, SkColor c1) {
     const SkColor4f colors[2] = {SkColor4f::FromColor(c0),
                                  SkColor4f::FromColor(c1)};
-    return cc::PaintShader::MakeLinearGradient(
-        points, colors, /*pos=*/nullptr, 2, SkTileMode::kClamp);
+    return make_linear(SkPoint::Make(x, top), SkPoint::Make(x, bottom),
+                       colors, /*pos=*/nullptr, 2);
   };
+
+  // Clear frosted fill: a light top fades into a cooler, deeper glass tone at
+  // the bottom, so the blurred wallpaper reads clearly through the sheet.
+  const SkColor fill_top = dark ? SkColorSetARGB(0x8F, 0x3A, 0x42, 0x52)
+                                : SkColorSetARGB(0x96, 0xFF, 0xFF, 0xFF);
+  const SkColor fill_mid = dark ? SkColorSetARGB(0x74, 0x22, 0x27, 0x32)
+                                : SkColorSetARGB(0x72, 0xEC, 0xF3, 0xFF);
+  const SkColor fill_bottom = dark ? SkColorSetARGB(0x5E, 0x12, 0x17, 0x24)
+                                   : SkColorSetARGB(0x52, 0xDD, 0xE9, 0xFF);
+  const SkScalar fill_pos[3] = {0.0f, 0.45f, 1.0f};
+  const SkColor4f fill_colors[3] = {SkColor4f::FromColor(fill_top),
+                                    SkColor4f::FromColor(fill_mid),
+                                    SkColor4f::FromColor(fill_bottom)};
   cc::PaintFlags fill;
   fill.setAntiAlias(true);
-  fill.setShader(make_vertical_gradient(rect.x(), rect.y(), rect.bottom(),
-                                        top, bottom));
+  fill.setShader(make_linear(SkPoint::Make(x, y), SkPoint::Make(x, rect.bottom()),
+                             fill_colors, fill_pos, 3));
   canvas->DrawRoundRect(rect, radius, fill);
 
-  // Liquid sheen: a bright specular band across the top half that fades to
-  // clear, so the glass looks wet and rounded rather than flat.
-  const SkColor sheen_top = MockupGlassHighlightColor(dark);
-  const SkColor sheen_bottom = SkColorSetA(sheen_top, 0x00);
-  cc::PaintFlags sheen;
-  sheen.setAntiAlias(true);
-  sheen.setShader(make_vertical_gradient(
-      rect.x(), rect.y(), rect.y() + rect.height() * 0.52f, sheen_top,
-      sheen_bottom));
-  canvas->DrawRoundRect(rect, radius, sheen);
+  // Everything organic below is clipped to the rounded glass shape.
+  SkPath clip;
+  clip.addRRect(
+      SkRRect::MakeRectXY(SkRect::MakeXYWH(x, y, w, h), radius, radius));
+  canvas->Save();
+  canvas->ClipPath(clip, /*do_anti_alias=*/true);
+
+  // Organic caustic: a soft warm highlight pools near the top-left corner,
+  // like light bending through the curved edge of a water drop.
+  {
+    const SkColor glow = dark ? SkColorSetARGB(0x3D, 0xC8, 0xD8, 0xFF)
+                              : SkColorSetARGB(0x5C, 0xFF, 0xFF, 0xFF);
+    const SkColor4f colors[2] = {SkColor4f::FromColor(glow),
+                                 SkColor4f::FromColor(SkColorSetA(glow, 0x00))};
+    const SkScalar pos[2] = {0.0f, 1.0f};
+    const float r = std::max(h * 2.2f, std::min(w * 0.45f, 260.0f));
+    cc::PaintFlags light;
+    light.setAntiAlias(true);
+    light.setShader(make_radial(SkPoint::Make(x + w * 0.22f, y + h * 0.05f),
+                                r, colors, pos, 2));
+    canvas->DrawRect(rect, light);
+  }
+
+  // Cool bounce light at the bottom-right: the wallpaper reflected through
+  // the thick part of the glass.
+  {
+    const SkColor bounce = dark ? SkColorSetARGB(0x30, 0x8F, 0xB4, 0xFF)
+                                : SkColorSetARGB(0x38, 0x7E, 0xA9, 0xF6);
+    const SkColor4f colors[2] = {SkColor4f::FromColor(bounce),
+                                 SkColor4f::FromColor(SkColorSetA(bounce, 0x00))};
+    const SkScalar pos[2] = {0.0f, 1.0f};
+    const float r = std::max(h * 1.9f, 200.0f);
+    cc::PaintFlags light;
+    light.setAntiAlias(true);
+    light.setShader(make_radial(SkPoint::Make(x + w * 0.80f, y + h * 1.08f),
+                                r, colors, pos, 2));
+    canvas->DrawRect(rect, light);
+  }
+
+  // Liquid wave sheen: a curved specular band rises across the top and fades
+  // out, so the surface looks like a moving liquid skin rather than a flat
+  // pane.
+  {
+    SkPathBuilder wave;
+    wave.moveTo(x, y);
+    wave.lineTo(x + w, y);
+    wave.lineTo(x + w, y + h * 0.36f);
+    wave.cubicTo(x + w * 0.74f, y + h * 0.56f, x + w * 0.56f, y + h * 0.20f,
+                 x + w * 0.38f, y + h * 0.34f);
+    wave.cubicTo(x + w * 0.20f, y + h * 0.48f, x + w * 0.09f, y + h * 0.26f,
+                 x, y + h * 0.30f);
+    wave.close();
+    const SkColor sheen_top = dark ? SkColorSetARGB(0x55, 0xD8, 0xE6, 0xFF)
+                                   : SkColorSetARGB(0x66, 0xFF, 0xFF, 0xFF);
+    const SkColor sheen_fade = SkColorSetA(sheen_top, 0x00);
+    const SkColor4f colors[2] = {SkColor4f::FromColor(sheen_top),
+                                 SkColor4f::FromColor(sheen_fade)};
+    const SkScalar pos[2] = {0.0f, 1.0f};
+    cc::PaintFlags sheen;
+    sheen.setAntiAlias(true);
+    sheen.setShader(make_linear(SkPoint::Make(x, y),
+                                SkPoint::Make(x, y + h * 0.55f), colors, pos,
+                                2));
+    canvas->DrawPath(wave.detach(), sheen);
+  }
 
   // Soft shade along the bottom edge gives the glass weight and depth.
-  const SkColor shade_color = MockupGlassShadeColor(dark);
-  const SkColor shade_clear = SkColorSetA(shade_color, 0x00);
-  cc::PaintFlags shade;
-  shade.setAntiAlias(true);
-  shade.setShader(make_vertical_gradient(
-      rect.x(), rect.y() + rect.height() * 0.62f, rect.bottom(), shade_clear,
-      shade_color));
-  canvas->DrawRoundRect(rect, radius, shade);
+  {
+    const SkColor shade_color = MockupGlassShadeColor(dark);
+    cc::PaintFlags shade;
+    shade.setAntiAlias(true);
+    shade.setShader(make_vertical(y + h * 0.62f, rect.bottom(),
+                                  SkColorSetA(shade_color, 0x00), shade_color));
+    canvas->DrawRect(rect, shade);
+  }
+  canvas->Restore();
 
-  // Bright inner rim, like the polished edge of a glass pane.
-  cc::PaintFlags rim;
-  rim.setAntiAlias(true);
-  rim.setStyle(cc::PaintFlags::kStroke_Style);
-  rim.setStrokeWidth(1.0f);
-  rim.setColor(MockupGlassHighlightColor(dark));
-  canvas->DrawRoundRect(
-      gfx::RectF(rect.x() + 0.5f, rect.y() + 0.5f,
-                 std::max(0.0f, rect.width() - 1.0f),
-                 std::max(0.0f, rect.height() - 1.0f)),
-      std::max(0.0f, radius - 0.5f), rim);
+  // Polished glass rim: bright along the top, clear in the middle and a faint
+  // blue bounce at the bottom, like the edge of a curved water bead.
+  {
+    const SkColor rim_top = dark ? SkColorSetARGB(0x8A, 0xFF, 0xFF, 0xFF)
+                                 : SkColorSetARGB(0xB8, 0xFF, 0xFF, 0xFF);
+    const SkColor rim_mid = SkColorSetA(rim_top, 0x1A);
+    const SkColor rim_bottom = dark ? SkColorSetARGB(0x40, 0x8F, 0xB4, 0xFF)
+                                    : SkColorSetARGB(0x59, 0x7E, 0xA9, 0xF6);
+    const SkColor4f rim_colors[3] = {SkColor4f::FromColor(rim_top),
+                                     SkColor4f::FromColor(rim_mid),
+                                     SkColor4f::FromColor(rim_bottom)};
+    const SkScalar rim_pos[3] = {0.0f, 0.5f, 1.0f};
+    cc::PaintFlags rim;
+    rim.setAntiAlias(true);
+    rim.setStyle(cc::PaintFlags::kStroke_Style);
+    rim.setStrokeWidth(1.5f);
+    rim.setShader(make_linear(SkPoint::Make(x, y), SkPoint::Make(x, rect.bottom()),
+                              rim_colors, rim_pos, 3));
+    canvas->DrawRoundRect(
+        gfx::RectF(x + 0.75f, y + 0.75f, std::max(0.0f, w - 1.5f),
+                   std::max(0.0f, h - 1.5f)),
+        std::max(0.0f, radius - 0.75f), rim);
+  }
 
   // Hairline outer edge separates the glass from a bright background.
   cc::PaintFlags outline;

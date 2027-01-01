@@ -31,7 +31,7 @@ struct SurfaceStyle {
   // Backdrop blur radius, in DIP. Zero turns the blur off.
   float backdrop_blur_sigma = 26.0f;
   // Fraction of the full blur resolution used for the backdrop.
-  float backdrop_blur_quality = 0.33f;
+  float backdrop_blur_quality = 0.5f;
   // Opacity of the surface tint, from 0 (clear) to 1 (opaque).
   float surface_alpha = 0.72f;
 };

@@ -74,11 +74,11 @@ ASH_EXPORT inline constexpr SkColor kHairline =
 // tint, a bright rim and a single blue accent. The layer behind the widget is
 // blurred by the compositor, so the wallpaper reads through every surface.
 // The kMockup prefix is kept because the widget code already uses these names.
-ASH_EXPORT inline constexpr SkColor kMockupIsland = SkColorSetARGB(0xCC, 0xFF, 0xFF, 0xFF);
+ASH_EXPORT inline constexpr SkColor kMockupIsland = SkColorSetARGB(0x8F, 0xFF, 0xFF, 0xFF);
 ASH_EXPORT inline constexpr SkColor kMockupPanel =
-    SkColorSetARGB(0xB8, 0xFF, 0xFF, 0xFF);
+    SkColorSetARGB(0x78, 0xFF, 0xFF, 0xFF);
 ASH_EXPORT inline constexpr SkColor kMockupGlass =
-    SkColorSetARGB(0xCC, 0xFF, 0xFF, 0xFF);
+    SkColorSetARGB(0x8A, 0xFF, 0xFF, 0xFF);
 ASH_EXPORT inline constexpr SkColor kMockupGlassBorder =
     SkColorSetARGB(0x99, 0xB8, 0xC2, 0xD1);
 ASH_EXPORT inline constexpr SkColor kMockupTile =
@@ -96,11 +96,11 @@ ASH_EXPORT inline constexpr SkColor kMockupLogoCircle = SK_ColorWHITE;
 // The values match the dark surfaces in ash/style/kibaos_theme.cc: an opaque
 // dark panel, charcoal containers, light text and a brighter blue accent.
 ASH_EXPORT inline constexpr SkColor kMockupIslandDark =
-    SkColorSetARGB(0xC4, 0x1E, 0x1F, 0x22);
+    SkColorSetARGB(0x96, 0x1E, 0x1F, 0x22);
 ASH_EXPORT inline constexpr SkColor kMockupPanelDark =
-    SkColorSetARGB(0xB8, 0x1E, 0x1F, 0x22);
+    SkColorSetARGB(0x7E, 0x1E, 0x1F, 0x22);
 ASH_EXPORT inline constexpr SkColor kMockupGlassDark =
-    SkColorSetARGB(0xC4, 0x1E, 0x1F, 0x22);
+    SkColorSetARGB(0x8A, 0x1E, 0x1F, 0x22);
 ASH_EXPORT inline constexpr SkColor kMockupGlassBorderDark =
     SkColorSetARGB(0x66, 0xFF, 0xFF, 0xFF);
 ASH_EXPORT inline constexpr SkColor kMockupTileDark =
@@ -120,9 +120,9 @@ ASH_EXPORT inline constexpr SkColor kMockupTrackDark =
 // near-white in both modes; the shade is a cool blue-grey in light mode and a
 // deep navy in dark mode.
 ASH_EXPORT inline constexpr SkColor kMockupGlassHighlight =
-    SkColorSetARGB(0x73, 0xFF, 0xFF, 0xFF);
+    SkColorSetARGB(0x8C, 0xFF, 0xFF, 0xFF);
 ASH_EXPORT inline constexpr SkColor kMockupGlassHighlightDark =
-    SkColorSetARGB(0x2E, 0xFF, 0xFF, 0xFF);
+    SkColorSetARGB(0x3D, 0xFF, 0xFF, 0xFF);
 ASH_EXPORT inline constexpr SkColor kMockupGlassShade =
     SkColorSetARGB(0x1F, 0x4A, 0x6B, 0xA8);
 ASH_EXPORT inline constexpr SkColor kMockupGlassShadeDark =

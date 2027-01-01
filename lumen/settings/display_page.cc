@@ -27,6 +27,8 @@
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/rect.h"
+#include "ui/base/metadata/metadata_header_macros.h"
+#include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/views/background.h"
 #include "ui/views/layout/box_layout_view.h"
@@ -82,6 +84,8 @@ void PaintLine(gfx::Canvas* canvas,
 }  // namespace
 
 class GlyphView : public views::View {
+  METADATA_HEADER(GlyphView, views::View)
+
  public:
   GlyphView(Glyph glyph, SkColor color) : glyph_(glyph), color_(color) {
     SetPreferredSize(gfx::Size(22, 22));
@@ -133,6 +137,9 @@ class GlyphView : public views::View {
   Glyph glyph_;
   SkColor color_;
 };
+
+BEGIN_METADATA(GlyphView)
+END_METADATA
 
 namespace {
 
