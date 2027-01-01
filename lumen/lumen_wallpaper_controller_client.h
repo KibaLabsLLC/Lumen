@@ -17,7 +17,7 @@ namespace kibaos {
 // wallpaper removal and online wallpaper fetches. LDE has no browser process
 // and no online wallpaper service, so this client declines those requests and
 // reports no files to remove.
-class LumenWallpaperControllerClient
+class LumenWallpaperControllerClient final
     : public ash::WallpaperControllerClient {
  public:
   LumenWallpaperControllerClient();
