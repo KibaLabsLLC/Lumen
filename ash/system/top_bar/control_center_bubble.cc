@@ -83,14 +83,11 @@ void ControlCenterBubble::Show() {
   bubble_widget_->Init(std::move(params));
   bubble_widget_->SetContentsView(std::make_unique<ControlCenterView>());
 
-  // Opaque white ChromeOS Material 3 panel: the compositor rounds it, and the
-  // view paints the solid white fill and hairline outline inside it. No blur
-  // and no transparency.
+  // Frosted liquid glass panel: the compositor rounds it and blurs the desktop
+  // behind it, and the view paints the glass tint, sheen and rim inside it.
   aura::kibaos::SurfaceStyle style =
       aura::kibaos::SurfaceStyleForLayer(aura::kibaos::SurfaceLayer::kOverlay);
   style.corner_radius = kPanelCornerRadius;
-  style.backdrop_blur_sigma = 0.0f;
-  style.surface_alpha = 1.0f;
   aura::Window* bubble_window = bubble_widget_->GetNativeWindow();
   if (!bubble_window) {
     bubble_widget_.reset();

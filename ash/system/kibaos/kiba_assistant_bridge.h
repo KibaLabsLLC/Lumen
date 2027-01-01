@@ -9,7 +9,7 @@
 
 #include "ash/ash_export.h"
 #include "base/functional/callback.h"
-#include "base/observer_list.h"
+#include "base/observer_list_types.h"
 
 namespace ash::kibaos {
 
@@ -52,12 +52,9 @@ struct KibaAssistantActions {
 
 // Observes changes to the Kiba AI state, mute and readiness. Observers run on
 // the UI thread. Add and remove an observer on the same thread.
-class ASH_EXPORT KibaAssistantObserver {
+class ASH_EXPORT KibaAssistantObserver : public base::CheckedObserver {
  public:
   virtual void OnKibaAssistantChanged() = 0;
-
- protected:
-  virtual ~KibaAssistantObserver() = default;
 };
 
 // Installed and cleared by the D-Bus owner (lumen/kibaos_assistant.cc).

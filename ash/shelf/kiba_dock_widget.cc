@@ -47,6 +47,7 @@
 #include "base/time/time.h"
 #include "base/timer/timer.h"
 #include "ui/aura/client/aura_constants.h"
+#include "ui/aura/kibaos_window_effects.h"
 #include "ui/aura/window.h"
 #include "ui/compositor/compositor.h"
 #include "ui/compositor/compositor_animation_observer.h"
@@ -78,22 +79,23 @@ namespace ash {
 
 namespace {
 
-// Sizes are about 15% smaller than the first dock pass so the dock takes less
-// room, while each slot keeps a hit target of at least 44 px in both ways.
-constexpr int kDockHeight = 74;
-constexpr int kDockBottomMargin = 5;
-constexpr float kDockCornerRadius = 24.0f;
+// The taskbar stretches from one screen edge to the other, with a soft square
+// corner from the KibaOS radius scale. The bar is short, and each slot keeps a
+// hit target of at least 44 px in both ways.
+constexpr int kDockHeight = 58;
+constexpr int kDockBottomMargin = 4;
+constexpr float kDockCornerRadius = 12.0f;
 
-constexpr int kTileSize = 54;
-constexpr float kTileRadius = 14.0f;
-constexpr int kFirstSlotCenterX = 42;
-constexpr int kSlotSpacing = 72;
+constexpr int kTileSize = 44;
+constexpr float kTileRadius = 12.0f;
+constexpr int kFirstSlotCenterX = 34;
+constexpr int kSlotSpacing = 58;
 // The dock shows at most this many discovered apps.
 constexpr size_t kMaxDockApps = 8;
-constexpr int kSeparatorGap = 38;
-constexpr int kTrashGap = 34;
-constexpr int kRightMargin = 62;
-constexpr int kIconDrawSize = 44;
+constexpr int kSeparatorGap = 30;
+constexpr int kTrashGap = 28;
+constexpr int kRightMargin = 50;
+constexpr int kIconDrawSize = 36;
 
 // True when the system is in dark mode. IsDarkModeEnabled() reads the Shell
 // session, so it is skipped before the session exists or during shutdown.
@@ -115,26 +117,26 @@ int FirstSlotCenterX(int slot) {
   return kFirstSlotCenterX + slot * kSlotSpacing;
 }
 
-int DockWidthForAppCount(size_t app_count) {
-  const int last_center =
-      kFirstSlotCenterX + VisibleAppCount(app_count) * kSlotSpacing;
-  const int separator_x = last_center + kSeparatorGap;
-  const int trash_center_x = separator_x + kTrashGap;
-  const int assistant_center_x = trash_center_x + kSlotSpacing;
-  return assistant_center_x + kRightMargin;
+// The right-hand cluster (separator, Trash and Kiba AI) is anchored to the
+// right end of the full-width bar, so the bar stretches edge to edge without
+// leaving a dead gap on the right.
+int AssistantCenterX(int dock_width) {
+  return dock_width - kRightMargin;
 }
 
-int SeparatorXForAppCount(size_t app_count) {
-  return kFirstSlotCenterX + VisibleAppCount(app_count) * kSlotSpacing +
-         kSeparatorGap;
+int TrashCenterX(int dock_width) {
+  return AssistantCenterX(dock_width) - kSlotSpacing;
 }
 
-int TrashCenterXForAppCount(size_t app_count) {
-  return SeparatorXForAppCount(app_count) + kTrashGap;
+int SeparatorX(int dock_width) {
+  return TrashCenterX(dock_width) - kTrashGap;
 }
 
-int AssistantCenterXForAppCount(size_t app_count) {
-  return TrashCenterXForAppCount(app_count) + kSlotSpacing;
+// The last app slot must stay left of the separator on narrow displays.
+int ClampSeparatorX(int dock_width, size_t app_count) {
+  const int last_app_center =
+      kFirstSlotCenterX + (VisibleAppCount(app_count) + 1) * kSlotSpacing;
+  return std::max(SeparatorX(dock_width), last_app_center + kSeparatorGap);
 }
 
 // Normalizes an app id: lower case and without the .desktop suffix.
@@ -316,11 +318,11 @@ void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center, bool dark) {
   PaintStrokeRect(canvas, TileAt(center, kTileSize), kTileRadius,
                   ash::kibaos::MockupGlassBorder(dark), 1.0f);
   // The pack glyph is dark, so a dark dock uses the painted light dots.
-  if (!dark && PaintThemedIcon(canvas, "start-here-symbolic", center, 29)) {
+  if (!dark && PaintThemedIcon(canvas, "start-here-symbolic", center, 23)) {
     return;
   }
-  constexpr float kDotRadius = 2.5f;
-  constexpr int kDotGrid = 10;
+  constexpr float kDotRadius = 2.0f;
+  constexpr int kDotGrid = 8;
   for (int row = -1; row <= 1; ++row) {
     for (int col = -1; col <= 1; ++col) {
       PaintCircle(canvas,
@@ -334,35 +336,35 @@ void PaintLauncher(gfx::Canvas* canvas, const gfx::Point& center, bool dark) {
 void PaintTrash(gfx::Canvas* canvas, const gfx::Point& center, bool dark) {
   // The Colloid trash can on light surfaces; the painted can below is the
   // default fallback and the only glyph in dark mode.
-  if (!dark && PaintThemedIcon(canvas, "user-trash", center, 37)) {
+  if (!dark && PaintThemedIcon(canvas, "user-trash", center, 30)) {
     return;
   }
   const SkColor body = ash::kibaos::MockupTextMuted(dark);
   // Lid and handle.
   PaintRoundedRect(canvas,
-                   gfx::RectF(center.x() - 15, center.y() - 15, 30, 4), 2.0f,
-                   body);
+                   gfx::RectF(center.x() - 12, center.y() - 12, 24, 3.2f),
+                   1.6f, body);
   PaintRoundedRect(canvas,
-                   gfx::RectF(center.x() - 6, center.y() - 19, 12, 5), 2.5f,
-                   body);
+                   gfx::RectF(center.x() - 5, center.y() - 15.2f, 10, 4),
+                   2.0f, body);
   // Can body, tapering slightly.
   SkPathBuilder can;
-  can.moveTo(center.x() - 12, center.y() - 8);
-  can.lineTo(center.x() + 12, center.y() - 8);
-  can.lineTo(center.x() + 9, center.y() + 19);
-  can.lineTo(center.x() - 9, center.y() + 19);
+  can.moveTo(center.x() - 9.6f, center.y() - 6.4f);
+  can.lineTo(center.x() + 9.6f, center.y() - 6.4f);
+  can.lineTo(center.x() + 7.2f, center.y() + 15.2f);
+  can.lineTo(center.x() - 7.2f, center.y() + 15.2f);
   can.close();
   cc::PaintFlags flags;
   flags.setAntiAlias(true);
   flags.setColor(body);
   canvas->DrawPath(can.detach(), flags);
   // Two soft ribs in the dock surface color.
-  PaintLine(canvas, gfx::PointF(center.x() - 4, center.y() - 3),
-            gfx::PointF(center.x() - 3, center.y() + 14),
-            ash::kibaos::MockupPanel(dark), 1.7f);
-  PaintLine(canvas, gfx::PointF(center.x() + 4, center.y() - 3),
-            gfx::PointF(center.x() + 3, center.y() + 14),
-            ash::kibaos::MockupPanel(dark), 1.7f);
+  PaintLine(canvas, gfx::PointF(center.x() - 3.2f, center.y() - 2.4f),
+            gfx::PointF(center.x() - 2.4f, center.y() + 11.2f),
+            ash::kibaos::MockupPanel(dark), 1.4f);
+  PaintLine(canvas, gfx::PointF(center.x() + 3.2f, center.y() - 2.4f),
+            gfx::PointF(center.x() + 2.4f, center.y() + 11.2f),
+            ash::kibaos::MockupPanel(dark), 1.4f);
 }
 
 // The Kiba AI button at the right end of the dock: a sparkle tile that fills
@@ -394,7 +396,7 @@ void PaintKibaAssistant(gfx::Canvas* canvas,
   SkPathBuilder star;
   for (int i = 0; i < 8; ++i) {
     const float angle = -kPi / 2.0f + i * kPi / 4.0f;
-    const float radius = (i % 2 == 0) ? 14.0f : 5.5f;
+    const float radius = (i % 2 == 0) ? 11.2f : 4.4f;
     const float x = center.x() + std::cos(angle) * radius;
     const float y = center.y() + std::sin(angle) * radius;
     if (i == 0) {
@@ -409,7 +411,7 @@ void PaintKibaAssistant(gfx::Canvas* canvas,
   flags.setColor(glyph);
   canvas->DrawPath(star.detach(), flags);
   if (busy) {
-    PaintCircle(canvas, gfx::PointF(center.x(), kDockHeight - 5), 4.0f,
+    PaintCircle(canvas, gfx::PointF(center.x(), kDockHeight - 4), 3.2f,
                 accent);
   }
 }
@@ -435,7 +437,7 @@ void PaintAppIcon(gfx::Canvas* canvas,
   if (!app.name.empty()) {
     const std::u16string initial = base::UTF8ToUTF16(
         base::ToUpperASCII(app.name.substr(0, 1)));
-    const gfx::FontList font = gfx::FontList().DeriveWithSizeDelta(6);
+    const gfx::FontList font = gfx::FontList().DeriveWithSizeDelta(5);
     const gfx::Rect text_rect = gfx::Rect(center.x() - kTileSize / 2,
                                           center.y() - kTileSize / 2, kTileSize,
                                           kTileSize);
@@ -577,17 +579,13 @@ class KibaDockView : public views::View,
     }
 
     const gfx::RectF dock(bounds);
-    // Opaque Material 3 dock pill with a hairline outline, in the light or
-    // dark KibaOS surface colors.
-    PaintRoundedRect(canvas, dock, kDockCornerRadius,
-                     ash::kibaos::MockupPanel(dark_));
-    PaintStrokeRect(canvas, gfx::RectF(0.5f, 0.5f, bounds.width() - 1.0f,
-                                      bounds.height() - 1.0f),
-                    kDockCornerRadius, ash::kibaos::MockupGlassBorder(dark_),
-                    1.0f);
+    // Full-width frosted liquid glass taskbar: the compositor blurs the
+    // wallpaper behind this window, and the view paints the tinted glass,
+    // top sheen and glass rim.
+    ash::kibaos::PaintKibaGlass(canvas, dock, kDockCornerRadius, dark_);
 
     // Each app slot and the launcher keep a hit target of kSlotSpacing by the
-    // dock height (72 x 74 px), larger than the 54 px tile that is drawn.
+    // dock height (58 x 58 px), larger than the 44 px tile that is drawn.
     const int center_y = bounds.height() / 2 - 2;
 
     // A slot under the pointer lifts a little and a pressed slot squashes down
@@ -635,14 +633,15 @@ class KibaDockView : public views::View,
     }
 
     // Vertical separator before Trash.
-    const int separator_x = SeparatorXForAppCount(apps_.size());
-    PaintLine(canvas, gfx::PointF(separator_x, 19),
-              gfx::PointF(separator_x, bounds.height() - 19),
+    const int separator_x =
+        ClampSeparatorX(bounds.width(), apps_.size());
+    PaintLine(canvas, gfx::PointF(separator_x, 14),
+              gfx::PointF(separator_x, bounds.height() - 14),
               ash::kibaos::MockupGlassBorder(dark_), 1.2f);
 
     paint_with_motion(
         static_cast<int>(apps_.size()) + 1,
-        gfx::Point(TrashCenterXForAppCount(apps_.size()), center_y),
+        gfx::Point(TrashCenterX(bounds.width()), center_y),
         [&](const gfx::Point& c) { PaintTrash(canvas, c, dark_); });
 
     // Kiba AI button at the right end of the dock.
@@ -651,7 +650,7 @@ class KibaDockView : public views::View,
     const bool assistant_available = ash::kibaos::KibaAssistantHasActions();
     paint_with_motion(
         static_cast<int>(apps_.size()) + 2,
-        gfx::Point(AssistantCenterXForAppCount(apps_.size()), center_y),
+        gfx::Point(AssistantCenterX(bounds.width()), center_y),
         [&](const gfx::Point& c) {
           PaintKibaAssistant(canvas, c, dark_, assistant, assistant_available);
         });
@@ -665,8 +664,8 @@ class KibaDockView : public views::View,
       }
       PaintCircle(canvas,
                   gfx::PointF(FirstSlotCenterX(static_cast<int>(i) + 1),
-                              bounds.height() - 5),
-                  active_[i] ? 4.0f : 3.0f,
+                              bounds.height() - 4),
+                  active_[i] ? 3.2f : 2.4f,
                   ash::kibaos::MockupActive(dark_));
     }
   }
@@ -775,9 +774,9 @@ class KibaDockView : public views::View,
         return static_cast<int>(i) + 1;
       }
     }
-    const int separator_x = SeparatorXForAppCount(apps_.size());
-    const int trash_center_x = TrashCenterXForAppCount(apps_.size());
-    const int assistant_center_x = AssistantCenterXForAppCount(apps_.size());
+    const int separator_x = ClampSeparatorX(width(), apps_.size());
+    const int trash_center_x = TrashCenterX(width());
+    const int assistant_center_x = AssistantCenterX(width());
     if (location.x() >= separator_x &&
         location.x() < (trash_center_x + assistant_center_x) / 2) {
       return static_cast<int>(apps_.size()) + 1;
@@ -1081,13 +1080,8 @@ class KibaAppDrawerView : public views::View,
     auto draw_panel = [&]() {
       // Opaque Material 3 panel with a hairline outline, in the current mode.
       const gfx::Rect panel = PanelRect();
-      PaintRoundedRect(canvas, gfx::RectF(panel), kDrawerCornerRadius,
-                       kibaos::MockupPanel(dark_));
-      PaintStrokeRect(canvas, gfx::RectF(panel.x() + 0.5f, panel.y() + 0.5f,
-                                        panel.width() - 1.0f,
-                                        panel.height() - 1.0f),
-                      kDrawerCornerRadius, kibaos::MockupGlassBorder(dark_),
-                      1.0f);
+      ash::kibaos::PaintKibaGlass(canvas, gfx::RectF(panel), kDrawerCornerRadius,
+                                  dark_);
 
       const gfx::FontList heading_font =
           gfx::FontList().DeriveWithSizeDelta(4);
@@ -1269,6 +1263,12 @@ class KibaAppDrawerWidget : public views::Widget, public ui::EventHandler {
     params.activatable = views::Widget::InitParams::Activatable::kNo;
     Init(std::move(params));
     set_focus_on_creation(false);
+    // The drawer is a frosted glass sheet over the desktop: blur what is
+    // behind the window, then paint the dim scrim and glass panel on top.
+    if (GetNativeWindow() && GetNativeWindow()->layer()) {
+      GetNativeWindow()->layer()->SetBackgroundBlur(26.0f);
+      GetNativeWindow()->layer()->SetBackdropFilterQuality(0.33f);
+    }
     auto view =
         std::make_unique<KibaAppDrawerView>(std::move(on_app), on_close_);
     view_ = view.get();
@@ -1440,6 +1440,13 @@ KibaDockWidget::KibaDockWidget(aura::Window* container) {
   params.activatable = views::Widget::InitParams::Activatable::kNo;
   Init(std::move(params));
   set_focus_on_creation(false);
+
+  // The taskbar is a frosted glass sheet across the screen bottom. Its layer
+  // blurs the wallpaper behind it, and its view paints the glass tint.
+  aura::kibaos::SurfaceStyle dock_style = aura::kibaos::SurfaceStyleForLayer(
+      aura::kibaos::SurfaceLayer::kBase);
+  dock_style.corner_radius = kDockCornerRadius;
+  aura::kibaos::ApplySurfaceStyle(GetNativeWindow(), dock_style);
 
   auto dock_view = std::make_unique<KibaDockView>(
       base::BindRepeating(&KibaDockWidget::OpenAppList,
@@ -1838,15 +1845,11 @@ void KibaDockWidget::PlaceDock() {
   if (screen.size().IsEmpty()) {
     return;
   }
-  const int width = DockWidth();
-  const int x = screen.x() + (screen.width() - width) / 2;
+  const int width = screen.width();
+  const int x = screen.x();
   const int y =
       screen.y() + screen.height() - kDockHeight - kDockBottomMargin;
   SetBounds(gfx::Rect(x, y, width, kDockHeight));
-}
-
-int KibaDockWidget::DockWidth() const {
-  return DockWidthForAppCount(apps_.size());
 }
 
 void KibaDockWidget::OpenAppList(base::TimeTicks /*event_time_stamp*/) {

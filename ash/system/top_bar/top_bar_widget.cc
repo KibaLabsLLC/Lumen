@@ -405,23 +405,16 @@ class TopBarView : public views::View,
           static_cast<int>(std::lround(cy * (1.0 - zoom)))));
       canvas->Scale(static_cast<float>(zoom), static_cast<float>(zoom));
     }
-    // Opaque Material 3 pill. A press dims it to the soft container color;
-    // there is no glass, blur or translucent fill. Light and dark use their
-    // own surface, border, text and accent colors.
-    cc::PaintFlags fill;
-    fill.setAntiAlias(true);
-    fill.setColor(pressed_ ? kibaos::MockupTile(dark_)
-                           : kibaos::MockupPanel(dark_));
-    canvas->DrawRoundRect(bounds, kIslandCornerRadius, fill);
-
-    cc::PaintFlags rim;
-    rim.setAntiAlias(true);
-    rim.setStyle(cc::PaintFlags::kStroke_Style);
-    rim.setStrokeWidth(1.0f);
-    rim.setColor(kibaos::MockupGlassBorder(dark_));
-    canvas->DrawRoundRect(gfx::RectF(0.5f, 0.5f, bounds.width() - 1.0f,
-                                     bounds.height() - 1.0f),
-                          kIslandCornerRadius - 0.5f, rim);
+    // Frosted liquid glass pill: the compositor blurs the desktop behind the
+    // island, and the view paints the tint, top sheen and glass rim.
+    kibaos::PaintKibaGlass(canvas, bounds, kIslandCornerRadius, dark_);
+    if (pressed_) {
+      // A press adds a soft container tint over the glass.
+      cc::PaintFlags press;
+      press.setAntiAlias(true);
+      press.setColor(kibaos::MockupTile(dark_));
+      canvas->DrawRoundRect(bounds, kIslandCornerRadius, press);
+    }
 
     // Kiba AI button at the left end of the island: a sparkle in a round badge
     // that turns blue while the assistant is listening or speaking and grey
@@ -636,12 +629,11 @@ TopBarWidget::TopBarWidget(aura::Window* container) {
   set_focus_on_creation(false);
   SetContentsView(view_);
 
-  // The island is a small opaque rounded pill: the compositor rounds just the
-  // pill rather than a bar across the screen, with no blur and no transparency.
-  aura::kibaos::SurfaceStyle island_style;
+  // The island is a small frosted glass pill: the compositor rounds just the
+  // pill rather than a bar across the screen and blurs the desktop behind it.
+  aura::kibaos::SurfaceStyle island_style = aura::kibaos::SurfaceStyleForLayer(
+      aura::kibaos::SurfaceLayer::kRaised);
   island_style.corner_radius = kIslandCornerRadius;
-  island_style.backdrop_blur_sigma = 0.0f;
-  island_style.surface_alpha = 1.0f;
   aura::kibaos::ApplySurfaceStyle(GetNativeWindow(), island_style);
 
   PlaceIsland();

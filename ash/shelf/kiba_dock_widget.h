@@ -89,7 +89,6 @@ class ASH_EXPORT KibaDockWidget
   void OpenAppList(base::TimeTicks event_time_stamp);
   void CloseAppDrawer();
   void OnDrawerAppClicked(size_t app_index);
-  int DockWidth() const;
 
   // Receives the installed desktop apps from the worker-thread scan.
   void OnAppsDiscovered(std::vector<kibaos::DesktopApp> apps);

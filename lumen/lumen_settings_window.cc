@@ -619,7 +619,7 @@ class LumenSettingsWindow : public views::WidgetDelegate,
   void InitWidget() {
     // Use the same frameless panel recipe as the other KibaOS surfaces: the
     // window is a child of the shell desktop container, has no Views frame,
-    // and paints its own opaque rounded panel.
+    // and paints its own frosted glass rounded panel.
     views::Widget::InitParams params(
         views::Widget::InitParams::CLIENT_OWNS_WIDGET,
         views::Widget::InitParams::TYPE_WINDOW_FRAMELESS);
@@ -646,8 +646,6 @@ class LumenSettingsWindow : public views::WidgetDelegate,
           aura::kibaos::SurfaceStyleForLayer(
               aura::kibaos::SurfaceLayer::kOverlay);
       style.corner_radius = settings::kWindowRadius;
-      style.backdrop_blur_sigma = 0.0f;
-      style.surface_alpha = 1.0f;
       aura::kibaos::ApplySurfaceStyle(widget_->GetNativeWindow(), style);
     }
   }

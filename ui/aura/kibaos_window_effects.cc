@@ -17,25 +17,24 @@ namespace {
 // At or above this alpha a KibaOS surface is fully opaque.
 constexpr float kOpaqueSurfaceAlpha = 0.995f;
 
-// Per-layer surface metrics. KibaOS surfaces are opaque white ChromeOS
-// Material 3 sheets, so every layer uses a full alpha and no blur. The layer a
-// surface belongs to only sets its corner radius.
-constexpr float kBaseSurfaceAlpha = 1.0f;
-constexpr float kRaisedSurfaceAlpha = 1.0f;
-constexpr float kOverlaySurfaceAlpha = 1.0f;
+// Per-layer surface metrics. KibaOS surfaces are frosted liquid glass sheets.
+// The base is the clearest so the wallpaper shows through the taskbar, raised
+// cards add a little more tint, and overlays add the most so text stays crisp.
+constexpr float kBaseSurfaceAlpha = 0.72f;
+constexpr float kRaisedSurfaceAlpha = 0.76f;
+constexpr float kOverlaySurfaceAlpha = 0.82f;
 
-constexpr float kBaseBackdropBlurSigma = 0.0f;
-constexpr float kRaisedBackdropBlurSigma = 0.0f;
-constexpr float kOverlayBackdropBlurSigma = 0.0f;
+constexpr float kBaseBackdropBlurSigma = 24.0f;
+constexpr float kRaisedBackdropBlurSigma = 22.0f;
+constexpr float kOverlayBackdropBlurSigma = 30.0f;
 
 // Cards and navigation controls sit inside a base surface, so they take the
 // card radius; dialogs and quick settings panels take the 28 px panel radius.
 constexpr float kRaisedCornerRadius = 20.0f;
 constexpr float kOverlayCornerRadius = 28.0f;
 
-// Backdrop blur stays off for every KibaOS surface. ApplySurfaceStyle clears
-// any blur a widget may have installed earlier, so a reused window cannot keep
-// a glass look.
+// Backdrop blur is driven by the style, so a reused window that switches to a
+// different surface style also switches its blur radius.
 
 }  // namespace
 
@@ -81,8 +80,12 @@ void ApplySurfaceStyle(Window* window, const SurfaceStyle& style) {
   // makes the compositor blend the window over what is behind it.
   window->SetTransparent(translucent);
 
-  // KibaOS surfaces are opaque: never install a backdrop blur.
-  layer->SetBackgroundBlur(0.0f);
+  // Backdrop blur frosts whatever sits behind the glass surface.
+  const float blur_sigma = std::max(0.0f, style.backdrop_blur_sigma);
+  layer->SetBackgroundBlur(blur_sigma);
+  if (blur_sigma > 0.0f) {
+    layer->SetBackdropFilterQuality(style.backdrop_blur_quality);
+  }
 }
 
 }  // namespace aura::kibaos

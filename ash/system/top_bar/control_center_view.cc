@@ -832,13 +832,9 @@ void ControlCenterView::OnPaint(gfx::Canvas* canvas) {
   const gfx::RectF bounds(0.0f, 0.0f, kPanelWidth, kPanelHeight);
   const PanelPalette p = MakePanelPalette(dark_mode_on_);
 
-  // Opaque Material 3 panel with a hairline outline. The same layout paints
-  // light and dark surfaces.
-  DrawRoundRect(canvas, bounds, kPanelRadius, p.panel);
-  DrawRoundRectStroke(canvas,
-                      gfx::RectF(0.5f, 0.5f, bounds.width() - 1.0f,
-                                 bounds.height() - 1.0f),
-                      kPanelRadius - 0.5f, 1.0f, p.outline);
+  // Frosted liquid glass panel: the compositor blurs the desktop behind the
+  // window, and this paints the tint, top sheen, shade and glass rim.
+  kibaos::PaintKibaGlass(canvas, bounds, kPanelRadius, dark_mode_on_);
 
   const gfx::FontList tile_font = gfx::FontList().DeriveWithSizeDelta(-1);
   const gfx::FontList title_font = gfx::FontList().DeriveWithSizeDelta(1);

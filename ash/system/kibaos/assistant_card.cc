@@ -57,7 +57,7 @@ constexpr int kCardPaddingDip = 16;
 constexpr int kCardSpacingDip = 8;
 constexpr int kLevelBarHeightDip = 3;
 
-constexpr SkColor kCardBackgroundColor = SkColorSetARGB(0xF2, 0x1E, 0x1E, 0x1E);
+constexpr SkColor kCardBackgroundColor = SkColorSetARGB(0xD9, 0x1E, 0x1E, 0x1E);
 constexpr SkColor kStatusColor = SkColorSetRGB(0xF5, 0xF5, 0xF5);
 constexpr SkColor kQuestionColor = SkColorSetRGB(0xB8, 0xC4, 0xD9);
 
@@ -451,6 +451,12 @@ void AssistantCard::Init(gfx::NativeView parent,
 
   widget_ = std::make_unique<views::Widget>();
   widget_->Init(std::move(params));
+  // Frosted glass card: the layer blurs the desktop behind the translucent
+  // rounded panel.
+  if (ui::Layer* layer = widget_->GetLayer()) {
+    layer->SetBackgroundBlur(22.0f);
+    layer->SetBackdropFilterQuality(0.33f);
+  }
   widget_->SetZOrderLevel(ui::ZOrderLevel::kFloatingWindow);
   widget_->SetVisibilityChangedAnimationsEnabled(true);
 }
