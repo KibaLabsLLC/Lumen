@@ -18,22 +18,21 @@ inline constexpr float kWindowCornerRadius = 24.0f;
 
 // The KibaOS window surface model.
 //
-// KibaOS surfaces are frosted liquid glass sheets: the compositor rounds the
-// window's layer and blurs what is behind it, and the UI paints a translucent
-// tint, a bright top sheen and a glass rim. The layer a surface belongs to
-// decides its radius and how much of the backdrop shows through, so one plane
-// on the desktop and one dialog on top of it read as one material. This is the
+// KibaOS surfaces are solid opaque sheets: the compositor rounds the window's
+// layer, and the UI paints a flat surface fill and hairline. The layer a
+// surface belongs to decides its radius and elevation, so one plane on the
+// desktop and one dialog on top of it read as one material. This is the
 // compositor-level counterpart of ash::kibaos (ash/style/kibaos_theme.h), which
 // owns the colors.
 struct SurfaceStyle {
   // The radius applied to all four corners of the window layer, in DIP.
   float corner_radius = kWindowCornerRadius;
   // Backdrop blur radius, in DIP. Zero turns the blur off.
-  float backdrop_blur_sigma = 26.0f;
+  float backdrop_blur_sigma = 0.0f;
   // Fraction of the full blur resolution used for the backdrop.
   float backdrop_blur_quality = 0.33f;
   // Opacity of the surface tint, from 0 (clear) to 1 (opaque).
-  float surface_alpha = 0.72f;
+  float surface_alpha = 1.0f;
 };
 
 // The layers of the KibaOS surface stack. Every layer is an opaque sheet; a
@@ -48,13 +47,14 @@ enum class SurfaceLayer {
   kOverlay,
 };
 
-// The KibaOS style for `layer`: corner radius, frosted tint alpha and backdrop
-// blur radius.
+// The KibaOS style for `layer`: corner radius and surface alpha. The blur
+// radius is zero because the surfaces are solid.
 AURA_EXPORT SurfaceStyle SurfaceStyleForLayer(SurfaceLayer layer);
 
 // Applies the KibaOS surface model to `window`'s compositor layer: the layer
-// is rounded to `style.corner_radius`, made transparent when the tint is not
-// opaque, and given the backdrop blur from `style`.
+// is rounded to `style.corner_radius`, made transparent only when the tint is
+// not opaque, and any earlier backdrop blur is cleared. Solid KibaOS surfaces
+// stay opaque with no blur.
 //
 // The Ash system dialogs call this for their window (see
 // ash/style/system_dialog_delegate_view.cc), so dialogs are rounded opaque

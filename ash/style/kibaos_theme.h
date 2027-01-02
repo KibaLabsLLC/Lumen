@@ -69,20 +69,18 @@ ASH_EXPORT inline constexpr SkColor kTextSecondary =
 ASH_EXPORT inline constexpr SkColor kHairline =
     SkColorSetARGB(0x1F, 0x1F, 0x1F, 0x1F);
 
-// Liquid Shell palette: frosted glass surfaces in the default light scheme.
-// Every desktop widget paints a translucent white glass with a soft blue-grey
-// tint, a bright rim and a single blue accent. The layer behind the widget is
-// blurred by the compositor, so the wallpaper reads through every surface.
+// Liquid Shell palette: solid opaque surfaces in the default light scheme.
+// Every desktop widget paints an opaque white surface with a soft grey rim and
+// a single blue accent. No surface is translucent and no surface blurs what is
+// behind it: translucent or blurred layers blackened the whole LDE shell frame
+// on the software GL path.
 // The kMockup prefix is kept because the widget code already uses these names.
-ASH_EXPORT inline constexpr SkColor kMockupIsland = SkColorSetARGB(0x8F, 0xFF, 0xFF, 0xFF);
-ASH_EXPORT inline constexpr SkColor kMockupPanel =
-    SkColorSetARGB(0x78, 0xFF, 0xFF, 0xFF);
-ASH_EXPORT inline constexpr SkColor kMockupGlass =
-    SkColorSetARGB(0x8A, 0xFF, 0xFF, 0xFF);
+ASH_EXPORT inline constexpr SkColor kMockupIsland = SK_ColorWHITE;
+ASH_EXPORT inline constexpr SkColor kMockupPanel = SK_ColorWHITE;
+ASH_EXPORT inline constexpr SkColor kMockupGlass = SK_ColorWHITE;
 ASH_EXPORT inline constexpr SkColor kMockupGlassBorder =
-    SkColorSetARGB(0x99, 0xB8, 0xC2, 0xD1);
-ASH_EXPORT inline constexpr SkColor kMockupTile =
-    SkColorSetARGB(0x99, 0xE9, 0xEE, 0xF6);
+    SkColorSetRGB(0xC4, 0xC7, 0xC5);
+ASH_EXPORT inline constexpr SkColor kMockupTile = SkColorSetRGB(0xE9, 0xEE, 0xF6);
 ASH_EXPORT inline constexpr SkColor kMockupActive = kPrimary;
 ASH_EXPORT inline constexpr SkColor kMockupAccent = kPrimary;
 ASH_EXPORT inline constexpr SkColor kMockupText = kTextPrimary;
@@ -96,15 +94,15 @@ ASH_EXPORT inline constexpr SkColor kMockupLogoCircle = SK_ColorWHITE;
 // The values match the dark surfaces in ash/style/kibaos_theme.cc: an opaque
 // dark panel, charcoal containers, light text and a brighter blue accent.
 ASH_EXPORT inline constexpr SkColor kMockupIslandDark =
-    SkColorSetARGB(0x96, 0x1E, 0x1F, 0x22);
+    SkColorSetRGB(0x1E, 0x1F, 0x22);
 ASH_EXPORT inline constexpr SkColor kMockupPanelDark =
-    SkColorSetARGB(0x7E, 0x1E, 0x1F, 0x22);
+    SkColorSetRGB(0x1E, 0x1F, 0x22);
 ASH_EXPORT inline constexpr SkColor kMockupGlassDark =
-    SkColorSetARGB(0x8A, 0x1E, 0x1F, 0x22);
+    SkColorSetRGB(0x1E, 0x1F, 0x22);
 ASH_EXPORT inline constexpr SkColor kMockupGlassBorderDark =
-    SkColorSetARGB(0x66, 0xFF, 0xFF, 0xFF);
+    SkColorSetRGB(0x55, 0x58, 0x5F);
 ASH_EXPORT inline constexpr SkColor kMockupTileDark =
-    SkColorSetARGB(0x99, 0x28, 0x2A, 0x30);
+    SkColorSetRGB(0x28, 0x2A, 0x30);
 // Active controls keep the primary blue fill and the white glyph in both modes.
 ASH_EXPORT inline constexpr SkColor kMockupActiveDark = kPrimary;
 ASH_EXPORT inline constexpr SkColor kMockupAccentDark =
@@ -158,10 +156,10 @@ ASH_EXPORT inline constexpr SkColor MockupGlassShadeColor(bool dark) {
   return dark ? kMockupGlassShadeDark : kMockupGlassShade;
 }
 
-// Paints the shared KibaOS liquid glass surface: a vertical frosted gradient,
-// a bright top sheen, a soft shade at the bottom and a glass rim. Widgets call
-// this for their outer panel so every surface has the same material. The
-// widget's layer carries the backdrop blur that frosts what is behind it.
+// Paints the shared KibaOS surface: a solid rounded fill and a hairline rim.
+// Widgets call this for their outer panel so every surface has the same
+// material. The fill is opaque, so it never depends on what is behind the
+// widget and never asks the compositor for a blurred or translucent layer.
 ASH_EXPORT void PaintKibaGlass(gfx::Canvas* canvas,
                                const gfx::RectF& rect,
                                float corner_radius,

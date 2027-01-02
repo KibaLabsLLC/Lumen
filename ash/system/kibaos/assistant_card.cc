@@ -57,7 +57,9 @@ constexpr int kCardPaddingDip = 16;
 constexpr int kCardSpacingDip = 8;
 constexpr int kLevelBarHeightDip = 3;
 
-constexpr SkColor kCardBackgroundColor = SkColorSetARGB(0xD9, 0x1E, 0x1E, 0x1E);
+// Solid card fill: the card keeps a translucent widget window only so its
+// rounded corners stay clear of the desktop, never for glass.
+constexpr SkColor kCardBackgroundColor = SkColorSetRGB(0x1E, 0x1E, 0x1E);
 constexpr SkColor kStatusColor = SkColorSetRGB(0xF5, 0xF5, 0xF5);
 constexpr SkColor kQuestionColor = SkColorSetRGB(0xB8, 0xC4, 0xD9);
 
@@ -451,11 +453,9 @@ void AssistantCard::Init(gfx::NativeView parent,
 
   widget_ = std::make_unique<views::Widget>();
   widget_->Init(std::move(params));
-  // Frosted glass card: the layer blurs the desktop behind the translucent
-  // rounded panel.
+  // Solid card: no backdrop blur. A blurred or translucent layer blackens the
+  // whole LDE shell frame on the software GL path.
   if (ui::Layer* layer = widget_->GetLayer()) {
-    // Backdrop blur is off on the LDE software GL path: it blackens the whole
-    // shell frame. The translucent glass paint still gives the card its look.
     layer->SetBackgroundBlur(0.0f);
   }
   widget_->SetZOrderLevel(ui::ZOrderLevel::kFloatingWindow);

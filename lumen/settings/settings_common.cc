@@ -20,7 +20,8 @@ namespace kibaos::settings {
 
 namespace {
 
-constexpr SkColor kCardLight = SkColorSetARGB(0x99, 0xF1, 0xF4, 0xF9);
+// Solid card fill: settings cards are opaque like every other KibaOS surface.
+constexpr SkColor kCardLight = SkColorSetRGB(0xF1, 0xF4, 0xF9);
 constexpr SkColor kControlOffLight = SkColorSetRGB(0xE1, 0xE5, 0xEA);
 // Matches the theme mixer's dark off-track value (kColorToggleButtonTrackOff
 // in ash/style/kibaos_theme.cc); it is not a named token.
@@ -59,8 +60,8 @@ SkColor SelectedRowColor(bool dark) {
 }
 
 SkColor SidebarColor(bool dark) {
-  return dark ? SkColorSetARGB(0x99, 0x17, 0x18, 0x1B)
-              : SkColorSetARGB(0x99, 0xF7, 0xF9, 0xFC);
+  return dark ? SkColorSetRGB(0x17, 0x18, 0x1B)
+              : SkColorSetRGB(0xF7, 0xF9, 0xFC);
 }
 
 gfx::ImageSkia LoadSidebarIcon(std::string_view name) {

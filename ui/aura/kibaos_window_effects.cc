@@ -17,32 +17,27 @@ namespace {
 // At or above this alpha a KibaOS surface is fully opaque.
 constexpr float kOpaqueSurfaceAlpha = 0.995f;
 
-// Per-layer surface metrics. KibaOS surfaces are frosted liquid glass sheets.
-// The base is the clearest so the wallpaper shows through the taskbar, raised
-// cards add a little more tint, and overlays add the most so text stays crisp.
-constexpr float kBaseSurfaceAlpha = 0.42f;
-constexpr float kRaisedSurfaceAlpha = 0.50f;
-constexpr float kOverlaySurfaceAlpha = 0.58f;
+// Per-layer surface metrics. KibaOS surfaces are solid opaque sheets again:
+// every layer uses a full alpha and no backdrop blur. The layer a surface
+// belongs to only sets its corner radius. Translucent or blurred layers made
+// the whole LDE shell surface render black on the software GL path, so the
+// glass look stays off until that compositor path is fixed.
+constexpr float kBaseSurfaceAlpha = 1.0f;
+constexpr float kRaisedSurfaceAlpha = 1.0f;
+constexpr float kOverlaySurfaceAlpha = 1.0f;
 
-// Backdrop blur is off on the LDE software GL path: a blurred backdrop layer
-// makes the whole shell frame render black after the shell surface maps.
-// The translucent glass tint and the clear alpha still give the glass look.
 constexpr float kBaseBackdropBlurSigma = 0.0f;
 constexpr float kRaisedBackdropBlurSigma = 0.0f;
 constexpr float kOverlayBackdropBlurSigma = 0.0f;
 
-// Fraction of the full blur resolution used for the backdrop. Kept at the
-// value the compositor has always handled well; a higher value renders a black
-// frame on software GL.
+// Kept for callers that still set the field. No layer turns a backdrop blur
+// on, so the compositor never takes the blurred-backdrop path.
 constexpr float kBackdropBlurQuality = 0.33f;
 
 // Cards and navigation controls sit inside a base surface, so they take the
 // card radius; dialogs and quick settings panels take the 28 px panel radius.
 constexpr float kRaisedCornerRadius = 20.0f;
 constexpr float kOverlayCornerRadius = 28.0f;
-
-// Backdrop blur is driven by the style, so a reused window that switches to a
-// different surface style also switches its blur radius.
 
 }  // namespace
 
@@ -87,14 +82,16 @@ void ApplySurfaceStyle(Window* window, const SurfaceStyle& style) {
   const bool translucent = style.surface_alpha < kOpaqueSurfaceAlpha;
 
   layer->SetRoundedCornerRadius(gfx::RoundedCornersF(corner_radius));
-  // `SetTransparent()` keeps the layer in sync with `Window::transparent()` and
-  // makes the compositor blend the window over what is behind it.
+  // `SetTransparent()` keeps the layer in sync with `Window::transparent()`.
+  // Solid surfaces must be opaque: a translucent window layer is one of the
+  // paths that blackens the shell frame on the LDE software GL compositor.
   window->SetTransparent(translucent);
 
-  // Backdrop blur frosts whatever sits behind the glass surface.
-  const float blur_sigma = std::max(0.0f, style.backdrop_blur_sigma);
-  layer->SetBackgroundBlur(blur_sigma);
-  if (blur_sigma > 0.0f) {
+  // The surface model is solid: always clear any backdrop blur a widget may
+  // have installed earlier, so a reused window cannot keep a glass look.
+  layer->SetBackgroundBlur(0.0f);
+  if (translucent && style.backdrop_blur_sigma > 0.0f) {
+    layer->SetBackgroundBlur(style.backdrop_blur_sigma);
     layer->SetBackdropFilterQuality(style.backdrop_blur_quality);
   }
 }
