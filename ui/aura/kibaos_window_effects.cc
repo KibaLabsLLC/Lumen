@@ -24,9 +24,12 @@ constexpr float kBaseSurfaceAlpha = 0.42f;
 constexpr float kRaisedSurfaceAlpha = 0.50f;
 constexpr float kOverlaySurfaceAlpha = 0.58f;
 
-constexpr float kBaseBackdropBlurSigma = 24.0f;
-constexpr float kRaisedBackdropBlurSigma = 22.0f;
-constexpr float kOverlayBackdropBlurSigma = 30.0f;
+// Backdrop blur is off on the LDE software GL path: a blurred backdrop layer
+// makes the whole shell frame render black after the shell surface maps.
+// The translucent glass tint and the clear alpha still give the glass look.
+constexpr float kBaseBackdropBlurSigma = 0.0f;
+constexpr float kRaisedBackdropBlurSigma = 0.0f;
+constexpr float kOverlayBackdropBlurSigma = 0.0f;
 
 // Fraction of the full blur resolution used for the backdrop. Kept at the
 // value the compositor has always handled well; a higher value renders a black

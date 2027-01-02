@@ -454,8 +454,9 @@ void AssistantCard::Init(gfx::NativeView parent,
   // Frosted glass card: the layer blurs the desktop behind the translucent
   // rounded panel.
   if (ui::Layer* layer = widget_->GetLayer()) {
-    layer->SetBackgroundBlur(22.0f);
-    layer->SetBackdropFilterQuality(0.33f);
+    // Backdrop blur is off on the LDE software GL path: it blackens the whole
+    // shell frame. The translucent glass paint still gives the card its look.
+    layer->SetBackgroundBlur(0.0f);
   }
   widget_->SetZOrderLevel(ui::ZOrderLevel::kFloatingWindow);
   widget_->SetVisibilityChangedAnimationsEnabled(true);

@@ -1283,8 +1283,9 @@ class KibaAppDrawerWidget : public views::Widget, public ui::EventHandler {
     // The drawer is a frosted glass sheet over the desktop: blur what is
     // behind the window, then paint the dim scrim and glass panel on top.
     if (GetNativeWindow() && GetNativeWindow()->layer()) {
-      GetNativeWindow()->layer()->SetBackgroundBlur(26.0f);
-      GetNativeWindow()->layer()->SetBackdropFilterQuality(0.33f);
+      // Keep backdrop blur off on the LDE software GL path: it blackens the
+      // whole shell frame. The translucent glass paint still frosts the drawer.
+      GetNativeWindow()->layer()->SetBackgroundBlur(0.0f);
     }
     auto view =
         std::make_unique<KibaAppDrawerView>(std::move(on_app), on_close_);
