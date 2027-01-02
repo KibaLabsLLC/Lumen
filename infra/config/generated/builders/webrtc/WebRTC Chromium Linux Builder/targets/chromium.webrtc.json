@@ -1,7 +1,0 @@
-{
-  "WebRTC Chromium Linux Builder": {
-    "additional_compile_targets": [
-      "remoting_unittests"
-    ]
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "win-arm64-rel": {
-    "additional_compile_targets": [
-      "chrome",
-      "chromedriver_group"
-    ]
-  }
-}

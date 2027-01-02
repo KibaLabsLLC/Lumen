@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=LumenDE
+Comment=A sleek, customizable desktop shell crafted for Wayland.
+Exec=chrome --daemon
+Icon=lumende
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupNotify=false
+Actions=Settings;
+Keywords=desktop;shell;wayland;
+
+[Desktop Action Settings]
+Name=Open Settings
+Exec=sh -c "chrome msg settings-open || { chrome --daemon && chrome msg settings-open; }"

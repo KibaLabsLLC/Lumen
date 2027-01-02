@@ -1,5 +1,0 @@
-query_parser is a components used by both history and bookmarks to avoid having
-a cyclic dependencies between the two components. It only exports types used to
-parse and normalize queries into the history search.
-
-1: http://www.chromium.org/developers/design-documents/layered-components-design

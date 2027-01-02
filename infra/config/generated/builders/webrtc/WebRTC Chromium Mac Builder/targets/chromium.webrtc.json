@@ -1,7 +1,0 @@
-{
-  "WebRTC Chromium Mac Builder": {
-    "additional_compile_targets": [
-      "remoting_unittests"
-    ]
-  }
-}

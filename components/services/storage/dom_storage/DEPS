@@ -1,5 +1,0 @@
-specific_include_rules = {
-  "local_storage_impl\\.cc": [
-    "+storage/common/database",
-  ],
-}

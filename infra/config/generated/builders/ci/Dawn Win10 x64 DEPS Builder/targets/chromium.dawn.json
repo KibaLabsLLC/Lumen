@@ -1,8 +1,0 @@
-{
-  "Dawn Win10 x64 DEPS Builder": {
-    "additional_compile_targets": [
-      "dawn_end2end_tests",
-      "dawn_perf_tests"
-    ]
-  }
-}

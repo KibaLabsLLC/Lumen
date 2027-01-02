@@ -1,7 +1,0 @@
-{
-  "Win x64 Builder (dbg)": {
-    "additional_compile_targets": [
-      "all"
-    ]
-  }
-}

@@ -1,3 +1,0 @@
-per-file mojom_rust_generator.py=file://mojo/public/rust/OWNERS
-per-file mojom_rust_generator_unittest.py=file://mojo/public/rust/OWNERS
-per-file mojom_mojolpm_generator.py=file://mojo/public/tools/fuzzers/OWNERS

@@ -1,6 +1,0 @@
-include_rules = [
-  "+cc/slim",
-  "+components/browser_ui/modaldialog/android",
-  "+content/public",
-  "+third_party/skia/include",
-]
